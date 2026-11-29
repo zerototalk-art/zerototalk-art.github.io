@@ -5,6 +5,8 @@ const $ = s => document.querySelector(s);
 const app = $('#app'), bar = $('#bar'), nextBtn = $('#next'), backBtn = $('#back');
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const plain = t => String(t).replace(/\[([^\]]+)\]/g, '$1');
+const slotted = t => esc(t).replace(/\[([^\]]+)\]/g, '<u class="slot" title="Өөрийнхөөрөө солиорой">$1</u>');
 const pad = n => String(n).padStart(2, '0');
 const money = n => Number(n || 0).toLocaleString('en-US') + '₮';
 const day = d => { const x = new Date(d); return isNaN(x) ? '' : `${x.getFullYear()}.${pad(x.getMonth() + 1)}.${pad(x.getDate())}`; };
@@ -21,6 +23,7 @@ let local = store.get('local', {});            // нэвтрээгүй үеий�
 let V = null;                                  // одоо нээлттэй хичээлийн төлөв
 let pollTimer = null;
 let E = null;                                  // одоо нээлттэй шалгалт
+let P = null;                                  // түвшний сорил
 
 /* ---------- Сервер ---------- */
 async function api(action, data) {
@@ -104,14 +107,24 @@ function notice(msg) { $('#notice').innerHTML = msg ? `<div class="note" role="s
 const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\//.test(navigator.userAgent);
 
 /* ---------- Чиглүүлэлт ---------- */
+const SITE = window.ZTT_SITE || { courses: [], faq: [], rules: [], why: [], steps: [], guide: [], install: [], mic: [], pay: [], placement: [], contact: {} };
+const L1 = SITE.courses[0] || { titles: [], units: [] };
+const tabs = $('#tabs');
+function setTab(t) { if (!tabs) return; tabs.hidden = !t; tabs.querySelectorAll('a').forEach(a => { const on = a.dataset.tab === t; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 function route() {
-  clearInterval(pollTimer); bar.hidden = true; V = null; E = null; window.scrollTo(0, 0); $('#sub').textContent = 'Англиар ярьж эхэлцгээе';
+  clearInterval(pollTimer); notice(''); bar.hidden = true; V = null; E = null; P = null; window.scrollTo(0, 0); $('#sub').textContent = 'Англиар ярьж эхэлцгээе';
   const h = location.hash.slice(1);
   let m;
-  if ((m = h.match(/^lesson-(\d+)$/))) return lessonView(Number(m[1]));
-  if ((m = h.match(/^exam-(U1|U2|U3|FINAL)$/))) return examView(m[1]);
-  if ((m = h.match(/^cert-([A-Za-z0-9-]+)$/))) return certView(m[1]);
-  if (h === 'buy') return buyView();
+  if ((m = h.match(/^lesson-(\d+)$/))) { setTab(null); return lessonView(Number(m[1])); }
+  if ((m = h.match(/^exam-(U1|U2|U3|FINAL)$/))) { setTab(null); return examView(m[1]); }
+  if ((m = h.match(/^cert-([A-Za-z0-9-]+)$/))) { setTab(null); return certView(m[1]); }
+  if (h === 'buy') { setTab('courses'); return buyView(); }
+  if (h === 'placement') { setTab(null); return placementView(); }
+  if (h === 'courses') { setTab('courses'); return coursesView(); }
+  if (h === 'course-l1') { setTab('courses'); return courseView(); }
+  if (h === 'me') { setTab('me'); return meView(); }
+  if ((m = h.match(/^help(?:-(guide|pay|faq|rules|contact))?$/))) { setTab('help'); return helpView(m[1]); }
+  setTab('home');
   return homeView();
 }
 window.addEventListener('hashchange', route);
@@ -120,12 +133,16 @@ window.addEventListener('hashchange', route);
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const stat = (n, t) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`;
+const lessonTitle = n => L1.titles && L1.titles[n - 1] ? L1.titles[n - 1] : n + '-р хичээл';
 
 function lessonList() {
   const rows = [];
   for (let n = 1; n <= totalCount(); n++) {
+    const u = (L1.units || []).find(x => x.from === n);
+    if (u) rows.push(`<h3 class="unit">${esc(u.title)}</h3>`);
     const open = unlocked(n), done = passed(n), paid = n > freeCount();
-    rows.push(`<a class="item ${done ? 'done' : ''} ${open ? '' : 'lock'}" href="#lesson-${n}"><span class="num">${n}</span><span class="t">${n}-р хичээл</span><small>${done ? 'Тэнцсэн' : open ? 'Нээлттэй' : paid && !(me && me.status === 'active') ? 'Төлбөртэй' : 'Түгжээтэй'}</small></a>`);
+    rows.push(`<a class="item ${done ? 'done' : ''} ${open ? '' : 'lock'}" href="#lesson-${n}"><span class="num">${n}</span><span class="t">${esc(lessonTitle(n))}</span><small>${done ? 'Тэнцсэн' : open ? (paid ? 'Нээлттэй' : 'Үнэгүй') : paid && !(me && me.status === 'active') ? 'Төлбөртэй' : 'Түгжээтэй'}</small></a>`);
     const ex = EXAM_AFTER[n];
     if (ex) {
       const e = me && (me.exams || []).find(x => x.id === ex);
@@ -134,36 +151,149 @@ function lessonList() {
   }
   return `<div class="list">${rows.join('')}</div>`;
 }
+function nextLesson() { for (let n = 1; n <= totalCount(); n++) if (!passed(n)) return n; return totalCount(); }
+function doneCount() { let k = 0; for (let n = 1; n <= totalCount(); n++) if (passed(n)) k++; return k; }
 
 function homeView() {
-  notice(!C.API_URL ? 'Туршилтын горим: сервер холбогдоогүй тул зөвхөн үнэгүй хичээлүүд ажиллана.' : inApp ? 'Фэйсбүүкийн доторх хөтөч дээр нэвтрэх, микрофон ажиллахгүй байж магадгүй. Баруун дээд цэсээс «Chrome / Safari-д нээх»-ийг сонгоно уу.' : '');
+  notice(!C.API_URL ? 'Туршилтын горим: сервер холбогдоогүй тул зөвхөн үнэгүй хичээлүүд ажиллана.' : inApp ? 'Фэйсбүүкийн доторх хөтөч дээр нэвтрэх, микрофон ажиллахгүй байж магадгүй. Баруун дээд буланд байрлах цэснээс хөтчид нээх сонголтыг дарж Chrome эсвэл Safari-аар нээнэ үү.' : '');
+  const c = L1, started = token || Object.keys(local).length || store.get('started', false);
+  const pl = store.get('placement', null);
   let top;
-  if (!token) {
-    top = `<div class="card hero"><div class="big0">0 → Talk</div><h1>Англи хэлийг тэгээс нь</h1><p>20 хичээл, дүрэм, шинэ үг, сонсох, ярих, бичих дасгал, сорил. Утсан дээрээ, өөрийн хурдаар.</p>
-      <a class="btn wide" href="#lesson-1" style="background:#fff;color:#1D4ED8;border:0">1-р хичээлийг үнэгүй эхлүүлэх</a></div>
-      <div class="card"><h2 style="margin-top:0">Нэвтрэх</h2><p class="mute">Ахицаа хадгалах, бүх хичээлийг нээхийн тулд Google-ээр нэвтэрнэ үү.</p><div class="gsi" id="gsi"></div></div>`;
-  } else {
-    const st = me && me.status;
+  if (started) {
+    const n = nextLesson(), dc = doneCount(), st = me && me.status;
     top = `<div class="card"><h1>Сайн байна уу${me && me.name ? ', ' + esc(me.name.split(' ')[0]) : ''}!</h1>
-      ${st === 'active' ? `<p>Таны эрх <b>${day(me.until)}</b> хүртэл нээлттэй.</p>` :
-        me && me.pendingOrder ? `<div class="note">Таны захиалга <b>${esc(me.pendingOrder)}</b> төлбөр баталгаажихыг хүлээж байна. <a href="#buy">Дэлгэрэнгүй</a></div>` :
-        `<p>Эхний ${freeCount()} хичээл үнэгүй. Бүтэн курс: <b>${money(me && me.price)}</b>, 20 хичээл, шалгалт, сертификат.</p><a class="btn primary wide" href="#buy">Бүтэн курс авах</a>`}
-      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>`;
+      <p class="mute">Level 1 · ${dc} / ${totalCount()} хичээл дууссан</p><div class="prog"><i style="width:${Math.round(dc / totalCount() * 100)}%"></i></div>
+      <a class="btn primary wide" href="#lesson-${n}" style="margin-top:12px">${dc ? 'Үргэлжлүүлэх' : 'Эхлэх'}: ${n}. ${esc(lessonTitle(n))}</a>
+      ${st === 'active' ? `<p class="mute" style="margin-top:10px">Эрх <b>${day(me.until)}</b> хүртэл нээлттэй.</p>` :
+        me && me.pendingOrder ? `<div class="note" style="margin-top:12px">Таны захиалга <b>${esc(me.pendingOrder)}</b> төлбөр баталгаажихыг хүлээж байна. <a href="#buy">Дэлгэрэнгүй</a></div>` :
+        st === 'expired' ? `<p style="margin-top:10px">Таны эрхийн хугацаа дууссан.</p><a class="btn wide" href="#buy">Эрхээ сунгах</a>` :
+        `<p style="margin-top:12px">Эхний ${freeCount()} хичээл үнэгүй. Бүтэн курс: <b>${money(L1.price)}</b> · ${L1.lessons} хичээл, 4 шалгалт, сертификат, ${L1.months} сар.</p><a class="btn wide" href="#buy">Бүтэн курс авах</a>`}
+      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>
+      ${!token ? `<div class="card"><h2 style="margin-top:0">Ахицаа хадгалах</h2><p class="mute">Google-ээр нэвтэрвэл ахиц тань хадгалагдаж, өөр төхөөрөмжөөс үргэлжлүүлж болно.</p><div class="gsi" id="gsi"></div></div>` : ''}`;
+  } else {
+    top = `<div class="card hero"><div class="big0">0 → Talk</div><h1>Англиар ярьж эхэлцгээе</h1>
+      <p>Англи хэлийг тэгээс нь, монгол хэлний тайлбартай, утсан дээрээ. Эхний хичээлээсээ л англиар ярьж эхэлнэ.</p>
+      <a class="btn wide herobtn" href="#lesson-1">Тэгээс эхлэх · үнэгүй</a>
+      <a class="btn wide ghost" href="#placement">Түвшингээ мэдэх · 10 минут</a></div>
+      <div class="stats">${stat(c.lessons, 'хичээл')}${stat(c.hours + ' цаг', 'нийт')}${stat(c.weeks + ' долоо хоног', 'дуусгах хугацаа')}${stat(c.free, 'үнэгүй хичээл')}</div>
+      <div class="card"><h2 style="margin-top:0">Курсын төгсгөлд та дараахыг хийж чаддаг болно</h2><ul class="ticks">${(c.outcomes || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul><p class="mute">${esc(c.for || '')}</p></div>
+      <div class="card"><h2 style="margin-top:0">Яагаад Zero to Talk гэж?</h2><div class="why">${SITE.why.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
+      <div class="card"><h2 style="margin-top:0">Хичээл хэрхэн явагдах вэ</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol></div>
+      <div class="card price"><h2 style="margin-top:0">Үнэ</h2><div class="pr"><div><b>Үнэгүй</b><span>1–${c.free}-р хичээл, түвшин тогтоох сорил</span></div><div class="main"><b>${money(c.price)}</b><span>Бүтэн курс · нэг удаа төлж ${c.months} сар үзнэ · ${c.lessons} хичээл, 4 шалгалт, сертификат</span></div></div>
+      <p class="mute" style="margin-top:10px">Нэг хичээл ≈ ${money(Math.round(c.price / c.lessons / 10) * 10)}. <b>7 хоногийн баталгаа:</b> төлснөөс хойш 7 хоногийн дотор төлбөртэй хэсгийн 2-оос илүүгүй хичээл үзсэн бол мөнгийг бүтнээр нь буцаана. <a href="#help-rules">Дүрэм журам</a></p></div>
+      <div class="card"><h2 style="margin-top:0">Дараа нь</h2><p>Эцсийн шалгалтад тэнцвэл дугаартай <b>сертификат</b> авна. Дараагийн шат болох <b>Level 2</b> удахгүй нээгдэнэ.</p><a class="btn wide" href="#courses">Бүх курс үзэх</a></div>
+      <div class="card"><h2 style="margin-top:0">Түгээмэл асуулт</h2>${faqList(SITE.faq.slice(0, 4))}<a class="btn wide" href="#help-faq">Бүх асуулт</a></div>
+      <div class="card"><h2 style="margin-top:0">Нэвтрэх</h2><p class="mute">Өмнө нь эхэлсэн бол Google-ээр нэвтэрч ахицаа үргэлжлүүлнэ үү.</p><div class="gsi" id="gsi"></div></div>`;
   }
+  const plc = pl ? `<div class="card"><h2 style="margin-top:0">Түвшний сорилын дүн</h2><p>${esc(pl.title)}</p><a href="#placement">Дахин өгөх</a></div>` : '';
   const install = !standalone && (deferredInstall || isIOS) ? `<div class="card"><h2 style="margin-top:0">Утсандаа суулгах</h2>${deferredInstall ? '<button type="button" id="inst" class="wide">Нүүр дэлгэцэнд нэмэх</button>' : '<p class="mute">Safari-д «Хуваалцах» товч → «Нүүр дэлгэцэнд нэмэх».</p>'}</div>` : '';
-  app.innerHTML = top + `<div class="card"><h2 style="margin-top:0">Level 1 · Хичээлүүд</h2>${lessonList()}</div>` + install;
+  app.innerHTML = top + (started ? plc : '') + install;
   mountSignIn($('#gsi'));
   const ib = $('#inst'); if (ib) ib.onclick = async () => { deferredInstall.prompt(); deferredInstall = null; ib.remove(); };
 }
 
+/* ---------- Курсууд ---------- */
+function coursesView() {
+  $('#sub').textContent = 'Курсууд';
+  app.innerHTML = `<div class="card"><h1>Курсууд</h1><p class="mute">Түвшингээ мэдэхгүй бол <a href="#placement">10 минутын үнэгүй сорил</a> өгөөд тохирох курсаа сонгоорой.</p></div>` +
+    SITE.courses.map(c => `<${c.status === 'open' ? 'a href="#course-' + c.id + '"' : 'div'} class="card course ${c.status}"><span class="lv">${esc(c.level)}</span><h2>${esc(c.title)}</h2><p>${esc(c.for)}</p>
+      ${c.status === 'open' ? `<p class="mute">${c.lessons} хичээл · ${c.hours} цаг · ${money(c.price)} · эхний ${c.free} хичээл үнэгүй</p><span class="btn primary wide">Дэлгэрэнгүй</span>` : `<span class="soon">Удахгүй</span> <a href="mailto:${esc(SITE.contact.email)}?subject=${encodeURIComponent('Мэдэгдэл: ' + c.title)}" style="margin-left:8px;font-size:14px">Нээгдэхэд мэдэгдэл авах</a>`}</${c.status === 'open' ? 'a' : 'div'}>`).join('');
+}
+function courseView() {
+  const c = L1, active = me && me.status === 'active';
+  $('#sub').textContent = c.level + ' · ' + c.title;
+  app.innerHTML = `<div class="card"><span class="lv">${esc(c.level)}</span><h1>${esc(c.title)}</h1><p>${esc(c.for)}</p>
+    <div class="stats in">${stat(c.lessons, 'хичээл')}${stat(c.hours + ' цаг', 'нийт')}${stat(c.months + ' сар', 'эрх')}</div>
+    ${active ? `<p class="mute">Таны эрх ${day(me.until)} хүртэл нээлттэй.</p>` : `<a class="btn primary wide" href="#buy">Бүтэн курс авах · ${money(c.price)}</a><p class="mute" style="margin-top:8px">Эхний ${c.free} хичээлийг үнэгүй үзэж болно.</p>`}</div>
+    <div class="card"><h2 style="margin-top:0">Хичээлүүд</h2>${lessonList()}</div>`;
+}
+
+/* ---------- Миний ахиц ---------- */
+function meView() {
+  $('#sub').textContent = 'Миний ахиц';
+  const dc = doneCount(), pl = store.get('placement', null);
+  const ex = me ? (me.exams || []) : [];
+  app.innerHTML = `<div class="card"><h1>Миний ахиц</h1><p class="mute">Level 1 · ${esc(L1.title)}</p>
+    <div class="stats in">${stat(dc + '/' + totalCount(), 'хичээл')}${stat(ex.filter(x => x.passed).length + '/4', 'шалгалт')}${stat(dc * 12, 'шинэ үг')}</div>
+    <div class="prog"><i style="width:${Math.round(dc / totalCount() * 100)}%"></i></div>
+    <a class="btn primary wide" href="#lesson-${nextLesson()}" style="margin-top:12px">${dc ? 'Үргэлжлүүлэх' : 'Эхлэх'}</a></div>
+    <div class="card"><h2 style="margin-top:0">Эрх</h2>${!token ? '<p class="mute">Нэвтрээгүй байна. Ахиц зөвхөн энэ төхөөрөмжид хадгалагдаж байна.</p><div class="gsi" id="gsi"></div>' :
+      me && me.status === 'active' ? `<p>Бүтэн курс · <b>${day(me.until)}</b> хүртэл.</p>` : me && me.status === 'expired' ? '<p>Эрхийн хугацаа дууссан.</p><a class="btn primary wide" href="#buy">Сунгах</a>' : `<p>Үнэгүй эрх · эхний ${freeCount()} хичээл.</p><a class="btn primary wide" href="#buy">Бүтэн курс авах</a>`}
+      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>
+    <div class="card"><h2 style="margin-top:0">Түвшний сорил</h2>${pl ? `<p>${esc(pl.title)} <span class="mute">(${esc(pl.date)})</span></p>` : '<p class="mute">Өгөөгүй байна.</p>'}<a class="btn wide" href="#placement">${pl ? 'Дахин өгөх' : 'Сорил өгөх'}</a></div>
+    ${token ? `<div class="card"><p class="mute">${esc(me && me.email || '')}</p><button type="button" id="out2" class="wide">Гарах</button></div>` : ''}`;
+  mountSignIn($('#gsi'));
+  const o = $('#out2'); if (o) o.onclick = () => signOut(false);
+}
+
+/* ---------- Тусламж ---------- */
+const faqList = list => `<div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</div>`;
+function helpView(sec) {
+  const K = SITE.contact || {};
+  const menu = [['guide', 'Хэрхэн суралцах'], ['pay', 'Төлбөр хийх'], ['faq', 'Түгээмэл асуулт'], ['rules', 'Дүрэм журам'], ['contact', 'Холбоо барих']];
+  if (!sec) {
+    $('#sub').textContent = 'Тусламж';
+    app.innerHTML = `<div class="card"><h1>Тусламж</h1><div class="list">${menu.map(([k, t]) => `<a class="item" href="#help-${k}"><span class="t">${t}</span><small>›</small></a>`).join('')}<a class="item" href="privacy.html"><span class="t">Нууцлалын бодлого</span><small>›</small></a></div></div>`;
+    return;
+  }
+  const title = menu.find(x => x[0] === sec)[1];
+  $('#sub').textContent = 'Тусламж · ' + title;
+  let body = '';
+  if (sec === 'guide') body = `<h2>Хичээлийн 8 алхам</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol>
+    <h2>Зөвлөгөө</h2>${SITE.guide.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join('')}
+    <h2>Утсандаа апп болгож суулгах</h2>${SITE.install.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join('')}
+    <h2>Микрофон ажиллахгүй бол</h2><ol>${SITE.mic.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`;
+  if (sec === 'pay') body = `<ol>${SITE.pay.map(t => `<li>${esc(t)}</li>`).join('')}</ol><a class="btn primary wide" href="#buy">Бүтэн курс авах</a>`;
+  if (sec === 'faq') body = faqList(SITE.faq);
+  if (sec === 'rules') body = SITE.rules.map(([t, d], i) => `<p><b>${i + 1}. ${esc(t)}.</b> ${esc(d)}</p>`).join('');
+  if (sec === 'contact') body = `<div class="pay"><div><span>Имэйл</span><b><a href="mailto:${esc(K.email)}">${esc(K.email)}</a></b></div>${K.phone ? `<div><span>Утас</span><b><a href="tel:${esc(K.phone)}">${esc(K.phone)}</a></b></div>` : ''}${K.facebook ? `<div><span>Фэйсбүүк</span><b><a href="${esc(K.facebook)}" target="_blank" rel="noopener">Хуудас</a></b></div>` : ''}</div><p class="mute" style="margin-top:10px">${esc(K.hours || '')}</p>`;
+  app.innerHTML = `<div class="card"><a href="#help" class="mute">‹ Тусламж</a><h1 style="margin-top:6px">${title}</h1>${body}</div>`;
+}
+
+/* ---------- Түвшин тогтоох сорил ---------- */
+function placementView() {
+  $('#sub').textContent = 'Түвшин тогтоох сорил';
+  P = { i: 0, ans: {}, qs: SITE.placement.map(q => Object.assign({}, q, { opts: shuffle(q.opts) })) };
+  app.innerHTML = `<div class="card"><h1>Түвшингээ мэдэх</h1><p>${P.qs.length} асуулт, 10 минут орчим. Мэдэхгүй асуултад «Мэдэхгүй» гэж дараарай, таамаглах хэрэггүй. Дүнгээр тань тохирох курс, эхлэх цэгийг санал болгоно.</p><button type="button" class="primary wide" data-pa="go">Эхлэх</button></div>`;
+}
+function drawPlacement() {
+  const q = P.qs[P.i];
+  app.innerHTML = `<div class="steps" aria-hidden="true">${P.qs.map((_, k) => `<i class="${k < P.i ? 'done' : k === P.i ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="card"><p class="mute">${P.i + 1} / ${P.qs.length}</p>${q.audio ? `<button type="button" class="primary" data-act="say" data-t="${esc(q.audio)}">Сонсох</button>` : ''}
+    <p class="q">${fmt(q.q)}</p><div class="opts">${q.opts.map(o => `<button type="button" data-pa="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<button type="button" data-pa="pick" data-o="" class="mute">Мэдэхгүй</button></div></div>`;
+}
+function placementResult() {
+  const sc = [0, 0, 0], all = [0, 0, 0];
+  P.qs.forEach((q, k) => { all[q.b]++; if (P.ans[k] === q.a) sc[q.b]++; });
+  let r;
+  if (sc[0] < 4) r = { title: 'Анхан шат: тэгээс эхлэх нь танд хамгийн тохиромжтой.', text: 'Level 1-ийг 1-р хичээлээс эхлээрэй. Бүх зүйлийг монголоор, алхам алхмаар тайлбарлана.' };
+  else if (sc[1] < 3) r = { title: 'Суурь мэдлэгтэй: зарим үг, өгүүлбэр мэддэг байна.', text: 'Level 1 танд яг тохирно. Эхний хичээлүүд хурдан өнгөрч, сорилд амархан тэнцэнэ. Дараагийн бүлгүүдэд шинэ дүрэм, ярианы дадал эзэмшинэ.' };
+  else if (sc[2] < 3) r = { title: 'A1 түвшинд ойрхон байна.', text: 'Та үндсэн дүрмийг мэддэг. Level 1-ийн ярианы дасгалаар мэдлэгээ бататгаж, эцсийн шалгалтад тэнцээрэй.' };
+  else r = { title: 'Таны түвшин Level 1-ээс дээгүүр байна (A2 орчим).', text: 'Таны түвшинд тохирох курсууд (Аяллын, Ажлын англи хэл) удахгүй нээгдэнэ. Нээгдэхэд мэдэгдэл авах бол бидэнд имэйл бичээрэй. Тэр болтол Level 1-ийн ярианы дасгалаар яриагаа сайжруулж болно.', mail: 1 };
+  const d = new Date();
+  store.set('placement', { title: r.title, date: `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`, sc });
+  const bars = ['Анхан', 'A1', 'A2'].map((t, k) => `<div class="pbar"><span>${t}</span><div class="prog"><i style="width:${Math.round(sc[k] / all[k] * 100)}%"></i></div><b>${sc[k]}/${all[k]}</b></div>`).join('');
+  app.innerHTML = `<div class="card"><h1>Таны дүн</h1>${bars}<h2>${esc(r.title)}</h2><p>${esc(r.text)}</p>${r.mail ? `<p><a href="mailto:${esc(SITE.contact.email)}?subject=${encodeURIComponent('Шинэ курс нээгдэхэд мэдэгдэх')}">${esc(SITE.contact.email)}</a></p>` : ''}
+    <a class="btn primary wide" href="#lesson-${nextLesson()}">${doneCount() ? 'Хичээлээ үргэлжлүүлэх' : 'Level 1-ийг үнэгүй эхлэх'}</a>
+    <a class="btn wide" href="#courses" style="margin-top:8px">Курсууд үзэх</a></div>`;
+  P = null;
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button[data-pa]'); if (!b || !P) return;
+  if (b.dataset.pa === 'go') { drawPlacement(); return; }
+  P.ans[P.i] = b.dataset.o; P.i++; window.scrollTo(0, 0);
+  if (P.i >= P.qs.length) placementResult(); else drawPlacement();
+});
+
 /* ---------- Хичээл ---------- */
-const STEPS = ['Видео', 'Дүрэм', 'Шинэ үг', 'Сонсох', 'Дагаж ярих', 'Бичих', 'Бататгах', 'Сорил'];
+const STEPS = ['Тайлбар', 'Дүрэм', 'Шинэ үг', 'Сонсох', 'Дагаж ярих', 'Бичих', 'Бататгах', 'Сорил'];
 
 async function lessonView(n) {
   notice('');
   if (!unlocked(n)) {
     const paid = n > freeCount() && !(me && me.status === 'active');
-    app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1>${paid ? `<p>Энэ хичээл төлбөртэй хэсэгт багтана.</p>${token ? '<a class="btn primary wide" href="#buy">Бүтэн курс авах</a>' : '<p class="mute">Эхлээд нүүр хуудаснаас нэвтэрнэ үү.</p><a class="btn wide" href="#">Нүүр хуудас</a>'}` : `<p>Өмнөх хичээлийн сорилд эсвэл бүлгийн шалгалтад тэнцсэний дараа нээгдэнэ.</p><a class="btn wide" href="#">Хичээлийн жагсаалт</a>`}</div>`;
+    app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1>${paid ? `<p>Энэ хичээл төлбөртэй хэсэгт багтана.</p>${token ? '<a class="btn primary wide" href="#buy">Бүтэн курс авах</a>' : '<p class="mute">Үргэлжлүүлэхийн тулд Google-ээр нэвтэрнэ үү. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi2"></div>'}` : `<p>Өмнөх хичээлийн сорилд эсвэл бүлгийн шалгалтад тэнцсэний дараа нээгдэнэ.</p><a class="btn wide" href="#course-l1">Хичээлийн жагсаалт</a>`}</div>`;
+    mountSignIn($('#gsi2'));
     return;
   }
   app.innerHTML = '<p class="mute">Хичээл ачаалж байна…</p>';
@@ -176,8 +306,9 @@ async function lessonView(n) {
     if (r.ok) L = r.lesson; else { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Хичээл ачаалж чадсангүй.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   }
   if (!L) { app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1><p>Энэ хичээл удахгүй нэмэгдэнэ.</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
+  store.set('started', true);
   V = { n, L, step: 0, ans: {}, vals: {}, flip: {}, card: 0, orders: {}, game: null, quiz: null, vq: shuffle(L.vocab.map((_, i) => i)).slice(0, 3) };
-  $('#sub').textContent = `Level 1 · ${n}-р хичээл: ${L.title}`;
+  $('#sub').textContent = `Level 1 · ${n}. ${L.title}`;
   bar.hidden = false;
   drawLesson();
 }
@@ -186,13 +317,18 @@ function mcq(id, q, opts, right, reveal) {
   const a = V.ans[id];
   return `<p class="q">${fmt(q)}</p><div class="opts">${opts.map(o => {
     const cls = a == null ? '' : reveal ? (o === right ? 'right' : a === o ? 'wrong' : '') : (a === o ? 'sel' : '');
-    return `<button type="button" data-act="pick" data-id="${esc(id)}" data-o="${esc(o)}" data-r="${esc(right)}" data-rev="${reveal ? 1 : ''}" class="${cls}">${esc(o)}</button>`;
+    return `<button type="button" data-act="pick" data-id="${esc(id)}" data-o="${esc(o)}" data-r="${esc(right)}" data-rev="${reveal ? 1 : ''}" class="${cls}">${cls === 'right' ? '✓ ' : cls === 'wrong' ? '✗ ' : ''}${esc(o)}</button>`;
   }).join('')}</div>`;
 }
 
+function sayRows(list, k) {
+  return list.map((s, i) => `<div class="say"><span>${slotted(s.replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1-'))}</span><div class="row"><button type="button" data-act="say" data-t="${esc(plain(s))}">Сонсох</button><button type="button" data-act="mic" data-i="${k}${i}" data-t="${esc(s)}">Ярих</button></div><div id="res${k}${i}" class="tag" style="width:100%"></div></div>`).join('');
+}
+
 const S = {
-  0: L => `<div class="card"><h1>${esc(L.title)}</h1><p>${fmt(L.goal)}</p><p class="mute">${esc(L.minutes)} минут орчим · чихэвч байвал сайн</p></div>
-    <div class="card"><h2 style="margin-top:0">Тайлбар видео</h2>${L.video && L.video.youtube ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(L.video.youtube)}?rel=0" title="Тайлбар видео" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : `<div class="note">Видео удахгүй нэмэгдэнэ.</div>`}
+  0: L => `<div class="card"><h1>${esc(L.title)}</h1>${L.why ? `<p>${fmt(L.why)}</p>` : ''}<p>${fmt(L.goal)}</p><p class="mute">${esc(L.minutes)} минут орчим · чихэвч байвал сайн</p></div>
+    ${L.warmup ? `<div class="card"><h2 style="margin-top:0">${esc(L.warmup.title || 'Эхлээд хэлээд үзье')}</h2><p class="mute">${fmt(L.warmup.intro || '')}</p>${sayRows(L.warmup.lines, 'w')}</div>` : ''}
+    <div class="card"><h2 style="margin-top:0">${L.video && L.video.youtube ? 'Тайлбар видео' : 'Товч тайлбар'}</h2>${L.video && L.video.youtube ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(L.video.youtube)}?rel=0" title="Тайлбар видео" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : ''}
     ${L.video && L.video.summary ? `<p style="margin-top:12px">${fmt(L.video.summary)}</p>` : ''}</div>`,
   1: L => { const R = L.rule; return `<div class="card"><h1>${esc(R.title)}</h1>${R.intro ? `<p class="mute">${fmt(R.intro)}</p>` : ''}
     ${R.letters ? `<div class="letters">${R.letters.map(([l, nm]) => `<button type="button" class="${(R.vowels || '').includes(l) ? 'v' : ''}" data-act="say" data-t="${esc(l)}." aria-label="${esc(l)}, ${esc(nm)}"><span class="L">${esc(l)} ${esc(l.toLowerCase())}</span><span class="N">${esc(nm)}</span></button>`).join('')}</div>` : ''}
@@ -202,16 +338,16 @@ const S = {
   2: L => { const w = L.vocab[V.card]; return `<div class="card"><h1>Шинэ үг</h1><p class="mute">Карт дээр дарвал утга нь гарна. ${V.card + 1} / ${L.vocab.length}</p>
     <button type="button" class="flip" data-act="flip">${V.flip[V.card] ? `${esc(w[2])}<small>${esc(w[0])}</small>` : `${esc(w[0])}<small>${esc(w[1])}</small>`}</button>
     <div class="row" style="margin-top:10px"><button type="button" data-act="say" data-t="${esc(w[0])}">Сонсох</button><button type="button" data-act="card" data-d="-1">Өмнөх</button><button type="button" data-act="card" data-d="1">Дараах үг</button></div></div>
-    <div class="card"><h2 style="margin-top:0">Үг таах</h2>${V.vq.map(i => { const others = shuffle(L.vocab.filter((_, k) => k !== i)).slice(0, 2).map(x => x[0]); return mcq('w' + i, `«${L.vocab[i][2]}» англиар аль нь вэ?`, V.ans['w' + i] ? (V['wo' + i]) : (V['wo' + i] = shuffle([L.vocab[i][0], ...others])), L.vocab[i][0], true); }).join('')}</div>`; },
+    <div class="card"><h2 style="margin-top:0">Үг таах</h2>${V.vq.map(i => { const others = shuffle(L.vocab.filter((_, k) => k !== i)).slice(0, 2).map(x => x[0]); return mcq('w' + i, `«${L.vocab[i][2]}» англиар аль нь вэ?`, V['wo' + i] || (V['wo' + i] = shuffle([L.vocab[i][0], ...others])), L.vocab[i][0], true); }).join('')}</div>`; },
   3: L => { const Q = L.listening.questions, done = Q.every((_, i) => V.ans['l' + i] != null); return `<div class="card"><h1>Сонсох</h1><p>${esc(L.listening.title)}. Хэдэн ч удаа сонсож болно.</p>
     <div class="row"><button type="button" class="primary" data-act="dialog">Яриаг сонсох</button><button type="button" data-act="rate">${rate > 0.7 ? 'Удаан хурд' : 'Энгийн хурд'}</button></div>
     ${done ? `<h2>Яриа</h2>${L.listening.lines.map(([s, t]) => `<div class="line"><b>${s === 'W' ? 'Woman' : s === 'M' ? 'Man' : esc(s)}:</b> ${esc(t.join(' ').replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1-'))}</div>`).join('')}` : '<p class="mute" style="margin-top:10px">Бүх асуултад хариулсны дараа яриаг текстээр харуулна.</p>'}</div>
     <div class="card">${Q.map((q, i) => mcq('l' + i, q.q, q.opts, q.a, true)).join('')}</div>`; },
   4: L => `<div class="card"><h1>Дагаж ярих</h1><p>Сонсоод, «Ярих» дарж давтана. Систем таньсан үгийг ногоон, таниагүйг улаанаар тэмдэглэнэ.</p>
-    ${L.shadow.map((s, i) => `<div class="say"><span>${esc(s.replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1-'))}</span><div class="row"><button type="button" data-act="say" data-t="${esc(s)}">Сонсох</button><button type="button" data-act="mic" data-i="${i}" data-t="${esc(s)}">Ярих</button></div><div id="res${i}" class="tag" style="width:100%"></div></div>`).join('')}</div>
+    ${L.shadow.some(x => /\[/.test(x)) ? '<p class="mute">Доогуур зураастай үгийг өөрийнхөөрөө (нэр, хот, мэргэжил) сольж хэлээрэй.</p>' : ''}${sayRows(L.shadow, 's')}</div>
     ${inApp ? '<div class="note">Фэйсбүүкийн доторх хөтөч микрофон дэмжихгүй байж магадгүй. Chrome эсвэл Safari-д нээнэ үү.</div>' : ''}`,
   5: L => { const W = L.writing; return `<div class="card"><h1>Бичих</h1>
-    ${W.dictation && W.dictation.length ? `<h2>А. Сонсоод үгийг бич</h2>${W.dictation.map((w, i) => `<div class="row" style="margin:8px 0"><button type="button" data-act="say" data-t="${esc(w.toUpperCase().replace(/[^A-Z]/g, '').split('').join('. '))}.">Сонсох ${i + 1}</button><input type="text" data-chk="${esc(w)}" data-k="d${i}" value="${esc(V.vals['d' + i])}" aria-label="Үг ${i + 1}" autocomplete="off" autocapitalize="off" style="flex:1"></div>`).join('')}` : ''}
+    ${W.dictation && W.dictation.length ? `<h2>А. Сонсоод үгийг бич</h2>${W.dictation.map((w, i) => `<div class="row" style="margin:8px 0"><button type="button" data-act="say" data-t="${esc(W.spell ? w.toUpperCase().replace(/[^A-Z]/g, '').split('').join('. ') + '.' : w)}">Сонсох ${i + 1}</button><input type="text" data-chk="${esc(w)}" data-k="d${i}" value="${esc(V.vals['d' + i])}" aria-label="Үг ${i + 1}" autocomplete="off" autocapitalize="off" style="flex:1"></div>`).join('')}` : ''}
     ${W.missing && W.missing.length ? `<h2>Б. Алгассан үсэг, үгийг нөх</h2>${W.missing.map(([t, a], i) => `<div class="row" style="margin:8px 0"><span style="font-weight:700;font-size:20px;flex:1">${esc(t)}</span><input type="text" data-chk="${esc(a)}" data-k="f${i}" value="${esc(V.vals['f' + i])}" style="width:${a.length > 2 ? 140 : 64}px" aria-label="Нөх ${i + 1}" autocomplete="off" autocapitalize="off"></div>`).join('')}` : ''}
     ${(W.order || []).length ? `<h2>В. Үгийн дарааллыг зөв болго</h2><p class="mute">Үг дээр дарж дарааллаар нь байрлуул.</p>${W.order.map((o, k) => { const cur = V.orders[k] || []; return `<div class="built">${cur.map((j, p) => `<button type="button" data-act="unchip" data-k="${k}" data-j="${p}">${esc(o.words[j])}</button>`).join('')}</div><div class="chips">${o.words.map((w, j) => cur.includes(j) ? '' : `<button type="button" data-act="chip" data-k="${k}" data-w="${j}">${esc(w)}</button>`).join('')}</div><div id="ord${k}" class="tag"></div>`; }).join('')}` : ''}
     <div class="row" style="margin-top:12px"><button type="button" class="primary" data-act="check">Шалгах</button></div><div id="wres" class="tag" style="margin-top:8px"></div></div>`; },
@@ -221,14 +357,14 @@ const S = {
     const g = V.game;
     if (!g.target || g.done) { g.target = pool[Math.floor(Math.random() * pool.length)]; g.set = shuffle([g.target, ...shuffle(pool.filter(x => x !== g.target)).slice(0, G.type === 'letters' ? 5 : 3)]); g.done = false; }
     const spk = G.type === 'letters' ? g.target + '.' : g.target;
-    return `<div class="card"><h1>${G.type === 'letters' ? 'Савангийн тоглоом' : 'Сонсоод ол'}</h1><p>${G.type === 'letters' ? 'Үсгийн нэрийг' : 'Үгийг'} сонсоод зөвийг нь дар. Тойрог ${Math.min(g.n + 1, 9)} / 9 · оноо ${g.score}</p>
+    return `<div class="card"><h1>${G.type === 'letters' ? 'Хөөсний тоглоом' : 'Сонсоод ол'}</h1><p>${G.type === 'letters' ? 'Үсгийн нэрийг' : 'Үгийг'} сонсоод зөвийг нь дар. Тойрог ${Math.min(g.n + 1, 9)} / 9 · оноо ${g.score}</p>
     ${g.n >= 9 ? `<div class="big">${g.score} / 9</div><p style="text-align:center">${g.score >= 7 ? 'Маш сайн!' : 'Дахин тоглоод үзээрэй.'}</p><div class="row" style="justify-content:center"><button type="button" data-act="regame">Дахин тоглох</button></div>` :
     `<div class="row" style="justify-content:center"><button type="button" class="primary" data-act="say" data-t="${esc(spk)}">Сонсох</button></div><div class="bubbles"${G.type === 'letters' ? '' : ' style="grid-template-columns:repeat(2,minmax(0,1fr))"'}>${g.set.map(x => `<button type="button" data-act="pop" data-l="${esc(x)}"${G.type === 'letters' ? '' : ' style="aspect-ratio:auto;border-radius:16px;min-height:64px;font-size:18px"'}>${esc(x)}</button>`).join('')}</div><div id="gres" class="tag" style="text-align:center"></div>`}</div>`; },
   7: L => { const Q = L.quiz, sc = V.quiz;
     return `<div class="card"><h1>Хичээлийн сорил</h1><p class="mute">${Q.length} асуулт · ${Math.ceil(Q.length * PASS)}-г зөв хариулбал дараагийн хичээл нээгдэнэ.</p>
     ${Q.map((q, i) => (q.audio ? `<button type="button" data-act="say" data-t="${esc(q.audio)}" style="margin-top:8px">Сонсох</button>` : '') + mcq('q' + i, (i + 1) + '. ' + q.q, q.opts, q.a, sc != null)).join('')}
     ${sc == null ? `<button type="button" class="primary wide" data-act="score">Дүнгээ харах</button>` : `<div class="big" style="margin-top:14px">${sc} / ${Q.length}</div>${quizResult(sc / Q.length)}`}</div>
-    ${L.ai ? `<div class="card"><h2 style="margin-top:0">AI-тай дасгал (заавал биш)</h2><p class="mute">ChatGPT-ийн дуут горимд хуулж тавина.</p><pre id="ai">${esc(L.ai)}</pre><button type="button" data-act="copy">Хуулах</button> <span id="cp" class="tag okc"></span></div>` : ''}`; }
+    ${L.ai ? `<div class="card"><h2 style="margin-top:0">Хиймэл оюунтай (AI) дасгал (заавал биш)</h2><p class="mute">ChatGPT-ийн дуут горимд хуулж тавина.</p><pre id="ai">${esc(L.ai)}</pre><button type="button" data-act="copy">Хуулах</button> <span id="cp" class="tag okc"></span></div>` : ''}`; }
 };
 
 function quizResult(p) {
@@ -237,9 +373,19 @@ function quizResult(p) {
   const ex = EXAM_AFTER[n];
   let nextLink = '';
   if (ex) nextLink = `<a class="btn primary wide" href="#exam-${ex}">${ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : 'Бүлгийн шалгалт өгөх'}</a>`;
-  else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = token ? `<a class="btn primary wide" href="#buy">Үргэлжлүүлэхийн тулд бүтэн курс авах</a>` : `<p class="mute" style="text-align:center">Үргэлжлүүлэхийн тулд нүүр хуудаснаас нэвтэрнэ үү.</p><a class="btn wide" href="#">Нүүр хуудас</a>`;
+  else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = `<div class="card price" style="margin-top:12px"><h2 style="margin-top:0">Бүтэн курсаар үргэлжлүүлэх</h2><div class="pr"><div class="main"><b>${money(L1.price)}</b><span>${L1.lessons} хичээл, 4 шалгалт, сертификат · нэг удаа төлж ${L1.months} сар үзнэ</span></div></div>
+    <p class="mute" style="margin-top:10px">7 хоногийн баталгаа: төлснөөс хойш 7 хоногийн дотор төлбөртэй хэсгийн 2-оос илүүгүй хичээл үзсэн бол мөнгийг бүтнээр нь буцаана.</p>
+    ${token ? '<a class="btn primary wide" href="#buy">Бүтэн курс авах</a>' : '<p>Эхлээд Google-ээр нэвтэрнэ үү. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi3"></div>'}</div>`;
+  else if (!token) nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a><p class="mute" style="margin-top:12px;text-align:center">Ахицаа хадгалахын тулд Google-ээр нэвтэрч болно.</p><div class="gsi" id="gsi3"></div>`;
   else nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a>`;
-  return `<p style="text-align:center">Баяр хүргэе! Та тэнцлээ.</p>${nextLink}`;
+  const L = V.L, k = Object.keys(V.spoke || {}).length;
+  const bits = [`<b>${L.vocab.length}</b> шинэ үг сурч`]; if (k) bits.push(`<b>${k}</b> өгүүлбэр чангаар хэлж`);
+  const card = `<div class="win"><b>Баяр хүргэе! Та тэнцлээ.</b><p>Өнөөдөр та ${bits.join(', ')}, ${L.can ? esc(L.can) : 'хичээлээ амжилттай дуусгалаа'}.</p>
+    ${k ? '' : '<p class="mute">Та «Дагаж ярих» хэсэгт чангаар ярьж үзээгүй байна. Буцаж ороод заавал туршаарай: ярьж байж л ярьж сурна.</p>'}
+    <button type="button" data-act="share">Найздаа хуваалцах</button></div>`;
+  const mission = L.mission ? `<div class="mission"><b>Өнөөдрийн даалгавар</b><p>${fmt(L.mission)}</p></div>` : '';
+  const teaser = L.next ? `<p class="mute" style="margin-top:12px">${fmt(L.next)}</p>` : '';
+  return card + mission + teaser + nextLink;
 }
 
 function drawLesson() {
@@ -250,7 +396,7 @@ function drawLesson() {
   return y;
 }
 function redraw() { if (!V || location.hash !== '#lesson-' + V.n) return; const y = window.scrollY; drawLesson(); window.scrollTo(0, y); }
-nextBtn.onclick = () => { if (!V) return; if (V.step === 7) { location.hash = ''; return; } V.step++; drawLesson(); window.scrollTo(0, 0); };
+nextBtn.onclick = () => { if (!V) return; if (V.step === 7) { location.hash = 'course-l1'; return; } V.step++; drawLesson(); window.scrollTo(0, 0); };
 backBtn.onclick = () => { if (V && V.step > 0) { V.step--; drawLesson(); window.scrollTo(0, 0); } };
 
 function playDialog(i) {
@@ -291,10 +437,17 @@ app.addEventListener('click', e => {
   if (a === 'score') {
     const Q = V.L.quiz; if (Q.some((_, i) => V.ans['q' + i] == null)) { notice('Бүх асуултад хариулна уу.'); return; }
     notice(''); V.quiz = Q.filter((q, i) => V.ans['q' + i] === q.a).length; redraw();
-    if (V.quiz / Q.length >= PASS) saveQuiz(V.quiz / Q.length).then(() => { if (V && V.step === 7) redraw(); });
+    mountSignIn($('#gsi3'));
+    if (V.quiz / Q.length >= PASS) saveQuiz(V.quiz / Q.length).then(() => { if (V && V.step === 7) { redraw(); mountSignIn($('#gsi3')); } });
     return;
   }
   if (a === 'requiz') { V.L.quiz.forEach((_, i) => delete V.ans['q' + i]); V.quiz = null; V.L.quiz.forEach(q => { q.opts = shuffle(q.opts); }); return redraw(); }
+  if (a === 'share') {
+    const txt = `Би Zero to Talk дээр англи хэлний ${V.n}-р хичээлээ дуусгалаа! Та ч гэсэн үнэгүй эхлээрэй:`, url = location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ title: 'Zero to Talk', text: txt, url }).catch(() => {}); }
+    else { try { navigator.clipboard.writeText(txt + ' ' + url).then(() => { b.textContent = 'Холбоос хуулагдлаа'; }); } catch (err) {} }
+    return;
+  }
   if (a === 'copy') { const cp = $('#cp'); try { navigator.clipboard.writeText($('#ai').textContent).then(() => { cp.textContent = 'Хуулагдлаа'; }, () => { cp.textContent = 'Текстийг гараар сонгож хуулна уу'; }); } catch (err) { cp.textContent = 'Текстийг гараар сонгож хуулна уу'; } }
 });
 
@@ -305,8 +458,9 @@ function listen(b) {
   try {
     const r = new R(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
     r.onresult = ev => {
+      if (V) (V.spoke = V.spoke || {})[b.dataset.i] = 1;
       const alts = Array.from(ev.results[0]).map(x => x.transcript.toLowerCase());
-      const need = b.dataset.t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+      const need = b.dataset.t.replace(/\[[^\]]*\]/g, ' ').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
       const spelled = need.every(w => w.length === 1);
       if (spelled) {
         const joined = need.join(''), ok = alts.some(h => h.replace(/[^a-z]/g, '').includes(joined));
@@ -343,14 +497,14 @@ app.addEventListener('click', async e => {
   if (a === 'say') return say(b.dataset.t);
   if (a === 'pick') { E.ans[b.dataset.i] = b.dataset.o; const y = window.scrollY; drawExam(); window.scrollTo(0, y); return; }
   if (a === 'submit') {
-    if (Object.keys(E.ans).length < E.data.questions.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Хариулаагүй асуулт байна. Тийм ч илгээх үү?'; return; }
+    if (Object.keys(E.ans).length < E.data.questions.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Хариулаагүй асуулт байна. Тэгсэн ч илгээх үү?'; return; }
     b.disabled = true; b.textContent = 'Шалгаж байна…';
     const r = await api('submitExam', { id: E.id, answers: E.ans });
     if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
     setMe(r.me); const id = E.id; E = null; window.scrollTo(0, 0);
     app.innerHTML = `<div class="card"><h1>${r.pass ? 'Баяр хүргэе!' : 'Энэ удаад тэнцсэнгүй'}</h1><div class="big">${r.right} / ${r.total}</div>
       ${r.pass ? (r.cert ? `<p style="text-align:center">Та Level 1-ийг амжилттай дүүргэлээ.</p><a class="btn primary wide" href="#cert-${esc(r.cert)}">Сертификатаа харах</a>` : `<a class="btn primary wide" href="#">Үргэлжлүүлэх</a>`) :
-      `<p>Давтах сэдэв: ${r.topics.length ? r.topics.map(esc).join(', ') : 'бүх хичээл'}.</p><p class="mute">24 цагийн дараа дахин өгөх боломжтой.</p><a class="btn wide" href="#">Хичээл рүү буцах</a>`}</div>`;
+      `<p>Давтах сэдэв: ${r.topics.length ? r.topics.map(esc).join(', ') : 'бүх хичээл'}.</p><p class="mute">24 цагийн дараа дахин өгөх боломжтой.</p><a class="btn wide" href="#course-l1">Хичээл рүү буцах</a>`}</div>`;
   }
 });
 
