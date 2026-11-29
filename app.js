@@ -175,12 +175,12 @@ function homeView() {
       <p>Англи хэлийг тэгээс нь, монгол хэлний тайлбартай, утсан дээрээ. Эхний хичээлээсээ л англиар ярьж эхэлнэ.</p>
       <a class="btn wide herobtn" href="#lesson-1">Тэгээс эхлэх · үнэгүй</a>
       <a class="btn wide ghost" href="#placement">Түвшингээ мэдэх · 10 минут</a></div>
-      <div class="stats">${stat(c.lessons, 'хичээл')}${stat(c.hours + ' цаг', 'нийт')}${stat(c.weeks + ' долоо хоног', 'дуусгах хугацаа')}${stat(c.free, 'үнэгүй хичээл')}</div>
+      <div class="stats">${stat(c.lessons, 'хичээл')}${stat(c.hours, 'цаг')}${stat(c.weeks, 'долоо хоногт дуусна')}${stat(c.free, 'үнэгүй хичээл')}</div>
       <div class="card"><h2 style="margin-top:0">Курсын төгсгөлд та дараахыг хийж чаддаг болно</h2><ul class="ticks">${(c.outcomes || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul><p class="mute">${esc(c.for || '')}</p></div>
       <div class="card"><h2 style="margin-top:0">Яагаад Zero to Talk гэж?</h2><div class="why">${SITE.why.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
       <div class="card"><h2 style="margin-top:0">Хичээл хэрхэн явагдах вэ</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol></div>
       <div class="card price"><h2 style="margin-top:0">Үнэ</h2><div class="pr"><div><b>Үнэгүй</b><span>1–${c.free}-р хичээл, түвшин тогтоох сорил</span></div><div class="main"><b>${money(c.price)}</b><span>Бүтэн курс · нэг удаа төлж ${c.months} сар үзнэ · ${c.lessons} хичээл, 4 шалгалт, сертификат</span></div></div>
-      <p class="mute" style="margin-top:10px">Нэг хичээл ≈ ${money(Math.round(c.price / c.lessons / 10) * 10)}. <b>7 хоногийн баталгаа:</b> төлснөөс хойш 7 хоногийн дотор төлбөртэй хэсгийн 2-оос илүүгүй хичээл үзсэн бол мөнгийг бүтнээр нь буцаана. <a href="#help-rules">Дүрэм журам</a></p></div>
+      <p class="mute" style="margin-top:10px">Нэг хичээл ≈ ${money(Math.round(c.price / c.lessons / 10) * 10)}. <a href="#help-rules">Дүрэм журам</a></p></div>
       <div class="card"><h2 style="margin-top:0">Дараа нь</h2><p>Эцсийн шалгалтад тэнцвэл дугаартай <b>сертификат</b> авна. Дараагийн шат болох <b>Level 2</b> удахгүй нээгдэнэ.</p><a class="btn wide" href="#courses">Бүх курс үзэх</a></div>
       <div class="card"><h2 style="margin-top:0">Түгээмэл асуулт</h2>${faqList(SITE.faq.slice(0, 4))}<a class="btn wide" href="#help-faq">Бүх асуулт</a></div>
       <div class="card"><h2 style="margin-top:0">Нэвтрэх</h2><p class="mute">Өмнө нь эхэлсэн бол Google-ээр нэвтэрч ахицаа үргэлжлүүлнэ үү.</p><div class="gsi" id="gsi"></div></div>`;
@@ -203,7 +203,7 @@ function courseView() {
   const c = L1, active = me && me.status === 'active';
   $('#sub').textContent = c.level + ' · ' + c.title;
   app.innerHTML = `<div class="card"><span class="lv">${esc(c.level)}</span><h1>${esc(c.title)}</h1><p>${esc(c.for)}</p>
-    <div class="stats in">${stat(c.lessons, 'хичээл')}${stat(c.hours + ' цаг', 'нийт')}${stat(c.months + ' сар', 'эрх')}</div>
+    <div class="stats in">${stat(c.lessons, 'хичээл')}${stat(c.hours, 'цаг')}${stat(c.months, 'сарын эрх')}</div>
     ${active ? `<p class="mute">Таны эрх ${day(me.until)} хүртэл нээлттэй.</p>` : `<a class="btn primary wide" href="#buy">Бүтэн курс авах · ${money(c.price)}</a><p class="mute" style="margin-top:8px">Эхний ${c.free} хичээлийг үнэгүй үзэж болно.</p>`}</div>
     <div class="card"><h2 style="margin-top:0">Хичээлүүд</h2>${lessonList()}</div>`;
 }
@@ -374,7 +374,6 @@ function quizResult(p) {
   let nextLink = '';
   if (ex) nextLink = `<a class="btn primary wide" href="#exam-${ex}">${ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : 'Бүлгийн шалгалт өгөх'}</a>`;
   else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = `<div class="card price" style="margin-top:12px"><h2 style="margin-top:0">Бүтэн курсаар үргэлжлүүлэх</h2><div class="pr"><div class="main"><b>${money(L1.price)}</b><span>${L1.lessons} хичээл, 4 шалгалт, сертификат · нэг удаа төлж ${L1.months} сар үзнэ</span></div></div>
-    <p class="mute" style="margin-top:10px">7 хоногийн баталгаа: төлснөөс хойш 7 хоногийн дотор төлбөртэй хэсгийн 2-оос илүүгүй хичээл үзсэн бол мөнгийг бүтнээр нь буцаана.</p>
     ${token ? '<a class="btn primary wide" href="#buy">Бүтэн курс авах</a>' : '<p>Эхлээд Google-ээр нэвтэрнэ үү. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi3"></div>'}</div>`;
   else if (!token) nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a><p class="mute" style="margin-top:12px;text-align:center">Ахицаа хадгалахын тулд Google-ээр нэвтэрч болно.</p><div class="gsi" id="gsi3"></div>`;
   else nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a>`;
