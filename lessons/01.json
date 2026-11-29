@@ -1,0 +1,473 @@
+{
+ "n": 1,
+ "title": "Цагаан толгой, дуудлага",
+ "minutes": 35,
+ "goal": "Хичээлийн төгсгөлд өөрийн нэрийг англиар үсгээр нь хэлдэг болно: **My name is Bold. B-O-L-D.**",
+ "video": {
+  "youtube": "",
+  "summary": "Англи цагаан толгой **26** үсэгтэй. Үсэг бүр нэртэй: A гэдэг нь «эй», E нь «ий», I нь «ай». Нэрээ үсгээр хэлэхдээ үсгийн нэрийг дараалан хэлнэ: My name is Bold. B-O-L-D."
+ },
+ "rule": {
+  "title": "Үсгийн нэр",
+  "intro": "Үсэг дээр дарж сонсоорой. Улбар шараар тодорсон нь эгшиг үсэг.",
+  "letters": [
+   [
+    "A",
+    "эй"
+   ],
+   [
+    "B",
+    "би"
+   ],
+   [
+    "C",
+    "си"
+   ],
+   [
+    "D",
+    "ди"
+   ],
+   [
+    "E",
+    "ий"
+   ],
+   [
+    "F",
+    "эф"
+   ],
+   [
+    "G",
+    "жи"
+   ],
+   [
+    "H",
+    "эйч"
+   ],
+   [
+    "I",
+    "ай"
+   ],
+   [
+    "J",
+    "жэй"
+   ],
+   [
+    "K",
+    "кэй"
+   ],
+   [
+    "L",
+    "эл"
+   ],
+   [
+    "M",
+    "эм"
+   ],
+   [
+    "N",
+    "эн"
+   ],
+   [
+    "O",
+    "оу"
+   ],
+   [
+    "P",
+    "пи"
+   ],
+   [
+    "Q",
+    "кью"
+   ],
+   [
+    "R",
+    "аар"
+   ],
+   [
+    "S",
+    "эс"
+   ],
+   [
+    "T",
+    "ти"
+   ],
+   [
+    "U",
+    "ю"
+   ],
+   [
+    "V",
+    "ви"
+   ],
+   [
+    "W",
+    "дабл ю"
+   ],
+   [
+    "X",
+    "экс"
+   ],
+   [
+    "Y",
+    "уай"
+   ],
+   [
+    "Z",
+    "зэт"
+   ]
+  ],
+  "vowels": "AEIOU",
+  "tips": [
+   "A нь «а» биш **«эй»**, E нь «э» биш **«ий»**, I нь «и» биш **«ай»**.",
+   "G нь **«жи»**, J нь **«жэй»**.",
+   "H нь «аш» биш **«эйч»**.",
+   "Z-г Англид «зэт», Америкт «зи» гэдэг. Бид «зэт» гэж заана."
+  ],
+  "check": [
+   {
+    "q": "E үсгийн нэр аль нь вэ?",
+    "opts": [
+     "э",
+     "ий",
+     "эй"
+    ],
+    "a": "ий"
+   },
+   {
+    "q": "«жэй» гэж аль үсгийг хэлдэг вэ?",
+    "opts": [
+     "G",
+     "J",
+     "Z"
+    ],
+    "a": "J"
+   },
+   {
+    "q": "Эгшиг үсгийг ол.",
+    "opts": [
+     "B",
+     "O",
+     "T"
+    ],
+    "a": "O"
+   }
+  ]
+ },
+ "vocab": [
+  [
+   "hello",
+   "хэлоу",
+   "сайн байна уу"
+  ],
+  [
+   "name",
+   "нэйм",
+   "нэр"
+  ],
+  [
+   "letter",
+   "лэтэр",
+   "үсэг"
+  ],
+  [
+   "spell",
+   "спэл",
+   "үсгээр хэлэх"
+  ],
+  [
+   "yes",
+   "ес",
+   "тийм"
+  ],
+  [
+   "no",
+   "ноу",
+   "үгүй"
+  ],
+  [
+   "please",
+   "плийз",
+   "гуйя"
+  ],
+  [
+   "thank you",
+   "сэнк ю",
+   "баярлалаа"
+  ],
+  [
+   "sorry",
+   "сори",
+   "уучлаарай"
+  ],
+  [
+   "again",
+   "эгэн",
+   "дахин"
+  ],
+  [
+   "slowly",
+   "слоули",
+   "удаан"
+  ],
+  [
+   "goodbye",
+   "гудбай",
+   "баяртай"
+  ]
+ ],
+ "listening": {
+  "title": "Сургалтын бүртгэл дээр",
+  "lines": [
+   [
+    "W",
+    [
+     "Hello! What is your name?"
+    ]
+   ],
+   [
+    "M",
+    [
+     "Hello. My name is Temuujin."
+    ]
+   ],
+   [
+    "W",
+    [
+     "Sorry? How do you spell it?"
+    ]
+   ],
+   [
+    "M",
+    [
+     "T. E. M. U. U. J. I. N."
+    ]
+   ],
+   [
+    "W",
+    [
+     "T. E. M. U. U. J. I. N.",
+     "Thank you!"
+    ]
+   ],
+   [
+    "M",
+    [
+     "And my wife's name is Saraa.",
+     "S. A. R. A. A."
+    ]
+   ],
+   [
+    "W",
+    [
+     "Slowly, please."
+    ]
+   ],
+   [
+    "M",
+    [
+     "S. A. R. A. A."
+    ],
+    0.55
+   ],
+   [
+    "W",
+    [
+     "Thank you. Goodbye!"
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Эрэгтэйн нэр хэн бэ?",
+    "opts": [
+     "Temuujin",
+     "Tumen",
+     "Saraa"
+    ],
+    "a": "Temuujin"
+   },
+   {
+    "q": "Нэрийн тав дахь үсэг аль нь вэ?",
+    "opts": [
+     "U",
+     "J",
+     "I"
+    ],
+    "a": "U"
+   },
+   {
+    "q": "Эмэгтэй юу гэж хүссэн бэ?",
+    "opts": [
+     "Again",
+     "Slowly",
+     "Yes"
+    ],
+    "a": "Slowly"
+   },
+   {
+    "q": "Эхнэрийн нь нэрийн сүүлийн хоёр үсэг?",
+    "opts": [
+     "AA",
+     "AR",
+     "EE"
+    ],
+    "a": "AA"
+   },
+   {
+    "q": "Яриа юугаар дууссан бэ?",
+    "opts": [
+     "Hello",
+     "Sorry",
+     "Goodbye"
+    ],
+    "a": "Goodbye"
+   }
+  ]
+ },
+ "shadow": [
+  "Hello!",
+  "My name is Bold.",
+  "B. O. L. D.",
+  "How do you spell it?",
+  "Sorry? Again, please.",
+  "Slowly, please.",
+  "A, E, I, O, U.",
+  "Thank you. Goodbye!"
+ ],
+ "writing": {
+  "dictation": [
+   "name",
+   "yes",
+   "sorry",
+   "hello"
+  ],
+  "missing": [
+   [
+    "A B _ D E",
+    "c"
+   ],
+   [
+    "L M _ O P",
+    "n"
+   ],
+   [
+    "th_nk you",
+    "a"
+   ],
+   [
+    "goodb_e",
+    "y"
+   ]
+  ],
+  "order": [
+   {
+    "words": [
+     "name",
+     "My",
+     "is",
+     "Bold"
+    ],
+    "answer": "My name is Bold"
+   }
+  ]
+ },
+ "game": {
+  "type": "letters",
+  "pool": "AEIGJHRWY"
+ },
+ "quiz": [
+  {
+   "q": "Англи цагаан толгой хэдэн үсэгтэй вэ?",
+   "opts": [
+    "24",
+    "26",
+    "35"
+   ],
+   "a": "26"
+  },
+  {
+   "q": "«ай» гэж аль үсгийг хэлдэг вэ?",
+   "opts": [
+    "A",
+    "E",
+    "I"
+   ],
+   "a": "I"
+  },
+  {
+   "q": "Аль нь эгшиг үсэг вэ?",
+   "opts": [
+    "U",
+    "R",
+    "S"
+   ],
+   "a": "U"
+  },
+  {
+   "q": "Сонсоод сонго.",
+   "opts": [
+    "G",
+    "J",
+    "Z"
+   ],
+   "a": "G",
+   "audio": "G."
+  },
+  {
+   "q": "«Удаан хэлнэ үү» гэж англиар?",
+   "opts": [
+    "Again, please.",
+    "Slowly, please.",
+    "Thank you."
+   ],
+   "a": "Slowly, please."
+  },
+  {
+   "q": "Ойлгоогүй бол юу гэх вэ?",
+   "opts": [
+    "Goodbye.",
+    "Sorry?",
+    "Yes."
+   ],
+   "a": "Sorry?"
+  },
+  {
+   "q": "How do you ___ it?",
+   "opts": [
+    "name",
+    "spell",
+    "letter"
+   ],
+   "a": "spell"
+  },
+  {
+   "q": "N-O гэж үсгээр хэлсэн үг?",
+   "opts": [
+    "no",
+    "on",
+    "now"
+   ],
+   "a": "no"
+  },
+  {
+   "q": "W үсгийн нэр аль нь вэ?",
+   "opts": [
+    "ви",
+    "дабл ю",
+    "уай"
+   ],
+   "a": "дабл ю"
+  },
+  {
+   "q": "Сонсоод сонго.",
+   "opts": [
+    "B",
+    "D",
+    "E"
+   ],
+   "a": "D",
+   "audio": "D."
+  }
+ ],
+ "ai": "You are a friendly English teacher. I am a total beginner from Mongolia. Today I learned the English alphabet and how to spell my name. Please practise with me: 1) Ask me my name and ask me to spell it. 2) Say 5 English words letter by letter and I will guess the word. 3) Speak slowly and use only very simple English. If I make a mistake, correct me kindly in one short sentence."
+}
