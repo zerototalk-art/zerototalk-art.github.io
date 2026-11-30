@@ -24,6 +24,17 @@ let V = null;                                  // одоо нээлттэй хи
 let pollTimer = null;
 let E = null;                                  // одоо нээлттэй шалгалт
 let P = null;                                  // түвшний сорил
+let RV = null;                                 // давтлагын төлөв
+/* ---------- Давтлага (интервалтай давталт) ---------- */
+const GAPS = [1, 3, 7, 14, 30];
+const today = () => Math.floor((Date.now() + 8 * 3600e3) / 864e5);
+let srs = store.get('srs', {});
+const srsSave = () => store.set('srs', srs);
+function srsAddWords(n, L) { let ch = 0; (L.vocab || []).forEach(([en, tr, mn]) => { const k = 'w|' + en; if (!srs[k]) { srs[k] = { t: 'w', en, tr, mn, n, lv: 0, due: today() + 1 }; ch = 1; } }); if (ch) srsSave(); }
+function srsMiss(x, n) { if (!x || !x.q) return; srs['q|' + x.q + '|' + x.a] = { t: 'q', q: x.q, a: x.a, opts: x.opts, audio: x.audio || '', n, lv: 0, due: today() }; srsSave(); }
+function srsWordMiss(en) { const w = srs['w|' + en]; if (w) { w.lv = 0; w.due = today(); srsSave(); } }
+const srsDue = () => Object.entries(srs).filter(([, x]) => x.due <= today());
+function streakInfo() { const s = store.get('streak', { last: 0, n: 0 }); return s.last >= today() - 1 ? s.n : 0; }
 
 /* ---------- Сервер ---------- */
 async function api(action, data) {
@@ -112,7 +123,7 @@ const L1 = SITE.courses[0] || { titles: [], units: [] };
 const tabs = $('#tabs');
 function setTab(t) { if (!tabs) return; tabs.hidden = !t; tabs.querySelectorAll('a').forEach(a => { const on = a.dataset.tab === t; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 function route() {
-  clearInterval(pollTimer); notice(''); bar.hidden = true; V = null; E = null; P = null; window.scrollTo(0, 0); $('#sub').textContent = 'Англиар ярьж эхэлцгээе';
+  clearInterval(pollTimer); notice(''); bar.hidden = true; V = null; E = null; P = null; RV = null; window.scrollTo(0, 0); $('#sub').textContent = 'Англиар ярьж эхэлцгээе';
   const h = location.hash.slice(1);
   let m;
   if ((m = h.match(/^lesson-(\d+)$/))) { setTab(null); return lessonView(Number(m[1])); }
@@ -123,6 +134,7 @@ function route() {
   if (h === 'courses') { setTab('courses'); return coursesView(); }
   if (h === 'course-l1') { setTab('courses'); return courseView(); }
   if (h === 'me') { setTab('me'); return meView(); }
+  if (h === 'review') { setTab(null); return reviewView(); }
   if ((m = h.match(/^help(?:-(guide|pay|faq|rules|contact))?$/))) { setTab('help'); return helpView(m[1]); }
   setTab('home');
   return homeView();
@@ -187,7 +199,7 @@ function homeView() {
   }
   const plc = pl ? `<div class="card"><h2 style="margin-top:0">Түвшний сорилын дүн</h2><p>${esc(pl.title)}</p><a href="#placement">Дахин өгөх</a></div>` : '';
   const install = !standalone && (deferredInstall || isIOS) ? `<div class="card"><h2 style="margin-top:0">Утсандаа суулгах</h2>${deferredInstall ? '<button type="button" id="inst" class="wide">Нүүр дэлгэцэнд нэмэх</button>' : '<p class="mute">Safari-д «Хуваалцах» товч → «Нүүр дэлгэцэнд нэмэх».</p>'}</div>` : '';
-  app.innerHTML = top + (started ? plc : '') + install;
+  app.innerHTML = top + (started ? reviewCard() : '') + (started ? plc : '') + install;
   mountSignIn($('#gsi'));
   const ib = $('#inst'); if (ib) ib.onclick = async () => { deferredInstall.prompt(); deferredInstall = null; ib.remove(); };
 }
@@ -220,6 +232,7 @@ function meView() {
     <div class="card"><h2 style="margin-top:0">Эрх</h2>${!token ? '<p class="mute">Нэвтрээгүй байна. Ахиц зөвхөн энэ төхөөрөмжид хадгалагдаж байна.</p><div class="gsi" id="gsi"></div>' :
       me && me.status === 'active' ? `<p>Бүтэн курс · <b>${day(me.until)}</b> хүртэл.</p>` : me && me.status === 'expired' ? '<p>Эрхийн хугацаа дууссан.</p><a class="btn primary wide" href="#buy">Сунгах</a>' : `<p>Үнэгүй эрх · эхний ${freeCount()} хичээл.</p><a class="btn primary wide" href="#buy">Бүтэн курс авах</a>`}
       ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>
+    ${reviewCard()}
     <div class="card"><h2 style="margin-top:0">Түвшний сорил</h2>${pl ? `<p>${esc(pl.title)} <span class="mute">(${esc(pl.date)})</span></p>` : '<p class="mute">Өгөөгүй байна.</p>'}<a class="btn wide" href="#placement">${pl ? 'Дахин өгөх' : 'Сорил өгөх'}</a></div>
     ${token ? `<div class="card"><p class="mute">${esc(me && me.email || '')}</p><button type="button" id="out2" class="wide">Гарах</button></div>` : ''}`;
   mountSignIn($('#gsi'));
@@ -385,7 +398,7 @@ function quizResult(p) {
   const card = `<div class="win"><b>Баяр хүргэе! Та тэнцлээ.</b><p>Өнөөдөр та ${bits.join(', ')}, ${L.can ? esc(L.can) : 'хичээлээ амжилттай дуусгалаа'}.</p>
     ${k ? '' : '<p class="mute">Та «Ярих» хэсэгт чангаар ярьж үзээгүй байна. Буцаж ороод заавал туршаарай: ярьж байж л ярьж сурна.</p>'}
     <button type="button" data-act="share">Найздаа хуваалцах</button></div>`;
-  const mission = L.mission ? `<div class="mission"><b>Өнөөдрийн даалгавар</b><p>${fmt(L.mission)}</p></div>` : '';
+  const mission = (L.mission ? `<div class="mission"><b>Өнөөдрийн даалгавар</b><p>${fmt(L.mission)}</p></div>` : '') + `<div class="note" style="margin-top:12px">Энэ хичээлийн ${L.vocab.length} үг болон алдсан асуултууд тань <b>давтлагад</b> нэмэгдлээ. Маргаашнаас эхлэн нүүр хуудасны «Өнөөдрийн давтлага»-аар өдөр бүр 5 минут давтаарай. Үг бүр 1, 3, 7, 14, 30 хоногийн дараа дахин гарч ирж, ой тойнд тань бат суух болно.</div>`;
   const teaser = L.next ? `<p class="mute" style="margin-top:12px">${fmt(L.next)}</p>` : '';
   return card + mission + teaser + nextLink;
 }
@@ -444,6 +457,13 @@ function rpGo() {
   say(l[1], { rate: l[2], pitch: l[0] === 'W' ? 1.2 : 0.8, end: () => setTimeout(() => { if (!V || !V.rp || V.rp.tok !== tok || V.step !== 4) return; V.rp.i++; rpGo(); }, 300) });
 }
 
+function missOf(id) {
+  const L = V.L, i = Number(id.slice(1)), t = id[0];
+  if (t === 'r') return srsMiss((L.rule.check || [])[i], V.n);
+  if (t === 'l') return srsMiss(L.listening.questions[i], V.n);
+  if (t === 'w') { srsAddWords(V.n, L); return srsWordMiss(L.vocab[i][0]); }
+}
+
 function drawLesson() {
   const y = window.scrollY;
   app.innerHTML = `<div class="steps" aria-hidden="true">${STEPS.map((s, i) => `<i class="${i < V.step ? 'done' : i === V.step ? 'now' : ''}"></i>`).join('')}</div>` + S[V.step](V.L);
@@ -474,7 +494,7 @@ app.addEventListener('click', e => {
   const a = b.dataset.act; if (!a) return;
   if (a === 'say') return say(b.dataset.t);
   if (!V) return;
-  if (a === 'pick') { const id = b.dataset.id; if (b.dataset.rev && V.ans[id] != null) return; V.ans[id] = b.dataset.o; return redraw(); }
+  if (a === 'pick') { const id = b.dataset.id; if (b.dataset.rev && V.ans[id] != null) return; V.ans[id] = b.dataset.o; if (b.dataset.rev && b.dataset.o !== b.dataset.r) missOf(id); return redraw(); }
   if (a === 'flip') { V.flip[V.card] = !V.flip[V.card]; return redraw(); }
   if (a === 'card') { V.card = (V.card + Number(b.dataset.d) + V.L.vocab.length) % V.L.vocab.length; return redraw(); }
   if (a === 'dialog') return playDialog(0);
@@ -495,7 +515,7 @@ app.addEventListener('click', e => {
   if (a === 'regame') { V.game = null; return redraw(); }
   if (a === 'score') {
     const Q = V.L.quiz; if (Q.some((_, i) => V.ans['q' + i] == null)) { notice('Бүх асуултад хариулна уу.'); return; }
-    notice(''); V.quiz = Q.filter((q, i) => V.ans['q' + i] === q.a).length; redraw();
+    notice(''); V.quiz = Q.filter((q, i) => V.ans['q' + i] === q.a).length; Q.forEach((q, i) => { if (V.ans['q' + i] !== q.a) srsMiss(q, V.n); }); if (V.quiz / Q.length >= PASS) srsAddWords(V.n, V.L); redraw();
     mountSignIn($('#gsi3'));
     if (V.quiz / Q.length >= PASS) saveQuiz(V.quiz / Q.length).then(() => { if (V && V.step === 7) { redraw(); mountSignIn($('#gsi3')); } });
     return;
@@ -610,6 +630,77 @@ async function certView(code) {
 }
 
 /* ---------- Эхлэл ---------- */
+/* ---------- Давтлагын хуудас ---------- */
+function reviewCard() {
+  const all = Object.keys(srs).length; if (!all) return '';
+  const due = srsDue().length, st = streakInfo(), doneToday = store.get('streak', {}).last === today();
+  return `<div class="card"><h2 style="margin-top:0">Өнөөдрийн давтлага</h2>
+    <p>${due ? `<b>${due}</b> зүйл давтах ээлжтэй байна. 5 минут.` : doneToday ? 'Өнөөдрийн давтлагаа хийчихлээ. Маргааш шинэ ээлж ирнэ.' : 'Өнөөдөр давтах ээлжтэй зүйл алга.'}</p>
+    <p class="mute">${st ? `<b>${st}</b> өдөр дараалан давтаж байна. Тасалдуулахгүй байгаарай!` : 'Өдөр бүр давтаж, дараалсан өдрийн тоогоо өсгөөрэй.'} · Нийт ${all} үг, асуулт хадгалагдсан.</p>
+    <a class="btn ${due ? 'primary' : ''} wide" href="#review">${due ? 'Давтлага эхлэх' : 'Чөлөөт давтлага'}</a></div>`;
+}
+async function reviewView() {
+  $('#sub').textContent = 'Давтлага';
+  let due = srsDue().map(([k, x]) => ({ k, ...x }));
+  const free = !due.length;
+  if (free) due = shuffle(Object.entries(srs).map(([k, x]) => ({ k, ...x }))).slice(0, 10);
+  if (!due.length) { app.innerHTML = `<div class="card"><h1>Давтлага</h1><p>Хичээл дуусгахад тухайн хичээлийн үгс, алдсан асуултууд энд хадгалагдана.</p><a class="btn primary wide" href="#lesson-${nextLesson()}">Хичээл үзэх</a></div>`; return; }
+  const q = shuffle(due.filter(x => x.t === 'q')).slice(0, 8), w = shuffle(due.filter(x => x.t === 'w')).slice(0, 12);
+  let items = shuffle([...q, ...w]);
+  try { if (!TALK) { const r = await fetch('lessons/talk.json'); if (r.ok) TALK = await r.json(); } } catch (e) {}
+  const ns = [...new Set(Object.values(srs).map(x => x.n))].filter(n => TALK && TALK[n]);
+  if (ns.length) shuffle(ns.flatMap(n => TALK[n])).slice(0, 2).forEach(t => items.push({ t: 't', ...t }));
+  const pool = Object.values(srs).filter(x => x.t === 'w');
+  RV = { items, i: 0, ok: 0, a: null, free, pool };
+  drawReview();
+}
+function drawReview() {
+  const R = RV, it = R.items[R.i];
+  if (!it) {
+    const s = store.get('streak', { last: 0, n: 0 });
+    if (s.last !== today()) { s.n = s.last === today() - 1 ? s.n + 1 : 1; s.last = today(); store.set('streak', s); }
+    app.innerHTML = `<div class="card"><div class="win"><b>Давтлага дууслаа!</b><p>${R.items.length} даалгавраас ${R.ok}-г зөв хийлээ. <b>${s.n}</b> өдөр дараалан давтаж байна.</p></div>
+      <p class="mute" style="margin-top:12px">Алдсан зүйлс тань маргааш дахин гарч ирнэ. Зөв хийсэн нь улам удаан хугацааны дараа давтагдана.</p>
+      <a class="btn primary wide" href="#lesson-${nextLesson()}">Дараагийн хичээл: ${nextLesson()}. ${esc(lessonTitle(nextLesson()))}</a><a class="btn wide" href="#" style="margin-top:8px">Нүүр хуудас</a></div>`;
+    return;
+  }
+  const head = `<div class="steps" aria-hidden="true">${R.items.map((_, i) => `<i class="${i < R.i ? 'done' : i === R.i ? 'now' : ''}"></i>`).join('')}</div><p class="mute">${R.free ? 'Чөлөөт давтлага' : 'Өнөөдрийн давтлага'} · ${R.i + 1} / ${R.items.length}</p>`;
+  let body = '';
+  if (it.t === 't') {
+    const r = R.talk;
+    body = `<h2>Ярьж хариул</h2><p class="q"><b>${esc(it.q)}</b><br><small class="mute">${esc(it.mn)}</small></p><div class="row"><button type="button" data-act="say" data-t="${esc(it.q)}">Асуулт</button><button type="button" class="primary" data-ra="talk">Хариулах</button></div>
+      <div id="rvt" class="tag" style="width:100%">${r ? (r.ok ? `<span class="okc">Сайн байна! Та: «${esc(r.h)}»</span>` : `<span class="badc">Та: «${esc(r.h)}»</span><br><span class="mute">Жишээ: ${esc(it.ex)}</span>`) : ''}</div>
+      <button type="button" class="wide" data-ra="next" style="margin-top:12px">${r ? 'Дараах' : 'Алгасах'}</button>`;
+  } else {
+    const isW = it.t === 'w', right = isW ? it.en : it.a;
+    if (!R.opts) R.opts = isW ? shuffle([it.en, ...shuffle([...new Set(R.pool.map(x => x.en).concat(['hello', 'thank you', 'goodbye']))].filter(x => x !== it.en)).slice(0, 2)]) : shuffle(it.opts);
+    const a = R.a;
+    body = `${isW ? `<h2>«${esc(it.mn)}» англиар аль нь вэ?</h2>` : `${it.audio ? `<button type="button" data-act="say" data-t="${esc(it.audio)}">Сонсох</button>` : ''}<p class="q">${fmt(it.q)}</p><p class="mute">${it.n}-р хичээлд алдсан асуулт</p>`}
+      <div class="opts">${R.opts.map(o => { const cls = a == null ? '' : o === right ? 'right' : a === o ? 'wrong' : ''; return `<button type="button" data-ra="pick" data-o="${esc(o)}" class="${cls}">${cls === 'right' ? '✓ ' : cls === 'wrong' ? '✗ ' : ''}${esc(o)}</button>`; }).join('')}</div>
+      ${a != null ? `${isW ? `<div class="row" style="margin-top:10px"><button type="button" data-act="say" data-t="${esc(it.en)}">Сонсох: ${esc(it.en)}</button><span class="mute">${esc(it.tr)}</span></div>` : ''}<button type="button" class="primary wide" data-ra="next" style="margin-top:12px">Дараах</button>` : ''}`;
+  }
+  app.innerHTML = `<div class="card">${head}${body}</div>`;
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button[data-ra]'); if (!b || !RV) return;
+  const R = RV, it = R.items[R.i], a = b.dataset.ra;
+  if (a === 'pick' && R.a == null) {
+    R.a = b.dataset.o; const right = it.t === 'w' ? it.en : it.a, ok = R.a === right, x = srs[it.k];
+    if (ok) R.ok++;
+    if (x) { if (ok) { x.lv = Math.min(x.lv + 1, GAPS.length - 1); x.due = today() + GAPS[x.lv]; if (x.t === 'q' && x.lv >= 2) delete srs[it.k]; } else { x.lv = 0; x.due = today() + 1; } srsSave(); }
+    return drawReview();
+  }
+  if (a === 'next') { R.i++; R.a = null; R.opts = null; R.talk = null; window.scrollTo(0, 0); return drawReview(); }
+  if (a === 'talk') {
+    const out = $('#rvt'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { out.innerHTML = '<span class="badc">Энэ хөтөч яриа танихыг дэмжихгүй байна.</span>'; return; }
+    try { const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
+      r.onresult = ev => { const alts = Array.from(ev.results[0]).map(x => x.transcript); const ok = alts.some(h => talkOk(it, h)); if (ok && !(R.talk && R.talk.ok)) R.ok++; R.talk = { ok, h: (ok ? alts.find(h => talkOk(it, h)) : alts[0]) || '' }; drawReview(); };
+      r.onerror = ev => { out.innerHTML = `<span class="badc">${ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'}</span>`; };
+      r.start(); out.textContent = 'Сонсож байна… одоо ярина уу.'; } catch (err) { out.innerHTML = '<span class="badc">Микрофонд хандах боломжгүй.</span>'; }
+  }
+});
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 renderWho();
 route();
