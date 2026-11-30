@@ -751,7 +751,7 @@ async function hwView(n) {
   const prev = await api('homework', { n, get: 1 });
   if (location.hash !== '#hw-' + n) return;
   const at = prev.ok ? prev.attempts : [];
-  HW = { n, d, quiz: {}, text: at.length ? at[at.length - 1].text : '', speak: ['', '', ''], method: 'voice', pasted: false, attempts: at, edit: !at.length, sending: false };
+  HW = { n, d, quiz: {}, text: at.length && !d.fill ? at[at.length - 1].text : '', fill: [], extra: '', speak: ['', '', ''], method: 'voice', pasted: false, attempts: at, edit: !at.length, sending: false };
   drawHw();
 }
 function hwResult(x) {
@@ -775,29 +775,49 @@ function drawHw() {
       ${H.done ? `<div class="card"><h2 style="margin-top:0">Сорилын хариу</h2>${d.quiz.map((q, i) => `<p class="q">${i + 1}. ${fmt(q.q)}<br>${H.quiz[i] === q.a ? `<span class="okc">✓ ${esc(q.a)}</span>` : `<span class="badc">✗ ${esc(H.quiz[i] || '—')}</span> → <b>${esc(q.a)}</b>`}</p>`).join('')}</div>` : ''}`;
     return;
   }
-  const sent = H.text.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 2).length;
+  const sent = H.text.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 2).length, fc = hwFillCount(H);
   app.innerHTML = `<div class="card"><h1>Гэрийн даалгавар · ${H.n}-р хичээл</h1><p class="mute">3 хэсэгтэй, 15 минут орчим. Илгээмэгц AI шалгаж, алдааг тань засна. Хэдэн оноо авах нь хамаагүй, гол нь өөрөө хийх.</p></div>
     <div class="card"><h2 style="margin-top:0">А. Богино сорил</h2>${d.quiz.map((q, i) => `<p class="q">${i + 1}. ${fmt(q.q)}</p><div class="opts">${q.opts.map(o => `<button type="button" data-ha="q" data-i="${i}" data-o="${esc(o)}" class="${H.quiz[i] === o ? 'sel' : ''}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>
     <div class="card"><h2 style="margin-top:0">Б. Бичих</h2><p>${fmt(d.task)}</p>
-      ${d.frame ? `<p class="mute">Загвар: доорх өгүүлбэрийн хоосон зайг өөрийнхөөрөө нөхөж бичээрэй.</p><div class="line">${d.frame.map(esc).join('<br>')}</div>` : `<p class="mute">Дор хаяж ${d.min} өгүүлбэр. Өөрийн жинхэнэ мэдээллээр, сурсан үгээрээ бичээрэй.</p>`}
+      ${d.fill ? `<p class="mute">Хоосон нүд бүрийг өөрийн мэдээллээр англиар нөхнө. Бүтэн өгүүлбэр өөрөө бүрдэнэ.</p>${hwFillHtml(H)}
+      <p class="mute" style="margin-top:12px">Хүсвэл өөрөөсөө нэмж бичээрэй (заавал биш):</p>
+      <textarea id="hwt" rows="2" style="width:100%;font-size:17px" placeholder="Жишээ нь: I have two children." autocapitalize="sentences">${esc(H.extra)}</textarea>
+      <p class="mute" id="hwc">${fc[0]} / ${fc[1]} нүд нөхсөн</p></div>` : `<p class="mute">Дор хаяж ${d.min} өгүүлбэр. Өөрийн жинхэнэ мэдээллээр, сурсан үгээрээ бичээрэй.</p>
       <textarea id="hwt" rows="6" style="width:100%;margin-top:8px;font-size:17px" placeholder="Энд англиар бичнэ үү" autocapitalize="sentences">${esc(H.text)}</textarea>
-      <p class="mute" id="hwc">${sent} / ${d.min} өгүүлбэр</p></div>
+      <p class="mute" id="hwc">${sent} / ${d.min} өгүүлбэр</p></div>`}
     <div class="card"><h2 style="margin-top:0">В. Ярих</h2><p class="mute">${H.method === 'voice' ? 'Асуултыг сонсоод «Ярих» дарж англиар хариулна.' : 'Хариултаа англиар бичнэ үү.'}</p>
       ${d.speak.map((q, i) => `<div class="say"><span><b>${esc(q)}</b></span><div class="row"><button type="button" data-act="say" data-t="${esc(q)}">Асуулт</button>${H.method === 'voice' ? `<button type="button" class="primary" data-ha="mic" data-i="${i}">Ярих</button>` : ''}</div>
         ${H.method === 'voice' ? `<div id="hs${i}" class="tag" style="width:100%">${H.speak[i] ? `<span class="okc">Та: «${esc(H.speak[i])}»</span>` : ''}</div>` : `<input type="text" data-hs="${i}" value="${esc(H.speak[i])}" style="width:100%" autocomplete="off">`}</div>`).join('')}
       <button type="button" class="wide" data-ha="method" style="margin-top:8px">${H.method === 'voice' ? 'Микрофон ажиллахгүй бол: бичиж хариулах' : 'Яриагаар хариулах'}</button></div>
     <div class="card"><button type="button" class="primary wide" data-ha="send" ${H.sending ? 'disabled' : ''}>${H.sending ? 'Шалгаж байна… 10 секунд орчим' : 'Даалгавраа шалгуулах'}</button><p class="mute" id="hwmsg"></p></div>`;
   const ta = $('#hwt');
-  ta.addEventListener('input', () => { H.text = ta.value; const k = H.text.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 2).length; $('#hwc').textContent = `${k} / ${d.min} өгүүлбэр`; });
+  ta.addEventListener('input', () => { if (d.fill) { H.extra = ta.value; H.text = hwCompose(H); return; } H.text = ta.value; const k = H.text.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 2).length; $('#hwc').textContent = `${k} / ${d.min} өгүүлбэр`; });
   ta.addEventListener('paste', () => { H.pasted = true; });
 }
-app.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.hs; if (i != null && HW) HW.speak[i] = e.target.value; });
+app.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.hs; if (i != null && HW) HW.speak[i] = e.target.value; hwFillInput(e); });
+app.addEventListener('change', hwFillInput);
+// Эхний хичээлүүдийн загвартай даалгавар: нүд бүрийг нөхөөд бүтэн бичвэр бүрдүүлнэ
+function hwSegs(H, f) { let k = 0; return H.d.fill.map(line => line.map(sg => typeof sg === 'string' ? f(sg, null) : f(sg, k++))); }
+function hwFillCount(H) { if (!H.d.fill) return [0, 0]; let all = 0, ok = 0; hwSegs(H, (sg, k) => { if (k != null) { all++; if (String(H.fill[k] || '').trim()) ok++; } }); return [ok, all]; }
+function hwCompose(H) { return [...hwSegs(H, (sg, k) => k == null ? sg : String(H.fill[k] || '').trim()).map(l => l.join('')), String(H.extra || '').trim()].filter(Boolean).join(' '); }
+function hwFillHtml(H) {
+  return hwSegs(H, (sg, k) => {
+    if (k == null) return esc(sg);
+    if (sg.o) return `<select data-hf="${k}" style="font-size:17px;padding:4px"><option value="">…</option>${sg.o.map(x => `<option${H.fill[k] === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+    return `<input type="text" data-hf="${k}" value="${esc(H.fill[k] || '')}" placeholder="${esc(sg.p)}" size="${Math.max(8, Math.min(22, sg.p.length))}" style="width:auto;max-width:100%;font-size:17px;padding:4px 8px;margin:2px 0" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  }).map(l => `<div class="line" style="margin:6px 0;line-height:2.4">${l.join('')}</div>`).join('');
+}
+function hwFillInput(e) {
+  const k = e.target.dataset && e.target.dataset.hf; if (k == null || !HW || !HW.d.fill) return;
+  HW.fill[k] = e.target.value; HW.text = hwCompose(HW);
+  const c = hwFillCount(HW), el = $('#hwc'); if (el) el.textContent = `${c[0]} / ${c[1]} нүд нөхсөн`;
+}
 app.addEventListener('click', async e => {
   const b = e.target.closest('button[data-ha]'); if (!b || !HW) return;
   const H = HW, a = b.dataset.ha, y = window.scrollY;
   if (a === 'q') { H.quiz[b.dataset.i] = b.dataset.o; drawHw(); window.scrollTo(0, y); return; }
   if (a === 'method') { H.method = H.method === 'voice' ? 'typed' : 'voice'; H.speak = ['', '', '']; drawHw(); window.scrollTo(0, y); return; }
-  if (a === 'redo') { H.edit = true; H.quiz = {}; H.speak = ['', '', '']; H.pasted = false; H.done = false; drawHw(); window.scrollTo(0, 0); return; }
+  if (a === 'redo') { H.edit = true; H.quiz = {}; if (H.d.fill) H.text = hwCompose(H); H.speak = ['', '', '']; H.pasted = false; H.done = false; drawHw(); window.scrollTo(0, 0); return; }
   if (a === 'mic') {
     const i = b.dataset.i, out = $('#hs' + i);
     hear(out, alts => { H.speak[i] = alts[0]; out.innerHTML = `<span class="okc">Та: «${esc(H.speak[i])}»</span>`; }, m => { out.innerHTML = `<span class="badc">${esc(m)} Эсвэл доорх «Бичиж хариулах»-ыг дарна уу.</span>`; });
@@ -806,7 +826,8 @@ app.addEventListener('click', async e => {
   if (a === 'send') {
     const msg = $('#hwmsg'), d = H.d;
     if (d.quiz.some((_, i) => H.quiz[i] == null)) { msg.textContent = 'Сорилын бүх асуултад хариулна уу.'; return; }
-    if (H.text.trim().split(/\s+/).length < 6) { msg.textContent = 'Бичих хэсгийг бүрэн бичнэ үү.'; return; }
+    if (d.fill) { const c = hwFillCount(H); if (c[0] < c[1]) { msg.textContent = `Бичих хэсгийн бүх хоосон нүдийг нөхнө үү (${c[0]} / ${c[1]}).`; return; } H.text = hwCompose(H); }
+    else if (H.text.trim().split(/\s+/).length < 6) { msg.textContent = 'Бичих хэсгийг бүрэн бичнэ үү.'; return; }
     if (H.speak.some(t => String(t).trim().split(/\s+/).length < 2)) { msg.textContent = 'Ярих хэсгийн асуулт бүрт хариулна уу.'; return; }
     H.sending = true; drawHw(); window.scrollTo(0, document.body.scrollHeight);
     const r = await api('homework', { n: H.n, quiz: H.quiz, text: H.text, speak: H.speak, method: H.method, pasted: H.pasted });
