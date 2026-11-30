@@ -286,7 +286,7 @@ app.addEventListener('click', e => {
 });
 
 /* ---------- Хичээл ---------- */
-const STEPS = ['Тайлбар', 'Дүрэм', 'Шинэ үг', 'Сонсох', 'Дагаж ярих', 'Бичих', 'Бататгах', 'Сорил'];
+const STEPS = ['Тайлбар', 'Дүрэм', 'Шинэ үг', 'Сонсох', 'Ярих', 'Бичих', 'Бататгах', 'Сорил'];
 
 async function lessonView(n) {
   notice('');
@@ -305,6 +305,7 @@ async function lessonView(n) {
     const r = await api('lesson', { n });
     if (r.ok) L = r.lesson; else { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Хичээл ачаалж чадсангүй.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   }
+  if (L && !L.talk) { try { if (!TALK) { const r = await fetch('lessons/talk.json'); if (r.ok) TALK = await r.json(); } } catch (e) {} if (TALK && TALK[n]) L.talk = TALK[n]; }
   if (!L) { app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1><p>Энэ хичээл удахгүй нэмэгдэнэ.</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   store.set('started', true);
   V = { n, L, step: 0, ans: {}, vals: {}, flip: {}, card: 0, orders: {}, game: null, quiz: null, vq: shuffle(L.vocab.map((_, i) => i)).slice(0, 3) };
@@ -345,6 +346,7 @@ const S = {
     <div class="card">${Q.map((q, i) => mcq('l' + i, q.q, q.opts, q.a, true)).join('')}</div>`; },
   4: L => `<div class="card"><h1>Дагаж ярих</h1><p>Сонсоод, «Ярих» дарж давтана. Систем таньсан үгийг ногоон, таниагүйг улаанаар тэмдэглэнэ.</p>
     ${L.shadow.some(x => /\[/.test(x)) ? '<p class="mute">Доогуур зураастай үгийг өөрийнхөөрөө (нэр, хот, мэргэжил) сольж хэлээрэй.</p>' : ''}${sayRows(L.shadow, 's')}</div>
+    ${talkCard(L)}
     ${rolePlay(L)}
     ${inApp ? '<div class="note">Фэйсбүүкийн доторх хөтөч микрофон дэмжихгүй байж магадгүй. Chrome эсвэл Safari-д нээнэ үү.</div>' : ''}`,
   5: L => { const W = L.writing; return `<div class="card"><h1>Бичих</h1>
@@ -381,13 +383,41 @@ function quizResult(p) {
   const L = V.L, k = Object.keys(V.spoke || {}).length;
   const bits = [`<b>${L.vocab.length}</b> шинэ үг сурч`]; if (k) bits.push(`<b>${k}</b> өгүүлбэр чангаар хэлж`);
   const card = `<div class="win"><b>Баяр хүргэе! Та тэнцлээ.</b><p>Өнөөдөр та ${bits.join(', ')}, ${L.can ? esc(L.can) : 'хичээлээ амжилттай дуусгалаа'}.</p>
-    ${k ? '' : '<p class="mute">Та «Дагаж ярих» хэсэгт чангаар ярьж үзээгүй байна. Буцаж ороод заавал туршаарай: ярьж байж л ярьж сурна.</p>'}
+    ${k ? '' : '<p class="mute">Та «Ярих» хэсэгт чангаар ярьж үзээгүй байна. Буцаж ороод заавал туршаарай: ярьж байж л ярьж сурна.</p>'}
     <button type="button" data-act="share">Найздаа хуваалцах</button></div>`;
   const mission = L.mission ? `<div class="mission"><b>Өнөөдрийн даалгавар</b><p>${fmt(L.mission)}</p></div>` : '';
   const teaser = L.next ? `<p class="mute" style="margin-top:12px">${fmt(L.next)}</p>` : '';
   return card + mission + teaser + nextLink;
 }
 
+let TALK = null;
+const CONTR = [[/\bi'm\b/g, 'i am'], [/\b(it|he|she|that|what|there|where)'s\b/g, '$1 is'], [/\b(you|we|they)'re\b/g, '$1 are'], [/\b(is|are|do|does|was|were)n't\b/g, '$1 not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bi'd\b/g, 'i would'], [/\bi've\b/g, 'i have']];
+function norm(t) { t = ' ' + String(t).toLowerCase().replace(/[’`]/g, "'") + ' '; CONTR.forEach(([re, r]) => { t = t.replace(re, r); }); return ' ' + t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+function talkOk(item, heard) { const h = norm(heard); return (item.need || []).every(g => g.some(p => h.includes(' ' + norm(p).trim() + ' '))); }
+function talkCard(L) {
+  if (!L.talk || !L.talk.length) return '';
+  const T = V.talk || (V.talk = {});
+  return `<div class="card"><h2 style="margin-top:0">Ярилцлага: асуултад өөрөө хариул</h2><p class="mute">Асуултыг сонсоод «Хариулах» дарж өөрийнхөөрөө ярина. Бэлэн өгүүлбэр уншихгүй. Өөрийн нэр, хот, ажлаа хэлээрэй.</p>
+    ${L.talk.map((it, i) => { const r = T[i]; return `<div class="say"><span><b>${esc(it.q)}</b><br><small class="mute">${esc(it.mn)}</small></span><div class="row"><button type="button" data-act="say" data-t="${esc(it.q)}">Асуулт</button><button type="button" class="primary" data-act="talk" data-i="${i}">Хариулах</button></div>
+      <div id="tk${i}" class="tag" style="width:100%">${r ? (r.ok ? `<span class="okc">Сайн байна! Та: «${esc(r.h)}»</span>` : `<span class="badc">Та: «${esc(r.h)}». Дахин оролдоорой.</span><br><span class="mute">Жишээ: ${esc(it.ex)}</span>`) : ''}</div></div>`; }).join('')}
+    ${Object.values(T).filter(r => r.ok).length === L.talk.length ? '<div class="win" style="margin-top:12px"><b>Гайхалтай!</b><p>Та бүх асуултад англиар ярьж хариуллаа.</p></div>' : ''}</div>`;
+}
+function talkListen(b) {
+  const i = b.dataset.i, it = V.L.talk[i], out = $('#tk' + i);
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { out.innerHTML = '<span class="badc">Энэ хөтөч яриа танихыг дэмжихгүй байна. Chrome эсвэл Safari ашиглана уу.</span>'; return; }
+  try {
+    const r = new R(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
+    r.onresult = ev => {
+      const alts = Array.from(ev.results[0]).map(x => x.transcript);
+      const ok = alts.some(h => talkOk(it, h)), h = (ok ? alts.find(x => talkOk(it, x)) : alts[0]) || '';
+      (V.spoke = V.spoke || {})['t' + i] = 1; (V.talk = V.talk || {})[i] = { ok, h };
+      redraw();
+    };
+    r.onerror = ev => { out.innerHTML = `<span class="badc">${ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'}</span>`; };
+    r.start(); out.textContent = 'Сонсож байна… одоо ярина уу.'; out.className = 'tag';
+  } catch (err) { out.innerHTML = '<span class="badc">Микрофонд хандах боломжгүй байна.</span>'; }
+}
 const WHO = { W: 'Эмэгтэй', M: 'Эрэгтэй' }, WHOS = { W: 'Эмэгтэйн', M: 'Эрэгтэйн' };
 function rolePlay(L) {
   const lines = L.listening.lines, rp = V.rp, who = [...new Set(lines.map(l => l[0]))];
@@ -450,6 +480,7 @@ app.addEventListener('click', e => {
   if (a === 'dialog') return playDialog(0);
   if (a === 'rate') { rate = rate > 0.7 ? 0.6 : 0.85; return redraw(); }
   if (a === 'mic') return listen(b);
+  if (a === 'talk') return talkListen(b);
   if (a === 'rp') { V.rp = { role: b.dataset.r, i: 0, tok: Date.now() }; return rpGo(); }
   if (a === 'rpn') { if (V.rp) { V.rp.i++; rpGo(); } return; }
   if (a === 'chip') { const k = b.dataset.k; (V.orders[k] = V.orders[k] || []).push(Number(b.dataset.w)); return redraw(); }
