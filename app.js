@@ -106,8 +106,10 @@ function nextAction() {
 let voices = [], rate = 0.85;
 try { const lv = () => { voices = speechSynthesis.getVoices(); }; lv(); speechSynthesis.onvoiceschanged = lv; } catch (e) {}
 const spoken = t => /^([A-Z]\.\s*)+$/.test(t.trim()) ? t.match(/[A-Z]/g).map(x => ({ t: x + '.', spell: 1 })) : [{ t }];
+let iosHint = false;
 function say(t, opt) {
   opt = opt || {};
+  if (!iosHint && /iPhone|iPad|iPod/.test(navigator.userAgent)) { iosHint = true; notice('Дуу гарахгүй байвал iPhone-ийн зүүн хажуугийн дуугүй горимын товчийг унтрааж, дууг чангална уу.'); }
   try {
     speechSynthesis.cancel();
     const parts = (Array.isArray(t) ? t : [t]).flatMap(spoken);
@@ -191,8 +193,8 @@ function homeView() {
       ${st === 'active' ? `<p class="mute" style="margin-top:10px">Эрх <b>${day(me.until)}</b> хүртэл нээлттэй.</p>` :
         me && me.pendingOrder ? `<div class="note" style="margin-top:12px">Таны захиалга <b>${esc(me.pendingOrder)}</b> төлбөр баталгаажихыг хүлээж байна. <a href="#buy">Дэлгэрэнгүй</a></div>` :
         st === 'expired' ? `<p style="margin-top:10px">Таны эрхийн хугацаа дууссан.</p><a class="btn wide" href="#buy">Эрхээ сунгах</a>` :
-        `<p style="margin-top:12px">Эхний ${freeCount()} хичээл үнэгүй. Бүтэн курс: <b>${money(L1.price)}</b> · ${L1.lessons} хичээл, 4 шалгалт, сертификат, ${L1.months} сар.</p><a class="btn wide" href="#buy">Бүтэн курс авах</a>`}
-      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>
+        `<p style="margin-top:12px">Эхний ${freeCount()} хичээл үнэгүй. Бүтэн курс: <b>${money(L1.price)}</b> · ${L1.lessons} хичээл, 4 шалгалт, батламж, ${L1.months} сар.</p><a class="btn wide" href="#buy">Бүтэн курс авах</a>`}
+      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний батламж</a></p>` : ''}</div>
       ${!token ? `<div class="card"><h2 style="margin-top:0">Ахицаа хадгалах</h2><p class="mute">Google-ээр нэвтэрвэл ахиц тань хадгалагдаж, өөр төхөөрөмжөөс үргэлжлүүлж болно.</p><div class="gsi" id="gsi"></div></div>` : ''}`;
   } else {
     top = `<div class="card hero"><div class="big0">0 → Talk</div><h1>Англиар ярьж эхэлцгээе</h1>
@@ -203,9 +205,9 @@ function homeView() {
       <div class="card"><h2 style="margin-top:0">Курсын төгсгөлд та дараахыг хийж чаддаг болно</h2><ul class="ticks">${(c.outcomes || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul><p class="mute">${esc(c.for || '')}</p></div>
       <div class="card"><h2 style="margin-top:0">Яагаад Zero to Talk гэж?</h2><div class="why">${SITE.why.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
       <div class="card"><h2 style="margin-top:0">Хичээл хэрхэн явагдах вэ</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol></div>
-      <div class="card price"><h2 style="margin-top:0">Үнэ</h2><div class="pr"><div><b>Үнэгүй</b><span>1–${c.free}-р хичээл, түвшин тогтоох сорил</span></div><div class="main"><b>${money(c.price)}</b><span>Бүтэн курс · нэг удаа төлж ${c.months} сар үзнэ · ${c.lessons} хичээл, 4 шалгалт, сертификат</span></div></div>
+      <div class="card price"><h2 style="margin-top:0">Үнэ</h2><div class="pr"><div><b>Үнэгүй</b><span>1–${c.free}-р хичээл, түвшин тогтоох сорил</span></div><div class="main"><b>${money(c.price)}</b><span>Бүтэн курс · нэг удаа төлж ${c.months} сар үзнэ · ${c.lessons} хичээл, 4 шалгалт, батламж</span></div></div>
       <p class="mute" style="margin-top:10px">Нэг хичээл ≈ ${money(Math.round(c.price / c.lessons / 10) * 10)}. <a href="#help-rules">Дүрэм журам</a></p></div>
-      <div class="card"><h2 style="margin-top:0">Дараа нь</h2><p>Эцсийн шалгалтад тэнцвэл дугаартай <b>сертификат</b> авна. Дараагийн шат болох <b>Level 2</b> удахгүй нээгдэнэ.</p><a class="btn wide" href="#courses">Бүх курс үзэх</a></div>
+      <div class="card"><h2 style="margin-top:0">Дараа нь</h2><p>Эцсийн шалгалтад тэнцвэл дугаартай <b>батламж</b> авна. Дараагийн шат болох <b>Level 2</b> удахгүй нээгдэнэ.</p><a class="btn wide" href="#courses">Бүх курс үзэх</a></div>
       <div class="card"><h2 style="margin-top:0">Түгээмэл асуулт</h2>${faqList(SITE.faq.slice(0, 4))}<a class="btn wide" href="#help-faq">Бүх асуулт</a></div>
       <div class="card"><h2 style="margin-top:0">Нэвтрэх</h2><p class="mute">Өмнө нь эхэлсэн бол Google-ээр нэвтэрч ахицаа үргэлжлүүлнэ үү.</p><div class="gsi" id="gsi"></div></div>`;
   }
@@ -244,7 +246,7 @@ function meView() {
     ${reportCard()}
     <div class="card"><h2 style="margin-top:0">Эрх</h2>${!token ? '<p class="mute">Нэвтрээгүй байна. Ахиц зөвхөн энэ төхөөрөмжид хадгалагдаж байна.</p><div class="gsi" id="gsi"></div>' :
       me && me.status === 'active' ? `<p>Бүтэн курс · <b>${day(me.until)}</b> хүртэл.</p>` : me && me.status === 'expired' ? '<p>Эрхийн хугацаа дууссан.</p><a class="btn primary wide" href="#buy">Сунгах</a>' : `<p>Үнэгүй эрх · эхний ${freeCount()} хичээл.</p><a class="btn primary wide" href="#buy">Бүтэн курс авах</a>`}
-      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний сертификат</a></p>` : ''}</div>
+      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний батламж</a></p>` : ''}</div>
     ${reviewCard()}
     <div class="card"><h2 style="margin-top:0">Түвшний сорил</h2>${pl ? `<p>${esc(pl.title)} <span class="mute">(${esc(pl.date)})</span></p>` : '<p class="mute">Өгөөгүй байна.</p>'}<a class="btn wide" href="#placement">${pl ? 'Дахин өгөх' : 'Сорил өгөх'}</a></div>
     ${token ? `<div class="card"><p class="mute">${esc(me && me.email || '')}</p><button type="button" id="out2" class="wide">Гарах</button></div>` : ''}`;
@@ -406,7 +408,7 @@ function quizResult(p) {
     ${token ? `<a class="btn primary wide" href="#hw-${n}">${hwDone(n) ? 'Даалгаврын үнэлгээ харах' : 'Гэрийн даалгавар хийх'}</a>` : '<p>Даалгавраа шалгуулахын тулд Google-ээр нэвтэрнэ үү. Үнэгүй.</p><div class="gsi" id="gsi3"></div>'}</div>`;
   let nextLink = '';
   if (ex) nextLink = `<a class="btn primary wide" href="#exam-${ex}">${ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : 'Бүлгийн шалгалт өгөх'}</a>`;
-  else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = `<div class="card price" style="margin-top:12px"><h2 style="margin-top:0">Бүтэн курсаар үргэлжлүүлэх</h2><div class="pr"><div class="main"><b>${money(L1.price)}</b><span>${L1.lessons} хичээл, 4 шалгалт, сертификат · нэг удаа төлж ${L1.months} сар үзнэ</span></div></div>
+  else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = `<div class="card price" style="margin-top:12px"><h2 style="margin-top:0">Бүтэн курсаар үргэлжлүүлэх</h2><div class="pr"><div class="main"><b>${money(L1.price)}</b><span>${L1.lessons} хичээл, 4 шалгалт, батламж · нэг удаа төлж ${L1.months} сар үзнэ</span></div></div>
     ${token ? '<a class="btn primary wide" href="#buy">Бүтэн курс авах</a>' : '<p>Эхлээд Google-ээр нэвтэрнэ үү. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi3"></div>'}</div>`;
   else if (!token) nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a><p class="mute" style="margin-top:12px;text-align:center">Ахицаа хадгалахын тулд Google-ээр нэвтэрч болно.</p><div class="gsi" id="gsi3"></div>`;
   else nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a>`;
@@ -600,7 +602,7 @@ app.addEventListener('click', async e => {
     if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
     setMe(r.me); const id = E.id; E = null; window.scrollTo(0, 0);
     app.innerHTML = `<div class="card"><h1>${r.pass ? 'Баяр хүргэе!' : 'Энэ удаад тэнцсэнгүй'}</h1><div class="big">${r.right} / ${r.total}</div>
-      ${r.pass ? (r.cert ? `<p style="text-align:center">Та Level 1-ийг амжилттай дүүргэлээ.</p><a class="btn primary wide" href="#cert-${esc(r.cert)}">Сертификатаа харах</a>` : `<a class="btn primary wide" href="#">Үргэлжлүүлэх</a>`) :
+      ${r.pass ? (r.cert ? `<p style="text-align:center">Та Level 1-ийг амжилттай дүүргэлээ.</p><a class="btn primary wide" href="#cert-${esc(r.cert)}">Батламжаа харах</a>` : `<a class="btn primary wide" href="#">Үргэлжлүүлэх</a>`) :
       `<p>Давтах сэдэв: ${r.topics.length ? r.topics.map(esc).join(', ') : 'бүх хичээл'}.</p><p class="mute">24 цагийн дараа дахин өгөх боломжтой.</p><a class="btn wide" href="#course-l1">Хичээл рүү буцах</a>`}</div>`;
   }
 });
@@ -614,7 +616,7 @@ async function buyView() {
   const r = await api('order');
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   const p = r.pay;
-  app.innerHTML = `<div class="card"><h1>Бүтэн курс: ${money(p.amount)}</h1><p>Level 1-ийн 20 хичээл, 4 шалгалт, сертификат. Эрх 6 сар хүчинтэй.</p></div>
+  app.innerHTML = `<div class="card"><h1>Бүтэн курс: ${money(p.amount)}</h1><p>Level 1-ийн 20 хичээл, 4 шалгалт, батламж. Эрх 6 сар хүчинтэй.</p></div>
   <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
@@ -633,16 +635,16 @@ document.addEventListener('click', e => {
   try { navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Хуулагдлаа'; }, () => {}); } catch (err) {}
 });
 
-/* ---------- Сертификат ---------- */
+/* ---------- Батламж ---------- */
 async function certView(code) {
-  notice(''); V = null; $('#sub').textContent = 'Сертификат';
+  notice(''); V = null; $('#sub').textContent = 'Батламж';
   app.innerHTML = '<p class="mute">Шалгаж байна…</p>';
   let r = { ok: false, message: 'Сервер холбогдоогүй.' };
   if (C.API_URL) { try { r = await (await fetch(C.API_URL + '?cert=' + encodeURIComponent(code))).json(); } catch (e) { r = { ok: false, message: 'Интернэт холболтоо шалгана уу.' }; } }
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Олдсонгүй.')}</p></div>`; return; }
   app.innerHTML = `<div class="cert"><svg width="80" height="72" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat" font-size="56" font-weight="800" fill="#fff">0</text></svg>
-    <p class="mute" style="margin-top:8px">Zero to Talk · Англи хэлний сургалт</p><h1>Сертификат</h1><p>Энэхүү сертификатыг</p><div class="nm">${esc(r.name)}</div>
-    <p>${esc(r.level)} (A1-ийн суурь) хөтөлбөрийг ${r.grade ? `<b>${esc(r.grade)}</b> зэрэгтэй, ` : ''}${esc(r.score)} онооны амжилттай дүүргэсэн тул олгов.</p><p class="mute">Огноо: ${esc(r.date)} · Дугаар: ${esc(r.cert)}</p></div>
+    <p class="mute" style="margin-top:8px">Zero to Talk · Англи хэлний сургалт</p><h1>Батламж</h1><p>Энэхүү батламжийг</p><div class="nm">${esc(r.name)}</div>
+    <p>${esc(r.level)} (A1-ийн суурь) хөтөлбөрийг ${r.grade ? `<b>${esc(r.grade)}</b> зэрэгтэй, ` : ''}${esc(r.score)} онооны амжилттай дүүргэсэн тул олгов.</p><p class="mute">Огноо: ${esc(r.date)} · Дугаар: ${esc(r.cert)}</p><p class="mute" style="font-size:12px">Энэ нь сургалтыг амжилттай дүүргэснийг баталсан баримт бөгөөд боловсролын албан ёсны гэрчилгээ биш.</p></div>
     <div class="row noprint" style="margin-top:14px"><button type="button" id="pr" class="primary">Хэвлэх / PDF болгох</button><button type="button" data-copy="${esc(location.href)}">Холбоос хуулах</button></div>`;
   $('#pr').onclick = () => { try { window.print(); } catch (e) {} };
 }
