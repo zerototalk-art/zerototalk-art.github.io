@@ -434,21 +434,46 @@ function talkCard(L) {
       <div id="tk${i}" class="tag" style="width:100%">${r ? (r.ok ? `<span class="okc">Сайн байна! Та: «${esc(r.h)}»</span>` : `<span class="badc">Та: «${esc(r.h)}». Дахин оролдоорой.</span><br><span class="mute">Жишээ: ${esc(it.ex)}</span>`) : ''}</div></div>`; }).join('')}
     ${Object.values(T).filter(r => r.ok).length === L.talk.length ? '<div class="win" style="margin-top:12px"><b>Гайхалтай!</b><p>Та бүх асуултад англиар ярьж хариуллаа.</p></div>' : ''}</div>`;
 }
+/* ---------- Яриа таних (бүх хэсэгт нэг) ---------- */
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+function noSrMsg() {
+  if (iOS && navigator.standalone) return 'Нүүр дэлгэцийн дүрснээс нээсэн үед iPhone яриа танихгүй. Safari апп-аар сайтаа нээнэ үү.';
+  if (iOS && /CriOS|FxiOS|GSA|EdgiOS|FBAN|FBAV|Instagram/.test(navigator.userAgent)) return 'iPhone дээр яриа таних зөвхөн Safari апп дээр ажиллана. Safari-аар нээнэ үү.';
+  return 'Энэ хөтөч яриа танихыг дэмжихгүй байна. Chrome эсвэл Safari ашиглана уу.';
+}
+function srErrMsg(e) {
+  if (e === 'not-allowed' || e === 'service-not-allowed') return iOS ? 'Микрофон эсвэл яриа таних зөвшөөрөлгүй байна. Settings → General → Keyboard → Enable Dictation-ийг асааж, Settings → Safari → Microphone → Allow болгоно уу.' : 'Микрофоны зөвшөөрөл өгнө үү.';
+  if (e === 'no-speech') return 'Юу ч сонсогдсонгүй. Товчийг дараад шууд, чанга ярина уу.';
+  if (e === 'audio-capture') return 'Микрофон олдсонгүй. Өөр апп микрофон ашиглаж байгаа эсэхийг шалгана уу.';
+  if (e === 'network') return 'Интернэт холболтоо шалгана уу.';
+  if (e === 'aborted') return 'Зогсоосон. Дахин оролдоно уу.';
+  return 'Сонсож чадсангүй (' + e + '). Дахин оролдоно уу.';
+}
+// done(alts) — сонссон хувилбаруудыг өгнө; fail(msg) — алдааны мессеж
+function hear(out, done, fail) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const bad = m => { if (fail) fail(m); else out.innerHTML = `<span class="badc">${esc(m)}</span>`; };
+  if (!SR) { bad(noSrMsg()); return; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  let alts = [], fin = false, err = '', tm = null;
+  const finish = () => { if (fin) return; fin = true; clearTimeout(tm); if (alts.length && alts[0]) done(alts); else bad(err ? srErrMsg(err) : 'Юу ч сонсогдсонгүй. Дахин оролдоно уу.'); };
+  try {
+    const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = true; r.continuous = false;
+    r.onresult = ev => { const res = ev.results[ev.results.length - 1]; alts = Array.from(res).map(x => x.transcript.trim()).filter(Boolean); if (res.isFinal) { try { r.stop(); } catch (e) {} finish(); } };
+    r.onerror = ev => { err = ev.error || 'error'; if (!alts.length) finish(); };
+    r.onend = () => finish();
+    r.start(); out.innerHTML = '<span class="mute">Сонсож байна… одоо ярина уу.</span>'; out.className = 'tag';
+    tm = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(finish, 800); }, 9000);
+  } catch (e) { bad('Микрофонд хандах боломжгүй байна. ' + noSrMsg()); }
+}
 function talkListen(b) {
   const i = b.dataset.i, it = V.L.talk[i], out = $('#tk' + i);
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { out.innerHTML = '<span class="badc">Энэ хөтөч яриа танихыг дэмжихгүй байна. Chrome эсвэл Safari ашиглана уу.</span>'; return; }
-  try {
-    const r = new R(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
-    r.onresult = ev => {
-      const alts = Array.from(ev.results[0]).map(x => x.transcript);
-      const ok = alts.some(h => talkOk(it, h)), h = (ok ? alts.find(x => talkOk(it, x)) : alts[0]) || '';
-      (V.spoke = V.spoke || {})['t' + i] = 1; (V.talk = V.talk || {})[i] = { ok, h };
-      redraw();
-    };
-    r.onerror = ev => { out.innerHTML = `<span class="badc">${ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'}</span>`; };
-    r.start(); out.textContent = 'Сонсож байна… одоо ярина уу.'; out.className = 'tag';
-  } catch (err) { out.innerHTML = '<span class="badc">Микрофонд хандах боломжгүй байна.</span>'; }
+  hear(out, alts => {
+    if (!V) return;
+    const ok = alts.some(h => talkOk(it, h)), h = (ok ? alts.find(x => talkOk(it, x)) : alts[0]) || '';
+    (V.spoke = V.spoke || {})['t' + i] = 1; (V.talk = V.talk || {})[i] = { ok, h };
+    redraw();
+  });
 }
 const WHO = { W: 'Эмэгтэй', M: 'Эрэгтэй' }, WHOS = { W: 'Эмэгтэйн', M: 'Эрэгтэйн' };
 function rolePlay(L) {
@@ -552,13 +577,9 @@ app.addEventListener('click', e => {
 
 function listen(b) {
   const out = $('#res' + b.dataset.i);
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { out.textContent = 'Энэ хөтөч яриа танихыг дэмжихгүй байна. Chrome эсвэл Safari ашиглана уу.'; out.className = 'tag badc'; return; }
-  try {
-    const r = new R(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
-    r.onresult = ev => {
+  hear(out, raw => {
       if (V) (V.spoke = V.spoke || {})[b.dataset.i] = 1;
-      const alts = Array.from(ev.results[0]).map(x => x.transcript.toLowerCase());
+      const alts = raw.map(x => x.toLowerCase());
       const need = b.dataset.t.replace(/\[[^\]]*\]/g, ' ').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
       const spelled = need.every(w => w.length === 1);
       if (spelled) {
@@ -568,10 +589,7 @@ function listen(b) {
         const heard = alts.join(' ');
         out.innerHTML = need.map(w => `<span class="${heard.includes(w) ? 'okc' : 'badc'}">${esc(w)}</span>`).join(' ');
       }
-    };
-    r.onerror = ev => { out.textContent = ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'; out.className = 'tag badc'; };
-    r.start(); out.textContent = 'Сонсож байна…'; out.className = 'tag';
-  } catch (err) { out.textContent = 'Микрофонд хандах боломжгүй байна.'; out.className = 'tag badc'; }
+  });
 }
 
 /* ---------- Шалгалт ---------- */
@@ -713,12 +731,8 @@ app.addEventListener('click', e => {
   }
   if (a === 'next') { R.i++; R.a = null; R.opts = null; R.talk = null; window.scrollTo(0, 0); return drawReview(); }
   if (a === 'talk') {
-    const out = $('#rvt'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { out.innerHTML = '<span class="badc">Энэ хөтөч яриа танихыг дэмжихгүй байна.</span>'; return; }
-    try { const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 3; r.interimResults = false;
-      r.onresult = ev => { const alts = Array.from(ev.results[0]).map(x => x.transcript); const ok = alts.some(h => talkOk(it, h)); if (ok && !(R.talk && R.talk.ok)) R.ok++; R.talk = { ok, h: (ok ? alts.find(h => talkOk(it, h)) : alts[0]) || '' }; drawReview(); };
-      r.onerror = ev => { out.innerHTML = `<span class="badc">${ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'}</span>`; };
-      r.start(); out.textContent = 'Сонсож байна… одоо ярина уу.'; } catch (err) { out.innerHTML = '<span class="badc">Микрофонд хандах боломжгүй.</span>'; }
+    const out = $('#rvt');
+    hear(out, alts => { if (RV !== R) return; const ok = alts.some(h => talkOk(it, h)); if (ok && !(R.talk && R.talk.ok)) R.ok++; R.talk = { ok, h: (ok ? alts.find(h => talkOk(it, h)) : alts[0]) || '' }; drawReview(); });
   }
 });
 
@@ -785,12 +799,8 @@ app.addEventListener('click', async e => {
   if (a === 'method') { H.method = H.method === 'voice' ? 'typed' : 'voice'; H.speak = ['', '', '']; drawHw(); window.scrollTo(0, y); return; }
   if (a === 'redo') { H.edit = true; H.quiz = {}; H.speak = ['', '', '']; H.pasted = false; H.done = false; drawHw(); window.scrollTo(0, 0); return; }
   if (a === 'mic') {
-    const i = b.dataset.i, out = $('#hs' + i), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { out.innerHTML = '<span class="badc">Энэ хөтөч яриа танихыг дэмжихгүй байна. «Бичиж хариулах»-ыг дарна уу.</span>'; return; }
-    try { const r = new SR(); r.lang = 'en-US'; r.interimResults = false;
-      r.onresult = ev => { H.speak[i] = ev.results[0][0].transcript; out.innerHTML = `<span class="okc">Та: «${esc(H.speak[i])}»</span>`; };
-      r.onerror = ev => { out.innerHTML = `<span class="badc">${ev.error === 'not-allowed' ? 'Микрофоны зөвшөөрөл өгнө үү, эсвэл «Бичиж хариулах»-ыг дарна уу.' : 'Сонсож чадсангүй. Дахин оролдоно уу.'}</span>`; };
-      r.start(); out.textContent = 'Сонсож байна… одоо ярина уу.'; } catch (err) { out.innerHTML = '<span class="badc">Микрофонд хандах боломжгүй. «Бичиж хариулах»-ыг дарна уу.</span>'; }
+    const i = b.dataset.i, out = $('#hs' + i);
+    hear(out, alts => { H.speak[i] = alts[0]; out.innerHTML = `<span class="okc">Та: «${esc(H.speak[i])}»</span>`; }, m => { out.innerHTML = `<span class="badc">${esc(m)} Эсвэл доорх «Бичиж хариулах»-ыг дарна уу.</span>`; });
     return;
   }
   if (a === 'send') {
