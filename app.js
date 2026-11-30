@@ -345,6 +345,7 @@ const S = {
     <div class="card">${Q.map((q, i) => mcq('l' + i, q.q, q.opts, q.a, true)).join('')}</div>`; },
   4: L => `<div class="card"><h1>Дагаж ярих</h1><p>Сонсоод, «Ярих» дарж давтана. Систем таньсан үгийг ногоон, таниагүйг улаанаар тэмдэглэнэ.</p>
     ${L.shadow.some(x => /\[/.test(x)) ? '<p class="mute">Доогуур зураастай үгийг өөрийнхөөрөө (нэр, хот, мэргэжил) сольж хэлээрэй.</p>' : ''}${sayRows(L.shadow, 's')}</div>
+    ${rolePlay(L)}
     ${inApp ? '<div class="note">Фэйсбүүкийн доторх хөтөч микрофон дэмжихгүй байж магадгүй. Chrome эсвэл Safari-д нээнэ үү.</div>' : ''}`,
   5: L => { const W = L.writing; return `<div class="card"><h1>Бичих</h1>
     ${W.dictation && W.dictation.length ? `<h2>А. Сонсоод үгийг бич</h2>${W.dictation.map((w, i) => `<div class="row" style="margin:8px 0"><button type="button" data-act="say" data-t="${esc(W.spell ? w.toUpperCase().replace(/[^A-Z]/g, '').split('').join('. ') + '.' : w)}">Сонсох ${i + 1}</button><input type="text" data-chk="${esc(w)}" data-k="d${i}" value="${esc(V.vals['d' + i])}" aria-label="Үг ${i + 1}" autocomplete="off" autocapitalize="off" style="flex:1"></div>`).join('')}` : ''}
@@ -387,6 +388,32 @@ function quizResult(p) {
   return card + mission + teaser + nextLink;
 }
 
+const WHO = { W: 'Эмэгтэй', M: 'Эрэгтэй' }, WHOS = { W: 'Эмэгтэйн', M: 'Эрэгтэйн' };
+function rolePlay(L) {
+  const lines = L.listening.lines, rp = V.rp, who = [...new Set(lines.map(l => l[0]))];
+  const head = `<h2 style="margin-top:0">Харилцан яриа</h2>`;
+  if (!rp) return `<div class="card">${head}<p>«${esc(L.listening.title)}» яриан дээр нэг хүний дүрд тоглоорой. Нөгөө хүний үгийг утас хэлнэ. Таны ээлж ирэхэд өгүүлбэр гарч ирнэ. «Ярих» дараад чангаар хэлээрэй.</p>
+    <div class="row">${who.map(r => `<button type="button" class="primary" data-act="rp" data-r="${esc(r)}">${esc(WHOS[r] || r)} дүр</button>`).join('')}</div></div>`;
+  const end = rp.i >= lines.length;
+  const rows = lines.slice(0, rp.i + 1).map(([s, t], j) => {
+    const txt = t.join(' '), mine = s === rp.role;
+    if (!mine) return `<div class="line"><b>${esc(WHO[s] || s)}:</b> ${esc(txt)}</div>`;
+    return `<div class="say rp"><span><b>Та:</b> ${esc(txt)}</span><div class="row"><button type="button" data-act="say" data-t="${esc(txt)}">Сонсох</button><button type="button" data-act="mic" data-i="r${j}" data-t="${esc(txt)}">Ярих</button></div><div id="resr${j}" class="tag" style="width:100%"></div></div>`;
+  }).join('');
+  const cur = lines[rp.i], myTurn = cur && cur[0] === rp.role;
+  const foot = end ? `<div class="win" style="margin-top:12px"><b>Яриа дууслаа!</b><p>Та ${esc(WHOS[rp.role] || rp.role)} дүрд бүтэн яриа хийлээ.</p><div class="row">${who.filter(r => r !== rp.role).map(r => `<button type="button" data-act="rp" data-r="${esc(r)}">${esc(WHOS[r] || r)} дүрд тоглох</button>`).join('')}<button type="button" data-act="rp" data-r="${esc(rp.role)}">Дахин тоглох</button></div></div>`
+    : myTurn ? `<button type="button" class="primary wide" data-act="rpn" style="margin-top:12px">Үргэлжлүүлэх</button>` : `<p class="mute" style="margin-top:12px">Сонсож байна…</p>`;
+  return `<div class="card">${head}${rows}${foot}</div>`;
+}
+function rpGo() {
+  if (!V || !V.rp || V.step !== 4) return;
+  redraw();
+  const l = V.L.listening.lines[V.rp.i];
+  if (!l || l[0] === V.rp.role) return;
+  const tok = V.rp.tok;
+  say(l[1], { rate: l[2], pitch: l[0] === 'W' ? 1.2 : 0.8, end: () => setTimeout(() => { if (!V || !V.rp || V.rp.tok !== tok || V.step !== 4) return; V.rp.i++; rpGo(); }, 300) });
+}
+
 function drawLesson() {
   const y = window.scrollY;
   app.innerHTML = `<div class="steps" aria-hidden="true">${STEPS.map((s, i) => `<i class="${i < V.step ? 'done' : i === V.step ? 'now' : ''}"></i>`).join('')}</div>` + S[V.step](V.L);
@@ -395,8 +422,8 @@ function drawLesson() {
   return y;
 }
 function redraw() { if (!V || location.hash !== '#lesson-' + V.n) return; const y = window.scrollY; drawLesson(); window.scrollTo(0, y); }
-nextBtn.onclick = () => { if (!V) return; if (V.step === 7) { location.hash = 'course-l1'; return; } V.step++; drawLesson(); window.scrollTo(0, 0); };
-backBtn.onclick = () => { if (V && V.step > 0) { V.step--; drawLesson(); window.scrollTo(0, 0); } };
+nextBtn.onclick = () => { if (!V) return; V.rp = null; if (V.step === 7) { location.hash = 'course-l1'; return; } V.step++; drawLesson(); window.scrollTo(0, 0); };
+backBtn.onclick = () => { if (V && V.step > 0) { V.rp = null; V.step--; drawLesson(); window.scrollTo(0, 0); } };
 
 function playDialog(i) {
   const lines = V.L.listening.lines;
@@ -423,6 +450,8 @@ app.addEventListener('click', e => {
   if (a === 'dialog') return playDialog(0);
   if (a === 'rate') { rate = rate > 0.7 ? 0.6 : 0.85; return redraw(); }
   if (a === 'mic') return listen(b);
+  if (a === 'rp') { V.rp = { role: b.dataset.r, i: 0, tok: Date.now() }; return rpGo(); }
+  if (a === 'rpn') { if (V.rp) { V.rp.i++; rpGo(); } return; }
   if (a === 'chip') { const k = b.dataset.k; (V.orders[k] = V.orders[k] || []).push(Number(b.dataset.w)); return redraw(); }
   if (a === 'unchip') { V.orders[b.dataset.k].splice(Number(b.dataset.j), 1); return redraw(); }
   if (a === 'check') {
