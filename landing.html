@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to Talk — Тэгээс эхлээд англиар ярина</title>
+<meta name="description" content="Монгол тайлбартай 20 хичээл. Хичээл бүр яриагаар төгсөж, гэрийн даалгаврыг тань AI шалгаж засна. Эхний 3 хичээл үнэгүй.">
+<meta name="theme-color" content="#1D3FB8">
+<meta property="og:title" content="Zero to Talk — Тэгээс эхлээд англиар ярина">
+<meta property="og:description" content="Монгол тайлбартай 20 хичээл, ярианы дасгал, AI-гаар шалгуулах гэрийн даалгавар. Эхний 3 хичээл үнэгүй.">
+<meta property="og:image" content="https://zerototalk-art.github.io/icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--ink:#14213D;--mute:#55607A;--paper:#F4F7FE;--card:#fff;--blue:#2563EB;--deep:#1D3FB8;--night:#132B80;--coral:#FF5A36;--coral-ink:#C2361A;--soft:#E8EFFF;--line:#DCE3F2;--ok:#0F7A4F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.go{background:var(--coral);color:#fff}
+.btn.go:hover{background:#ec4a26}
+.btn.line{border-color:currentColor;background:transparent}
+
+/* ---- Дээд хэсэг ---- */
+.top{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.top nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px}
+.logo b{color:#FFB4A2}
+.top nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:20px 0 56px}
+.hero h1{font-size:clamp(38px,9.5vw,72px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:8px 0 18px}
+.hero h1 span{display:block}
+.hero .lead{font-size:18px;color:#D6E0FF;max-width:34ch;margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .note{font-size:14px;color:#B7C6F5;margin-top:14px}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:36px 0 84px}}
+
+/* ---- Ярианы туршилт ---- */
+.chat{background:#fff;color:var(--ink);border-radius:28px;padding:18px;box-shadow:0 30px 60px -30px rgba(8,20,70,.6)}
+.chat .bar{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.chat .bar .dot{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.chat .bar b{display:block;font-size:15px}
+.chat .bar small{color:var(--mute);font-size:12px}
+.log{display:flex;flex-direction:column;gap:10px;min-height:250px}
+.msg{max-width:84%;padding:11px 15px;border-radius:20px;font-size:16px;line-height:1.4}
+.msg.t{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.t button{all:unset;cursor:pointer;color:var(--blue);font-size:13px;font-weight:700;display:block;margin-top:4px}
+.msg.t .mn{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.msg.u{background:var(--blue);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.u.bad{background:#FFF1EC;color:var(--coral-ink)}
+.msg.sys{align-self:center;background:none;color:var(--mute);font-size:13px;text-align:center;max-width:100%;padding:2px}
+.ask{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ask .hint{font-size:14px;color:var(--mute);margin:0 0 10px}
+.ask .hint b{color:var(--ink)}
+.mic{width:100%;min-height:56px;border-radius:18px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.mic.on{background:var(--coral);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,90,54,.18)}}
+.picks{display:grid;gap:8px}
+.picks button{font:inherit;font-weight:600;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;padding:8px 14px}
+.typed{display:none;margin-top:8px;font-size:13px;color:var(--mute);text-align:center}
+.typed button{all:unset;cursor:pointer;color:var(--blue);font-weight:700}
+
+/* ---- Хэсгүүд ---- */
+section{padding:64px 0}
+h2{font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:900;margin:0 0 14px;max-width:20ch}
+.sub{color:var(--mute);font-size:17px;max-width:52ch;margin:0 0 32px}
+
+/* Чадах зүйлс */
+.can{display:grid;gap:14px}
+@media(min-width:720px){.can{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.can{grid-template-columns:1fr 1fr 1fr}}
+.sit{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.sit h3{font-size:16px;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sit h3 small{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+.sit p{margin:0 0 6px;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.35;width:fit-content;max-width:100%}
+.sit p.a{background:var(--soft);border-bottom-left-radius:4px}
+.sit p.b{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+
+/* Хичээлийн явц */
+.path{background:var(--night);color:#fff}
+.path .sub{color:#B7C6F5}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:800}
+.steps li.hot::before{background:var(--coral)}
+.steps b{display:block;font-size:17px}
+.steps span{color:#C7D3F7;font-size:15px}
+.steps em{font-style:normal;color:#8FA6EC;font-size:13px;font-weight:700;padding-top:6px}
+@media(min-width:900px){.path .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}}
+
+/* Засвар */
+.fix{display:grid;gap:24px;align-items:center}
+@media(min-width:900px){.fix{grid-template-columns:1fr 1fr}}
+.sheet{background:#fff;border-radius:24px;border:1px solid var(--line);padding:22px}
+.sheet .score{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.sheet .score b{font-size:44px;font-weight:900;letter-spacing:-.03em;color:var(--ok)}
+.sheet .wrong{text-decoration:line-through;color:var(--coral-ink)}
+.sheet .right{color:var(--ok);font-weight:800}
+.sheet .why{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.sheet .praise{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.pts li{padding-left:30px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.pts b{display:block}
+
+/* Үнэ */
+.price{display:grid;gap:20px}
+@media(min-width:900px){.price{grid-template-columns:1.1fr .9fr;align-items:stretch}}
+.deal{background:var(--deep);color:#fff;border-radius:28px;padding:28px}
+.deal .amt{font-size:clamp(48px,11vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.deal .per{color:#B7C6F5;margin:6px 0 22px}
+.deal ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.deal li{padding-left:28px;position:relative}
+.deal li::before{content:"✓";position:absolute;left:0;color:#FFB4A2;font-weight:900}
+.reward{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.reward h3{margin:0 0 10px;font-size:20px}
+.reward .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.reward .row b{font-size:24px;font-weight:900;color:var(--coral-ink)}
+
+/* Асуулт */
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-weight:900;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute)}
+
+.end{background:var(--coral);color:#fff;text-align:center}
+.end h2{margin:0 auto 12px}
+.end p{margin:0 auto 26px;max-width:40ch;font-size:17px}
+.end .btn.go{background:#fff;color:var(--coral-ink)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mute);text-align:center}
+footer a{margin:0 8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mic.on{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <nav>
+      <a class="logo" href="./">
+        <svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#fff"/><path d="M30 84 L20 106 L54 84 Z" fill="#fff"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat" font-size="56" font-weight="800" fill="#1D3FB8">0</text></svg>
+        <span>Zero <b>to</b> Talk</span>
+      </a>
+      <a class="btn line" href="./#me">Нэвтрэх</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1><span>Тэгээс эхлээд</span><span>англиар</span><span>ярина.</span></h1>
+        <p class="lead">Монгол тайлбартай 20 хичээл. Хичээл бүр яриагаар төгсөж, гэрийн даалгаврыг тань AI шалгаж засна.</p>
+        <div class="ctas">
+          <a class="btn go" href="./#lesson-1">Үнэгүй эхлэх</a>
+          <a class="btn line" href="#price">Үнэ харах</a>
+        </div>
+        <p class="note">Эхний 3 хичээл үнэгүй. Апп татах шаардлагагүй, утасныхаа хөтчөөр үзнэ.</p>
+      </div>
+
+      <div class="chat" aria-label="Ярьж үзэх туршилт">
+        <div class="bar">
+          <span class="dot"><svg width="22" height="20" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat" font-size="56" font-weight="800" fill="#fff">0</text></svg></span>
+          <span><b>Одоо ярьж үзээрэй</b><small>30 секунд · микрофон хэрэгтэй</small></span>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="ask" id="ask"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="in">
+      <h2>20 хичээлийн дараа хийж чадах зүйлс</h2>
+      <p class="sub">Сурах бичгийн дүрэм биш, Монголд амьдардаг хүний өдөр тутам тулгардаг жинхэнэ яриа.</p>
+      <div class="can">
+        <div class="sit"><h3>Жуулчинд зам заах <small>17-р хичээл</small></h3><p class="a">Excuse me, where is the post office?</p><p class="b">Go straight and turn left. It's on the right.</p></div>
+        <div class="sit"><h3>Утсаар ярих <small>16-р хичээл</small></h3><p class="a">Can you talk now?</p><p class="b">Sorry, I'm driving. I can't talk now.</p></div>
+        <div class="sit"><h3>Ажлын ярилцлага <small>15-р хичээл</small></h3><p class="a">Can you use a computer?</p><p class="b">Yes, I can. I can speak a little Chinese too.</p></div>
+        <div class="sit"><h3>Цайны газарт захиалах <small>14-р хичээл</small></h3><p class="a">What would you like?</p><p class="b">I'd like a tea, please. Can I have the bill?</p></div>
+        <div class="sit"><h3>Амралтын өдрөө ярих <small>19-р хичээл</small></h3><p class="a">What did you do at the weekend?</p><p class="b">I went to Terelj with my family.</p></div>
+        <div class="sit"><h3>Зочин угтах <small>20-р хичээл</small></h3><p class="a">Sorry, can you speak slowly, please?</p><p class="b">Welcome to Mongolia! How was your flight?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="path">
+    <div class="in">
+      <div>
+        <h2>Нэг хичээл 40 минут</h2>
+        <p class="sub">Сонсоод, хэлээд, бичээд, шалгуулна. Алгасах боломжгүй дараалал тул сурсан зүйл тань тогтоно.</p>
+      </div>
+      <ol class="steps">
+        <li><span><b>Тайлбар</b><span>Шинэ дүрмийг монголоор, жишээтэй.</span></span><em>5 мин</em></li>
+        <li><span><b>Шинэ үг</b><span>12 үг, дуудлагатай. Сонсоод давтана.</span></span><em>5 мин</em></li>
+        <li><span><b>Сонсох</b><span>Жинхэнэ нөхцөлийн харилцан яриа.</span></span><em>5 мин</em></li>
+        <li class="hot"><span><b>Ярих</b><span>Микрофоноор хэлнэ, сайт таны яриаг сонсож дүгнэнэ.</span></span><em>10 мин</em></li>
+        <li><span><b>Бичих, сорил</b><span>10 асуултын 7-г зөв хариулбал хичээл дуусна.</span></span><em>10 мин</em></li>
+        <li class="hot"><span><b>Гэрийн даалгавар</b><span>AI шалгаж, алдааг тань засна. Дараа нь дараагийн хичээл нээгдэнэ.</span></span><em>15 мин</em></li>
+        <li><span><b>Давтлага</b><span>Алдсан зүйлс 1, 3, 7, 14, 30 хоногийн дараа дахин гарна.</span></span><em>өдөр бүр 5 мин</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="in fix">
+      <div>
+        <h2>Гэрийн даалгаврыг тань шалгаж засна</h2>
+        <p class="sub">Даалгавраа илгээмэгц 10 секундэд хариу ирнэ. Доорх нь жинхэнэ шалгалтын хариу.</p>
+        <ul class="pts">
+          <li><b>Хамгийн чухал 3 алдааг</b> зааж, яагаад буруу болохыг монголоор тайлбарлана.</li>
+          <li><b>Засварласан бичвэрийг</b> сонсож, зөв хэлбэрийг нь давтана.</li>
+          <li><b>Нэг удаа дахин илгээж</b> оноогоо ахиулж болно.</li>
+        </ul>
+      </div>
+      <div class="sheet" aria-label="Шалгалтын хариуны жишээ">
+        <div class="score"><b>97</b><span>/ 100 оноо</span></div>
+        <p style="font-size:14px;color:var(--mute);margin:0 0 16px">«Hello! I'm Bold. I'm from Darkhan. I live in Ulaanbaatar. I'm teacher.»</p>
+        <p style="margin:0"><span class="wrong">I'm teacher</span> → <span class="right">I'm a teacher</span></p>
+        <p class="why">Мэргэжлээ хэлэхдээ өмнө нь «a» эсвэл «an» заавал бичнэ.</p>
+        <div class="praise">Та өөрийгөө маш сайн, ойлгомжтой танилцуулсан байна!</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" style="padding-top:8px">
+    <div class="in">
+      <h2>Нэг удаа төлнө</h2>
+      <p class="sub">Сар бүрийн хураамжгүй. Эхлээд 3 хичээлийг үнэгүй үзээд, таалагдвал төлнө.</p>
+      <div class="price">
+        <div class="deal">
+          <div class="amt">59,000₮</div>
+          <p class="per">Level 1 бүтэн курс · 6 сарын эрх</p>
+          <ul>
+            <li>20 хичээл, 100 чөлөөт ярианы дасгал</li>
+            <li>Хичээл бүрт AI-гаар шалгуулах гэрийн даалгавар</li>
+            <li>4 шалгалт, төгсөхөд дугаартай батламж</li>
+            <li>Хувийн давтлага, ахицын үнэлгээ</li>
+          </ul>
+          <a class="btn go" href="./#lesson-1">Үнэгүй эхлэх</a>
+        </div>
+        <div class="reward">
+          <h3>Сайн сурвал урамшуулалтай</h3>
+          <p style="color:var(--mute);margin:0 0 6px">Сорил, гэрийн даалгавар, шалгалт, идэвхээр тань нийт оноо гарна.</p>
+          <div class="row"><span>Онц төгсвөл Level 2-т</span><b>10%</b></div>
+          <div class="row"><span>Сайн төгсвөл Level 2-т</span><b>5%</b></div>
+          <div class="row"><span>Даалгавраа сайн хийвэл</span><b style="font-size:17px">бонус хичээл</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="in" style="max-width:760px">
+      <h2>Түгээмэл асуулт</h2>
+      <details><summary>Англи хэл огт мэдэхгүй. Эхэлж болох уу?</summary><p>Болно. 1-р хичээл «Hello! I'm…» гэдгээс эхэлнэ. Бүх тайлбар монголоор.</p></details>
+      <details><summary>Өдөрт хэр хугацаа зарцуулах вэ?</summary><p>Нэг хичээл 40 минут орчим, гэрийн даалгавар 15 минут. Долоо хоногт 3 хичээл үзвэл 2 сарын дотор дуусна.</p></details>
+      <details><summary>Апп татах хэрэгтэй юу?</summary><p>Үгүй. Утас, компьютерийн хөтчөөр шууд үзнэ. Хүсвэл нүүр дэлгэцэндээ дүрсийг нь нэмж болно.</p></details>
+      <details><summary>Утсан дээр ярих хэсэг ажиллах уу?</summary><p>Android дээр Chrome, iPhone дээр Safari-аар нээнэ үү. Фэйсбүүк доторх хөтөч микрофон ашиглаж чаддаггүй.</p></details>
+      <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Дансаар шилжүүлж, гүйлгээний утгад захиалгын кодоо бичнэ. Шалгагдсаны дараа 24 цагийн дотор эрх нээгдэнэ.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="in">
+      <h2>Анхны өгүүлбэрээ өнөөдөр хэлээрэй</h2>
+      <p>1-р хичээл 40 минут, үнэгүй. Дуусахад өөрийгөө англиар танилцуулж чадна.</p>
+      <a class="btn go" href="./#lesson-1">1-р хичээлийг эхлэх</a>
+    </div>
+  </section>
+</main>
+
+<footer><a href="./#help-rules">Дүрэм журам</a><a href="privacy.html">Нууцлалын бодлого</a><a href="./#help-contact">Холбоо барих</a></footer>
+
+<script>
+(function () {
+  var log = document.getElementById('log'), ask = document.getElementById('ask');
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var voice = null;
+  function pickVoice() { try { var v = speechSynthesis.getVoices(); voice = v.find(function (x) { return x.lang === 'en-GB'; }) || v.find(function (x) { return /^en/.test(x.lang); }) || null; } catch (e) {} }
+  try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+  function say(t) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {} }
+  function norm(t) { return ' ' + String(t).toLowerCase().replace(/’/g, "'").replace(/\bi'm\b/g, 'i am').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+
+  var STEPS = [
+    { q: "Hi! What's your name?", mn: 'Сайн уу! Таны нэр хэн бэ?', hint: "Жишээ нь: <b>I'm Saraa.</b> эсвэл <b>My name is Bold.</b>", ok: function (h) { return / i am | my name /.test(h); }, good: 'Nice to meet you!', picks: ["I'm Saraa.", 'Saraa name.'] },
+    { q: 'Where are you from?', mn: 'Та хаанаас ирсэн бэ?', hint: "Жишээ нь: <b>I'm from Mongolia.</b>", ok: function (h) { return / from /.test(h); }, good: 'Great! Your English is good.', picks: ["I'm from Mongolia.", 'Mongolia I.'] }
+  ];
+  var i = 0, typed = !SR;
+
+  function add(cls, html) { var d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; log.appendChild(d); return d; }
+  function tutor(en, mn) { var d = add('t', esc(en) + '<span class="mn">' + esc(mn) + '</span><button type="button">Дахин сонсох</button>'); d.querySelector('button').onclick = function () { say(en); }; }
+
+  function draw() {
+    var s = STEPS[i];
+    if (!s) {
+      add('sys', 'Та сая англиар 2 өгүүлбэр ярилаа. 1-р хичээлд үүнийг бүрэн сурна.');
+      ask.innerHTML = '<a class="btn go" style="width:100%" href="./#lesson-1">Үнэгүй эхлэх</a>';
+      return;
+    }
+    if (typed) {
+      ask.innerHTML = '<p class="hint">Аль нь зөв бэ? Сонгоно уу.</p><div class="picks">' + s.picks.map(function (p) { return '<button type="button">' + esc(p) + '</button>'; }).join('') + '</div>';
+      ask.querySelectorAll('.picks button').forEach(function (b) { b.onclick = function () { answer(b.textContent); }; });
+    } else {
+      ask.innerHTML = '<p class="hint">' + s.hint + '</p><button type="button" class="mic" id="mic">🎙 Дараад ярина уу</button><p class="typed" id="tp">Микрофон ажиллахгүй байна уу? <button type="button">Сонгож хариулах</button></p>';
+      ask.querySelector('#mic').onclick = listen;
+      var tp = ask.querySelector('#tp'); tp.style.display = 'block'; tp.querySelector('button').onclick = function () { typed = true; draw(); };
+    }
+  }
+  function answer(h) {
+    var s = STEPS[i], good = s.ok(norm(h));
+    add('u' + (good ? '' : ' bad'), esc(h));
+    if (good) {
+      i++;
+      setTimeout(function () {
+        tutor(s.good, 'Сайн байна!');
+        var n = STEPS[i];
+        setTimeout(function () { if (n) { tutor(n.q, n.mn); say(s.good + ' ' + n.q); } else say(s.good); draw(); }, 500);
+      }, 300);
+    } else { add('sys', 'Бараг боллоо! Жишээг харж дахин оролдоорой.'); draw(); }
+  }
+  function listen() {
+    var btn = document.getElementById('mic'), got = '', fin = false;
+    function done() { if (fin) return; fin = true; btn.classList.remove('on'); btn.textContent = '🎙 Дараад ярина уу'; if (got) answer(got); else add('sys', 'Юу ч сонсогдсонгүй. Дахин дараад чанга ярина уу.'); }
+    try {
+      speechSynthesis.cancel();
+      var r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 1;
+      r.onresult = function (e) { var res = e.results[e.results.length - 1]; got = res[0].transcript; if (res.isFinal) { try { r.stop(); } catch (x) {} done(); } };
+      r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { fin = true; btn.classList.remove('on'); add('sys', 'Микрофоны зөвшөөрөл өгөөгүй байна. Сонгож хариулъя.'); typed = true; draw(); } };
+      r.onend = done;
+      r.start(); btn.classList.add('on'); btn.textContent = 'Сонсож байна…';
+      setTimeout(function () { try { r.stop(); } catch (x) {} }, 8000);
+    } catch (e) { typed = true; draw(); }
+  }
+  tutor(STEPS[0].q, STEPS[0].mn);
+  draw();
+})();
+</script>
+</body>
+</html>
