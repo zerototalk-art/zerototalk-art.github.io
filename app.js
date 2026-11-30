@@ -91,11 +91,14 @@ function unlocked(n) {
   return n === 1;
 }
 function hwDone(n) { return !!(me && me.hw && me.hw[String(n)]); }
-function hwNeed(n) { return me && me.hwNeeded ? me.hwNeeded.includes(n) : n <= 15; }
+function hwNeed(n) { return me && me.hwNeeded ? me.hwNeeded.includes(n) : n <= 20; }
 // Дараагийн хийх ажил: даалгавар дутуу бол даалгавар, үгүй бол дараагийн хичээл
 function nextAction() {
-  const n = nextLesson();
-  if (n > 1 && token && passed(n - 1) && hwNeed(n - 1) && !hwDone(n - 1)) return { href: '#hw-' + (n - 1), label: `Гэрийн даалгавар: ${n - 1}-р хичээл` };
+  const n = nextLesson(), k = passed(n) ? n : n - 1;
+  if (k >= 1 && token && passed(k) && hwNeed(k) && !hwDone(k)) return { href: '#hw-' + k, label: `Гэрийн даалгавар: ${k}-р хичээл` };
+  const ex = EXAM_AFTER[k];
+  if (ex && token && !((me && me.exams) || []).some(x => x.id === ex && x.passed)) return { href: '#exam-' + ex, label: ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : `${k / 5}-р бүлгийн шалгалт өгөх` };
+  if (passed(n)) return { href: '#course-l1', label: 'Хичээлийн жагсаалт' };
   return { href: '#lesson-' + n, label: `${doneCount() ? 'Үргэлжлүүлэх' : 'Эхлэх'}: ${n}. ${lessonTitle(n)}` };
 }
 
@@ -399,7 +402,7 @@ function quizResult(p) {
   const n = V.n;
   if (p < PASS) return `<p style="text-align:center">Бараг боллоо. Алдсан хэсгээ давтаад дахин өгөөрэй.</p><div class="row" style="justify-content:center"><button type="button" data-act="requiz">Дахин өгөх</button></div>`;
   const ex = EXAM_AFTER[n];
-  const hwc = !hwNeed(n) ? '' : `<div class="card mission" style="margin-top:12px"><b>Гэрийн даалгавар</b><p>Богино сорил, бичих, ярих гэсэн 3 хэсэгтэй, 15 минут орчим. Илгээмэгц AI шалгаж, алдааг тань засаж өгнө. ${EXAM_AFTER[n] ? 'Даалгавраа илгээсний дараа бүлгийн шалгалт өгнө.' : 'Даалгавраа илгээсний дараа дараагийн хичээл нээгдэнэ.'}</p>
+  const hwc = !hwNeed(n) ? '' : `<div class="card mission" style="margin-top:12px"><b>Гэрийн даалгавар</b><p>Богино сорил, бичих, ярих гэсэн 3 хэсэгтэй, 15 минут орчим. Илгээмэгц AI шалгаж, алдааг тань засаж өгнө. ${EXAM_AFTER[n] ? `Даалгавраа илгээсний дараа ${EXAM_AFTER[n] === 'FINAL' ? 'эцсийн' : 'бүлгийн'} шалгалт өгнө.` : 'Даалгавраа илгээсний дараа дараагийн хичээл нээгдэнэ.'}</p>
     ${token ? `<a class="btn primary wide" href="#hw-${n}">${hwDone(n) ? 'Даалгаврын үнэлгээ харах' : 'Гэрийн даалгавар хийх'}</a>` : '<p>Даалгавраа шалгуулахын тулд Google-ээр нэвтэрнэ үү. Үнэгүй.</p><div class="gsi" id="gsi3"></div>'}</div>`;
   let nextLink = '';
   if (ex) nextLink = `<a class="btn primary wide" href="#exam-${ex}">${ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : 'Бүлгийн шалгалт өгөх'}</a>`;
@@ -418,7 +421,7 @@ function quizResult(p) {
 }
 
 let TALK = null;
-const CONTR = [[/\bi'm\b/g, 'i am'], [/\b(it|he|she|that|what|there|where)'s\b/g, '$1 is'], [/\b(you|we|they)'re\b/g, '$1 are'], [/\b(is|are|do|does|was|were)n't\b/g, '$1 not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bi'd\b/g, 'i would'], [/\bi've\b/g, 'i have']];
+const CONTR = [[/\bi'm\b/g, 'i am'], [/\b(it|he|she|that|what|there|where)'s\b/g, '$1 is'], [/\b(you|we|they)'re\b/g, '$1 are'], [/\b(is|are|do|does|was|were)n't\b/g, '$1 not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bi'd\b/g, 'i would'], [/\bi've\b/g, 'i have'], [/\b([a-z]+)'s (\w+ing)\b/g, '$1 is $2']];
 function norm(t) { t = ' ' + String(t).toLowerCase().replace(/[’`]/g, "'") + ' '; CONTR.forEach(([re, r]) => { t = t.replace(re, r); }); return ' ' + t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
 function talkOk(item, heard) { const h = norm(heard); return (item.need || []).every(g => g.some(p => h.includes(' ' + norm(p).trim() + ' '))); }
 function talkCard(L) {
@@ -523,7 +526,7 @@ app.addEventListener('click', e => {
   if (a === 'check') {
     let ok = 0, all = 0;
     app.querySelectorAll('input[data-chk]').forEach(i => { all++; const good = i.value.trim().toLowerCase() === i.dataset.chk.toLowerCase(); i.style.borderColor = good ? 'var(--ok)' : 'var(--bad)'; if (good) ok++; });
-    (V.L.writing.order || []).forEach((o, k) => { all++; const good = (V.orders[k] || []).map(j => o.words[j]).join(' ') === o.answer; if (good) ok++; const el = $('#ord' + k); el.textContent = good ? 'Зөв: ' + o.answer + '.' : 'Дахин оролдоорой.'; el.className = 'tag ' + (good ? 'okc' : 'badc'); });
+    (V.L.writing.order || []).forEach((o, k) => { all++; const cl = s => String(s).replace(/[.,?!]/g, '').replace(/\s+/g, ' ').trim(); const got = cl((V.orders[k] || []).map(j => o.words[j]).join(' ')); const good = [o.answer, ...(o.alt || [])].some(x => cl(x) === got); if (good) ok++; const shown = /[.?!]$/.test(o.answer) ? o.answer : o.answer + (/^(what|where|who|whose|how|when|why|which|is|are|am|do|does|did|can|was|were)\b/i.test(o.answer) ? '?' : '.'); const el = $('#ord' + k); el.textContent = good ? 'Зөв: ' + shown : 'Дахин оролдоорой.'; el.className = 'tag ' + (good ? 'okc' : 'badc'); });
     $('#wres').textContent = `${ok} / ${all} зөв`; return;
   }
   if (a === 'pop') { const g = V.game; if (g.done) return; g.done = true; const good = b.dataset.l === g.target; if (good) g.score++; g.n++; const r = $('#gres'); r.textContent = good ? 'Зөв!' : 'Буруу. Зөв нь ' + g.target; r.className = 'tag ' + (good ? 'okc' : 'badc'); setTimeout(redraw, 900); return; }
@@ -807,11 +810,11 @@ function reportCard() {
   const R = me && me.report; if (!R) return '';
   const row = (t, v) => `<div><b>${v == null ? '—' : v}</b><span>${t}</span></div>`;
   const hwN = Object.keys(me.hw || {}).length;
-  const u2 = [6, 7, 8, 9, 10].filter(n => !hwDone(n)).length;
+  const u2 = [6, 7, 8, 9, 10].filter(n => !hwDone(n)).length, u4 = [16, 17, 18, 19, 20].filter(n => !hwDone(n)).length;
   return `<div class="card"><h2 style="margin-top:0">Миний үнэлгээ</h2>
     <div class="stats in">${row('нийт оноо', R.total)}${row('зэрэг', R.grade || '—')}${row('сорил', R.quiz)}${row('даалгавар', R.homework)}${row('шалгалт', R.exam)}${row('идэвх', R.activity + '%')}</div>
     <p class="mute">Идэвхтэй өдөр: ${R.activeDays} · Нэг хичээлд дунджаар ${R.minutes == null ? '—' : R.minutes + ' минут'} · Илгээсэн даалгавар: ${hwN}</p>
-    <p>${R.bonus.includes(101) ? '✓ 1-р бонус хичээл нээгдсэн. ' : u2 ? `1-р бонус хичээл нээгдэхэд 6–10-р хичээлийн ${u2} даалгавар үлдлээ (дундаж 75+). ` : ''}${R.discount ? `Одоогийн зэргээр Level 2-т <b>${R.discount}%</b> хөнгөлөлт авна.` : 'Онц (90+) бол Level 2-т 10%, Сайн (75+) бол 5% хөнгөлөлт.'}</p>
+    <p>${R.bonus.includes(101) ? '✓ 1-р бонус хичээл нээгдсэн. ' : u2 ? `1-р бонус хичээл нээгдэхэд 6–10-р хичээлийн ${u2} даалгавар үлдлээ (дундаж 75+). ` : ''}${R.bonus.includes(102) ? '✓ 2-р бонус хичээл нээгдсэн. ' : doneCount() >= 15 && u4 ? `2-р бонус хичээл нээгдэхэд 16–20-р хичээлийн ${u4} даалгавар үлдлээ (дундаж 75+). ` : ''}${R.discount ? `Одоогийн зэргээр Level 2-т <b>${R.discount}%</b> хөнгөлөлт авна.` : 'Онц (90+) бол Level 2-т 10%, Сайн (75+) бол 5% хөнгөлөлт.'}</p>
     <a href="#help-rules">Үнэлгээний дүрэм</a></div>`;
 }
 
