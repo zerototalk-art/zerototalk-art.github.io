@@ -109,7 +109,7 @@
 .l2 .l2-mnq{font-size:20px;font-weight:700}
 /* Хүснэгт */
 .l2 .l2-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px}
-.l2 .l2-table{border-collapse:collapse;width:100%;min-width:420px;font-size:16px}
+.l2 .l2-table{border-collapse:collapse;width:100%;font-size:16px}
 .l2 .l2-table th,.l2 .l2-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .l2 .l2-table th{background:var(--soft)}
 /* Зураг */
@@ -179,9 +179,18 @@
 .l2 .l2-lit small{color:var(--mute);font-weight:500}
 .l2 .l2-win{border:2px solid var(--ok)}
 /* Том дэлгэц (таблет, компьютер) */
-/* Утас (<400px): гарчгийн оронд код, «Удаан сонсох»-ийн оронд 🐢, үсгийн товч 6 баганаар (e1 M7, e2 Б15) */
+/* Хүснэгт нарийн дэлгэцэнд (<480px): мөр бүр карт, нүд бүрийн өмнө баганын нэр (v2 N1). Гарчгийн мөрийг дэлгэц уншигчид үлдээнэ. */
+@media (max-width:479px){
+  .l2 .l2-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .l2 .l2-stack,.l2 .l2-stack tbody,.l2 .l2-stack tr,.l2 .l2-stack td{display:block;width:100%}
+  .l2 .l2-stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .l2 .l2-stack td{border:0;padding:3px 4px}
+  .l2 .l2-stack td[data-h]:not([data-h=""])::before{content:attr(data-h) ": ";color:var(--mute);font-weight:600}
+}
+/* Утас (<400px): гарчгийн оронд код, үсгийн товч 6 баганаар (e1 M7, e2 Б15). 🐢 «Удаан сонсох» бичвэр утсан дээр ч харагдана (v2 M2) */
 @media (max-width:399px){
-  .l2 .l2-ttl,.l2 .l2-spl{display:none}
+  .l2 .l2-ttl{display:none}
+  .l2 .l2-x,.l2 .l2-speed{padding:8px 10px}
   .l2 .l2-ltitle{display:block;margin:6px 0 0;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .l2 .l2-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
