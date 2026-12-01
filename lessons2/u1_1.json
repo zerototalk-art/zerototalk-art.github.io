@@ -5,7 +5,7 @@
  "unit": 1,
  "kind": "AB",
  "title": "Танилцах",
- "goal": "Энэ хичээлийн дараа та англиар мэндэлж, өөрийгөө танилцуулж чаддаг болно.",
+ "goal": "Энэ хичээлийн дараа та англиар өөрийгөө танилцуулж, бусдаас нэр, хаанахын хүн болохыг асууж, өөр хүний тухай хэлж чадна.",
  "login": true,
  "voices": {
   "N": {
@@ -20,9 +20,22 @@
    "lang": "en-GB",
    "gender": "M"
   },
+  "Saraa": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
   "Tom": {
    "lang": "en-GB",
    "gender": "M"
+  },
+  "Emma": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Desk": {
+   "lang": "en-US",
+   "gender": "F",
+   "label": "Ажилтан"
   },
   "You": {
    "lang": "en-GB",
@@ -39,7 +52,7 @@
     "approx": "мон-ГОУ-ли-э",
     "closed": true,
     "say": "Mongolia",
-    "aid": "u1_1.new.56"
+    "aid": "u1_1.new.77"
    },
    {
     "en": "China",
@@ -48,7 +61,7 @@
     "approx": "ЧАЙ-нэ",
     "closed": true,
     "say": "China",
-    "aid": "u1_1.new.57"
+    "aid": "u1_1.new.78"
    },
    {
     "en": "Russia",
@@ -57,7 +70,7 @@
     "approx": "РА-шэ",
     "closed": true,
     "say": "Russia",
-    "aid": "u1_1.new.58"
+    "aid": "u1_1.new.79"
    },
    {
     "en": "Korea",
@@ -66,7 +79,7 @@
     "approx": "кэ-РИЙ-э",
     "closed": true,
     "say": "Korea",
-    "aid": "u1_1.new.59"
+    "aid": "u1_1.new.80"
    },
    {
     "en": "Japan",
@@ -75,7 +88,7 @@
     "approx": "жэ-ПЭН",
     "closed": true,
     "say": "Japan",
-    "aid": "u1_1.new.60"
+    "aid": "u1_1.new.81"
    },
    {
     "en": "Australia",
@@ -84,7 +97,7 @@
     "approx": "ос-ТРЭЙ-ли-э",
     "closed": true,
     "say": "Australia",
-    "aid": "u1_1.new.61"
+    "aid": "u1_1.new.82"
    },
    {
     "en": "the USA",
@@ -93,7 +106,7 @@
     "approx": "зэ юу-эс-ЭЙ",
     "closed": true,
     "say": "the USA",
-    "aid": "u1_1.new.62"
+    "aid": "u1_1.new.83"
    },
    {
     "en": "the UK",
@@ -102,31 +115,23 @@
     "approx": "зэ юу-КЭЙ",
     "closed": true,
     "say": "the UK",
-    "aid": "u1_1.new.63"
+    "aid": "u1_1.new.84"
    },
    {
-    "en": "yes",
-    "mn": "тийм",
-    "stress": "yes",
-    "approx": "йес",
-    "say": "yes",
-    "aid": "u1_1.new.64"
+    "en": "city",
+    "mn": "хот",
+    "stress": "**ci**ty",
+    "approx": "СИ-ти",
+    "say": "city",
+    "aid": "u1_1.new.85"
    },
    {
-    "en": "no",
-    "mn": "үгүй",
-    "stress": "no",
-    "approx": "ноу",
-    "say": "no",
-    "aid": "u1_1.new.65"
-   },
-   {
-    "en": "hi",
-    "mn": "сайн уу",
-    "stress": "hi",
-    "approx": "хай",
-    "say": "hi",
-    "aid": "u1_1.new.66"
+    "en": "country",
+    "mn": "улс",
+    "stress": "**coun**try",
+    "approx": "КАН-три",
+    "say": "country",
+    "aid": "u1_1.new.86"
    }
   ],
   "phrases": [
@@ -134,45 +139,103 @@
     "en": "I'm ___.",
     "mn": "Би ___. (Намайг ___ гэдэг.)",
     "say": "I'm Bat.",
-    "aid": "u1_1.new.51"
+    "aid": "u1_1.new.68"
+   },
+   {
+    "en": "What's your name? — My name's ___.",
+    "mn": "Таны нэр хэн бэ? — Миний нэр ___.",
+    "say": [
+     "What's your name?",
+     "My name's Bat."
+    ],
+    "aid": "u1_1.new.69"
    },
    {
     "en": "Nice to meet you. — Nice to meet you, too.",
-    "mn": "Танилцсандаа баяртай байна. — Би ч бас.",
+    "mn": "Танилцсандаа баяртай байна. — Би ч бас баяртай байна.",
     "say": [
      "Nice to meet you.",
      "Nice to meet you, too."
     ],
-    "aid": "u1_1.new.52"
+    "aid": "u1_1.new.70"
    },
    {
     "en": "Where are you from?",
     "mn": "Та хаанахын хүн бэ?",
     "chunk": true,
     "say": "Where are you from?",
-    "aid": "u1_1.new.53"
+    "aid": "u1_1.new.71"
    },
    {
     "en": "I'm from ___.",
     "mn": "Би ___ хотын (улсын) хүн.",
     "say": "I'm from Mongolia.",
-    "aid": "u1_1.new.54"
+    "aid": "u1_1.new.72"
+   },
+   {
+    "en": "Are you from ___? — Yes, I am. / No, I'm not.",
+    "mn": "Та ___-ын хүн үү? — Тийм. / Үгүй.",
+    "say": [
+     "Are you from Japan?",
+     "Yes, I am.",
+     "No, I'm not."
+    ],
+    "aid": "u1_1.new.73"
    },
    {
     "en": "And you?",
     "mn": "Харин та?",
     "say": "And you?",
-    "aid": "u1_1.new.55"
+    "aid": "u1_1.new.74"
+   },
+   {
+    "en": "He's from ___. / She's from ___.",
+    "mn": "Тэр (эрэгтэй) ___-ын хүн. / Тэр (эмэгтэй) ___-ын хүн.",
+    "say": [
+     "He's from Korea.",
+     "She's from China."
+    ],
+    "aid": "u1_1.new.75"
+   },
+   {
+    "en": "It's a city in Mongolia.",
+    "mn": "Энэ бол Монголын нэг хот.",
+    "say": "It's a city in Mongolia.",
+    "aid": "u1_1.new.76"
    }
   ],
   "grammar": [
-   "I am / I'm",
-   "you are / you're",
-   "Are you…? — Yes, I am. / No, I'm not."
+   "I am / I'm, you are / you're, he is / he's, she is / she's; name's, what's, it's",
+   "my, your (My name's…, What's your name?)",
+   "Are you from…? — Yes, I am. / No, I'm not.",
+   "from + хот, улс"
+  ],
+  "recognition": [
+   "Who's she? / Who's he? — Тэр хэн бэ?",
+   "That's Anna. — Тэр бол Анна.",
+   "Where's she from? — Тэр хаанахын хүн бэ?",
+   "Welcome. Your name, please? — Тавтай морилно уу. Нэрээ хэлнэ үү?",
+   "You're in room fifteen. — Та 15 тоот өрөөнд байрлана.",
+   "Tell me about you, please. — Өөрийнхөө тухай хэлээч."
   ],
   "closed": []
  },
  "srs": [
+  {
+   "mn": "Таны нэр хэн бэ?",
+   "en": "What's your name?",
+   "alt": [
+    "What is your name?"
+   ]
+  },
+  {
+   "mn": "Миний нэр Бат.",
+   "en": "My name's Bat.",
+   "alt": [
+    "My name is Bat.",
+    "I'm Bat."
+   ]
+  },
   {
    "mn": "Танилцсандаа баяртай байна.",
    "en": "Nice to meet you."
@@ -189,255 +252,187 @@
    ]
   },
   {
-   "mn": "Харин та?",
-   "en": "And you?"
+   "mn": "Энэ бол Монголын нэг хот.",
+   "en": "It's a city in Mongolia.",
+   "alt": [
+    "It is a city in Mongolia."
+   ]
   },
   {
-   "mn": "Та Японы хүн үү?",
-   "en": "Are you from Japan?"
+   "mn": "Та Хятадын хүн үү?",
+   "en": "Are you from China?"
   },
   {
-   "mn": "Та Японы хүн үү? — Үгүй гэж хариулаарай.",
+   "mn": "Та Хятадын хүн үү? — Үгүй гэж хариулаарай.",
    "en": "No, I'm not.",
    "alt": [
     "No, I am not."
    ]
   },
   {
-   "mn": "Солонгос",
-   "en": "Korea"
+   "mn": "Тэр (эрэгтэй) Солонгосын хүн.",
+   "en": "He's from Korea.",
+   "alt": [
+    "He is from Korea."
+   ]
   },
   {
-   "mn": "Хятад",
-   "en": "China"
-  },
-  {
-   "mn": "Америк",
-   "en": "the USA"
+   "mn": "Тэр (эмэгтэй) Японы хүн.",
+   "en": "She's from Japan.",
+   "alt": [
+    "She is from Japan."
+   ]
   }
  ],
  "canDo": [
-  "Одоо би англиар мэндэлж, нэрээ хэлж чадна.",
-  "Одоо би хаанахын хүн болохоо хэлж чадна.",
-  "Одоо би хүнээс **Where are you from?** гэж асууж чадна.",
+  "Одоо би англиар мэндэлж, нэрээ хэлж, хүний нэрийг асууж чадна.",
+  "Одоо би хаанахын хүн болохоо хэлж, **Where are you from?** гэж асууж чадна.",
   "Одоо би **Are you from…?** асуултад **Yes, I am.**, **No, I'm not.** гэж хариулж чадна.",
-  "Одоо би ойлгоогүй үедээ **Sorry?** гэж асууж чадна."
+  "Одоо би өөр хүний тухай **He's from…**, **She's from…** гэж хэлж чадна."
  ],
  "steps": [
   {
    "id": "s1",
-   "type": "recall",
-   "title": "Өмнөх хичээлийн давтлага",
-   "min": 2,
-   "instr": "Монгол утгыг хараад англиар хэлээрэй. Дараа нь зөв хариултыг сонсоорой.",
-   "items": [
+   "type": "grammar",
+   "title": "Энэ хичээлээр юу сурах вэ?",
+   "min": 1,
+   "instr": "Хичээлийн зорилгыг уншаарай. Дараа нь богино өгүүлбэр сонсоод асуултад хариулаарай.",
+   "explain": [
+    "Энэ хичээлээр та англиар танилцаж сурна. Хичээлийн төгсгөлд та дараах 3 зүйлийг хийж чадна:",
+    "1. Өөрийгөө танилцуулж, нэр, хаанахын хүн болохоо хэлж чадна.",
+    "2. Бусдаас нэр, хаанахын хүн болохыг асууж, хариултыг нь ойлгож чадна.",
+    "3. Өөр хүний тухай **He's from…**, **She's from…** гэж хэлж чадна.",
+    "Англи хэл анх удаа үзэж байгаа бол дараагийн «Тусламж» алхмыг хийгээрэй. Үгүй бол «Дараах» товчийг дараад алгасаарай.",
+    "Англи хэл шинээр сурч байгаа бол хичээл 35–40 минут үргэлжилж магадгүй. Хичээлийн дундуур завсарлаад маргааш үргэлжлүүлж болно.",
+    "Төгсгөлийн «Бие даан хийх» хоёр алхамд та тусламжгүйгээр сонсож, бичиж, ярьж өөрийгөө шалгана."
+   ],
+   "check": [
     {
-     "mn": "Сайн байна уу.",
-     "en": "Hello.",
-     "alt": [
-      "Hi."
+     "k": "mcq",
+     "say": "Hi! I'm Mina. I'm from Korea.",
+     "q": "Сонсоод хариулаарай. Мина хаанахын хүн бэ?",
+     "opts": [
+      "Солонгосын хүн",
+      "Японы хүн",
+      "Хятадын хүн"
      ],
-     "say": "Hello.",
+     "a": "Солонгосын хүн",
      "aid": "u1_1.s1.01"
-    },
-    {
-     "mn": "Баярлалаа.",
-     "en": "Thank you.",
-     "alt": [
-      "Thanks."
-     ],
-     "say": "Thank you.",
-     "aid": "u1_1.s1.02"
-    },
-    {
-     "mn": "Уучлаарай, юу гэнээ?",
-     "en": "Sorry?",
-     "alt": [
-      "Pardon?"
-     ],
-     "say": "Sorry?",
-     "aid": "u1_1.s1.03"
-    },
-    {
-     "mn": "Дахиад хэлээд өгөөч.",
-     "en": "Again, please.",
-     "say": "Again, please.",
-     "aid": "u1_1.s1.04"
-    },
-    {
-     "mn": "Ямар үсгээр бичдэг вэ?",
-     "en": "How do you spell it?",
-     "say": "How do you spell it?",
-     "aid": "u1_1.s1.05"
     }
    ]
   },
   {
    "id": "s2",
-   "type": "dialogue",
-   "title": "Яриа сонсох",
-   "min": 3,
-   "scene": "Улаанбаатарт хурал болж байна. Завсарлагааны үеэр Бат кофе авахаар дараалалд зогсож байна. Түүний хажууд гадаад эмэгтэй байна.",
-   "img": "conference_coffee",
-   "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
+   "type": "repeat",
+   "title": "Тусламж: англи хэл анх удаа үзэж байгаа бол",
+   "min": 1,
+   "instr": "Мөр бүрийг сонсоод дагаж хэлээрэй. Монгол утгыг «Утга» товчоор нээж хараарай. Мэдэж байгаа бол «Дараах» товчийг дараад алгасаарай.",
    "lines": [
     {
-     "who": "Anna",
-     "en": "Hi! I'm Anna.",
-     "mn": "Сайн уу! Би Анна.",
-     "say": "Hi! I'm Anna.",
+     "en": "Hi! I'm Bat.",
+     "mn": "Сайн уу! Би Бат.",
+     "say": "Hi! I'm Bat.",
+     "aid": "u1_1.s2.02"
+    },
+    {
+     "en": "My name's Saraa.",
+     "mn": "Миний нэр Сараа.",
+     "say": "My name's Saraa.",
+     "aid": "u1_1.s2.03"
+    },
+    {
+     "en": "I'm from Mongolia.",
+     "mn": "Би Монгол Улсын хүн.",
+     "say": "I'm from Mongolia.",
+     "aid": "u1_1.s2.04"
+    },
+    {
+     "en": "He's from Korea.",
+     "mn": "Тэр (эрэгтэй) Солонгосын хүн.",
+     "say": "He's from Korea.",
+     "aid": "u1_1.s2.05"
+    },
+    {
+     "en": "She's from Japan.",
+     "mn": "Тэр (эмэгтэй) Японы хүн.",
+     "say": "She's from Japan.",
      "aid": "u1_1.s2.06"
-    },
-    {
-     "who": "Bat",
-     "en": "Hello, Anna. I'm Bat. Nice to meet you.",
-     "mn": "Сайн байна уу, Анна. Би Бат. Танилцсандаа баяртай байна.",
-     "say": "Hello, Anna. I'm Bat. Nice to meet you.",
-     "aid": "u1_1.s2.07"
-    },
-    {
-     "who": "Anna",
-     "en": "Nice to meet you, too. Are you from Ulaanbaatar?",
-     "mn": "Би ч бас. Та Улаанбаатар хотынх уу?",
-     "say": "Nice to meet you, too. Are you from Ulaanbaatar?",
-     "aid": "u1_1.s2.08"
-    },
-    {
-     "who": "Bat",
-     "en": "Yes, I am. And you? Where are you from?",
-     "mn": "Тийм ээ. Харин та? Та хаанахын хүн бэ?",
-     "say": "Yes, I am. And you? Where are you from?",
-     "aid": "u1_1.s2.09"
-    },
-    {
-     "who": "Anna",
-     "en": "I'm from Australia.",
-     "mn": "Би Австралийн хүн.",
-     "say": "I'm from Australia.",
-     "aid": "u1_1.s2.10"
-    },
-    {
-     "who": "Bat",
-     "en": "Oh! Are you from Sydney?",
-     "mn": "Өө! Та Сидней хотынх уу?",
-     "say": "Oh! Are you from Sydney?",
-     "aid": "u1_1.s2.11"
-    },
-    {
-     "who": "Anna",
-     "en": "No, I'm not. I'm from Perth.",
-     "mn": "Үгүй. Би Перт хотынх.",
-     "say": "No, I'm not. I'm from Perth.",
-     "aid": "u1_1.s2.12"
-    },
-    {
-     "who": "Bat",
-     "en": "Sorry? How do you spell it?",
-     "mn": "Уучлаарай, юу гэнээ? Ямар үсгээр бичдэг вэ?",
-     "say": "Sorry? How do you spell it?",
-     "aid": "u1_1.s2.13"
-    },
-    {
-     "who": "Anna",
-     "en": "P-E-R-T-H.",
-     "mn": "P-E-R-T-H.",
-     "say": "P. E. R. T. H.",
-     "aid": "u1_1.s2.14"
-    },
-    {
-     "who": "Bat",
-     "en": "Oh, Perth! Thank you.",
-     "mn": "Өө, Перт! Баярлалаа.",
-     "say": "Oh, Perth! Thank you.",
-     "aid": "u1_1.s2.15"
     }
    ],
-   "gist": [
-    {
-     "k": "mcq",
-     "q": "Бат хаанахын хүн бэ?",
-     "opts": [
-      "Улаанбаатар хотынх",
-      "Сидней хотынх",
-      "Перт хотынх"
-     ],
-     "a": "Улаанбаатар хотынх"
-    },
-    {
-     "k": "mcq",
-     "q": "Анна Сидней хотынх уу?",
-     "opts": [
-      "Тийм, Сидней хотынх.",
-      "Үгүй, Перт хотынх.",
-      "Үгүй, Улаанбаатар хотынх."
-     ],
-     "a": "Үгүй, Перт хотынх."
-    }
-   ],
-   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно. Монгол утгыг харах бол «Утга» товчийг дараарай."
+   "notes": [
+    "Ойролцоогоор ингэж дуудна: **I'm** «айм», **my** «май», **name's** «нэймз», **from** «фром», **he's** «хийз», **she's** «шийз».",
+    "Дуу бичлэгийг удаан сонсох бол дээд талын 🐢 «Удаан сонсох» товчийг дараарай. Дахин дарвал хэвийн хурдаар сонсогдоно.",
+    "Ярианы мөр бүрийн доор «Утга» товч бий. Ойлгоогүй үедээ түүнийг дарж монгол утгыг хараарай.",
+    "Дасгалд хоёр удаа алдвал зөв хариу өөрөө гарч ирнэ. Алдах нь хэвийн зүйл."
+   ]
   },
   {
    "id": "s3",
    "type": "vocab",
-   "title": "Шинэ үг, бэлэн хэллэг",
-   "min": 3,
-   "instr": "Үг, хэллэг бүрийг сонсоод дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга, тод хэлээрэй. Дараа нь улсын нэрийг тугтай нь холбоорой.",
+   "title": "Улсын нэр",
+   "min": 2,
+   "instr": "Улсын нэр бүрийг сонсоод дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга, тод хэлээрэй. Дараа нь улсын нэрийг тугтай нь холбоорой.",
    "useNew": true,
+   "newWords": "closed",
+   "newPhrases": false,
    "notes": [
-    "Улсын нэрийг англи нэрээр нь хэлнэ. Солонгос → **Korea**, Орос → **Russia**, Хятад → **China**, Америк → **the USA**.",
-    "**the USA**, **the UK** гэж үргэлж **the**-тэй хэлнэ. **the UK** нь Их Британи. Монголчууд ихэвчлэн «Англи» гэдэг.",
-    "**hi** нь **hello**-гоос энгийн, дотно. Танихгүй хүнд ч хэлж болно. Албан ёсны үед **hello** илүү тохиромжтой."
+    "**the USA**, **the UK** гэж **the**-тэй хэлнэ. **the UK** нь Их Британи. Монголчууд ихэвчлэн «Англи» гэдэг.",
+    "**the**-гийн **th** нь «з»-тэй ойролцоо. Хэлнийхээ үзүүрийг шүдний хооронд зөөлөн хавчиж хэлээрэй."
    ],
    "errors": [
     {
-     "mn": "Монгол хүн англи үгийг үсэг үсгээр нь уншдаг тул англиар **China**-г «чина», **Japan**-ыг «жапан» гэж алддаг.",
+     "mn": "Монгол хүн англи үгийг үсэг үсгээр нь уншдаг тул англиар **China**-г «чина», **Japan**-ийг «жапан» гэж алддаг.",
      "wrong": "чина, жапан",
      "right": "China (ЧАЙ-нэ), Japan (жэ-ПЭН)",
      "say": [
       "China.",
       "Japan."
      ],
-     "aid": "u1_1.s3.16"
+     "aid": "u1_1.s3.07"
     }
    ],
    "exercise": {
-    "instr": "Улсын нэрийг сонсоод тугтай нь холбоорой.",
-    "items": [
+    "parts": [
      {
-      "k": "match",
-      "pairs": [
-       [
-        "Mongolia",
-        "flag:MN"
-       ],
-       [
-        "China",
-        "flag:CN"
-       ],
-       [
-        "Russia",
-        "flag:RU"
-       ],
-       [
-        "Korea",
-        "flag:KR"
-       ],
-       [
-        "Japan",
-        "flag:JP"
-       ],
-       [
-        "Australia",
-        "flag:AU"
-       ],
-       [
-        "the USA",
-        "flag:US"
-       ],
-       [
-        "the UK",
-        "flag:GB"
-       ]
+      "instr": "Улсын нэрийг тугтай нь холбоорой.",
+      "items": [
+       {
+        "k": "match",
+        "pairs": [
+         [
+          "Mongolia",
+          "flag:MN"
+         ],
+         [
+          "China",
+          "flag:CN"
+         ],
+         [
+          "Russia",
+          "flag:RU"
+         ],
+         [
+          "Korea",
+          "flag:KR"
+         ],
+         [
+          "Japan",
+          "flag:JP"
+         ],
+         [
+          "Australia",
+          "flag:AU"
+         ],
+         [
+          "the USA",
+          "flag:US"
+         ],
+         [
+          "the UK",
+          "flag:GB"
+         ]
+        ]
+       }
       ]
      }
     ]
@@ -445,91 +440,215 @@
   },
   {
    "id": "s4",
-   "type": "spelling",
-   "title": "Үсэг ба авиа",
-   "min": 1,
-   "rule": "Англи **ee** нь урт «ий» гэж дуудагдана: m**ee**t, thr**ee**, fift**ee**n.",
-   "instr": "Сонсоод зөв бичсэн үгийг сонгоорой.",
-   "items": [
+   "type": "dialogue",
+   "title": "Яриа сонсох",
+   "min": 3,
+   "scene": "Улаанбаатарт олон улсын хурал болж байна. Завсарлагаар Бат кофе авахаар дараалалд зогсож байна. Хажууд нь гадаад эмэгтэй байна.",
+   "img": "conference_coffee",
+   "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
+   "scenes": [
+    "Кофены дараалалд",
+    "Хэсэг хойно Анна Батыг найз Томтойгоо танилцуулсан. Бат ширээндээ буцаж ирлээ. Хамт ажилладаг Сараа нь Анна, Том хоёрыг холоос харж байна."
+   ],
+   "lines": [
     {
-     "k": "mcq",
-     "say": "meet",
-     "opts": [
-      "meet",
-      "met"
-     ],
-     "a": "meet",
-     "aid": "u1_1.s4.17"
+     "who": "Anna",
+     "scene": 0,
+     "en": "Hi! I'm Anna. What's your name?",
+     "mn": "Сайн уу! Би Анна. Таны нэр хэн бэ?",
+     "say": "Hi! I'm Anna. What's your name?",
+     "aid": "u1_1.s4.08"
     },
     {
-     "k": "mcq",
-     "say": "teen",
-     "opts": [
-      "teen",
-      "ten"
-     ],
-     "a": "teen",
-     "aid": "u1_1.s4.18"
+     "who": "Bat",
+     "scene": 0,
+     "en": "Hello, Anna. My name's Bat. Nice to meet you.",
+     "mn": "Сайн байна уу, Анна. Миний нэр Бат. Танилцсандаа баяртай байна.",
+     "say": "Hello, Anna. My name's Bat. Nice to meet you.",
+     "aid": "u1_1.s4.09"
     },
     {
-     "k": "mcq",
-     "q": "Аль үгэнд урт «ий» авиа байна вэ?",
-     "opts": [
-      "six",
-      "three",
-      "ten"
-     ],
-     "a": "three"
+     "who": "Anna",
+     "scene": 0,
+     "en": "Nice to meet you, too. Where are you from?",
+     "mn": "Би ч бас баяртай байна. Та хаанахын хүн бэ?",
+     "say": "Nice to meet you, too. Where are you from?",
+     "aid": "u1_1.s4.10"
+    },
+    {
+     "who": "Bat",
+     "scene": 0,
+     "en": "I'm from Darkhan. It's a city in Mongolia. And you? Are you from the USA?",
+     "mn": "Би Дархан хотын хүн. Энэ бол Монголын нэг хот. Харин та? Та Америкийн хүн үү?",
+     "say": "I'm from Darkhan. It's a city in Mongolia. And you? Are you from the USA?",
+     "aid": "u1_1.s4.11"
+    },
+    {
+     "who": "Anna",
+     "scene": 0,
+     "en": "No, I'm not. I'm from Perth. It's a city in Australia.",
+     "mn": "Үгүй. Би Перт хотынх. Энэ бол Австралийн нэг хот.",
+     "say": "No, I'm not. I'm from Perth. It's a city in Australia.",
+     "aid": "u1_1.s4.12"
+    },
+    {
+     "who": "Saraa",
+     "scene": 1,
+     "en": "Bat, who's she?",
+     "mn": "Бат аа, тэр эмэгтэй хэн бэ?",
+     "say": "Bat, who's she?",
+     "aid": "u1_1.s4.13"
+    },
+    {
+     "who": "Bat",
+     "scene": 1,
+     "en": "That's Anna. She's from Australia.",
+     "mn": "Тэр бол Анна. Тэр Австралийн хүн.",
+     "say": "That's Anna. She's from Australia.",
+     "aid": "u1_1.s4.14"
+    },
+    {
+     "who": "Saraa",
+     "scene": 1,
+     "en": "And who's he?",
+     "mn": "(Аннагийн хажууд ирсэн эрэгтэйг хараад) Харин тэр эрэгтэй хэн бэ?",
+     "say": "And who's he?",
+     "aid": "u1_1.s4.15"
+    },
+    {
+     "who": "Bat",
+     "scene": 1,
+     "en": "That's Tom. He's from the UK. He's from London.",
+     "mn": "Тэр бол Том. Тэр Их Британийн хүн. Лондон хотынх.",
+     "say": "That's Tom. He's from the UK. He's from London.",
+     "aid": "u1_1.s4.16"
     }
-   ]
+   ],
+   "gist": [
+    {
+     "k": "mcq",
+     "q": "Бат хаанахын хүн бэ?",
+     "opts": [
+      "Дархан хотынх",
+      "Перт хотынх",
+      "Лондон хотынх"
+     ],
+     "a": "Дархан хотынх",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "k": "mcq",
+     "q": "Анна Америкийн хүн үү?",
+     "opts": [
+      "Тийм, Америкийн хүн.",
+      "Үгүй, Австралийн хүн.",
+      "Үгүй, Их Британийн хүн."
+     ],
+     "a": "Үгүй, Австралийн хүн.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "k": "mcq",
+     "q": "Том хаанахын хүн бэ?",
+     "opts": [
+      "Их Британийн хүн",
+      "Австралийн хүн",
+      "Монголын хүн"
+     ],
+     "a": "Их Британийн хүн",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ],
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. **he's**, **she's** хаана гарч байгааг анзаараарай. Монгол утгыг харах бол «Утга» товчийг дараарай."
   },
   {
    "id": "s5",
    "type": "grammar",
-   "title": "Дүрэм: I am, you are",
-   "min": 2,
-   "instr": "Тайлбарыг уншаад англи жишээ бүрийг дарж сонсоорой. Дараа нь асуултад хариулаарай.",
+   "title": "Дүрэм: I'm, you're, he's, she's; my, your",
+   "min": 3,
+   "instr": "Тайлбарыг уншаад хүснэгтийн англи жишээ бүрийг дарж сонсоорой. Дараа нь асуултад хариулаарай.",
    "explain": [
-    "Монголоор «Би Бат» гэдэг. Англиар холбох үйл үг (am, are) орох ёстой: **I am Bat.** Ярихдаа товчилж хэлнэ: **I'm Bat.**",
-    "Ярихдаа **You are**-г **You're** гэж товчилно. **you** нь «та», «чи» хоёуланг илэрхийлнэ.",
-    "Асуухдаа you, are хоёр байраа сольдог: You are from China. → **Are you** from China?",
-    "Богино хариулт: **Yes, I am.** / **No, I'm not.**"
+    "Яриан дээр Бат **She's from Australia.** гэж хэлсэн. Монголоор «Тэр Австралийн хүн» гэхэд **is** шиг үг ордоггүй. Англиар ийм өгүүлбэрт **am**, **is**, **are** заавал орно.",
+    "Ярихдаа товчилно: **I am** → **I'm**, **he is** → **he's**, **she is** → **she's**. **name is** → **name's**, **what is** → **what's**, **it is** → **it's** гэж мөн товчилно.",
+    "Эрэгтэй хүнийг **he**, эмэгтэй хүнийг **she** гэнэ. Монголоор хоёуланг нь «тэр» гэдэг.",
+    "Хаанахын хүн болохоо **from**-оор хэлнэ: **I'm from Darkhan**. Асуухдаа **are**-г **you**-гийн өмнө гаргана: **Are you from Japan**? Ийм асуултад **Yes, I am** эсвэл **No, I'm not** гэж хариулна."
    ],
    "table": {
     "head": [
-     "Бүтэн хэлбэр",
-     "Товчилсон хэлбэр",
-     "Асуух өгүүлбэр",
-     "Богино хариулт"
+     "Хэлбэр",
+     "Жишээ",
+     "Утга"
     ],
     "rows": [
      [
-      "**I am** Bat.",
-      "**I'm** Bat.",
-      "—",
-      "—"
+      "**I am** → **I'm**",
+      "I'm Bat. I'm from Darkhan.",
+      "Би Бат. Би Дархан хотын хүн."
      ],
      [
-      "**You are** from China.",
-      "**You're** from China.",
-      "**Are you** from China?",
-      "**Yes, I am.** / **No, I'm not.**"
+      "**you are** → **you're**",
+      "You're from Japan.",
+      "Та Японы хүн."
+     ],
+     [
+      "**he is** → **he's**",
+      "He's from Korea.",
+      "Тэр (эрэгтэй) Солонгосын хүн."
+     ],
+     [
+      "**she is** → **she's**",
+      "She's from China.",
+      "Тэр (эмэгтэй) Хятадын хүн."
+     ],
+     [
+      "**my** (миний)",
+      "My name's Saraa.",
+      "Миний нэр Сараа."
+     ],
+     [
+      "**your** (таны)",
+      "What's your name?",
+      "Таны нэр хэн бэ?"
      ]
     ]
    },
    "errors": [
     {
-     "mn": "Монголоор «Би Бат» гэдэг тул англиар «I Bat» гэж алддаг.",
+     "mn": "Монголоор «Би Бат» гэдэг тул англиар «I Bat.» гэж алддаг.",
      "wrong": "I Bat.",
      "right": "I'm Bat.",
      "say": "I'm Bat.",
+     "aid": "u1_1.s5.17"
+    },
+    {
+     "mn": "Монголоор эрэгтэй, эмэгтэй хүн хоёуланг «тэр» гэдэг тул англиар эмэгтэй хүнийг he гэж алддаг.",
+     "wrong": "Anna? He's from Australia.",
+     "right": "Anna? She's from Australia.",
+     "say": "Anna? She's from Australia.",
+     "aid": "u1_1.s5.18"
+    },
+    {
+     "mn": "Монголоор «Би Монгол» гэж хэлдэг тул англиар «I'm Mongolia.» гэж алддаг. Улсын нэрийн өмнө **from** орно.",
+     "wrong": "I'm Mongolia.",
+     "right": "I'm from Mongolia.",
+     "fold": true,
+     "say": "I'm from Mongolia.",
      "aid": "u1_1.s5.19"
     },
     {
-     "mn": "Монголоор «Та Хятадаас ирсэн үү?» гэж үгийн дарааллыг өөрчлөлгүй асуудаг тул англиар «You are from China?» гэж алддаг.",
-     "wrong": "You are from China?",
-     "right": "Are you from China?",
-     "say": "Are you from China?",
+     "mn": "Монголоор «Та Японы хүн үү?» гэж үгийн дарааллыг өөрчлөлгүй асуудаг. Англиар энгийн асуултыг **Are you…?** гэж эхлүүлнэ.",
+     "wrong": "You are from Japan?",
+     "right": "Are you from Japan?",
+     "fold": true,
+     "say": "Are you from Japan?",
      "aid": "u1_1.s5.20"
     },
     {
@@ -539,100 +658,191 @@
      "fold": true,
      "say": "Yes, I am.",
      "aid": "u1_1.s5.21"
-    },
-    {
-     "mn": "Монгол хэлний уугуул үгэнд «ф» авиа байдаггүй тул англиар **from**-ийг «пром» гэж алддаг. Дээд шүдээ доод уруул дээрээ зөөлөн тавиад f-ийг хэлээрэй.",
-     "wrong": "",
-     "right": "from",
-     "fold": true,
-     "say": "from",
-     "aid": "u1_1.s5.22"
     }
    ],
    "check": [
     {
      "k": "mcq",
-     "q": "«Би Бат.» гэдгийг англиар яаж хэлэх вэ?",
+     "q": "«Тэр (эмэгтэй) Хятадын хүн.» гэдгийг англиар яаж хэлэх вэ?",
      "opts": [
-      "I Bat.",
-      "I'm Bat.",
-      "I are Bat."
+      "He's from China.",
+      "She's from China.",
+      "She from China."
      ],
-     "a": "I'm Bat."
+     "a": "She's from China."
+    },
+    {
+     "k": "mcq",
+     "q": "«Би Дархан хотын хүн.» гэдгийг англиар яаж хэлэх вэ?",
+     "opts": [
+      "I from Darkhan.",
+      "I'm from Darkhan.",
+      "I'm Darkhan."
+     ],
+     "a": "I'm from Darkhan."
     }
    ]
   },
   {
    "id": "s6",
+   "type": "vocab",
+   "title": "Шинэ үг, бэлэн хэллэг",
+   "min": 2,
+   "instr": "Энэ хичээлийн гол хэллэг: **What's your name?**, **Where are you from?**, **Are you from…?**, **He's / She's from…**. «Бүгдийг сонсох» товчийг дараад нэг удаа сонсоорой. Мэдэхгүй хэллэгээ дарж дахин сонсоод дагаж хэлээрэй.",
+   "useNew": true,
+   "newWords": "open",
+   "notes": [
+    "Нэг хот, нэг улс гэж ярихад өмнө нь **a** тавина: It's **a** city. Japan is **a** country."
+   ],
+   "exercise": {
+    "parts": [
+     {
+      "instr": "Хот уу, улс уу? Зөв үгийг бичээрэй.",
+      "items": [
+       {
+        "k": "gap",
+        "text": "Erdenet is a ___. Japan is a ___.",
+        "a": [
+         [
+          "city"
+         ],
+         [
+          "country"
+         ]
+        ],
+        "hint": "Эрдэнэт бол хот. Япон бол улс.",
+        "full": "Erdenet is a city. Japan is a country.",
+        "say": "Erdenet is a city. Japan is a country.",
+        "aid": "u1_1.s6.22"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
    "type": "exercise",
    "title": "Дасгал",
    "min": 4,
    "instr": "Дасгал бүрийг хийгээрэй. Хоёр удаа алдвал зөв хариу гарч ирнэ.",
    "parts": [
     {
-     "instr": "Асуултыг сонсоод зөв хариултыг сонгоорой. Өөрийгөө зураг дээрх хүн гэж бодоорой.",
+     "instr": "Сонсоод зөв хариултыг сонгоорой.",
      "items": [
-      {
-       "k": "mcq",
-       "say": "Are you from Korea?",
-       "img": "person_flag:KR",
-       "opts": [
-        "Yes, I am.",
-        "No, I'm not."
-       ],
-       "a": "Yes, I am.",
-       "aid": "u1_1.s6.23"
-      },
       {
        "k": "mcq",
        "say": "Are you from China?",
        "img": "person_flag:JP",
+       "q": "Та зураг дээрх хүн гэж бодоорой. Та Японы хүн.",
        "opts": [
         "Yes, I am.",
-        "No, I'm not."
+        "No, I'm not.",
+        "Yes, I'm."
        ],
        "a": "No, I'm not.",
-       "aid": "u1_1.s6.24"
+       "aid": "u1_1.s7.23"
+      },
+      {
+       "k": "mcq",
+       "say": "Hello! I'm Anna.",
+       "q": "Анна танд ингэж хэлэв. Сонсоод түүнд хариулаарай.",
+       "opts": [
+        "Hi, Anna. My name's Bat.",
+        "Hi, Anna. I'm from Bat.",
+        "Hi, Anna. My Bat."
+       ],
+       "a": "Hi, Anna. My name's Bat.",
+       "aid": "u1_1.s7.24"
+      },
+      {
+       "k": "mcq",
+       "say": "She's from Russia.",
+       "q": "Сонссон өгүүлбэрийн утгыг сонгоорой.",
+       "opts": [
+        "Тэр (эмэгтэй) Оросын хүн.",
+        "Тэр (эрэгтэй) Оросын хүн.",
+        "Тэр (эмэгтэй) Хятадын хүн."
+       ],
+       "a": "Тэр (эмэгтэй) Оросын хүн.",
+       "aid": "u1_1.s7.25"
       }
      ]
     },
     {
-     "instr": "Хоосон зайг нөхөөрэй.",
+     "instr": "Хоосон зайг нөхөөрэй. **am**, **is**, **are**, **I'm** гэх мэт үгийг өөрөө бичээрэй.",
      "items": [
       {
        "k": "gap",
-       "text": "___ you from Japan? — No, I'm ___. I'm ___ Mongolia.",
+       "text": "I ___ from Darkhan. Bat ___ from Erdenet. You ___ from Japan.",
+       "a": [
+        [
+         "am"
+        ],
+        [
+         "is"
+        ],
+        [
+         "are"
+        ]
+       ],
+       "hint": "Би Дархан хотын хүн. Бат Эрдэнэт хотын хүн. Та Японы хүн.",
+       "full": "I am from Darkhan. Bat is from Erdenet. You are from Japan.",
+       "say": "I am from Darkhan. Bat is from Erdenet. You are from Japan.",
+       "aid": "u1_1.s7.26"
+      },
+      {
+       "k": "gap",
+       "text": "___ you from Korea? — No, ___ not. ___ from Mongolia.",
        "a": [
         [
          "Are"
         ],
         [
-         "not"
+         "I'm",
+         "I am"
         ],
         [
-         "from"
+         "I'm",
+         "I am"
         ]
        ],
-       "hint": "Та Японы хүн үү? — Үгүй. Би Монгол Улсын хүн.",
-       "full": "Are you from Japan? — No, I'm not. I'm from Mongolia.",
+       "hint": "Та Солонгосын хүн үү? — Үгүй. Би Монгол Улсын хүн.",
+       "full": "Are you from Korea? — No, I'm not. I'm from Mongolia.",
        "say": [
-        "Are you from Japan?",
+        "Are you from Korea?",
         "No, I'm not. I'm from Mongolia."
        ],
-       "aid": "u1_1.s6.25"
+       "aid": "u1_1.s7.27"
       },
       {
        "k": "gap",
-       "text": "You ___ from Russia.",
+       "text": "Min-jun? ___'s from Korea. Yuki? ___'s from Japan.",
        "a": [
         [
-         "are"
+         "He"
+        ],
+        [
+         "She"
         ]
        ],
-       "hint": "Та Орос улсын хүн.",
-       "full": "You are from Russia.",
-       "say": "You are from Russia.",
-       "aid": "u1_1.s6.26"
+       "hint": "Минжүн эрэгтэй, Юки эмэгтэй.",
+       "full": "Min-jun? He's from Korea. Yuki? She's from Japan.",
+       "say": "Min-jun? He's from Korea. Yuki? She's from Japan.",
+       "aid": "u1_1.s7.28"
+      },
+      {
+       "k": "gap",
+       "text": "Hi! ___ name's Saraa.",
+       "a": [
+        [
+         "My"
+        ]
+       ],
+       "hint": "Сайн уу! Миний нэр Сараа.",
+       "full": "Hi! My name's Saraa.",
+       "say": "Hi! My name's Saraa.",
+       "aid": "u1_1.s7.29"
       }
      ]
     },
@@ -642,103 +852,57 @@
       {
        "k": "order",
        "words": [
-        "from",
-        "Are",
-        "you",
-        "Russia"
-       ],
-       "end": "?",
-       "a": "Are you from Russia?",
-       "say": "Are you from Russia?",
-       "aid": "u1_1.s6.27"
-      },
-      {
-       "k": "order",
-       "words": [
-        "you",
-        "meet",
-        "Nice",
-        "to"
+        "in",
+        "city",
+        "It's",
+        "Mongolia",
+        "a"
        ],
        "end": ".",
-       "a": "Nice to meet you.",
-       "say": "Nice to meet you.",
-       "aid": "u1_1.s6.28"
-      }
-     ]
-    },
-    {
-     "instr": "Өгүүлбэрт өөрийн нэр, хотоо оруулаад чангаар хэлээрэй.",
-     "items": [
-      {
-       "k": "say",
-       "text": "I'm [Bat]. I'm from [Ulaanbaatar].",
-       "need": [
-        [
-         "i am"
-        ],
-        [
-         "from"
-        ]
-       ]
+       "a": "It's a city in Mongolia.",
+       "say": "It's a city in Mongolia.",
+       "aid": "u1_1.s7.30"
       }
      ]
     }
    ]
   },
   {
-   "id": "s7",
+   "id": "s8",
    "type": "pron",
    "title": "Дуудлага",
    "min": 2,
    "instr": "Сонсоод сонгоорой. Дараа нь дагаж хэлэхдээ бичлэг хийгээрэй.",
    "explain": [
-    "**I'm**, **you're** нь нэг үе болж нийлдэг. «Ай-эм» гэж салгалгүй, «айм» гэж хэлээрэй.",
-    "**Yes, I am.** гэсэн богино хариултад **am** бүтнээрээ, тодорхой сонсогдоно."
+    "**I'm**, **he's**, **she's**, **name's** нэг үе болж нийлнэ. «Ай-эм» гэж салгалгүй, «айм» гэж хэлээрэй.",
+    "Монгол хэлний уугуул үгэнд «ф» авиа байдаггүй тул **from**-ыг «пром» гэж хэлэх нь элбэг. Дээд шүдээ доод уруул дээрээ зөөлөн тавиад үлээгээрэй."
    ],
    "parts": [
     {
-     "instr": "Сонсоод аль нь болохыг сонгоорой: **I am** эсвэл **I'm**?",
+     "instr": "Сонсоод яг юу хэлснийг сонгоорой. **'s**, **'m** сонсогдож байна уу?",
      "items": [
       {
        "k": "mcq",
-       "say": "I'm Bat.",
+       "say": "She's from China.",
        "opts": [
-        "I am",
-        "I'm"
+        "She's from China.",
+        "She from China.",
+        "He's from China."
        ],
-       "a": "I'm",
-       "aid": "u1_1.s7.29"
+       "a": "She's from China.",
+       "why": "**She's from…** гэж хэлэхэд **'s** (is) заавал орно.",
+       "aid": "u1_1.s8.31"
       },
       {
        "k": "mcq",
-       "say": "Yes, I am.",
+       "say": "I'm from Japan.",
        "opts": [
-        "I am",
-        "I'm"
+        "I'm from Japan.",
+        "I from Japan.",
+        "I'm from China."
        ],
-       "a": "I am",
-       "aid": "u1_1.s7.30"
-      },
-      {
-       "k": "mcq",
-       "say": "I'm from Mongolia.",
-       "opts": [
-        "I am",
-        "I'm"
-       ],
-       "a": "I'm",
-       "aid": "u1_1.s7.31"
-      },
-      {
-       "k": "mcq",
-       "say": "I am from Darkhan.",
-       "opts": [
-        "I am",
-        "I'm"
-       ],
-       "a": "I am",
-       "aid": "u1_1.s7.32"
+       "a": "I'm from Japan.",
+       "aid": "u1_1.s8.32"
       }
      ]
     },
@@ -747,13 +911,13 @@
      "items": [
       {
        "k": "mcq",
-       "say": "fan",
+       "say": "four",
        "opts": [
-        "fan",
-        "pan"
+        "four",
+        "pour"
        ],
-       "a": "fan",
-       "aid": "u1_1.s7.33"
+       "a": "four",
+       "aid": "u1_1.s8.33"
       },
       {
        "k": "mcq",
@@ -763,115 +927,387 @@
         "pan"
        ],
        "a": "pan",
-       "aid": "u1_1.s7.34"
-      },
-      {
-       "k": "mcq",
-       "say": "four",
-       "opts": [
-        "four",
-        "pour"
-       ],
-       "a": "four",
-       "aid": "u1_1.s7.35"
+       "aid": "u1_1.s8.34"
       }
      ]
     }
    ],
    "shadow": {
-    "instr": "Сонсоод дагаж хэлэхдээ бичлэг хийгээрэй. Дараа нь бичлэгээ загвартай харьцуулж сонсоорой.",
+    "instr": "Сонсоод дагаж хэлэхдээ бичлэг хийгээрэй. Дараа нь бичлэгээ жишээтэй харьцуулж сонсоорой.",
     "lines": [
      {
-      "en": "Nice to meet you.",
-      "say": "Nice to meet you.",
-      "aid": "u1_1.s7.36"
+      "en": "My name's Bat.",
+      "say": "My name's Bat.",
+      "aid": "u1_1.s8.35"
      },
      {
-      "en": "I'm from Mongolia.",
-      "say": "I'm from Mongolia.",
-      "aid": "u1_1.s7.37"
+      "en": "I'm from Darkhan.",
+      "say": "I'm from Darkhan.",
+      "aid": "u1_1.s8.36"
      },
      {
-      "en": "Where are you from?",
-      "say": "Where are you from?",
-      "aid": "u1_1.s7.38"
+      "en": "She's from Australia.",
+      "say": "She's from Australia.",
+      "aid": "u1_1.s8.37"
      }
     ],
     "record": true
    }
   },
   {
-   "id": "s8",
+   "id": "s9",
    "type": "roleplay",
-   "title": "Хэрэглээ",
+   "title": "Хэрэглээ: хурал дээр танилцах",
    "min": 2,
-   "instr": "Та өөрийнхөө дүрд тоглоорой. Анна ярихад хариулж, бичлэг хийгээрэй. Эхний удаа бичвэрийг хараад, хоёр дахь удаа бичвэргүй хэлээрэй.",
+   "scene": "Хурлын завсарлага болж байна. Та англи эмэгтэйтэй танилцаж байна. Таны хажууд хамт ажилладаг солонгос Минжүн зогсож байна.",
+   "instr": "Та өөрийнхөө дүрд тоглоорой. Энэ удаа та яриаг эхэлнэ. Мөр бүрийг хэлж, бичлэг хийгээрэй.",
    "learner": "You",
    "lines": [
     {
-     "who": "Anna",
-     "en": "Hi! I'm Anna.",
-     "mn": "Сайн уу! Би Анна.",
-     "say": "Hi! I'm Anna.",
-     "aid": "u1_1.s8.39"
+     "who": "You",
+     "you": true,
+     "en": "Hello! I'm [Bat]. What's your name?",
+     "mn": "Сайн байна уу! Би ___. Таны нэр хэн бэ?",
+     "say": "Hello! I'm Bat. What's your name?",
+     "aid": "u1_1.s9.38"
+    },
+    {
+     "who": "Emma",
+     "en": "Hi, I'm Emma. Nice to meet you.",
+     "mn": "Сайн уу, би Эмма. Танилцсандаа баяртай байна.",
+     "say": "Hi, I'm Emma. Nice to meet you.",
+     "aid": "u1_1.s9.39"
     },
     {
      "who": "You",
      "you": true,
-     "en": "Hello, Anna. I'm [Bat]. Nice to meet you.",
-     "mn": "Сайн байна уу, Анна. Би ___. Танилцсандаа баяртай байна.",
-     "say": "Hello, Anna. I'm Bat. Nice to meet you.",
-     "aid": "u1_1.s8.40"
-    },
-    {
-     "who": "Anna",
      "en": "Nice to meet you, too. Where are you from?",
-     "mn": "Би ч бас. Та хаанахын хүн бэ?",
+     "mn": "Би ч бас баяртай байна. Та хаанахын хүн бэ?",
      "say": "Nice to meet you, too. Where are you from?",
-     "aid": "u1_1.s8.41"
+     "aid": "u1_1.s9.40"
+    },
+    {
+     "who": "Emma",
+     "en": "I'm from the UK. And you?",
+     "mn": "Би Их Британийн хүн. Харин та?",
+     "say": "I'm from the UK. And you?",
+     "aid": "u1_1.s9.41"
     },
     {
      "who": "You",
      "you": true,
-     "en": "I'm from [Darkhan]. And you? Where are you from?",
-     "mn": "Би ___ хотын хүн. Харин та? Та хаанахын хүн бэ?",
-     "say": "I'm from Darkhan. And you? Where are you from?",
-     "aid": "u1_1.s8.42"
+     "en": "I'm from [Darkhan]. It's a city in Mongolia.",
+     "mn": "Би ___ хотын хүн. Энэ бол Монголын нэг хот.",
+     "say": "I'm from Darkhan. It's a city in Mongolia.",
+     "aid": "u1_1.s9.42"
     },
     {
-     "who": "Anna",
-     "en": "I'm from Australia. I'm from Perth.",
-     "mn": "Би Австралийн хүн. Би Перт хотынх.",
-     "say": "I'm from Australia. I'm from Perth.",
-     "aid": "u1_1.s8.43"
+     "who": "Emma",
+     "en": "And who's he?",
+     "mn": "Харин тэр эрэгтэй хэн бэ?",
+     "say": "And who's he?",
+     "aid": "u1_1.s9.43"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "That's Min-jun. He's from Korea.",
+     "mn": "Тэр бол Минжүн. Тэр Солонгосын хүн.",
+     "say": "That's Min-jun. He's from Korea.",
+     "aid": "u1_1.s9.44"
     }
    ],
    "passes": [
     {
      "showText": true
+    }
+   ],
+   "need": [
+    [
+     "i am",
+     "my name is"
+    ],
+    [
+     "what is your name"
+    ],
+    [
+     "where are you from"
+    ],
+    [
+     "he is"
+    ]
+   ],
+   "needShow": [
+    "I'm… / My name's…",
+    "What's your name?",
+    "Where are you from?",
+    "He's from Korea."
+   ],
+   "grade": "self"
+  },
+  {
+   "id": "s10",
+   "type": "exercise",
+   "title": "Бие даан хийх 1: сонсох, бичих, алдаа олох",
+   "min": 4,
+   "instr": "Өнөөдөр сурсан зүйлээ тусламжгүйгээр шалгаарай. Эхлээд 🐢 товчийг дарахгүйгээр хийж үзээрэй.",
+   "summary": true,
+   "parts": [
+    {
+     "instr": "Сонсоод асуултад хариулаарай.",
+     "items": [
+      {
+       "k": "mcq",
+       "say": "Hi, I'm Yuki. I'm from Osaka. It's a city in Japan.",
+       "q": "Юки хаанахын хүн бэ?",
+       "opts": [
+        "Японы Осака хотынх",
+        "Японы Токио хотынх",
+        "Солонгосын Пусан хотынх"
+       ],
+       "a": "Японы Осака хотынх",
+       "aid": "u1_1.s10.45"
+      },
+      {
+       "k": "mcq",
+       "say": "My name's Kate. I'm not from the USA. I'm from the UK.",
+       "q": "Кейт хаанахын хүн бэ?",
+       "opts": [
+        "Их Британийн хүн",
+        "Америкийн хүн",
+        "Австралийн хүн"
+       ],
+       "a": "Их Британийн хүн",
+       "aid": "u1_1.s10.46"
+      }
+     ]
     },
+    {
+     "instr": "Өгүүлбэрийг сонсоод бичээрэй.",
+     "items": [
+      {
+       "k": "type",
+       "say": "He's from Russia.",
+       "a": [
+        "He's from Russia.",
+        "He is from Russia."
+       ],
+       "aid": "u1_1.s10.47"
+      }
+     ]
+    },
+    {
+     "instr": "Хүн нэрээ үсэглэж байна. Нэрийг нь сонсоод бичээрэй.",
+     "items": [
+      {
+       "k": "type",
+       "say": [
+        "My name's Gerel.",
+        "G. E. R. E. L."
+       ],
+       "a": [
+        "Gerel"
+       ],
+       "letterTiles": true,
+       "aid": "u1_1.s10.48"
+      }
+     ]
+    },
+    {
+     "instr": "Алдаатай өгүүлбэрийг олоорой. Зөв өгүүлбэрийг биш, **алдаатайг** нь сонгоорой.",
+     "items": [
+      {
+       "k": "mcq",
+       "say": "Are you from Japan?",
+       "q": "Сонсоод хариултуудыг уншаарай. Аль хариулт **алдаатай** вэ?",
+       "opts": [
+        "Yes, I am.",
+        "Yes, I'm.",
+        "No, I'm not."
+       ],
+       "a": "Yes, I'm.",
+       "why": "Богино хариултын төгсгөлд товчлохгүй: **Yes, I am.**",
+       "aid": "u1_1.s10.49"
+      },
+      {
+       "k": "mcq",
+       "q": "Сараа бол эмэгтэй. Аль өгүүлбэр **алдаатай** вэ?",
+       "opts": [
+        "Saraa? She's from Erdenet.",
+        "Saraa? He's from Erdenet.",
+        "Saraa? She is from Erdenet."
+       ],
+       "a": "Saraa? He's from Erdenet.",
+       "why": "Эмэгтэй хүнийг **she** гэнэ."
+      }
+     ]
+    },
+    {
+     "instr": "Өмнөх хичээлүүдийн давтлага. Зөв хариултыг сонгоорой.",
+     "items": [
+      {
+       "k": "mcq",
+       "say": "thirteen",
+       "opts": [
+        "13",
+        "30",
+        "33"
+       ],
+       "a": "13",
+       "aid": "u1_1.s10.50"
+      },
+      {
+       "k": "mcq",
+       "q": "Хүн нэрээ хэлсэн ч та сайн сонсож чадсангүй. Юу гэж хэлэх вэ?",
+       "opts": [
+        "Sorry?",
+        "Goodbye.",
+        "Thank you."
+       ],
+       "a": "Sorry?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "roleplay",
+   "title": "Бие даан хийх 2: бичвэргүй ярих",
+   "min": 2,
+   "scene": "Та Сөүл хотын зочид буудалд ирлээ. Хамт ажилладаг Сараа тань Эрдэнэт хотынх. Буудлын ажилтан танаас асууж байна.",
+   "instr": "Энэ удаа англи бичвэр харагдахгүй. Монголоор бичсэн даалгаврыг уншаад англиар хариулж, бичлэг хийгээрэй. Хэцүү бол «Бичвэр харах» товчийг дараарай.",
+   "learner": "You",
+   "lines": [
+    {
+     "who": "Desk",
+     "en": "Hello! Welcome. Your name, please?",
+     "mn": "Сайн байна уу! Тавтай морилно уу. Нэрээ хэлнэ үү?",
+     "say": "Hello! Welcome. Your name, please?",
+     "aid": "u1_1.s11.51"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "My name's [Bat].",
+     "mn": "Нэрээ хэлээрэй.",
+     "say": "My name's Bat.",
+     "aid": "u1_1.s11.52"
+    },
+    {
+     "who": "Desk",
+     "en": "Thank you. Are you from Japan?",
+     "mn": "Баярлалаа. Та Японы хүн үү?",
+     "say": "Thank you. Are you from Japan?",
+     "aid": "u1_1.s11.53"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "No, I'm not. I'm from [Darkhan]. It's a city in Mongolia.",
+     "mn": "Богино хариултаар «Үгүй» гэж хариулаад, аль хотын хүн болохоо хэлж, тэр нь Монголын хот гэдгийг нэмээрэй.",
+     "say": "No, I'm not. I'm from Darkhan. It's a city in Mongolia.",
+     "aid": "u1_1.s11.54"
+    },
+    {
+     "who": "Desk",
+     "en": "Sorry, how do you spell it?",
+     "mn": "Уучлаарай, ямар үсгээр бичдэг вэ?",
+     "say": "Sorry, how do you spell it?",
+     "aid": "u1_1.s11.55"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "[D-A-R-K-H-A-N].",
+     "mn": "Хотынхоо нэрийг үсэглээрэй.",
+     "say": "D. A. R. K. H. A. N.",
+     "aid": "u1_1.s11.56"
+    },
+    {
+     "who": "Desk",
+     "en": "Thank you. And Saraa? Where's she from?",
+     "mn": "Баярлалаа. Харин Сараа? Тэр хаанахын хүн бэ?",
+     "say": "Thank you. And Saraa? Where's she from?",
+     "aid": "u1_1.s11.57"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "She's from Erdenet.",
+     "mn": "Тэр (эмэгтэй) Эрдэнэт хотынх гэж хэлээрэй.",
+     "say": "She's from Erdenet.",
+     "aid": "u1_1.s11.58"
+    },
+    {
+     "who": "Desk",
+     "en": "Great. You're in room fifteen.",
+     "mn": "За, болж байна. Та 15 тоот өрөөнд байрлана.",
+     "say": "Great. You're in room fifteen.",
+     "aid": "u1_1.s11.59"
+    }
+   ],
+   "passes": [
     {
      "showText": false
     }
    ],
    "need": [
     [
+     "my name is",
      "i am"
     ],
     [
-     "nice to meet you"
+     "no i am not"
     ],
     [
      "from"
     ],
     [
-     "where are you from"
+     "city"
+    ],
+    [
+     "she is"
     ]
    ],
-   "grade": "self"
+   "needShow": [
+    "My name's… / I'm…",
+    "No, I'm not.",
+    "I'm from…",
+    "It's a city in Mongolia.",
+    "She's from Erdenet."
+   ],
+   "grade": "self",
+   "extra": {
+    "who": "Desk",
+    "say": "Tell me about you, please.",
+    "instr": "Хүсвэл: бичвэр харалгүйгээр өөрийгөө 3–4 өгүүлбэрээр танилцуулаарай. Нэр, хаанахын хүн болохоо хэлээд, хамт ажилладаг нэг хүнийхээ тухай нэмээрэй.",
+    "model": "My name's [Bat]. I'm from [Darkhan]. It's a city in Mongolia. [Saraa]? She's from [Erdenet].",
+    "need": [
+     [
+      "my name is",
+      "i am"
+     ],
+     [
+      "from"
+     ],
+     [
+      "he is",
+      "she is"
+     ]
+    ],
+    "needShow": [
+     "My name's… / I'm…",
+     "I'm from…",
+     "He's… / She's…"
+    ],
+    "maxSec": 30,
+    "grade": "self",
+    "aid": "u1_1.s11.60"
+   }
   },
   {
-   "id": "s9",
+   "id": "s12",
    "type": "selfcheck",
    "title": "Өөрийн үнэлгээ",
    "min": 1,
@@ -884,7 +1320,7 @@
    "task": "Өөрийнхөө тухай 2 өгүүлбэр, шинэ хүнд тавих 1 асуулт англиар бичээрэй.",
    "fill": [
     [
-     "I'm ",
+     "My name's ",
      {
       "p": "нэр"
      },
@@ -893,9 +1329,9 @@
     [
      "I'm from ",
      {
-      "p": "хот, аймаг"
+      "p": "хот"
      },
-     "."
+     ". It's a city in Mongolia."
     ],
     [
      "Are you from ",
@@ -905,25 +1341,26 @@
      "?"
     ]
    ],
-   "example": "I'm Saraa. I'm from Darkhan. Are you from Ulaanbaatar?",
+   "example": "My name's Saraa. I'm from Darkhan. It's a city in Mongolia. Are you from Ulaanbaatar?",
    "min": 3,
-   "focus": "linking verb be: I'm, Are you…?",
-   "target": "I'm + name; I'm from + place; Are you from + place?",
+   "focus": "linking verb be: I'm, you're, he's/she's, Are you…?; my, your",
+   "target": "My name's + name; I'm from + place; Are you from + place?",
    "ai": "Хиймэл оюун дүрмийг шалгаж, монголоор тайлбар бичнэ."
   },
   "speak": [
    {
     "id": "hw1",
     "task": "Хурал дээр Томтой танилцаж байна. Томын үгийг сонсоод мэндлээрэй, нэрээ хэлээрэй, хаанахын хүн болохоо хэлээрэй (10–15 секунд).",
-    "say": "Hi! I'm Tom.",
+    "say": "Hi! I'm Tom. What's your name?",
     "who": "Tom",
-    "model": "Hi, Tom! I'm [Saraa]. I'm from [Darkhan]. Nice to meet you.",
+    "model": "Hi, Tom! My name's [Saraa]. I'm from [Darkhan]. Nice to meet you.",
     "need": [
      [
       "hi",
       "hello"
      ],
      [
+      "my name is",
       "i am"
      ],
      [
@@ -939,23 +1376,27 @@
      "type",
      "self"
     ],
-    "modelSay": "Hi, Tom! I'm Saraa. I'm from Darkhan. Nice to meet you.",
-    "aid": "u1_1.hw.44",
-    "modelAid": "u1_1.hw.49",
+    "modelSay": "Hi, Tom! My name's Saraa. I'm from Darkhan. Nice to meet you.",
+    "aid": "u1_1.hw.61",
+    "modelAid": "u1_1.hw.66",
     "modelAudio": {
-     "say": "Hi, Tom! I'm Saraa. I'm from Darkhan. Nice to meet you.",
-     "aid": "u1_1.hw.49"
+     "say": "Hi, Tom! My name's Saraa. I'm from Darkhan. Nice to meet you.",
+     "aid": "u1_1.hw.66"
     }
    },
    {
     "id": "hw2",
-    "task": "Асуултыг сонсоод хариулаарай.",
-    "say": "Are you from Darkhan?",
-    "model": "Yes, I am. / No, I'm not. I'm from [Ulaanbaatar].",
+    "task": "Томын асуултыг сонсоод хариулаарай. Дараа нь Томоос хаанахын хүн болохыг асуугаарай.",
+    "say": "Are you from Ulaanbaatar?",
+    "who": "Tom",
+    "model": "No, I'm not. I'm from [Darkhan]. Where are you from?",
     "need": [
      [
       "yes i am",
       "no i am not"
+     ],
+     [
+      "where are you from"
      ]
     ],
     "maxSec": 15,
@@ -963,37 +1404,36 @@
      "type",
      "self"
     ],
-    "modelSay": "Yes, I am.",
-    "aid": "u1_1.hw.45",
-    "modelAid": "u1_1.hw.50",
+    "modelSay": "No, I'm not. I'm from Darkhan. Where are you from?",
+    "aid": "u1_1.hw.62",
+    "modelAid": "u1_1.hw.67",
     "modelAudio": {
-     "say": "Yes, I am.",
-     "aid": "u1_1.hw.50"
+     "say": "No, I'm not. I'm from Darkhan. Where are you from?",
+     "aid": "u1_1.hw.67"
     }
    }
   ],
   "aiNote": "Хиймэл оюун таны бичлэгийг сонсоно. Та хэлэх ёстой хэллэгээ хэлсэн эсэх, яриа тань ойлгомжтой эсэхийг шалгана. Дүрмийг харин бичих даалгавраар шалгана. Микрофон ажиллахгүй бол хариултаа бичиж, эсвэл «Сонсоод өөрөө шалгах» товчийг дараад чангаар хэлээд илгээгээрэй. Даалгавар тань илгээгдсэнд тооцогдоно.",
-  "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
+  "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Дүн нь дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
   "quiz": [
    {
     "k": "mcq",
-    "q": "«Би Дарханых.» гэдгийг англиар яаж хэлэх вэ?",
+    "q": "«Миний нэр Сараа.» гэдгийг англиар яаж хэлэх вэ?",
     "opts": [
-     "I from Darkhan.",
-     "I'm from Darkhan.",
-     "I'm Darkhan from."
+     "My name's Saraa.",
+     "Your name's Saraa.",
+     "I name Saraa."
     ],
-    "a": "I'm from Darkhan."
+    "a": "My name's Saraa."
    },
    {
     "k": "mcq",
-    "q": "___ you from Korea?",
+    "q": "Bat is a man. ___'s from Darkhan.",
     "opts": [
-     "Are",
-     "Am",
-     "Is"
+     "He",
+     "She"
     ],
-    "a": "Are"
+    "a": "He"
    },
    {
     "k": "mcq",
@@ -1005,145 +1445,82 @@
      "you're not."
     ],
     "a": "I'm not.",
-    "aid": "u1_1.hw.46"
-   },
-   {
-    "k": "mcq",
-    "q": "**Nice to meet you.** гэж хэлбэл юу гэж хариулах вэ?",
-    "say": "Nice to meet you.",
-    "opts": [
-     "Goodbye.",
-     "Nice to meet you, too.",
-     "I'm from Mongolia."
-    ],
-    "a": "Nice to meet you, too.",
-    "aid": "u1_1.hw.47"
+    "aid": "u1_1.hw.63"
    },
    {
     "k": "mcq",
     "q": "Сонсоод утгыг нь сонгоорой.",
-    "say": "Where are you from?",
+    "say": "It's a city in Mongolia.",
     "opts": [
-     "Та хаанахын хүн бэ?",
-     "Таны нэр хэн бэ?",
-     "Сайн байна уу?"
+     "Энэ бол Монголын нэг хот.",
+     "Энэ бол Монгол Улс.",
+     "Би Монгол хүн."
     ],
-    "a": "Та хаанахын хүн бэ?",
-    "aid": "u1_1.hw.48"
+    "a": "Энэ бол Монголын нэг хот.",
+    "aid": "u1_1.hw.64"
+   },
+   {
+    "k": "mcq",
+    "q": "Сонсоод зөв хариултыг сонгоорой.",
+    "say": "What's your name?",
+    "opts": [
+     "My name's Bat.",
+     "I'm from Bat.",
+     "Nice to meet you, too."
+    ],
+    "a": "My name's Bat.",
+    "aid": "u1_1.hw.65"
    }
   ],
   "unlocks": "u1_2"
  },
- "endNote": "Гэрийн даалгавраа илгээхэд 1Б хичээл нээгдэнэ. Өнөөдрийн 5 хэллэг дараагийн өдрийн давтлагад орно. Гэрийн даалгавраа хадгалахын өмнө цахим хуудас таныг Google-ээр нэвтрэхийг хүснэ.",
- "minutes": 20,
+ "endNote": "Гэрийн даалгавраа илгээхэд 1Б хичээл нээгдэнэ. Өнөөдрийн 10 хэллэг дараагийн өдрийн давтлагад орно. 2-р алхам «Тусламж» нь англи хэл анх үзэж буй суралцагчид зориулсан тул алгасаж болно.",
+ "minutes": 27,
  "audio": [
   {
    "id": "u1_1.s1.01",
    "voice": "N",
-   "say": "Hello.",
+   "say": "Hi! I'm Mina. I'm from Korea.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s1.02",
+   "id": "u1_1.s2.02",
    "voice": "N",
-   "say": "Thank you.",
+   "say": "Hi! I'm Bat.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s1.03",
+   "id": "u1_1.s2.03",
    "voice": "N",
-   "say": "Sorry?",
+   "say": "My name's Saraa.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s1.04",
+   "id": "u1_1.s2.04",
    "voice": "N",
-   "say": "Again, please.",
+   "say": "I'm from Mongolia.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s1.05",
+   "id": "u1_1.s2.05",
    "voice": "N",
-   "say": "How do you spell it?",
+   "say": "He's from Korea.",
    "rate": "normal",
    "slow": true
   },
   {
    "id": "u1_1.s2.06",
-   "voice": "Anna",
-   "say": "Hi! I'm Anna.",
+   "voice": "N",
+   "say": "She's from Japan.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s2.07",
-   "voice": "Bat",
-   "say": "Hello, Anna. I'm Bat. Nice to meet you.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.08",
-   "voice": "Anna",
-   "say": "Nice to meet you, too. Are you from Ulaanbaatar?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.09",
-   "voice": "Bat",
-   "say": "Yes, I am. And you? Where are you from?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.10",
-   "voice": "Anna",
-   "say": "I'm from Australia.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.11",
-   "voice": "Bat",
-   "say": "Oh! Are you from Sydney?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.12",
-   "voice": "Anna",
-   "say": "No, I'm not. I'm from Perth.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.13",
-   "voice": "Bat",
-   "say": "Sorry? How do you spell it?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.14",
-   "voice": "Anna",
-   "say": "P. E. R. T. H.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s2.15",
-   "voice": "Bat",
-   "say": "Oh, Perth! Thank you.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s3.16",
+   "id": "u1_1.s3.07",
    "voice": "N",
    "say": [
     "China.",
@@ -1153,30 +1530,93 @@
    "slow": true
   },
   {
-   "id": "u1_1.s4.17",
-   "voice": "N",
-   "say": "meet",
+   "id": "u1_1.s4.08",
+   "voice": "Anna",
+   "say": "Hi! I'm Anna. What's your name?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s4.18",
-   "voice": "N",
-   "say": "teen",
+   "id": "u1_1.s4.09",
+   "voice": "Bat",
+   "say": "Hello, Anna. My name's Bat. Nice to meet you.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s5.19",
+   "id": "u1_1.s4.10",
+   "voice": "Anna",
+   "say": "Nice to meet you, too. Where are you from?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.11",
+   "voice": "Bat",
+   "say": "I'm from Darkhan. It's a city in Mongolia. And you? Are you from the USA?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.12",
+   "voice": "Anna",
+   "say": "No, I'm not. I'm from Perth. It's a city in Australia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.13",
+   "voice": "Saraa",
+   "say": "Bat, who's she?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.14",
+   "voice": "Bat",
+   "say": "That's Anna. She's from Australia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.15",
+   "voice": "Saraa",
+   "say": "And who's he?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s4.16",
+   "voice": "Bat",
+   "say": "That's Tom. He's from the UK. He's from London.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s5.17",
    "voice": "N",
    "say": "I'm Bat.",
    "rate": "normal",
    "slow": true
   },
   {
+   "id": "u1_1.s5.18",
+   "voice": "N",
+   "say": "Anna? She's from Australia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s5.19",
+   "voice": "N",
+   "say": "I'm from Mongolia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
    "id": "u1_1.s5.20",
    "voice": "N",
-   "say": "Are you from China?",
+   "say": "Are you from Japan?",
    "rate": "normal",
    "slow": true
   },
@@ -1188,220 +1628,352 @@
    "slow": true
   },
   {
-   "id": "u1_1.s5.22",
+   "id": "u1_1.s6.22",
    "voice": "N",
-   "say": "from",
+   "say": "Erdenet is a city. Japan is a country.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s6.23",
-   "voice": "N",
-   "say": "Are you from Korea?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s6.24",
+   "id": "u1_1.s7.23",
    "voice": "N",
    "say": "Are you from China?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s6.25",
+   "id": "u1_1.s7.24",
+   "voice": "N",
+   "say": "Hello! I'm Anna.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s7.25",
+   "voice": "N",
+   "say": "She's from Russia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s7.26",
+   "voice": "N",
+   "say": "I am from Darkhan. Bat is from Erdenet. You are from Japan.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s7.27",
    "voice": "N",
    "say": [
-    "Are you from Japan?",
+    "Are you from Korea?",
     "No, I'm not. I'm from Mongolia."
    ],
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s6.26",
+   "id": "u1_1.s7.28",
    "voice": "N",
-   "say": "You are from Russia.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s6.27",
-   "voice": "N",
-   "say": "Are you from Russia?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s6.28",
-   "voice": "N",
-   "say": "Nice to meet you.",
+   "say": "Min-jun? He's from Korea. Yuki? She's from Japan.",
    "rate": "normal",
    "slow": true
   },
   {
    "id": "u1_1.s7.29",
    "voice": "N",
-   "say": "I'm Bat.",
+   "say": "Hi! My name's Saraa.",
    "rate": "normal",
    "slow": true
   },
   {
    "id": "u1_1.s7.30",
    "voice": "N",
-   "say": "Yes, I am.",
+   "say": "It's a city in Mongolia.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.31",
+   "id": "u1_1.s8.31",
    "voice": "N",
-   "say": "I'm from Mongolia.",
+   "say": "She's from China.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.32",
+   "id": "u1_1.s8.32",
    "voice": "N",
-   "say": "I am from Darkhan.",
+   "say": "I'm from Japan.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.33",
-   "voice": "N",
-   "say": "fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s7.34",
-   "voice": "N",
-   "say": "pan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.s7.35",
+   "id": "u1_1.s8.33",
    "voice": "N",
    "say": "four",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.36",
+   "id": "u1_1.s8.34",
    "voice": "N",
-   "say": "Nice to meet you.",
+   "say": "pan",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.37",
+   "id": "u1_1.s8.35",
    "voice": "N",
-   "say": "I'm from Mongolia.",
+   "say": "My name's Bat.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s7.38",
+   "id": "u1_1.s8.36",
    "voice": "N",
-   "say": "Where are you from?",
+   "say": "I'm from Darkhan.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s8.39",
-   "voice": "Anna",
-   "say": "Hi! I'm Anna.",
+   "id": "u1_1.s8.37",
+   "voice": "N",
+   "say": "She's from Australia.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s8.40",
+   "id": "u1_1.s9.38",
    "voice": "You",
-   "say": "Hello, Anna. I'm Bat. Nice to meet you.",
+   "say": "Hello! I'm Bat. What's your name?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s8.41",
-   "voice": "Anna",
+   "id": "u1_1.s9.39",
+   "voice": "Emma",
+   "say": "Hi, I'm Emma. Nice to meet you.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s9.40",
+   "voice": "You",
    "say": "Nice to meet you, too. Where are you from?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s8.42",
+   "id": "u1_1.s9.41",
+   "voice": "Emma",
+   "say": "I'm from the UK. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s9.42",
    "voice": "You",
-   "say": "I'm from Darkhan. And you? Where are you from?",
+   "say": "I'm from Darkhan. It's a city in Mongolia.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.s8.43",
-   "voice": "Anna",
-   "say": "I'm from Australia. I'm from Perth.",
+   "id": "u1_1.s9.43",
+   "voice": "Emma",
+   "say": "And who's he?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.44",
-   "voice": "Tom",
-   "say": "Hi! I'm Tom.",
+   "id": "u1_1.s9.44",
+   "voice": "You",
+   "say": "That's Min-jun. He's from Korea.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.45",
+   "id": "u1_1.s10.45",
    "voice": "N",
-   "say": "Are you from Darkhan?",
+   "say": "Hi, I'm Yuki. I'm from Osaka. It's a city in Japan.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.46",
+   "id": "u1_1.s10.46",
+   "voice": "N",
+   "say": "My name's Kate. I'm not from the USA. I'm from the UK.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s10.47",
+   "voice": "N",
+   "say": "He's from Russia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s10.48",
+   "voice": "N",
+   "say": [
+    "My name's Gerel.",
+    "G. E. R. E. L."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s10.49",
    "voice": "N",
    "say": "Are you from Japan?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.47",
+   "id": "u1_1.s10.50",
    "voice": "N",
-   "say": "Nice to meet you.",
+   "say": "thirteen",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.48",
-   "voice": "N",
-   "say": "Where are you from?",
+   "id": "u1_1.s11.51",
+   "voice": "Desk",
+   "say": "Hello! Welcome. Your name, please?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.49",
-   "voice": "N",
-   "say": "Hi, Tom! I'm Saraa. I'm from Darkhan. Nice to meet you.",
+   "id": "u1_1.s11.52",
+   "voice": "You",
+   "say": "My name's Bat.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.hw.50",
-   "voice": "N",
-   "say": "Yes, I am.",
+   "id": "u1_1.s11.53",
+   "voice": "Desk",
+   "say": "Thank you. Are you from Japan?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.51",
+   "id": "u1_1.s11.54",
+   "voice": "You",
+   "say": "No, I'm not. I'm from Darkhan. It's a city in Mongolia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.55",
+   "voice": "Desk",
+   "say": "Sorry, how do you spell it?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.56",
+   "voice": "You",
+   "say": "D. A. R. K. H. A. N.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.57",
+   "voice": "Desk",
+   "say": "Thank you. And Saraa? Where's she from?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.58",
+   "voice": "You",
+   "say": "She's from Erdenet.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.59",
+   "voice": "Desk",
+   "say": "Great. You're in room fifteen.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.s11.60",
+   "voice": "Desk",
+   "say": "Tell me about you, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.61",
+   "voice": "Tom",
+   "say": "Hi! I'm Tom. What's your name?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.62",
+   "voice": "Tom",
+   "say": "Are you from Ulaanbaatar?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.63",
+   "voice": "N",
+   "say": "Are you from Japan?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.64",
+   "voice": "N",
+   "say": "It's a city in Mongolia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.65",
+   "voice": "N",
+   "say": "What's your name?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.66",
+   "voice": "N",
+   "say": "Hi, Tom! My name's Saraa. I'm from Darkhan. Nice to meet you.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.hw.67",
+   "voice": "N",
+   "say": "No, I'm not. I'm from Darkhan. Where are you from?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.new.68",
    "voice": "N",
    "say": "I'm Bat.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.52",
+   "id": "u1_1.new.69",
+   "voice": "N",
+   "say": [
+    "What's your name?",
+    "My name's Bat."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.new.70",
    "voice": "N",
    "say": [
     "Nice to meet you.",
@@ -1411,100 +1983,121 @@
    "slow": true
   },
   {
-   "id": "u1_1.new.53",
+   "id": "u1_1.new.71",
    "voice": "N",
    "say": "Where are you from?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.54",
+   "id": "u1_1.new.72",
    "voice": "N",
    "say": "I'm from Mongolia.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.55",
+   "id": "u1_1.new.73",
+   "voice": "N",
+   "say": [
+    "Are you from Japan?",
+    "Yes, I am.",
+    "No, I'm not."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.new.74",
    "voice": "N",
    "say": "And you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.56",
+   "id": "u1_1.new.75",
+   "voice": "N",
+   "say": [
+    "He's from Korea.",
+    "She's from China."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.new.76",
+   "voice": "N",
+   "say": "It's a city in Mongolia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.new.77",
    "voice": "N",
    "say": "Mongolia",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.57",
+   "id": "u1_1.new.78",
    "voice": "N",
    "say": "China",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.58",
+   "id": "u1_1.new.79",
    "voice": "N",
    "say": "Russia",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.59",
+   "id": "u1_1.new.80",
    "voice": "N",
    "say": "Korea",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.60",
+   "id": "u1_1.new.81",
    "voice": "N",
    "say": "Japan",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.61",
+   "id": "u1_1.new.82",
    "voice": "N",
    "say": "Australia",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.62",
+   "id": "u1_1.new.83",
    "voice": "N",
    "say": "the USA",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.63",
+   "id": "u1_1.new.84",
    "voice": "N",
    "say": "the UK",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.64",
+   "id": "u1_1.new.85",
    "voice": "N",
-   "say": "yes",
+   "say": "city",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u1_1.new.65",
+   "id": "u1_1.new.86",
    "voice": "N",
-   "say": "no",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u1_1.new.66",
-   "voice": "N",
-   "say": "hi",
+   "say": "country",
    "rate": "normal",
    "slow": true
   }
