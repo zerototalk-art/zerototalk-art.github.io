@@ -128,6 +128,7 @@
   {
    "id": "s1",
    "type": "task",
+   "skill": "vocabulary",
    "title": "Даалгавар",
    "min": 1,
    "text": "Та англи хэлний шинэ сургалтад орлоо. Эхний хичээл дээр хүн бүр өөрийгөө 3–4 өгүүлбэрээр (10–15 секунд) танилцуулна. Энэ хичээлийн төгсгөлд та өөрийн товч танилцуулгыг ярьж, бичнэ.",
@@ -141,13 +142,22 @@
       "I'm from Ulaanbaatar.",
       "Can you speak more slowly, please?"
      ],
-     "a": "Can you speak more slowly, please?"
+     "a": "Can you speak more slowly, please?",
+     "skill": "vocabulary",
+     "rv": [
+      "en|slowly, please.",
+      "en|can you speak more slowly, please?"
+     ]
     }
+   ],
+   "skills": [
+    "vocabulary"
    ]
   },
   {
    "id": "s2",
    "type": "model",
+   "skill": "listening",
    "title": "Жишээ",
    "min": 2,
    "instr": "Туулын товч танилцуулгыг сонсоод асуултад хариулаарай.",
@@ -163,7 +173,8 @@
       "Дархан хотынх",
       "Эрдэнэт хотынх"
      ],
-     "a": "Улаанбаатар хотынх"
+     "a": "Улаанбаатар хотынх",
+     "skill": "listening"
     },
     {
      "k": "mcq",
@@ -173,8 +184,15 @@
       "Nice to meet you!",
       "Thank you!"
      ],
-     "a": "Nice to meet you!"
+     "a": "Nice to meet you!",
+     "skill": "listening",
+     "rv": [
+      "en|nice to meet you."
+     ]
     }
+   ],
+   "skills": [
+    "listening"
    ],
    "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
    "aid": "u1_4.s2.01"
@@ -229,6 +247,7 @@
   {
    "id": "s4",
    "type": "record",
+   "skill": "speaking",
    "title": "Ярих",
    "min": 4,
    "instr": "Бичсэн танилцуулгаа хараад бичлэг хийгээрэй. Бичлэгээ сонсоорой. Хоёр дахь удаад бичвэргүй, илүү чөлөөтэй хэлээрэй. Энэ бол дасгал. Бүлгийн сүүлийн бичлэгийг гэрийн даалгаварт хийнэ.",
@@ -259,19 +278,23 @@
     ]
    ],
    "maxSec": 20,
-   "grade": "self",
+   "grade": "ai",
    "save": false,
    "compare": {
     "with": "unit1_first",
     "text": "1А хичээлийн гэрийн даалгаврын анхны бичлэгээ сонсоод одоогийнхтойгоо харьцуулаарай.",
     "missing": "1А хичээлийн бичлэг энэ утсанд хадгалагдаагүй байна. Өнөөдрийн бичлэгээ сонсоорой."
    },
+   "skills": [
+    "speaking"
+   ],
    "modelSay": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
    "aid": "u1_4.s4.02"
   },
   {
    "id": "s5",
    "type": "read",
+   "skill": "vocabulary",
    "title": "Унших",
    "min": 4,
    "scene": "Англи, монгол хэл солилцох Фэйсбүүкийн нэгдэлд хоёр хүн өөрийгөө танилцуулжээ.",
@@ -319,7 +342,8 @@
       "Ховд аймгийнх",
       "Улаанбаатар хотынх"
      ],
-     "a": "Дархан хотынх"
+     "a": "Дархан хотынх",
+     "skill": "vocabulary"
     },
     {
      "k": "mcq",
@@ -329,7 +353,8 @@
       "Номины хамт ажилладаг хүн",
       "Даниелийн хамт ажилладаг хүн"
      ],
-     "a": "Номины найз"
+     "a": "Номины найз",
+     "skill": "vocabulary"
     },
     {
      "k": "mcq",
@@ -339,13 +364,18 @@
       "Улаанбаатарт",
       "Дарханд"
      ],
-     "a": "Улаанбаатарт"
+     "a": "Улаанбаатарт",
+     "skill": "vocabulary"
     }
+   ],
+   "skills": [
+    "vocabulary"
    ]
   },
   {
    "id": "s6",
    "type": "write",
+   "skill": "grammar",
    "title": "Бичих",
    "min": 4,
    "instr": "Дүрмийг уншаад зөв бичсэн өгүүлбэрийг сонгоорой. Дараа нь өөрийгөө танилцуулж бичээрэй.",
@@ -374,7 +404,11 @@
        "Hello! I'm Bold.",
        "Hello! i'm Bold."
       ],
-      "a": "Hello! I'm Bold."
+      "a": "Hello! I'm Bold.",
+      "skill": "grammar",
+      "rv": [
+       "en|hello."
+      ]
      },
      {
       "k": "mcq",
@@ -384,7 +418,11 @@
        "i'm Mongolian.",
        "I'm Mongolian."
       ],
-      "a": "I'm Mongolian."
+      "a": "I'm Mongolian.",
+      "skill": "grammar",
+      "rv": [
+       "en|i'm mongolian."
+      ]
      },
      {
       "k": "mcq",
@@ -394,7 +432,8 @@
        "Are you from Korea.",
        "are you from korea?"
       ],
-      "a": "Are you from Korea?"
+      "a": "Are you from Korea?",
+      "skill": "grammar"
      }
     ]
    },
@@ -443,15 +482,160 @@
     ]
    ],
    "example": "Hello, everyone! My name's Bold. I'm Mongolian. I'm from Khovd. This is my colleague, Saraa. Nice to meet you!",
-   "toHomework": true
+   "toHomework": true,
+   "skills": [
+    "grammar"
+   ]
   },
   {
    "id": "s7",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 2,
    "scope": "unit",
-   "instr": "1-р бүлэгт сурсан зүйлсийн мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. «Дахиад үзье» гэсэн зүйл өдрийн давтлагад орно."
+   "instr": "Энэ хичээл ба 1-р бүлгийн дүнгээ хараарай. Сул хэсгээ өдрийн давтлагаар давтаарай."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "Hello, everyone! My name's Dorj. I'm Mongolian. I'm in Seoul now.",
+   "q": "Дорж одоо хаана байна?",
+   "opts": [
+    "Сөүлд",
+    "Улаанбаатарт",
+    "Токиод"
+   ],
+   "a": "Сөүлд",
+   "aid": "u1_4.b.12",
+   "id": "u1_4.b01",
+   "rv": [
+    "en|hello.",
+    "en|i'm mongolian.",
+    "en|hello, everyone!"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Уншаад хариулаарай. **Hi! I'm Emma. I'm from Perth. It's a city in Australia.** Эмма хаанахын хүн бэ?",
+   "opts": [
+    "Австралийн Перт хотынх",
+    "Австралийн Сидней хотынх",
+    "Их Британийн Лондон хотынх"
+   ],
+   "a": "Австралийн Перт хотынх",
+   "id": "u1_4.b02"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Танилцуулгынхаа төгсгөлд юу гэж хэлж болох вэ?",
+   "opts": [
+    "Nice to meet you!",
+    "How do you spell it?",
+    "Slowly, please."
+   ],
+   "a": "Nice to meet you!",
+   "id": "u1_4.b03",
+   "rv": [
+    "en|nice to meet you."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "grammar",
+   "obj": "caps",
+   "q": "Аль нь зөв бичигдсэн бэ?",
+   "opts": [
+    "My name's Saraa.",
+    "my name's saraa.",
+    "My name's saraa"
+   ],
+   "a": "My name's Saraa.",
+   "id": "u1_4.b04"
+  },
+  {
+   "k": "mcq",
+   "skill": "grammar",
+   "obj": "caps",
+   "q": "Аль өгүүлбэр зөв бичигдсэн бэ?",
+   "opts": [
+    "We're from Erdenet.",
+    "we're from erdenet.",
+    "We're from erdenet"
+   ],
+   "a": "We're from Erdenet.",
+   "id": "u1_4.b05"
+  },
+  {
+   "k": "gap",
+   "skill": "grammar",
+   "text": "I ___ Mongolian. My friends ___ from Darkhan.",
+   "a": [
+    [
+     "am"
+    ],
+    [
+     "are"
+    ]
+   ],
+   "full": "I am Mongolian. My friends are from Darkhan.",
+   "say": "I am Mongolian. My friends are from Darkhan.",
+   "aid": "u1_4.b.13",
+   "id": "u1_4.b06"
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "I'm in Ulaanbaatar now.",
+   "opts": [
+    "I'm in Ulaanbaatar now.",
+    "I in Ulaanbaatar now.",
+    "I'm from Ulaanbaatar now."
+   ],
+   "a": "I'm in Ulaanbaatar now.",
+   "aid": "u1_4.b.14",
+   "id": "u1_4.b07",
+   "rv": [
+    "en|i'm in ulaanbaatar now."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "She's Korean.",
+   "q": "Ямар өгүүлбэр сонсогдов?",
+   "opts": [
+    "She's Korean.",
+    "He's Korean.",
+    "We're Korean."
+   ],
+   "a": "She's Korean.",
+   "aid": "u1_4.b.15",
+   "id": "u1_4.b08"
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Өөрийгөө 3 өгүүлбэрээр танилцуулаарай: мэндлээд, нэрээ, аль хотынх болохоо хэлээрэй.",
+   "model": "Hello, everyone! My name's [Tuul]. I'm from [Ulaanbaatar]. Nice to meet you!",
+   "need": [
+    [
+     "hello",
+     "hi"
+    ],
+    [
+     "my name is",
+     "i am"
+    ],
+    [
+     "from"
+    ]
+   ],
+   "maxSec": 20,
+   "id": "u1_4.b09"
   }
  ],
  "homework": {
@@ -547,6 +731,7 @@
   "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
   "quiz": [
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "They ___ from China.",
     "opts": [
@@ -557,6 +742,7 @@
     "a": "are"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "___ Min-jun Japanese? — No, he isn't.",
     "opts": [
@@ -567,6 +753,7 @@
     "a": "Is"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Аль нь зөв бичигдсэн бэ?",
     "opts": [
@@ -577,6 +764,7 @@
     "a": "I'm from Erdenet."
    },
    {
+    "skill": "vocabulary",
     "k": "mcq",
     "q": "Орой 20:00 цагт уулзахдаа юу гэж мэндлэх вэ? Good ___!",
     "opts": [
@@ -587,6 +775,7 @@
     "a": "evening"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Аль нь зөв бэ?",
     "opts": [
@@ -677,6 +866,34 @@
    "id": "u1_4.new.11",
    "voice": "N",
    "say": "now",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.b.12",
+   "voice": "N",
+   "say": "Hello, everyone! My name's Dorj. I'm Mongolian. I'm in Seoul now.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.b.13",
+   "voice": "N",
+   "say": "I am Mongolian. My friends are from Darkhan.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.b.14",
+   "voice": "N",
+   "say": "I'm in Ulaanbaatar now.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.b.15",
+   "voice": "N",
+   "say": "She's Korean.",
    "rate": "normal",
    "slow": true
   }

@@ -250,6 +250,7 @@
   {
    "id": "s2",
    "type": "context",
+   "skill": "vocabulary",
    "title": "Нөхцөл",
    "min": 1,
    "scene": "Сараа Улаанбаатар дахь олон улсын компанид ажилладаг. Өглөө 8:30-д ажилдаа ирэхэд Их Британиас ирсэн хамт ажилладаг Жеймс нь угтлаа. Үд дунд Сараа ажлаар гадагш явна.",
@@ -264,13 +265,21 @@
       "Good night!",
       "Goodbye!"
      ],
-     "a": "Good morning!"
+     "a": "Good morning!",
+     "skill": "vocabulary",
+     "rv": [
+      "en|good morning!"
+     ]
     }
+   ],
+   "skills": [
+    "vocabulary"
    ]
   },
   {
    "id": "s3",
    "type": "dialogue",
+   "skill": "listening",
    "title": "Яриа сонсох",
    "min": 3,
    "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай. Хоёр яриа хоорондоо завсартай.",
@@ -415,7 +424,8 @@
       "14",
       "15"
      ],
-     "a": "14"
+     "a": "14",
+     "skill": "listening"
     },
     {
      "k": "mcq",
@@ -425,15 +435,20 @@
       "Салах ёс хийж байна.",
       "Танилцаж байна."
      ],
-     "a": "Салах ёс хийж байна."
+     "a": "Салах ёс хийж байна.",
+     "skill": "listening"
     }
    ],
    "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно. Монгол утгыг харах бол «Утга» товчийг дараарай.",
-   "audioNote": "Хурдан, удаан мөр, үсэглэсэн мөр, аялгууны асуулт бүрийг нийтлэхээс өмнө хүн сонсож батална."
+   "audioNote": "Хурдан, удаан мөр, үсэглэсэн мөр, аялгууны асуулт бүрийг нийтлэхээс өмнө хүн сонсож батална.",
+   "skills": [
+    "listening"
+   ]
   },
   {
    "id": "s4",
    "type": "phrases",
+   "skill": "vocabulary",
    "title": "Шинэ үг, бэлэн хэллэг",
    "min": 4,
    "instr": "Хэллэг бүрийг сонсоод дагаж хэлээрэй. Монгол утга, хэзээ хэрэглэхийг хараарай.",
@@ -482,7 +497,11 @@
          "Good evening!",
          "Good night!"
         ],
-        "a": "Good morning!"
+        "a": "Good morning!",
+        "skill": "vocabulary",
+        "rv": [
+         "en|good morning!"
+        ]
        },
        {
         "k": "mcq",
@@ -494,7 +513,8 @@
          "Good evening!",
          "Good night!"
         ],
-        "a": "Good afternoon!"
+        "a": "Good afternoon!",
+        "skill": "vocabulary"
        },
        {
         "k": "mcq",
@@ -506,7 +526,11 @@
          "Good evening!",
          "Good night!"
         ],
-        "a": "Good evening!"
+        "a": "Good evening!",
+        "skill": "vocabulary",
+        "rv": [
+         "en|good evening!"
+        ]
        },
        {
         "k": "mcq",
@@ -518,7 +542,8 @@
          "Good evening!",
          "Good night!"
         ],
-        "a": "Good night!"
+        "a": "Good night!",
+        "skill": "vocabulary"
        }
       ]
      },
@@ -526,6 +551,7 @@
       "instr": "Тохирох хариултыг сонгоорой.",
       "items": [
        {
+        "skill": "listening",
         "k": "mcq",
         "say": "How are you?",
         "q": "How are you?",
@@ -535,9 +561,14 @@
          "Nice to meet you."
         ],
         "a": "I'm fine, thanks.",
-        "aid": "u1_3.s4.23"
+        "aid": "u1_3.s4.23",
+        "rv": [
+         "en|how are you?",
+         "en|i'm fine, thanks."
+        ]
        },
        {
+        "skill": "listening",
         "k": "mcq",
         "say": "Have a nice day!",
         "q": "Have a nice day!",
@@ -547,7 +578,10 @@
          "Good morning!"
         ],
         "a": "Thanks, you too!",
-        "aid": "u1_3.s4.24"
+        "aid": "u1_3.s4.24",
+        "rv": [
+         "en|have a nice day!"
+        ]
        },
        {
         "k": "mcq",
@@ -557,16 +591,26 @@
          "How are you?",
          "Can you speak more slowly, please?"
         ],
-        "a": "Can you speak more slowly, please?"
+        "a": "Can you speak more slowly, please?",
+        "skill": "vocabulary",
+        "rv": [
+         "en|slowly, please.",
+         "en|can you speak more slowly, please?"
+        ]
        }
       ]
      }
     ]
-   }
+   },
+   "skills": [
+    "listening",
+    "vocabulary"
+   ]
   },
   {
    "id": "s5",
    "type": "pron",
+   "skill": "pronunciation",
    "title": "Дуудлага, аялгуу",
    "min": 2,
    "instr": "Сонсоод сонгоорой. Дараа нь аялгууг дуурайж дагаж хэлэхдээ бичлэг хийгээрэй.",
@@ -587,7 +631,11 @@
         "↘"
        ],
        "a": "↘",
-       "aid": "u1_3.s5.25"
+       "skill": "pronunciation",
+       "aid": "u1_3.s5.25",
+       "rv": [
+        "en|how are you?"
+       ]
       },
       {
        "k": "mcq",
@@ -597,6 +645,7 @@
         "↘"
        ],
        "a": "↗",
+       "skill": "pronunciation",
        "aid": "u1_3.s5.26"
       },
       {
@@ -607,7 +656,11 @@
         "↘"
        ],
        "a": "↘",
-       "aid": "u1_3.s5.27"
+       "skill": "pronunciation",
+       "aid": "u1_3.s5.27",
+       "rv": [
+        "en|where are you from?"
+       ]
       },
       {
        "k": "mcq",
@@ -617,7 +670,11 @@
         "↘"
        ],
        "a": "↗",
-       "aid": "u1_3.s5.28"
+       "skill": "pronunciation",
+       "aid": "u1_3.s5.28",
+       "rv": [
+        "en|sorry?"
+       ]
       }
      ]
     }
@@ -642,11 +699,15 @@
      }
     ],
     "record": true
-   }
+   },
+   "skills": [
+    "pronunciation"
+   ]
   },
   {
    "id": "s6",
    "type": "roleplay",
+   "skill": "speaking",
    "title": "Дүрд тоглох",
    "min": 5,
    "instr": "Та Сараагийн дүрд тоглоорой. Жеймс ярихад хариулж, бичлэг хийгээрэй. Эхний удаа бичвэрийг хараад, хоёр дахь удаа бичвэргүй хэлээрэй.",
@@ -663,6 +724,7 @@
      "who": "Saraa",
      "you": true,
      "en": "Good morning, James. How are you?",
+     "grade": "ai",
      "mn": "Өглөөний мэнд, Жеймс. Сайн байна уу?",
      "say": "Good morning, James. How are you?",
      "aid": "u1_3.s6.33"
@@ -694,6 +756,7 @@
      "who": "Saraa",
      "you": true,
      "en": "Sorry? Can you repeat that, please?",
+     "grade": "ai",
      "mn": "Уучлаарай, юу гэнээ? Дахиад хэлж өгөхгүй юу?",
      "say": "Sorry? Can you repeat that, please?",
      "aid": "u1_3.s6.37"
@@ -753,14 +816,173 @@
      "you too"
     ]
    ],
-   "grade": "self"
+   "grade": "self",
+   "skills": [
+    "speaking"
+   ]
   },
   {
    "id": "s7",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 1,
-   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. Дараа нь гэрийн даалгаврын тайлбарыг хараарай."
+   "instr": "Энэ хичээлийн дүнгээ хараарай. Дараа нь гэрийн даалгаврын тайлбарыг уншаарай."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": [
+    "Good evening! How are you?",
+    "I'm fine, thanks. And you?"
+   ],
+   "q": "Хоёр дахь хүн юу гэж хариулав?",
+   "opts": [
+    "Сайн байна, баярлалаа.",
+    "Сайн биш байна.",
+    "Дараа уулзъя."
+   ],
+   "a": "Сайн байна, баярлалаа.",
+   "aid": "u1_3.b.61",
+   "id": "u1_3.b01",
+   "rv": [
+    "en|good evening!",
+    "en|how are you?",
+    "en|i'm fine, thanks."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "See you later!",
+   "q": "Энэ хүн юу хийж байна вэ?",
+   "opts": [
+    "Салах ёс хийж байна.",
+    "Мэндэлж байна.",
+    "Нэрээ хэлж байна."
+   ],
+   "a": "Салах ёс хийж байна.",
+   "aid": "u1_3.b.62",
+   "id": "u1_3.b02",
+   "rv": [
+    "en|see you later."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "07:30. Та хөрштэйгөө тааралдлаа. Юу гэж мэндлэх вэ?",
+   "opts": [
+    "Good morning!",
+    "Good night!",
+    "Good evening!"
+   ],
+   "a": "Good morning!",
+   "id": "u1_3.b03",
+   "rv": [
+    "en|good morning!"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Ярилцагчийнхаа хэлснийг ойлгосонгүй. Эелдгээр юу гэж хэлэх вэ?",
+   "opts": [
+    "Can you repeat that, please?",
+    "See you later.",
+    "Have a nice day!"
+   ],
+   "a": "Can you repeat that, please?",
+   "id": "u1_3.b04",
+   "rv": [
+    "en|can you repeat that, please?"
+   ]
+  },
+  {
+   "k": "gap",
+   "skill": "vocabulary",
+   "text": "How are you? — I'm ___, thanks.",
+   "a": [
+    [
+     "fine",
+     "ok",
+     "okay",
+     "good",
+     "well",
+     "great"
+    ]
+   ],
+   "full": "How are you? — I'm fine, thanks.",
+   "say": [
+    "How are you?",
+    "I'm fine, thanks."
+   ],
+   "aid": "u1_3.b.63",
+   "id": "u1_3.b05",
+   "rv": [
+    "en|how are you?",
+    "en|i'm fine, thanks."
+   ]
+  },
+  {
+   "k": "order",
+   "skill": "grammar",
+   "words": [
+    "you",
+    "How",
+    "are"
+   ],
+   "end": "?",
+   "a": "How are you?",
+   "say": "How are you?",
+   "aid": "u1_3.b.64",
+   "id": "u1_3.b06",
+   "rv": [
+    "en|how are you?"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "q": "**And you?** гэж буцааж асуухад аль үгийг илүү чанга хэлдэг вэ?",
+   "opts": [
+    "you",
+    "And",
+    "Хоёуланг нь адилхан"
+   ],
+   "a": "you",
+   "id": "u1_3.b07"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "thanks",
+   "q": "Ямар үг сонсогдов?",
+   "opts": [
+    "thanks",
+    "tanks",
+    "sanks"
+   ],
+   "a": "thanks",
+   "aid": "u1_3.b.65",
+   "id": "u1_3.b08"
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Орой хамт ажилладаг хүнтэйгээ уулзлаа. Англиар мэндлээд, сайн байгаа эсэхийг нь асуугаарай.",
+   "model": "Good evening! How are you?",
+   "need": [
+    [
+     "good evening"
+    ],
+    [
+     "how are you"
+    ]
+   ],
+   "maxSec": 15,
+   "id": "u1_3.b09"
   }
  ],
  "homework": {
@@ -865,6 +1087,7 @@
   "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
   "quiz": [
    {
+    "skill": "vocabulary",
     "k": "mcq",
     "q": "Орой 19:00 цагт та хамт ажилладаг хүнтэйгээ уулзлаа. Юу гэж мэндлэх вэ?",
     "opts": [
@@ -875,6 +1098,7 @@
     "a": "Good evening!"
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "How are you? — ___",
     "say": "How are you?",
@@ -887,6 +1111,7 @@
     "aid": "u1_3.hw.44"
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "Have a nice day! — ___",
     "say": "Have a nice day!",
@@ -899,6 +1124,7 @@
     "aid": "u1_3.hw.45"
    },
    {
+    "skill": "vocabulary",
     "k": "mcq",
     "q": "«Арай удаан ярьж өгөхгүй юу?» гэдгийг англиар яаж хэлэх вэ?",
     "opts": [
@@ -909,6 +1135,7 @@
     "a": "Can you speak more slowly, please?"
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "Сонсоод утгыг нь сонгоорой.",
     "say": "See you later.",
@@ -1354,6 +1581,47 @@
    "id": "u1_3.new.60",
    "voice": "N",
    "say": "room",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.b.61",
+   "voice": "N",
+   "say": [
+    "Good evening! How are you?",
+    "I'm fine, thanks. And you?"
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.b.62",
+   "voice": "N",
+   "say": "See you later!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.b.63",
+   "voice": "N",
+   "say": [
+    "How are you?",
+    "I'm fine, thanks."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.b.64",
+   "voice": "N",
+   "say": "How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.b.65",
+   "voice": "N",
+   "say": "thanks",
    "rate": "normal",
    "slow": true
   }

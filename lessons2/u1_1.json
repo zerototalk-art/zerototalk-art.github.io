@@ -294,6 +294,7 @@
   {
    "id": "s1",
    "type": "grammar",
+   "skill": "listening",
    "title": "Энэ хичээлээр юу сурах вэ?",
    "min": 1,
    "instr": "Хичээлийн зорилгыг уншаарай. Дараа нь богино өгүүлбэр сонсоод асуултад хариулаарай.",
@@ -317,8 +318,12 @@
       "Хятадын хүн"
      ],
      "a": "Солонгосын хүн",
+     "skill": "listening",
      "aid": "u1_1.s1.01"
     }
+   ],
+   "skills": [
+    "listening"
    ]
   },
   {
@@ -369,6 +374,7 @@
   {
    "id": "s3",
    "type": "vocab",
+   "skill": "vocabulary",
    "title": "Улсын нэр",
    "min": 2,
    "instr": "Улсын нэр бүрийг сонсоод дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга, тод хэлээрэй. Дараа нь улсын нэрийг тугтай нь холбоорой.",
@@ -431,16 +437,21 @@
           "the UK",
           "flag:GB"
          ]
-        ]
+        ],
+        "skill": "vocabulary"
        }
       ]
      }
     ]
-   }
+   },
+   "skills": [
+    "vocabulary"
+   ]
   },
   {
    "id": "s4",
    "type": "dialogue",
+   "skill": "listening",
    "title": "Яриа сонсох",
    "min": 3,
    "scene": "Улаанбаатарт олон улсын хурал болж байна. Завсарлагаар Бат кофе авахаар дараалалд зогсож байна. Хажууд нь гадаад эмэгтэй байна.",
@@ -536,7 +547,8 @@
      "a": "Дархан хотынх",
      "lines": [
       3
-     ]
+     ],
+     "skill": "listening"
     },
     {
      "k": "mcq",
@@ -550,7 +562,8 @@
      "lines": [
       3,
       4
-     ]
+     ],
+     "skill": "listening"
     },
     {
      "k": "mcq",
@@ -564,14 +577,19 @@
      "lines": [
       7,
       8
-     ]
+     ],
+     "skill": "listening"
     }
    ],
-   "after": "Одоо бичвэртэй нь дахин сонсоорой. **he's**, **she's** хаана гарч байгааг анзаараарай. Монгол утгыг харах бол «Утга» товчийг дараарай."
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. **he's**, **she's** хаана гарч байгааг анзаараарай. Монгол утгыг харах бол «Утга» товчийг дараарай.",
+   "skills": [
+    "listening"
+   ]
   },
   {
    "id": "s5",
    "type": "grammar",
+   "skill": "grammar",
    "title": "Дүрэм: I'm, you're, he's, she's; my, your",
    "min": 3,
    "instr": "Тайлбарыг уншаад хүснэгтийн англи жишээ бүрийг дарж сонсоорой. Дараа нь асуултад хариулаарай.",
@@ -669,7 +687,8 @@
       "She's from China.",
       "She from China."
      ],
-     "a": "She's from China."
+     "a": "She's from China.",
+     "skill": "grammar"
     },
     {
      "k": "mcq",
@@ -679,13 +698,18 @@
       "I'm from Darkhan.",
       "I'm Darkhan."
      ],
-     "a": "I'm from Darkhan."
+     "a": "I'm from Darkhan.",
+     "skill": "grammar"
     }
+   ],
+   "skills": [
+    "grammar"
    ]
   },
   {
    "id": "s6",
    "type": "vocab",
+   "skill": "vocabulary",
    "title": "Шинэ үг, бэлэн хэллэг",
    "min": 2,
    "instr": "Энэ хичээлийн гол хэллэг: **What's your name?**, **Where are you from?**, **Are you from…?**, **He's / She's from…**. «Бүгдийг сонсох» товчийг дараад нэг удаа сонсоорой. Мэдэхгүй хэллэгээ дарж дахин сонсоод дагаж хэлээрэй.",
@@ -712,17 +736,22 @@
         ],
         "hint": "Эрдэнэт бол хот. Япон бол улс.",
         "full": "Erdenet is a city. Japan is a country.",
+        "skill": "vocabulary",
         "say": "Erdenet is a city. Japan is a country.",
         "aid": "u1_1.s6.22"
        }
       ]
      }
     ]
-   }
+   },
+   "skills": [
+    "vocabulary"
+   ]
   },
   {
    "id": "s7",
    "type": "exercise",
+   "skill": "grammar",
    "title": "Дасгал",
    "min": 4,
    "instr": "Дасгал бүрийг хийгээрэй. Хоёр удаа алдвал зөв хариу гарч ирнэ.",
@@ -731,6 +760,7 @@
      "instr": "Сонсоод зөв хариултыг сонгоорой.",
      "items": [
       {
+       "skill": "listening",
        "k": "mcq",
        "say": "Are you from China?",
        "img": "person_flag:JP",
@@ -741,9 +771,14 @@
         "Yes, I'm."
        ],
        "a": "No, I'm not.",
-       "aid": "u1_1.s7.23"
+       "aid": "u1_1.s7.23",
+       "rv": [
+        "en|are you from china?",
+        "en|no, i'm not."
+       ]
       },
       {
+       "skill": "listening",
        "k": "mcq",
        "say": "Hello! I'm Anna.",
        "q": "Анна танд ингэж хэлэв. Сонсоод түүнд хариулаарай.",
@@ -753,9 +788,14 @@
         "Hi, Anna. My Bat."
        ],
        "a": "Hi, Anna. My name's Bat.",
-       "aid": "u1_1.s7.24"
+       "aid": "u1_1.s7.24",
+       "rv": [
+        "en|hello.",
+        "en|my name's bat."
+       ]
       },
       {
+       "skill": "listening",
        "k": "mcq",
        "say": "She's from Russia.",
        "q": "Сонссон өгүүлбэрийн утгыг сонгоорой.",
@@ -788,6 +828,7 @@
        ],
        "hint": "Би Дархан хотын хүн. Бат Эрдэнэт хотын хүн. Та Японы хүн.",
        "full": "I am from Darkhan. Bat is from Erdenet. You are from Japan.",
+       "skill": "grammar",
        "say": "I am from Darkhan. Bat is from Erdenet. You are from Japan.",
        "aid": "u1_1.s7.26"
       },
@@ -809,11 +850,16 @@
        ],
        "hint": "Та Солонгосын хүн үү? — Үгүй. Би Монгол Улсын хүн.",
        "full": "Are you from Korea? — No, I'm not. I'm from Mongolia.",
+       "skill": "grammar",
        "say": [
         "Are you from Korea?",
         "No, I'm not. I'm from Mongolia."
        ],
-       "aid": "u1_1.s7.27"
+       "aid": "u1_1.s7.27",
+       "rv": [
+        "en|i'm from mongolia.",
+        "en|no, i'm not."
+       ]
       },
       {
        "k": "gap",
@@ -828,8 +874,13 @@
        ],
        "hint": "Минжүн эрэгтэй, Юки эмэгтэй.",
        "full": "Min-jun? He's from Korea. Yuki? She's from Japan.",
+       "skill": "grammar",
        "say": "Min-jun? He's from Korea. Yuki? She's from Japan.",
-       "aid": "u1_1.s7.28"
+       "aid": "u1_1.s7.28",
+       "rv": [
+        "en|he's from korea.",
+        "en|she's from japan."
+       ]
       },
       {
        "k": "gap",
@@ -841,6 +892,7 @@
        ],
        "hint": "Сайн уу! Миний нэр Сараа.",
        "full": "Hi! My name's Saraa.",
+       "skill": "grammar",
        "say": "Hi! My name's Saraa.",
        "aid": "u1_1.s7.29"
       }
@@ -860,16 +912,25 @@
        ],
        "end": ".",
        "a": "It's a city in Mongolia.",
+       "skill": "grammar",
        "say": "It's a city in Mongolia.",
-       "aid": "u1_1.s7.30"
+       "aid": "u1_1.s7.30",
+       "rv": [
+        "en|it's a city in mongolia."
+       ]
       }
      ]
     }
+   ],
+   "skills": [
+    "listening",
+    "grammar"
    ]
   },
   {
    "id": "s8",
    "type": "pron",
+   "skill": "pronunciation",
    "title": "Дуудлага",
    "min": 2,
    "instr": "Сонсоод сонгоорой. Дараа нь дагаж хэлэхдээ бичлэг хийгээрэй.",
@@ -891,6 +952,7 @@
        ],
        "a": "She's from China.",
        "why": "**She's from…** гэж хэлэхэд **'s** (is) заавал орно.",
+       "skill": "pronunciation",
        "aid": "u1_1.s8.31"
       },
       {
@@ -902,6 +964,7 @@
         "I'm from China."
        ],
        "a": "I'm from Japan.",
+       "skill": "pronunciation",
        "aid": "u1_1.s8.32"
       }
      ]
@@ -917,6 +980,7 @@
         "pour"
        ],
        "a": "four",
+       "skill": "pronunciation",
        "aid": "u1_1.s8.33"
       },
       {
@@ -927,6 +991,7 @@
         "pan"
        ],
        "a": "pan",
+       "skill": "pronunciation",
        "aid": "u1_1.s8.34"
       }
      ]
@@ -952,11 +1017,15 @@
      }
     ],
     "record": true
-   }
+   },
+   "skills": [
+    "pronunciation"
+   ]
   },
   {
    "id": "s9",
    "type": "roleplay",
+   "skill": "speaking",
    "title": "Хэрэглээ: хурал дээр танилцах",
    "min": 2,
    "scene": "Хурлын завсарлага болж байна. Та англи эмэгтэйтэй танилцаж байна. Таны хажууд хамт ажилладаг солонгос Минжүн зогсож байна.",
@@ -1043,11 +1112,15 @@
     "Where are you from?",
     "He's from Korea."
    ],
-   "grade": "self"
+   "grade": "self",
+   "skills": [
+    "speaking"
+   ]
   },
   {
    "id": "s10",
    "type": "exercise",
+   "skill": "listening",
    "title": "Бие даан хийх 1: сонсох, бичих, алдаа олох",
    "min": 4,
    "instr": "Өнөөдөр сурсан зүйлээ тусламжгүйгээр шалгаарай. Эхлээд 🐢 товчийг дарахгүйгээр хийж үзээрэй.",
@@ -1066,6 +1139,7 @@
         "Солонгосын Пусан хотынх"
        ],
        "a": "Японы Осака хотынх",
+       "skill": "listening",
        "aid": "u1_1.s10.45"
       },
       {
@@ -1078,6 +1152,7 @@
         "Австралийн хүн"
        ],
        "a": "Их Британийн хүн",
+       "skill": "listening",
        "aid": "u1_1.s10.46"
       }
      ]
@@ -1092,6 +1167,7 @@
         "He's from Russia.",
         "He is from Russia."
        ],
+       "skill": "listening",
        "aid": "u1_1.s10.47"
       }
      ]
@@ -1109,6 +1185,7 @@
         "Gerel"
        ],
        "letterTiles": true,
+       "skill": "listening",
        "aid": "u1_1.s10.48"
       }
      ]
@@ -1117,6 +1194,7 @@
      "instr": "Алдаатай өгүүлбэрийг олоорой. Зөв өгүүлбэрийг биш, **алдаатайг** нь сонгоорой.",
      "items": [
       {
+       "skill": "grammar",
        "k": "mcq",
        "say": "Are you from Japan?",
        "q": "Сонсоод хариултуудыг уншаарай. Аль хариулт **алдаатай** вэ?",
@@ -1130,6 +1208,7 @@
        "aid": "u1_1.s10.49"
       },
       {
+       "skill": "grammar",
        "k": "mcq",
        "q": "Сараа бол эмэгтэй. Аль өгүүлбэр **алдаатай** вэ?",
        "opts": [
@@ -1154,9 +1233,14 @@
         "33"
        ],
        "a": "13",
-       "aid": "u1_1.s10.50"
+       "skill": "listening",
+       "aid": "u1_1.s10.50",
+       "rv": [
+        "en|thirteen"
+       ]
       },
       {
+       "skill": "vocabulary",
        "k": "mcq",
        "q": "Хүн нэрээ хэлсэн ч та сайн сонсож чадсангүй. Юу гэж хэлэх вэ?",
        "opts": [
@@ -1164,15 +1248,24 @@
         "Goodbye.",
         "Thank you."
        ],
-       "a": "Sorry?"
+       "a": "Sorry?",
+       "rv": [
+        "en|sorry?"
+       ]
       }
      ]
     }
+   ],
+   "skills": [
+    "listening",
+    "vocabulary",
+    "grammar"
    ]
   },
   {
    "id": "s11",
    "type": "roleplay",
+   "skill": "speaking",
    "title": "Бие даан хийх 2: бичвэргүй ярих",
    "min": 2,
    "scene": "Та Сөүл хотын зочид буудалд ирлээ. Хамт ажилладаг Сараа тань Эрдэнэт хотынх. Буудлын ажилтан танаас асууж байна.",
@@ -1204,6 +1297,7 @@
     {
      "who": "You",
      "you": true,
+     "grade": "ai",
      "en": "No, I'm not. I'm from [Darkhan]. It's a city in Mongolia.",
      "mn": "Богино хариултаар «Үгүй» гэж хариулаад, аль хотын хүн болохоо хэлж, тэр нь Монголын хот гэдгийг нэмээрэй.",
      "say": "No, I'm not. I'm from Darkhan. It's a city in Mongolia.",
@@ -1234,6 +1328,7 @@
     {
      "who": "You",
      "you": true,
+     "grade": "ai",
      "en": "She's from Erdenet.",
      "mn": "Тэр (эмэгтэй) Эрдэнэт хотынх гэж хэлээрэй.",
      "say": "She's from Erdenet.",
@@ -1304,14 +1399,208 @@
     "maxSec": 30,
     "grade": "self",
     "aid": "u1_1.s11.60"
-   }
+   },
+   "skills": [
+    "speaking"
+   ]
   },
   {
    "id": "s12",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 1,
-   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. Дараа нь гэрийн даалгаврын тайлбарыг хараарай."
+   "instr": "Энэ хичээлийн дүнгээ хараарай. Дараа нь гэрийн даалгаврын тайлбарыг уншаарай."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "Hi, I'm Ben. I'm from Sydney. It's a city in Australia.",
+   "q": "Бен хаанахын хүн бэ?",
+   "opts": [
+    "Австралийн Сидней хотынх",
+    "Австралийн Перт хотынх",
+    "Их Британийн Лондон хотынх"
+   ],
+   "a": "Австралийн Сидней хотынх",
+   "aid": "u1_1.b.87",
+   "id": "u1_1.b01"
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": [
+    "Are you from China?",
+    "No, I'm not. I'm from Korea."
+   ],
+   "q": "Хоёр дахь хүн хаанахын хүн бэ?",
+   "opts": [
+    "Солонгосын хүн",
+    "Хятадын хүн",
+    "Японы хүн"
+   ],
+   "a": "Солонгосын хүн",
+   "aid": "u1_1.b.88",
+   "id": "u1_1.b02",
+   "rv": [
+    "en|are you from china?",
+    "en|no, i'm not."
+   ]
+  },
+  {
+   "k": "type",
+   "skill": "listening",
+   "say": "She's from Japan.",
+   "a": [
+    "She's from Japan.",
+    "She is from Japan."
+   ],
+   "aid": "u1_1.b.89",
+   "id": "u1_1.b03",
+   "rv": [
+    "en|she's from japan."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Аль нь хотын нэр вэ?",
+   "opts": [
+    "Erdenet",
+    "Mongolia",
+    "Korea"
+   ],
+   "a": "Erdenet",
+   "id": "u1_1.b04"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "«Танилцсандаа баяртай байна.» гэдгийг англиар яаж хэлэх вэ?",
+   "opts": [
+    "Nice to meet you.",
+    "Where are you from?",
+    "What's your name?"
+   ],
+   "a": "Nice to meet you.",
+   "id": "u1_1.b05",
+   "rv": [
+    "en|nice to meet you."
+   ]
+  },
+  {
+   "k": "gap",
+   "skill": "vocabulary",
+   "text": "Russia is a ___. Darkhan is a ___.",
+   "a": [
+    [
+     "country"
+    ],
+    [
+     "city"
+    ]
+   ],
+   "full": "Russia is a country. Darkhan is a city.",
+   "say": "Russia is a country. Darkhan is a city.",
+   "aid": "u1_1.b.90",
+   "id": "u1_1.b06"
+  },
+  {
+   "k": "gap",
+   "skill": "grammar",
+   "text": "___ you from Japan? — Yes, I ___.",
+   "a": [
+    [
+     "Are"
+    ],
+    [
+     "am"
+    ]
+   ],
+   "full": "Are you from Japan? — Yes, I am.",
+   "say": [
+    "Are you from Japan?",
+    "Yes, I am."
+   ],
+   "aid": "u1_1.b.91",
+   "id": "u1_1.b07"
+  },
+  {
+   "k": "mcq",
+   "skill": "grammar",
+   "q": "Ганаа бол эмэгтэй. Аль өгүүлбэр зөв бэ?",
+   "opts": [
+    "She's from Khovd.",
+    "He's from Khovd.",
+    "She from Khovd."
+   ],
+   "a": "She's from Khovd.",
+   "id": "u1_1.b08"
+  },
+  {
+   "k": "order",
+   "skill": "grammar",
+   "words": [
+    "your",
+    "What's",
+    "name"
+   ],
+   "end": "?",
+   "a": "What's your name?",
+   "say": "What's your name?",
+   "aid": "u1_1.b.92",
+   "id": "u1_1.b09",
+   "rv": [
+    "en|what's your name?"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "He's from Korea.",
+   "opts": [
+    "He's from Korea.",
+    "He from Korea.",
+    "She's from Korea."
+   ],
+   "a": "He's from Korea.",
+   "aid": "u1_1.b.93",
+   "id": "u1_1.b10",
+   "rv": [
+    "en|he's from korea."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "fan",
+   "q": "Ямар үг сонсогдов?",
+   "opts": [
+    "fan",
+    "pan",
+    "van"
+   ],
+   "a": "fan",
+   "aid": "u1_1.b.94",
+   "id": "u1_1.b11"
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Англиар өөрийгөө танилцуулаарай: нэрээ, аль хотынх болохоо хэлээрэй.",
+   "model": "Hello! My name's [Bat]. I'm from [Darkhan]. It's a city in Mongolia.",
+   "need": [
+    [
+     "my name is",
+     "i am"
+    ],
+    [
+     "from"
+    ]
+   ],
+   "maxSec": 20,
+   "id": "u1_1.b12"
   }
  ],
  "homework": {
@@ -1417,6 +1706,7 @@
   "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Дүн нь дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
   "quiz": [
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "«Миний нэр Сараа.» гэдгийг англиар яаж хэлэх вэ?",
     "opts": [
@@ -1427,6 +1717,7 @@
     "a": "My name's Saraa."
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Bat is a man. ___'s from Darkhan.",
     "opts": [
@@ -1436,6 +1727,7 @@
     "a": "He"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Are you from Japan? — No, ___",
     "say": "Are you from Japan?",
@@ -1448,6 +1740,7 @@
     "aid": "u1_1.hw.63"
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "Сонсоод утгыг нь сонгоорой.",
     "say": "It's a city in Mongolia.",
@@ -1460,6 +1753,7 @@
     "aid": "u1_1.hw.64"
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "Сонсоод зөв хариултыг сонгоорой.",
     "say": "What's your name?",
@@ -2098,6 +2392,68 @@
    "id": "u1_1.new.86",
    "voice": "N",
    "say": "country",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.87",
+   "voice": "N",
+   "say": "Hi, I'm Ben. I'm from Sydney. It's a city in Australia.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.88",
+   "voice": "N",
+   "say": [
+    "Are you from China?",
+    "No, I'm not. I'm from Korea."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.89",
+   "voice": "N",
+   "say": "She's from Japan.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.90",
+   "voice": "N",
+   "say": "Russia is a country. Darkhan is a city.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.91",
+   "voice": "N",
+   "say": [
+    "Are you from Japan?",
+    "Yes, I am."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.92",
+   "voice": "N",
+   "say": "What's your name?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.93",
+   "voice": "N",
+   "say": "He's from Korea.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_1.b.94",
+   "voice": "N",
+   "say": "fan",
    "rate": "normal",
    "slow": true
   }

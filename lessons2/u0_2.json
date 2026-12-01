@@ -174,6 +174,7 @@
   {
    "id": "s2",
    "type": "numbers",
+   "skill": "listening",
    "title": "Тоо 0–10",
    "min": 3,
    "instr": "Тоог сонсоод дагаж хэлээрэй.",
@@ -281,6 +282,7 @@
       "a": [
        "7"
       ],
+      "skill": "listening",
       "aid": "u0_2.s2.17"
      },
      {
@@ -289,6 +291,7 @@
       "a": [
        "4"
       ],
+      "skill": "listening",
       "aid": "u0_2.s2.18"
      },
      {
@@ -297,6 +300,7 @@
       "a": [
        "9"
       ],
+      "skill": "listening",
       "aid": "u0_2.s2.19"
      },
      {
@@ -305,14 +309,19 @@
       "a": [
        "0"
       ],
+      "skill": "listening",
       "aid": "u0_2.s2.20"
      }
     ]
-   }
+   },
+   "skills": [
+    "listening"
+   ]
   },
   {
    "id": "s3",
    "type": "numbers",
+   "skill": "listening",
    "title": "Тоо 11–20",
    "min": 3,
    "instr": "Тоог сонсоод дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга, тод хэлээрэй.",
@@ -414,7 +423,11 @@
        "13"
       ],
       "a": "13",
-      "aid": "u0_2.s3.31"
+      "skill": "listening",
+      "aid": "u0_2.s3.31",
+      "rv": [
+       "en|thirteen"
+      ]
      },
      {
       "k": "mcq",
@@ -424,6 +437,7 @@
        "15"
       ],
       "a": "5",
+      "skill": "listening",
       "aid": "u0_2.s3.32"
      },
      {
@@ -434,6 +448,7 @@
        "14"
       ],
       "a": "14",
+      "skill": "listening",
       "aid": "u0_2.s3.33"
      },
      {
@@ -444,6 +459,7 @@
        "20"
       ],
       "a": "12",
+      "skill": "listening",
       "aid": "u0_2.s3.34"
      },
      {
@@ -454,6 +470,7 @@
        "18"
       ],
       "a": "18",
+      "skill": "listening",
       "aid": "u0_2.s3.35"
      }
     ]
@@ -474,11 +491,15 @@
      "say": "nineteen",
      "aid": "u0_2.s3.38"
     }
+   ],
+   "skills": [
+    "listening"
    ]
   },
   {
    "id": "s4",
    "type": "dialogue",
+   "skill": "listening",
    "title": "Ойлгоогүй үед хэрэглэх хэллэг",
    "min": 3,
    "scene": "Англи хэлний цахим хичээл дээр багш тоо хэлж, суралцагч бичиж авч байна.",
@@ -572,7 +593,8 @@
       "4 ба 8",
       "15 ба 19"
      ],
-     "a": "14 ба 18"
+     "a": "14 ба 18",
+     "skill": "listening"
     }
    ],
    "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно.",
@@ -603,6 +625,7 @@
     "instr": "Нөхцөлийг уншаад тохирох хэллэгийг сонгоорой.",
     "items": [
      {
+      "skill": "vocabulary",
       "k": "mcq",
       "q": "Ярилцагч тань хэт хурдан ярьж байна. Юу гэх вэ?",
       "opts": [
@@ -610,9 +633,13 @@
        "Thank you.",
        "Hello."
       ],
-      "a": "Slowly, please."
+      "a": "Slowly, please.",
+      "rv": [
+       "en|slowly, please."
+      ]
      },
      {
+      "skill": "vocabulary",
       "k": "mcq",
       "q": "Та ярилцагчийнхаа хэлснийг сонсож чадсангүй. Юу гэж асуух вэ?",
       "opts": [
@@ -620,9 +647,13 @@
        "Sorry?",
        "Thank you."
       ],
-      "a": "Sorry?"
+      "a": "Sorry?",
+      "rv": [
+       "en|sorry?"
+      ]
      },
      {
+      "skill": "vocabulary",
       "k": "mcq",
       "q": "Та тоог дахиад нэг удаа сонсмоор байна. Юу гэх вэ?",
       "opts": [
@@ -630,14 +661,22 @@
        "Goodbye.",
        "Again, please."
       ],
-      "a": "Again, please."
+      "a": "Again, please.",
+      "rv": [
+       "en|again, please."
+      ]
      }
     ]
-   }
+   },
+   "skills": [
+    "listening",
+    "vocabulary"
+   ]
   },
   {
    "id": "s5",
    "type": "dialogue",
+   "skill": "listening",
    "title": "Нэрээ үсэглэх",
    "min": 3,
    "scene": "Номин гадаад хүнтэй танилцаж байна. Том түүний нэрийг сайн сонссонгүй.",
@@ -692,7 +731,8 @@
       "Хаанахын хүн болохыг",
       "Хэдэн настайг"
      ],
-     "a": "Нэрээ үсэглэхийг"
+     "a": "Нэрээ үсэглэхийг",
+     "skill": "listening"
     }
    ],
    "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно.",
@@ -725,6 +765,7 @@
        "Ganbat"
       ],
       "letterTiles": true,
+      "skill": "listening",
       "aid": "u0_2.s5.59"
      },
      {
@@ -734,6 +775,7 @@
        "Jargal"
       ],
       "letterTiles": true,
+      "skill": "listening",
       "aid": "u0_2.s5.60"
      },
      {
@@ -743,14 +785,19 @@
        "Erdene"
       ],
       "letterTiles": true,
+      "skill": "listening",
       "aid": "u0_2.s5.61"
      }
     ]
-   }
+   },
+   "skills": [
+    "listening"
+   ]
   },
   {
    "id": "s6",
    "type": "roleplay",
+   "skill": "speaking",
    "title": "Ярих",
    "min": 3,
    "instr": "Томтой танилцаарай. Том ярихад хариулж, бичлэг хийгээрэй. Нэрээ хэлж, үсэглээд, салах ёс хийгээрэй.",
@@ -767,6 +814,7 @@
      "who": "You",
      "you": true,
      "en": "Hello, Tom. I'm [Nomin].",
+     "grade": "ai",
      "mn": "Сайн байна уу, Том. Би ___.",
      "say": "Hello, Tom. I'm Nomin.",
      "aid": "u0_2.s6.63"
@@ -782,6 +830,7 @@
      "who": "You",
      "you": true,
      "en": "[N-O-M-I-N].",
+     "grade": "ai",
      "mn": "(Нэрээ үсэглээрэй.)",
      "say": "N. O. M. I. N.",
      "aid": "u0_2.s6.65"
@@ -834,14 +883,162 @@
     "maxSec": 10,
     "grade": "self",
     "aid": "u0_2.s6.68"
-   }
+   },
+   "skills": [
+    "speaking"
+   ]
   },
   {
    "id": "s7",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 1,
-   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй."
+   "instr": "Энэ хичээлийн дүнгээ хараарай. Дүнг таны асуулт бүрийн эхний хариултаас тооцсон."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "sixteen",
+   "q": "Ямар тоо сонсогдов?",
+   "opts": [
+    "6",
+    "16",
+    "17"
+   ],
+   "a": "16",
+   "aid": "u0_2.b.74",
+   "id": "u0_2.b01"
+  },
+  {
+   "k": "type",
+   "skill": "listening",
+   "say": "eleven",
+   "instr": "Сонссон тоогоо араб тоогоор (11 гэх мэт) бичээрэй.",
+   "a": [
+    "11",
+    "eleven"
+   ],
+   "aid": "u0_2.b.75",
+   "id": "u0_2.b02"
+  },
+  {
+   "k": "type",
+   "skill": "listening",
+   "say": "D. U. L. M. A. A.",
+   "a": [
+    "Dulmaa"
+   ],
+   "letterTiles": true,
+   "aid": "u0_2.b.76",
+   "id": "u0_2.b03"
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": [
+    "seventeen",
+    "twenty"
+   ],
+   "q": "Ямар хоёр тоо сонсогдов?",
+   "opts": [
+    "17 ба 20",
+    "7 ба 12",
+    "17 ба 2"
+   ],
+   "a": "17 ба 20",
+   "aid": "u0_2.b.77",
+   "id": "u0_2.b04",
+   "rv": [
+    "en|twenty"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Ярилцагч тань нэрээ хэлсэн ч та яаж бичихийг нь мэдэхгүй байна. Юу гэж асуух вэ?",
+   "opts": [
+    "How do you spell it?",
+    "Slowly, please.",
+    "Goodbye."
+   ],
+   "a": "How do you spell it?",
+   "id": "u0_2.b05",
+   "rv": [
+    "en|how do you spell it?"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Хичээл дуусаад багштайгаа салах ёс хийлээ. Юу гэж хэлэх вэ?",
+   "opts": [
+    "Goodbye.",
+    "Sorry?",
+    "Again, please."
+   ],
+   "a": "Goodbye.",
+   "id": "u0_2.b06",
+   "rv": [
+    "en|goodbye."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "«Дахиад хэлээд өгөөч» гэдгийг англиар яаж хэлэх вэ?",
+   "opts": [
+    "Again, please.",
+    "Slowly, please.",
+    "Thank you."
+   ],
+   "a": "Again, please.",
+   "id": "u0_2.b07",
+   "rv": [
+    "en|again, please."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "nineteen",
+   "q": "Ямар тоо сонсогдов? Үгийн төгсгөлийг анхааралтай сонсоорой.",
+   "opts": [
+    "9",
+    "19",
+    "90"
+   ],
+   "a": "19",
+   "aid": "u0_2.b.78",
+   "id": "u0_2.b08"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "q": "**thirteen** гэдэг үгийн аль хэсгийг илүү чанга хэлдэг вэ?",
+   "opts": [
+    "thir**teen**",
+    "**thir**teen"
+   ],
+   "a": "thir**teen**",
+   "id": "u0_2.b09",
+   "rv": [
+    "en|thirteen"
+   ]
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Ярилцагч тань хэт хурдан ярьж байна. Англиар удаан ярихыг хүсээрэй.",
+   "model": "Slowly, please.",
+   "need": [
+    [
+     "slowly"
+    ]
+   ],
+   "maxSec": 10,
+   "id": "u0_2.b10"
   }
  ],
  "homework": null,
@@ -1363,6 +1560,44 @@
    "id": "u0_2.new.73",
    "voice": "N",
    "say": "Goodbye.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.b.74",
+   "voice": "N",
+   "say": "sixteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.b.75",
+   "voice": "N",
+   "say": "eleven",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.b.76",
+   "voice": "N",
+   "say": "D. U. L. M. A. A.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.b.77",
+   "voice": "N",
+   "say": [
+    "seventeen",
+    "twenty"
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.b.78",
+   "voice": "N",
+   "say": "nineteen",
    "rate": "normal",
    "slow": true
   }

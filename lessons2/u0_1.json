@@ -161,6 +161,7 @@
   {
    "id": "s2",
    "type": "match",
+   "skill": "vocabulary",
    "title": "Та мэднэ",
    "min": 2,
    "instr": "Та мэддэг үгээ сонсоод зурагтай нь холбоорой. Дараа нь үг бүрийг сонсоод дагаж хэлээрэй.",
@@ -216,6 +217,7 @@
   {
    "id": "s3",
    "type": "record",
+   "skill": "speaking",
    "title": "Анхны хэллэг",
    "min": 2,
    "instr": "Хэллэг бүрийг сонсоод дагаж хэлээрэй. Дараа нь **Hello** гэж хэлж бичлэг хийгээд, бичлэгээ сонсоорой.",
@@ -245,13 +247,17 @@
     ]
    ],
    "maxSec": 10,
-   "grade": "self",
+   "grade": "ai",
+   "skills": [
+    "speaking"
+   ],
    "modelSay": "Hello.",
    "aid": "u0_1.s3.08"
   },
   {
    "id": "s4",
    "type": "letters_lookalike",
+   "skill": "pronunciation",
    "title": "Танил мэт харагддаг ч өөрөөр дуудагддаг үсэг",
    "min": 3,
    "instr": "Үсэг бүрийг дарж, жишээ үгийг сонсоорой. Үгийн утгыг мэдэх шаардлагагүй.",
@@ -325,7 +331,8 @@
          "«п»",
          "«р»"
         ],
-        "a": "«п»"
+        "a": "«п»",
+        "skill": "pronunciation"
        },
        {
         "k": "mcq",
@@ -334,7 +341,8 @@
          "«н»",
          "«п»"
         ],
-        "a": "«н»"
+        "a": "«н»",
+        "skill": "pronunciation"
        },
        {
         "k": "mcq",
@@ -343,7 +351,8 @@
          "«г»",
          "«р»"
         ],
-        "a": "«р»"
+        "a": "«р»",
+        "skill": "pronunciation"
        }
       ]
      },
@@ -358,6 +367,7 @@
          "bark"
         ],
         "a": "park",
+        "skill": "pronunciation",
         "aid": "u0_1.s4.11"
        },
        {
@@ -368,16 +378,21 @@
          "pig"
         ],
         "a": "big",
+        "skill": "pronunciation",
         "aid": "u0_1.s4.12"
        }
       ]
      }
     ]
-   }
+   },
+   "skills": [
+    "pronunciation"
+   ]
   },
   {
    "id": "s5",
    "type": "alphabet",
+   "skill": "listening",
    "title": "Англи цагаан толгой",
    "min": 4,
    "instr": "26 үсгийн нэрийг сонсоод дагаж хэлээрэй. Үсэг бүрийг дарж дахин сонсож болно.",
@@ -516,6 +531,7 @@
        "I"
       ],
       "a": "E",
+      "skill": "listening",
       "aid": "u0_1.s5.13"
      },
      {
@@ -527,6 +543,7 @@
        "I"
       ],
       "a": "I",
+      "skill": "listening",
       "aid": "u0_1.s5.14"
      },
      {
@@ -538,6 +555,7 @@
        "I"
       ],
       "a": "A",
+      "skill": "listening",
       "aid": "u0_1.s5.15"
      },
      {
@@ -548,6 +566,7 @@
        "J"
       ],
       "a": "G",
+      "skill": "listening",
       "aid": "u0_1.s5.16"
      },
      {
@@ -558,10 +577,14 @@
        "J"
       ],
       "a": "J",
+      "skill": "listening",
       "aid": "u0_1.s5.17"
      }
     ]
    },
+   "skills": [
+    "listening"
+   ],
    "letterAudio": [
     {
      "L": "A",
@@ -698,6 +721,7 @@
   {
    "id": "s6",
    "type": "exercise",
+   "skill": "listening",
    "title": "Нэрээ англи үсгээр бичих",
    "min": 2,
    "instr": "Монгол нэрийг англи үсгээр ингэж бичнэ: **Bat = B-A-T**. Үсэглэж буйг сонсоод нэрийг сонгоорой.",
@@ -717,6 +741,7 @@
         "Bat"
        ],
        "a": "Bold",
+       "skill": "listening",
        "aid": "u0_1.s6.44"
       },
       {
@@ -728,6 +753,7 @@
         "Sarnai"
        ],
        "a": "Saran",
+       "skill": "listening",
        "aid": "u0_1.s6.45"
       },
       {
@@ -739,10 +765,14 @@
         "Temuulen"
        ],
        "a": "Tugs",
+       "skill": "listening",
        "aid": "u0_1.s6.46"
       }
      ]
     }
+   ],
+   "skills": [
+    "listening"
    ]
   },
   {
@@ -759,7 +789,10 @@
       "a": [
        "Hello"
       ],
-      "letterTiles": false
+      "letterTiles": false,
+      "rv": [
+       "en|hello."
+      ]
      }
     ]
    },
@@ -798,10 +831,145 @@
   },
   {
    "id": "s8",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 1,
-   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй."
+   "instr": "Энэ хичээлийн дүнгээ хараарай. Дүнг таны асуулт бүрийн эхний хариултаас тооцсон."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "H.",
+   "q": "Ямар үсэг сонсогдов?",
+   "opts": [
+    "H",
+    "K",
+    "A"
+   ],
+   "a": "H",
+   "aid": "u0_1.b.55",
+   "id": "u0_1.b01"
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "R.",
+   "q": "Ямар үсэг сонсогдов?",
+   "opts": [
+    "R",
+    "I",
+    "A"
+   ],
+   "a": "R",
+   "aid": "u0_1.b.56",
+   "id": "u0_1.b02"
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "N. O. M. I. N.",
+   "q": "Ямар нэрийг үсэглэв?",
+   "opts": [
+    "Nomin",
+    "Nandin",
+    "Naran"
+   ],
+   "a": "Nomin",
+   "aid": "u0_1.b.57",
+   "id": "u0_1.b03"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "«Баярлалаа» гэдгийг англиар яаж хэлэх вэ?",
+   "opts": [
+    "Thank you.",
+    "Hello.",
+    "Bank."
+   ],
+   "a": "Thank you.",
+   "id": "u0_1.b04",
+   "rv": [
+    "en|thank you."
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Аль үг «хөл бөмбөг» гэсэн утгатай вэ?",
+   "opts": [
+    "football",
+    "internet",
+    "taxi"
+   ],
+   "a": "football",
+   "id": "u0_1.b05"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "say": "internet",
+   "q": "Сонссон үгийн утгыг сонгоорой.",
+   "opts": [
+    "интернэт",
+    "компьютер",
+    "банк"
+   ],
+   "a": "интернэт",
+   "aid": "u0_1.b.58",
+   "id": "u0_1.b06"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "q": "**H** үсэг ямар авиа гаргадаг вэ?",
+   "opts": [
+    "«х»",
+    "«н»",
+    "«к»"
+   ],
+   "a": "«х»",
+   "id": "u0_1.b07"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "q": "**computer** гэдэг үгэнд **C** үсэг ямар авиа гаргадаг вэ?",
+   "opts": [
+    "«к»",
+    "«с»",
+    "«ш»"
+   ],
+   "a": "«к»",
+   "id": "u0_1.b08"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "q": "**bus** гэдэг үгэнд **u** үсэг ямар авиа гаргадаг вэ?",
+   "opts": [
+    "«а»",
+    "«у»",
+    "«ю»"
+   ],
+   "a": "«а»",
+   "id": "u0_1.b09"
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Англиар «Баярлалаа» гэж хэлээрэй.",
+   "model": "Thank you.",
+   "need": [
+    [
+     "thank you",
+     "thanks"
+    ]
+   ],
+   "maxSec": 10,
+   "id": "u0_1.b10"
   }
  ],
  "homework": null,
@@ -1183,6 +1351,34 @@
    "id": "u0_1.new.54",
    "voice": "N",
    "say": "coffee",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_1.b.55",
+   "voice": "N",
+   "say": "H.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_1.b.56",
+   "voice": "N",
+   "say": "R.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_1.b.57",
+   "voice": "N",
+   "say": "N. O. M. I. N.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_1.b.58",
+   "voice": "N",
+   "say": "internet",
    "rate": "normal",
    "slow": true
   }

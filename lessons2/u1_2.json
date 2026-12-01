@@ -284,6 +284,7 @@
   {
    "id": "s2",
    "type": "dialogue",
+   "skill": "listening",
    "title": "Яриа сонсох",
    "min": 3,
    "scene": "Хурлын завсарлага болж байна. Бат Аннаг хамт ажилладаг Сараатайгаа танилцуулж байна. Нэг эрэгтэй тэдэн рүү гараа даллан ирж байна.",
@@ -409,7 +410,8 @@
       "Эрдэнэт хотынх",
       "Австралийнх"
      ],
-     "a": "Эрдэнэт хотынх"
+     "a": "Эрдэнэт хотынх",
+     "skill": "listening"
     },
     {
      "k": "mcq",
@@ -419,14 +421,19 @@
       "Батын найз",
       "Аннагийн найз"
      ],
-     "a": "Батын найз"
+     "a": "Батын найз",
+     "skill": "listening"
     }
    ],
-   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно. Монгол утгыг харах бол «Утга» товчийг дараарай."
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно. Монгол утгыг харах бол «Утга» товчийг дараарай.",
+   "skills": [
+    "listening"
+   ]
   },
   {
    "id": "s3",
    "type": "vocab",
+   "skill": "vocabulary",
    "title": "Шинэ үг, бэлэн хэллэг",
    "min": 3,
    "instr": "Үг, хэллэг бүрийг сонсоод дагаж хэлээрэй. Дараа нь улсын нэрийг тэр улсын хүнийг нэрлэх үгтэй холбоорой.",
@@ -474,14 +481,19 @@
         "the UK",
         "British"
        ]
-      ]
+      ],
+      "skill": "vocabulary"
      }
     ]
-   }
+   },
+   "skills": [
+    "vocabulary"
+   ]
   },
   {
    "id": "s4",
    "type": "spelling",
+   "skill": "pronunciation",
    "title": "Үсэг ба авиа",
    "min": 1,
    "rule": "**sh** нь «ш» гэж (**sh**e, Briti**sh**), **ch** нь «ч» гэж (**Ch**ina, **Ch**inese) дуудагдана. **Russia**-д ss нь «ш» гэж дуудагдана.",
@@ -496,6 +508,7 @@
       "ch"
      ],
      "a": "sh",
+     "skill": "pronunciation",
      "aid": "u1_2.s4.21"
     },
     {
@@ -507,6 +520,7 @@
       "ch"
      ],
      "a": "ch",
+     "skill": "pronunciation",
      "aid": "u1_2.s4.22"
     },
     {
@@ -518,6 +532,7 @@
       "ch"
      ],
      "a": "sh",
+     "skill": "pronunciation",
      "aid": "u1_2.s4.23"
     },
     {
@@ -529,13 +544,18 @@
       "ch"
      ],
      "a": "ch",
+     "skill": "pronunciation",
      "aid": "u1_2.s4.24"
     }
+   ],
+   "skills": [
+    "pronunciation"
    ]
   },
   {
    "id": "s5",
    "type": "grammar",
+   "skill": "grammar",
    "title": "Дүрэм: he, she, we, they + is, are",
    "min": 2,
    "instr": "Тайлбарыг уншаад англи жишээ бүрийг дарж сонсоорой. Дараа нь асуултад хариулаарай.",
@@ -634,13 +654,18 @@
       "She",
       "They"
      ],
-     "a": "She"
+     "a": "She",
+     "skill": "grammar"
     }
+   ],
+   "skills": [
+    "grammar"
    ]
   },
   {
    "id": "s6",
    "type": "exercise",
+   "skill": "grammar",
    "title": "Дасгал",
    "min": 3,
    "instr": "Дасгал бүрийг хийгээрэй. Хоёр удаа алдвал зөв хариу гарч ирнэ.",
@@ -657,6 +682,7 @@
         ]
        ],
        "full": "Min-jun is Korean.",
+       "skill": "grammar",
        "say": "Min-jun is Korean.",
        "aid": "u1_2.s6.29"
       },
@@ -670,6 +696,7 @@
        ],
        "hint": "Бат бид хоёр монгол хүмүүс.",
        "full": "Bat and I are Mongolian.",
+       "skill": "grammar",
        "say": "Bat and I are Mongolian.",
        "aid": "u1_2.s6.30"
       },
@@ -685,6 +712,7 @@
         ]
        ],
        "full": "Is Anna from Australia? — Yes, she is.",
+       "skill": "grammar",
        "say": [
         "Is Anna from Australia?",
         "Yes, she is."
@@ -697,6 +725,7 @@
      "instr": "Зөв үгийг сонгоорой.",
      "items": [
       {
+       "skill": "vocabulary",
        "k": "mcq",
        "q": "They're from China. They're ___.",
        "opts": [
@@ -719,6 +748,7 @@
        ],
        "end": "?",
        "a": "Is she Korean?",
+       "skill": "grammar",
        "say": "Is she Korean?",
        "aid": "u1_2.s6.32"
       },
@@ -732,6 +762,7 @@
        ],
        "end": ".",
        "a": "This is my colleague.",
+       "skill": "grammar",
        "say": "This is my colleague.",
        "aid": "u1_2.s6.33"
       }
@@ -741,6 +772,7 @@
      "instr": "Найз эсвэл хамт ажилладаг хүнээ танилцуулж байна гэж бодоод чангаар хэлээрэй.",
      "items": [
       {
+       "skill": "speaking",
        "k": "say",
        "text": "This is [Oyunaa]. [She's] my [friend]. [She's] from [Khovd].",
        "need": [
@@ -758,11 +790,17 @@
       }
      ]
     }
+   ],
+   "skills": [
+    "vocabulary",
+    "grammar",
+    "speaking"
    ]
   },
   {
    "id": "s7",
    "type": "pron",
+   "skill": "pronunciation",
    "title": "Дуудлага: he ба she",
    "min": 2,
    "instr": "Сонсоод сонгоорой. Дараа нь дагаж хэлэхдээ бичлэг хийгээрэй.",
@@ -782,6 +820,7 @@
         "she"
        ],
        "a": "she",
+       "skill": "pronunciation",
        "aid": "u1_2.s7.34"
       },
       {
@@ -792,6 +831,7 @@
         "she"
        ],
        "a": "he",
+       "skill": "pronunciation",
        "aid": "u1_2.s7.35"
       },
       {
@@ -802,7 +842,11 @@
         "she"
        ],
        "a": "she",
-       "aid": "u1_2.s7.36"
+       "skill": "pronunciation",
+       "aid": "u1_2.s7.36",
+       "rv": [
+        "en|she's my colleague."
+       ]
       },
       {
        "k": "mcq",
@@ -812,6 +856,7 @@
         "she"
        ],
        "a": "see",
+       "skill": "pronunciation",
        "aid": "u1_2.s7.37"
       }
      ]
@@ -832,11 +877,15 @@
      }
     ],
     "record": true
-   }
+   },
+   "skills": [
+    "pronunciation"
+   ]
   },
   {
    "id": "s8",
    "type": "roleplay",
+   "skill": "speaking",
    "title": "Хэрэглээ",
    "min": 2,
    "scene": "Та хамт ажилладаг Сараатайгаа хурал дээр байна. Сараа Эрдэнэт хотынх. Нэгэн англи эрэгтэй та хоёртой танилцахаар ирлээ.",
@@ -869,6 +918,7 @@
      "who": "You",
      "you": true,
      "en": "Tom, this is Saraa. She's my colleague.",
+     "grade": "ai",
      "mn": "Том, энэ бол Сараа. Тэр миний хамт ажилладаг хүн.",
      "say": "Tom, this is Saraa. She's my colleague.",
      "aid": "u1_2.s8.43"
@@ -884,6 +934,7 @@
      "who": "You",
      "you": true,
      "en": "She's from Erdenet. I'm from [Darkhan]. And you?",
+     "grade": "ai",
      "mn": "Тэр Эрдэнэт хотынх. Би ___ хотынх. Харин та?",
      "say": "She's from Erdenet. I'm from Darkhan. And you?",
      "aid": "u1_2.s8.45"
@@ -919,14 +970,177 @@
      "from"
     ]
    ],
-   "grade": "self"
+   "grade": "self",
+   "skills": [
+    "speaking"
+   ]
   },
   {
    "id": "s9",
-   "type": "selfcheck",
-   "title": "Өөрийн үнэлгээ",
+   "type": "result",
+   "title": "Хичээлийн дүн",
    "min": 1,
-   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. Дараа нь гэрийн даалгаврын тайлбарыг хараарай."
+   "instr": "Энэ хичээлийн дүнгээ хараарай. Дараа нь гэрийн даалгаврын тайлбарыг уншаарай."
+  }
+ ],
+ "bank": [
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "This is Ji-woo. She's my friend. She's Korean.",
+   "q": "Жи-ү хэн бэ?",
+   "opts": [
+    "Найз нь",
+    "Хамт ажилладаг хүн нь",
+    "Багш нь"
+   ],
+   "a": "Найз нь",
+   "aid": "u1_2.b.67",
+   "id": "u1_2.b01",
+   "rv": [
+    "en|friend"
+   ]
+  },
+  {
+   "k": "mcq",
+   "skill": "listening",
+   "say": "We're from Mongolia. We're Mongolian.",
+   "q": "Юу гэж хэлэв?",
+   "opts": [
+    "Бид монгол хүмүүс.",
+    "Тэд хятад хүмүүс.",
+    "Би монгол хүн."
+   ],
+   "a": "Бид монгол хүмүүс.",
+   "aid": "u1_2.b.68",
+   "id": "u1_2.b02"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "Yuki is from Japan. She's ___.",
+   "opts": [
+    "Japanese",
+    "Japan",
+    "Chinese"
+   ],
+   "a": "Japanese",
+   "id": "u1_2.b03"
+  },
+  {
+   "k": "mcq",
+   "skill": "vocabulary",
+   "q": "«Хамт ажилладаг хүн» гэдгийг англиар яаж хэлэх вэ?",
+   "opts": [
+    "colleague",
+    "friend",
+    "country"
+   ],
+   "a": "colleague",
+   "id": "u1_2.b04"
+  },
+  {
+   "k": "gap",
+   "skill": "grammar",
+   "text": "Tom and Kate ___ from the UK.",
+   "a": [
+    [
+     "are"
+    ]
+   ],
+   "full": "Tom and Kate are from the UK.",
+   "say": "Tom and Kate are from the UK.",
+   "aid": "u1_2.b.69",
+   "id": "u1_2.b05"
+  },
+  {
+   "k": "mcq",
+   "skill": "grammar",
+   "q": "Min-jun ___ Korean.",
+   "opts": [
+    "is",
+    "are",
+    "am"
+   ],
+   "a": "is",
+   "id": "u1_2.b06"
+  },
+  {
+   "k": "order",
+   "skill": "grammar",
+   "words": [
+    "from",
+    "he",
+    "Is",
+    "Russia"
+   ],
+   "end": "?",
+   "a": "Is he from Russia?",
+   "say": "Is he from Russia?",
+   "aid": "u1_2.b.70",
+   "id": "u1_2.b07"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "she",
+   "q": "Ямар үг сонсогдов?",
+   "opts": [
+    "see",
+    "she",
+    "he"
+   ],
+   "a": "she",
+   "aid": "u1_2.b.71",
+   "id": "u1_2.b08"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "Chinese",
+   "q": "Үгийн эхэнд ямар авиа сонсогдов?",
+   "opts": [
+    "ch",
+    "sh",
+    "j"
+   ],
+   "a": "ch",
+   "aid": "u1_2.b.72",
+   "id": "u1_2.b09"
+  },
+  {
+   "k": "mcq",
+   "skill": "pronunciation",
+   "say": "He's my colleague.",
+   "q": "Аль үг сонсогдов?",
+   "opts": [
+    "he",
+    "she",
+    "we"
+   ],
+   "a": "he",
+   "aid": "u1_2.b.73",
+   "id": "u1_2.b10"
+  },
+  {
+   "k": "speak",
+   "skill": "speaking",
+   "task": "Найзаа англиар танилцуулаарай: хэн болох, аль хотынх болохыг хэлээрэй.",
+   "model": "This is [Oyunaa]. She's my friend. She's from [Khovd].",
+   "need": [
+    [
+     "this is"
+    ],
+    [
+     "he is",
+     "she is"
+    ],
+    [
+     "from"
+    ]
+   ],
+   "maxSec": 20,
+   "id": "u1_2.b11"
   }
  ],
  "homework": {
@@ -1037,6 +1251,7 @@
   "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
   "quiz": [
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Bat is my friend. ___'s from Darkhan.",
     "opts": [
@@ -1046,6 +1261,7 @@
     "a": "He"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Min-jun and Ji-woo ___ Korean.",
     "opts": [
@@ -1056,6 +1272,7 @@
     "a": "are"
    },
    {
+    "skill": "grammar",
     "k": "mcq",
     "q": "Is Anna from Australia? — Yes, ___.",
     "say": "Is Anna from Australia?",
@@ -1068,6 +1285,7 @@
     "aid": "u1_2.hw.48"
    },
    {
+    "skill": "vocabulary",
     "k": "mcq",
     "q": "«Би монгол хүн.» гэдгийг англиар яаж хэлэх вэ?",
     "opts": [
@@ -1078,6 +1296,7 @@
     "a": "I'm Mongolian."
    },
    {
+    "skill": "listening",
     "k": "mcq",
     "q": "Сонсоод утгыг нь сонгоорой.",
     "say": "This is my colleague.",
@@ -1566,6 +1785,55 @@
    "id": "u1_2.new.66",
    "voice": "N",
    "say": "colleague",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.67",
+   "voice": "N",
+   "say": "This is Ji-woo. She's my friend. She's Korean.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.68",
+   "voice": "N",
+   "say": "We're from Mongolia. We're Mongolian.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.69",
+   "voice": "N",
+   "say": "Tom and Kate are from the UK.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.70",
+   "voice": "N",
+   "say": "Is he from Russia?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.71",
+   "voice": "N",
+   "say": "she",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.72",
+   "voice": "N",
+   "say": "Chinese",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_2.b.73",
+   "voice": "N",
+   "say": "He's my colleague.",
    "rate": "normal",
    "slow": true
   }
