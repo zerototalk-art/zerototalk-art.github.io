@@ -1,0 +1,684 @@
+{
+ "schema": "ztt-lesson/2",
+ "id": "u1_4",
+ "code": "1Г",
+ "unit": 1,
+ "kind": "G",
+ "title": "Дадлага: Миний товч танилцуулга",
+ "goal": "Энэ хичээлийн дараа та өөрийгөө 3–4 өгүүлбэрээр танилцуулж, бусдын товч танилцуулгыг уншиж ойлгож, өөрийн товч танилцуулгыг бичиж чадна.",
+ "login": true,
+ "after": {
+  "priceCard": "emphasis",
+  "final": true,
+  "card": [
+   "**Анхан түвшин — 79 000₮**",
+   "Анхан түвшний бүх хичээл (56 хичээл). Дуусгасны дараа та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж чадна.",
+   "Гэрийн даалгаврын бичлэг бүрт хиймэл оюун санал өгнө.",
+   "Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй. Нэг хичээл 1 400₮ орчим.",
+   "6 сарын дараа эрхээ 3 сараар 29 000₮-өөр сунгаж болно. Үзсэн хичээл, өдрийн давтлага тань үнэгүй нээлттэй хэвээр үлдэнэ."
+  ],
+  "buttons": [
+   "QPay-ээр төлөх",
+   "Дараа шийдье"
+  ],
+  "endScreen": [
+   {
+    "kind": "compare",
+    "with": "unit1_first",
+    "now": "unit1_last",
+    "text": "1А хичээлийн анхны бичлэг ба өнөөдрийн бичлэг. Хоёуланг нь сонсоод ахицаа хараарай.",
+    "missing": "1А хичээлийн бичлэг энэ утсанд хадгалагдаагүй байна. Өнөөдрийн бичлэгээ сонсоорой."
+   },
+   {
+    "kind": "canDo",
+    "text": "Та одоо чадна:",
+    "lines": [
+     "Англиар мэндэлж, өөрийгөө танилцуулах.",
+     "Бусдыг танилцуулж, хэн хаанахын хүн болохыг асуух.",
+     "Ойлгоогүй үедээ эелдгээр дахин хэлүүлэх."
+    ]
+   },
+   {
+    "kind": "next",
+    "text": "Дараагийн бүлгүүдэд: гэр бүлээ танилцуулах, хоол захиалах, зам асуух."
+   },
+   {
+    "kind": "price"
+   },
+   {
+    "kind": "later",
+    "text": "Өдрийн давтлага, үзсэн хичээлүүд тань үнэгүй нээлттэй хэвээр."
+   }
+  ]
+ },
+ "voices": {
+  "N": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Tuul": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Nomin": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Daniel": {
+   "lang": "en-US",
+   "gender": "M"
+  }
+ },
+ "new": {
+  "words": [
+   {
+    "en": "everyone",
+    "mn": "бүгд, бүх хүн",
+    "stress": "**eve**ryone",
+    "approx": "ЭВ-ри-уан",
+    "say": "everyone",
+    "aid": "u1_4.new.10"
+   },
+   {
+    "en": "now",
+    "mn": "одоо",
+    "stress": "now",
+    "approx": "нау",
+    "say": "now",
+    "aid": "u1_4.new.11"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I'm in ___ now.",
+    "mn": "Би одоо ___-д байна.",
+    "chunk": true,
+    "say": "I'm in Ulaanbaatar now.",
+    "aid": "u1_4.new.09"
+   }
+  ],
+  "grammar": [
+   "Давтлага: холбох үйл үг (am, is, are)"
+  ],
+  "closed": []
+ },
+ "srs": [
+  {
+   "mn": "Сайн байцгаана уу, бүгдээрээ!",
+   "en": "Hello, everyone!"
+  },
+  {
+   "mn": "Би одоо Улаанбаатарт байна.",
+   "en": "I'm in Ulaanbaatar now.",
+   "alt": [
+    "I am in Ulaanbaatar now.",
+    "Now I'm in Ulaanbaatar."
+   ]
+  }
+ ],
+ "canDo": [
+  "Одоо би англиар мэндэлж, өөрийгөө 3–4 өгүүлбэрээр танилцуулж чадна.",
+  "Одоо би бусдыг танилцуулж, хүний нэрийг асууж, хэн хаанахын хүн болохыг асууж чадна.",
+  "Одоо би **I**, **you**, **he**, **she**, **we**, **they**-г **am**, **is**, **are**-тай зөв хэрэглэж чадна.",
+  "Одоо би өглөө, орой цагт тохирох мэндчилгээ хэлж, салах ёс хийж, **How are you?** асуултад хариулж чадна.",
+  "Одоо би ойлгоогүй үедээ эелдгээр дахин хэлүүлж, удаан ярихыг хүсэж чадна.",
+  "Одоо би бусдын товч танилцуулгыг уншиж ойлгож, өөрийн товч танилцуулгыг том үсэг, цэгийг зөв хэрэглэн бичиж чадна."
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "type": "task",
+   "title": "Даалгавар",
+   "min": 1,
+   "text": "Та англи хэлний шинэ сургалтад орлоо. Эхний хичээл дээр хүн бүр өөрийгөө 3–4 өгүүлбэрээр (10–15 секунд) танилцуулна. Энэ хичээлийн төгсгөлд та өөрийн товч танилцуулгыг ярьж, бичнэ.",
+   "instr": "Даалгаврыг уншаад асуултад хариулаарай.",
+   "items": [
+    {
+     "k": "mcq",
+     "q": "Аль өгүүлбэр товч танилцуулгад тохирохгүй вэ?",
+     "opts": [
+      "Hello! I'm Tuul.",
+      "I'm from Ulaanbaatar.",
+      "Can you speak more slowly, please?"
+     ],
+     "a": "Can you speak more slowly, please?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "model",
+   "title": "Жишээ",
+   "min": 2,
+   "instr": "Туулын товч танилцуулгыг сонсоод асуултад хариулаарай.",
+   "who": "Tuul",
+   "text": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "mn": "Сайн байна уу! Миний нэр Туул. Би монгол хүн. Би Улаанбаатар хотынх. Танилцсандаа баяртай байна!",
+   "items": [
+    {
+     "k": "mcq",
+     "q": "Туул хаанахын хүн бэ?",
+     "opts": [
+      "Улаанбаатар хотынх",
+      "Дархан хотынх",
+      "Эрдэнэт хотынх"
+     ],
+     "a": "Улаанбаатар хотынх"
+    },
+    {
+     "k": "mcq",
+     "q": "Туул төгсгөлд нь юу гэж хэлсэн бэ?",
+     "opts": [
+      "See you later!",
+      "Nice to meet you!",
+      "Thank you!"
+     ],
+     "a": "Nice to meet you!"
+    }
+   ],
+   "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "aid": "u1_4.s2.01"
+  },
+  {
+   "id": "s3",
+   "type": "prepare",
+   "title": "Бэлтгэл",
+   "min": 3,
+   "instr": "Хоосон зайд өөрийнхөө тухай англиар бичээрэй. Ингэхэд таны товч танилцуулга бэлэн болно. **I'm in … now.** өгүүлбэрийг хүсвэл нэмээрэй.",
+   "fill": [
+    [
+     "Hello! My name's ",
+     {
+      "p": "нэр"
+     },
+     "."
+    ],
+    [
+     "I'm ",
+     {
+      "p": "үндэс угсаа: Mongolian"
+     },
+     "."
+    ],
+    [
+     "I'm from ",
+     {
+      "p": "хот, аймаг"
+     },
+     "."
+    ],
+    [
+     "I'm in ",
+     {
+      "p": "одоо байгаа хот"
+     },
+     " now.",
+     {
+      "optional": true
+     }
+    ],
+    [
+     "Nice to meet you!"
+    ]
+   ],
+   "example": "Hello! My name's Bold. I'm Mongolian. I'm from Khovd. I'm in Ulaanbaatar now. Nice to meet you!",
+   "notes": [
+    "**now** — одоо. **I'm in Ulaanbaatar now.** — Би одоо Улаанбаатарт байна. Та өөр газар төрсөн боловч одоо өөр хотод амьдардаг бол энэ өгүүлбэрийг нэмээрэй. Бэлэн хэллэг (дүрмийг хожим үзнэ)."
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "record",
+   "title": "Ярих",
+   "min": 4,
+   "instr": "Бичсэн танилцуулгаа хараад бичлэг хийгээрэй. Бичлэгээ сонсоорой. Хоёр дахь удаад бичвэргүй, илүү чөлөөтэй хэлээрэй. Энэ бол дасгал. Бүлгийн сүүлийн бичлэгийг гэрийн даалгаварт хийнэ.",
+   "model": "Hello! My name's [Tuul]. I'm [Mongolian]. I'm from [Ulaanbaatar]. Nice to meet you!",
+   "frameFrom": "s3",
+   "attempts": [
+    {
+     "showText": true
+    },
+    {
+     "showText": false
+    }
+   ],
+   "need": [
+    [
+     "hello",
+     "hi"
+    ],
+    [
+     "my name is",
+     "i am"
+    ],
+    [
+     "from"
+    ],
+    [
+     "nice to meet you"
+    ]
+   ],
+   "maxSec": 20,
+   "grade": "self",
+   "save": false,
+   "compare": {
+    "with": "unit1_first",
+    "text": "1А хичээлийн гэрийн даалгаврын анхны бичлэгээ сонсоод одоогийнхтойгоо харьцуулаарай.",
+    "missing": "1А хичээлийн бичлэг энэ утсанд хадгалагдаагүй байна. Өнөөдрийн бичлэгээ сонсоорой."
+   },
+   "modelSay": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "aid": "u1_4.s4.02"
+  },
+  {
+   "id": "s5",
+   "type": "read",
+   "title": "Унших",
+   "min": 4,
+   "scene": "Англи, монгол хэл солилцох Фэйсбүүкийн нэгдэлд хоёр хүн өөрийгөө танилцуулжээ.",
+   "instr": "Хоёр нийтлэлийг уншаад асуултад хариулаарай. Үг бүрийг дарж сонсож болно.",
+   "texts": [
+    {
+     "who": "Nomin",
+     "title": "Nomin",
+     "img": "photo_two_women",
+     "en": "Hello, everyone! My name's Nomin. I'm Mongolian. I'm from Darkhan. This is my friend, Ariunaa. She's from Darkhan, too. Nice to meet you!",
+     "mn": "Сайн байцгаана уу, бүгдээрээ! Миний нэр Номин. Би монгол хүн. Би Дархан хотынх. Энэ бол миний найз Ариунаа. Тэр бас Дархан хотынх. Танилцсандаа баяртай байна!",
+     "say": "Hello, everyone! My name's Nomin. I'm Mongolian. I'm from Darkhan. This is my friend, Ariunaa. She's from Darkhan, too. Nice to meet you!",
+     "aid": "u1_4.s5.03"
+    },
+    {
+     "who": "Daniel",
+     "title": "Daniel",
+     "img": "photo_two_men",
+     "en": "Hi! I'm Daniel. I'm American. I'm from Chicago. I'm in Ulaanbaatar now. This is my colleague, Bat. He's Mongolian. Nice to meet you, everyone!",
+     "mn": "Сайн уу! Би Даниел. Би америк хүн. Би Чикаго хотынх. Би одоо Улаанбаатарт байна. Энэ бол миний хамт ажилладаг Бат. Тэр монгол хүн. Бүгдтэй тань танилцсандаа баяртай байна!",
+     "say": "Hi! I'm Daniel. I'm American. I'm from Chicago. I'm in Ulaanbaatar now. This is my colleague, Bat. He's Mongolian. Nice to meet you, everyone!",
+     "aid": "u1_4.s5.04"
+    }
+   ],
+   "glossary": [
+    {
+     "en": "everyone",
+     "mn": "бүгд, бүх хүн",
+     "say": "everyone",
+     "aid": "u1_4.s5.05"
+    },
+    {
+     "en": "now",
+     "mn": "одоо",
+     "say": "now",
+     "aid": "u1_4.s5.06"
+    }
+   ],
+   "items": [
+    {
+     "k": "mcq",
+     "q": "Номин хаанахын хүн бэ?",
+     "opts": [
+      "Дархан хотынх",
+      "Ховд аймгийнх",
+      "Улаанбаатар хотынх"
+     ],
+     "a": "Дархан хотынх"
+    },
+    {
+     "k": "mcq",
+     "q": "Ариунаа хэн бэ?",
+     "opts": [
+      "Номины найз",
+      "Номины хамт ажилладаг хүн",
+      "Даниелийн хамт ажилладаг хүн"
+     ],
+     "a": "Номины найз"
+    },
+    {
+     "k": "mcq",
+     "q": "Даниел одоо хаана байна?",
+     "opts": [
+      "Чикагод",
+      "Улаанбаатарт",
+      "Дарханд"
+     ],
+     "a": "Улаанбаатарт"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "write",
+   "title": "Бичих",
+   "min": 4,
+   "instr": "Дүрмийг уншаад зөв бичсэн өгүүлбэрийг сонгоорой. Дараа нь өөрийгөө танилцуулж бичээрэй.",
+   "rules": [
+    "Англиар өгүүлбэр том үсгээр эхэлж, цэгээр (.) төгсөнө. Асуух өгүүлбэр асуултын тэмдгээр (?) төгсөнө. Мэндчилгээ, сэтгэл хөдлөлтэй өгүүлбэр анхаарлын тэмдгээр (!) төгсөж болно.",
+    "Хүний нэр, хот, улс, үндэс угсааны нэрийг үргэлж том үсгээр эхэлж бичнэ: **Nomin**, **Darkhan**, **Mongolia**, **Mongolian**.",
+    "**I** (би) гэдэг үгийг өгүүлбэрийн дунд ч том үсгээр бичнэ."
+   ],
+   "errors": [
+    {
+     "mn": "Монголоор үндэс угсааны нэрийг жижиг үсгээр бичдэг тул англиар «mongolian» гэж алддаг.",
+     "wrong": "I'm mongolian.",
+     "right": "I'm Mongolian.",
+     "say": "I'm Mongolian.",
+     "aid": "u1_4.s6.07"
+    }
+   ],
+   "exercise": {
+    "instr": "Зөв бичсэн өгүүлбэрийг сонгоорой.",
+    "items": [
+     {
+      "k": "mcq",
+      "q": "Аль нь зөв бичигдсэн бэ?",
+      "opts": [
+       "hello! i'm bold.",
+       "Hello! I'm Bold.",
+       "Hello! i'm Bold."
+      ],
+      "a": "Hello! I'm Bold."
+     },
+     {
+      "k": "mcq",
+      "q": "Аль нь зөв бичигдсэн бэ?",
+      "opts": [
+       "I'm mongolian.",
+       "i'm Mongolian.",
+       "I'm Mongolian."
+      ],
+      "a": "I'm Mongolian."
+     },
+     {
+      "k": "mcq",
+      "q": "Аль нь зөв бичигдсэн бэ?",
+      "opts": [
+       "Are you from Korea?",
+       "Are you from Korea.",
+       "are you from korea?"
+      ],
+      "a": "Are you from Korea?"
+     }
+    ]
+   },
+   "task": "Сургалтын Фэйсбүүкийн нэгдэлд өөрийгөө танилцуулж бичээрэй. Хичээл дээр 3 өгүүлбэр бичихэд хангалттай. Гэрийн даалгавартаа 4–5 өгүүлбэр болгож гүйцээгээрэй. Найз эсвэл хамт ажилладаг хүнээ нэмж танилцуулж болно.",
+   "fill": [
+    [
+     "Hello, everyone! My name's ",
+     {
+      "p": "нэр"
+     },
+     "."
+    ],
+    [
+     "I'm ",
+     {
+      "p": "үндэс угсаа: Mongolian"
+     },
+     "."
+    ],
+    [
+     "I'm from ",
+     {
+      "p": "хот, аймаг"
+     },
+     "."
+    ],
+    [
+     "This is my ",
+     {
+      "p": "friend / colleague"
+     },
+     ", ",
+     {
+      "p": "нэр"
+     },
+     ".",
+     {
+      "optional": true
+     }
+    ],
+    [
+     "Nice to meet you!",
+     {
+      "optional": true
+     }
+    ]
+   ],
+   "example": "Hello, everyone! My name's Bold. I'm Mongolian. I'm from Khovd. This is my colleague, Saraa. Nice to meet you!",
+   "toHomework": true
+  },
+  {
+   "id": "s7",
+   "type": "selfcheck",
+   "title": "Өөрийн үнэлгээ",
+   "min": 2,
+   "scope": "unit",
+   "instr": "1-р бүлэгт сурсан зүйлсийн мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. «Дахиад үзье» гэсэн зүйл өдрийн давтлагад орно."
+  }
+ ],
+ "homework": {
+  "minutes": 10,
+  "write": {
+   "task": "Хичээлийн 6-р алхамд бичсэн товч танилцуулгаа 4–5 өгүүлбэр болгож гүйцээгээд илгээгээрэй.",
+   "from": "s6",
+   "fill": [
+    [
+     "Hello, everyone! My name's ",
+     {
+      "p": "нэр"
+     },
+     "."
+    ],
+    [
+     "I'm ",
+     {
+      "p": "үндэс угсаа: Mongolian"
+     },
+     "."
+    ],
+    [
+     "I'm from ",
+     {
+      "p": "хот, аймаг"
+     },
+     "."
+    ],
+    [
+     "This is my ",
+     {
+      "p": "friend / colleague"
+     },
+     ", ",
+     {
+      "p": "нэр"
+     },
+     ".",
+     {
+      "optional": true
+     }
+    ],
+    [
+     "Nice to meet you!",
+     {
+      "optional": true
+     }
+    ]
+   ],
+   "example": "Hello, everyone! My name's Bold. I'm Mongolian. I'm from Khovd. This is my colleague, Saraa. Nice to meet you!",
+   "min": 4,
+   "focus": "short profile: linking verb be, nationality, capital letters, full stops",
+   "target": "My name's + name; I'm + nationality; I'm from + place; This is my + friend/colleague",
+   "ai": "Хиймэл оюун am, is, are-ийн хэрэглээ, том үсэг, цэг таслалыг шалгаж, монголоор тайлбар бичнэ."
+  },
+  "speak": [
+   {
+    "id": "hw1",
+    "task": "Өөрийгөө 3–4 өгүүлбэрээр танилцуулаарай (10–15 секунд). Энэ бол 1-р бүлгийн сүүлийн бичлэг. Дараа нь 1А хичээлийн анхны бичлэгтэйгээ харьцуулж сонсоно.",
+    "model": "Hello! My name's [Tuul]. I'm [Mongolian]. I'm from [Ulaanbaatar]. Nice to meet you!",
+    "need": [
+     [
+      "hello",
+      "hi"
+     ],
+     [
+      "my name is",
+      "i am"
+     ],
+     [
+      "from"
+     ],
+     [
+      "nice to meet you"
+     ]
+    ],
+    "maxSec": 20,
+    "tag": "unit1_last",
+    "fallback": [
+     "type",
+     "self"
+    ],
+    "modelSay": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+    "modelAid": "u1_4.hw.08",
+    "modelAudio": {
+     "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+     "aid": "u1_4.hw.08"
+    }
+   }
+  ],
+  "aiNote": "Хиймэл оюун таны бичлэгийг сонсоно. Та хэлэх ёстой хэллэгээ хэлсэн эсэх, яриа тань ойлгомжтой эсэхийг шалгана. Дүрмийг харин бичих даалгавраар шалгана. Микрофон ажиллахгүй бол хариултаа бичиж, эсвэл «Сонсоод өөрөө шалгах» товчийг дараад чангаар хэлээд илгээгээрэй. Даалгавар тань илгээгдсэнд тооцогдоно.",
+  "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
+  "quiz": [
+   {
+    "k": "mcq",
+    "q": "They ___ from China.",
+    "opts": [
+     "is",
+     "am",
+     "are"
+    ],
+    "a": "are"
+   },
+   {
+    "k": "mcq",
+    "q": "___ Min-jun Japanese? — No, he isn't.",
+    "opts": [
+     "Is",
+     "Are",
+     "Am"
+    ],
+    "a": "Is"
+   },
+   {
+    "k": "mcq",
+    "q": "Аль нь зөв бичигдсэн бэ?",
+    "opts": [
+     "I'm from erdenet.",
+     "I'm from Erdenet.",
+     "i'm from Erdenet."
+    ],
+    "a": "I'm from Erdenet."
+   },
+   {
+    "k": "mcq",
+    "q": "Орой 20:00 цагт уулзахдаа юу гэж мэндлэх вэ? Good ___!",
+    "opts": [
+     "evening",
+     "night",
+     "morning"
+    ],
+    "a": "evening"
+   },
+   {
+    "k": "mcq",
+    "q": "Аль нь зөв бэ?",
+    "opts": [
+     "She Mongolian.",
+     "She's Mongolia.",
+     "She's Mongolian."
+    ],
+    "a": "She's Mongolian."
+   }
+  ],
+  "unlocks": "u2_1",
+  "paid": true
+ },
+ "endNote": "1-р бүлэг дууслаа. Та үнэгүй 6 хичээлээ бүгдийг нь үзлээ. Үргэлжлүүлэхийн тулд Анхан түвшнийг нээгээрэй. Гэрийн даалгавраа илгээсний дараа төгсгөлийн дэлгэц гарна (эхний ба сүүлийн бичлэг, «Та одоо чадна», дараагийн бүлгүүд, үнийн карт, «Дараа шийдье»).",
+ "minutes": 20,
+ "audio": [
+  {
+   "id": "u1_4.s2.01",
+   "voice": "Tuul",
+   "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s4.02",
+   "voice": "N",
+   "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s5.03",
+   "voice": "Nomin",
+   "say": "Hello, everyone! My name's Nomin. I'm Mongolian. I'm from Darkhan. This is my friend, Ariunaa. She's from Darkhan, too. Nice to meet you!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s5.04",
+   "voice": "Daniel",
+   "say": "Hi! I'm Daniel. I'm American. I'm from Chicago. I'm in Ulaanbaatar now. This is my colleague, Bat. He's Mongolian. Nice to meet you, everyone!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s5.05",
+   "voice": "N",
+   "say": "everyone",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s5.06",
+   "voice": "N",
+   "say": "now",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.s6.07",
+   "voice": "N",
+   "say": "I'm Mongolian.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.hw.08",
+   "voice": "N",
+   "say": "Hello! My name's Tuul. I'm Mongolian. I'm from Ulaanbaatar. Nice to meet you!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.new.09",
+   "voice": "N",
+   "say": "I'm in Ulaanbaatar now.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.new.10",
+   "voice": "N",
+   "say": "everyone",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_4.new.11",
+   "voice": "N",
+   "say": "now",
+   "rate": "normal",
+   "slow": true
+  }
+ ]
+}

@@ -1,0 +1,1370 @@
+{
+ "schema": "ztt-lesson/2",
+ "id": "u0_2",
+ "code": "0.2",
+ "unit": 0,
+ "kind": "intro",
+ "title": "Тоо",
+ "goal": "Энэ хичээлийн дараа та 0-ээс 20 хүртэл англиар тоолж, ойлгоогүй үедээ дахин хэлүүлж, нэрээ үсэглэж чадна.",
+ "login": false,
+ "voices": {
+  "N": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Teacher": {
+   "lang": "en-GB",
+   "gender": "F",
+   "label": "Багш"
+  },
+  "Student": {
+   "lang": "en-GB",
+   "gender": "M",
+   "label": "Суралцагч"
+  },
+  "Tom": {
+   "lang": "en-GB",
+   "gender": "M"
+  },
+  "Nomin": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Anna": {
+   "lang": "en-AU",
+   "gender": "F"
+  }
+ },
+ "new": {
+  "words": [],
+  "phrases": [
+   {
+    "en": "Sorry?",
+    "mn": "Уучлаарай, юу гэнээ?",
+    "say": "Sorry?",
+    "aid": "u0_2.new.69"
+   },
+   {
+    "en": "Again, please.",
+    "mn": "Дахиад хэлээд өгөөч.",
+    "say": "Again, please.",
+    "aid": "u0_2.new.70"
+   },
+   {
+    "en": "Slowly, please.",
+    "mn": "Удаан хэлээд өгөөч.",
+    "say": "Slowly, please.",
+    "aid": "u0_2.new.71"
+   },
+   {
+    "en": "How do you spell it?",
+    "mn": "Ямар үсгээр бичдэг вэ?",
+    "chunk": true,
+    "say": "How do you spell it?",
+    "aid": "u0_2.new.72"
+   },
+   {
+    "en": "Goodbye.",
+    "mn": "Баяртай.",
+    "say": "Goodbye.",
+    "aid": "u0_2.new.73"
+   }
+  ],
+  "closed": [
+   "0-ээс 20 хүртэлх тоо (21 үг)"
+  ],
+  "preview": [
+   "I'm ___. (1А хичээлд үзнэ)"
+  ]
+ },
+ "srs": [
+  {
+   "mn": "Уучлаарай, юу гэнээ?",
+   "en": "Sorry?",
+   "alt": [
+    "Pardon?"
+   ]
+  },
+  {
+   "mn": "Дахиад хэлээд өгөөч.",
+   "en": "Again, please."
+  },
+  {
+   "mn": "Удаан хэлээд өгөөч.",
+   "en": "Slowly, please."
+  },
+  {
+   "mn": "Ямар үсгээр бичдэг вэ?",
+   "en": "How do you spell it?"
+  },
+  {
+   "mn": "Баяртай.",
+   "en": "Goodbye.",
+   "alt": [
+    "Bye."
+   ]
+  },
+  {
+   "mn": "13",
+   "en": "thirteen"
+  },
+  {
+   "mn": "15",
+   "en": "fifteen"
+  },
+  {
+   "mn": "20",
+   "en": "twenty"
+  }
+ ],
+ "canDo": [
+  "Одоо би 0-ээс 20 хүртэл англиар тоолж чадна.",
+  "Одоо би 3, 13 гэх мэт төстэй тоог сонсоод ялгаж чадна.",
+  "Одоо би ойлгоогүй үедээ **Sorry?**, **Again, please.**, **Slowly, please.** гэж хэлж чадна.",
+  "Одоо би **How do you spell it?** гэж асууж, нэрээ үсэглэж чадна.",
+  "Одоо би **Goodbye.** гэж салах ёс хийж чадна."
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "type": "recall",
+   "title": "Өмнөх хичээлийн давтлага",
+   "min": 2,
+   "instr": "Монгол утгыг хараад англиар хэлээрэй. Дараа нь зөв хариултыг сонсоорой.",
+   "note": "0.1 хичээлд англи гараа тохируулаагүй бол энэ алхмын өмнө «Англи гар» алхам гарна.",
+   "items": [
+    {
+     "mn": "Сайн байна уу.",
+     "en": "Hello.",
+     "alt": [
+      "Hi."
+     ],
+     "say": "Hello.",
+     "aid": "u0_2.s1.01"
+    },
+    {
+     "mn": "Баярлалаа.",
+     "en": "Thank you.",
+     "alt": [
+      "Thanks."
+     ],
+     "say": "Thank you.",
+     "aid": "u0_2.s1.02"
+    },
+    {
+     "mn": "кофе",
+     "en": "coffee",
+     "say": "coffee",
+     "aid": "u0_2.s1.03"
+    },
+    {
+     "mn": "компьютер",
+     "en": "computer",
+     "say": "computer",
+     "aid": "u0_2.s1.04"
+    },
+    {
+     "mn": "такси",
+     "en": "taxi",
+     "say": "taxi",
+     "aid": "u0_2.s1.05"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "numbers",
+   "title": "Тоо 0–10",
+   "min": 3,
+   "instr": "Тоог сонсоод дагаж хэлээрэй.",
+   "numbers": [
+    {
+     "n": "0",
+     "en": "zero",
+     "stress": "**ze**ro",
+     "approx": "ЗИ-роу",
+     "say": "zero",
+     "aid": "u0_2.s2.06"
+    },
+    {
+     "n": "1",
+     "en": "one",
+     "stress": "one",
+     "approx": "уан",
+     "say": "one",
+     "aid": "u0_2.s2.07"
+    },
+    {
+     "n": "2",
+     "en": "two",
+     "stress": "two",
+     "approx": "түү",
+     "say": "two",
+     "aid": "u0_2.s2.08"
+    },
+    {
+     "n": "3",
+     "en": "three",
+     "stress": "three",
+     "approx": "срий",
+     "say": "three",
+     "aid": "u0_2.s2.09"
+    },
+    {
+     "n": "4",
+     "en": "four",
+     "stress": "four",
+     "approx": "фоо",
+     "say": "four",
+     "aid": "u0_2.s2.10"
+    },
+    {
+     "n": "5",
+     "en": "five",
+     "stress": "five",
+     "approx": "файв",
+     "say": "five",
+     "aid": "u0_2.s2.11"
+    },
+    {
+     "n": "6",
+     "en": "six",
+     "stress": "six",
+     "approx": "сикс",
+     "say": "six",
+     "aid": "u0_2.s2.12"
+    },
+    {
+     "n": "7",
+     "en": "seven",
+     "stress": "**se**ven",
+     "approx": "СЭ-вэн",
+     "say": "seven",
+     "aid": "u0_2.s2.13"
+    },
+    {
+     "n": "8",
+     "en": "eight",
+     "stress": "eight",
+     "approx": "эйт",
+     "say": "eight",
+     "aid": "u0_2.s2.14"
+    },
+    {
+     "n": "9",
+     "en": "nine",
+     "stress": "nine",
+     "approx": "найн",
+     "say": "nine",
+     "aid": "u0_2.s2.15"
+    },
+    {
+     "n": "10",
+     "en": "ten",
+     "stress": "ten",
+     "approx": "тэн",
+     "say": "ten",
+     "aid": "u0_2.s2.16"
+    }
+   ],
+   "notes": [
+    "Монгол хэлний уугуул үгэнд «ф» авиа байдаггүй тул англиар **four**, **five**-ийг «поо», «пайв» гэж алддаг. Дээд шүдээ доод уруул дээрээ тавиад үлээгээрэй.",
+    "**eight**-ийг «эйт» гэж хэлнэ. Дундах gh дуудагдахгүй.",
+    "**three**-ийн th авиаг хожим үзнэ. Одоохондоо загвар бичлэгийг дуурайгаарай."
+   ],
+   "exercise": {
+    "instr": "Тоог сонсоод араб тоогоор (7, 4 гэх мэт) бичээрэй.",
+    "items": [
+     {
+      "k": "type",
+      "say": "seven",
+      "a": [
+       "7"
+      ],
+      "aid": "u0_2.s2.17"
+     },
+     {
+      "k": "type",
+      "say": "four",
+      "a": [
+       "4"
+      ],
+      "aid": "u0_2.s2.18"
+     },
+     {
+      "k": "type",
+      "say": "nine",
+      "a": [
+       "9"
+      ],
+      "aid": "u0_2.s2.19"
+     },
+     {
+      "k": "type",
+      "say": "zero",
+      "a": [
+       "0"
+      ],
+      "aid": "u0_2.s2.20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "numbers",
+   "title": "Тоо 11–20",
+   "min": 3,
+   "instr": "Тоог сонсоод дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга, тод хэлээрэй.",
+   "numbers": [
+    {
+     "n": "11",
+     "en": "eleven",
+     "stress": "e**le**ven",
+     "approx": "и-ЛЭ-вэн",
+     "say": "eleven",
+     "aid": "u0_2.s3.21"
+    },
+    {
+     "n": "12",
+     "en": "twelve",
+     "stress": "twelve",
+     "approx": "твэлв",
+     "say": "twelve",
+     "aid": "u0_2.s3.22"
+    },
+    {
+     "n": "13",
+     "en": "thirteen",
+     "stress": "thir**teen**",
+     "approx": "сөө-ТИЙН",
+     "say": "thirteen",
+     "aid": "u0_2.s3.23"
+    },
+    {
+     "n": "14",
+     "en": "fourteen",
+     "stress": "four**teen**",
+     "approx": "фоо-ТИЙН",
+     "say": "fourteen",
+     "aid": "u0_2.s3.24"
+    },
+    {
+     "n": "15",
+     "en": "fifteen",
+     "stress": "fif**teen**",
+     "approx": "фиф-ТИЙН",
+     "say": "fifteen",
+     "aid": "u0_2.s3.25"
+    },
+    {
+     "n": "16",
+     "en": "sixteen",
+     "stress": "six**teen**",
+     "approx": "сикс-ТИЙН",
+     "say": "sixteen",
+     "aid": "u0_2.s3.26"
+    },
+    {
+     "n": "17",
+     "en": "seventeen",
+     "stress": "seven**teen**",
+     "approx": "сэ-вэн-ТИЙН",
+     "say": "seventeen",
+     "aid": "u0_2.s3.27"
+    },
+    {
+     "n": "18",
+     "en": "eighteen",
+     "stress": "eigh**teen**",
+     "approx": "эй-ТИЙН",
+     "say": "eighteen",
+     "aid": "u0_2.s3.28"
+    },
+    {
+     "n": "19",
+     "en": "nineteen",
+     "stress": "nine**teen**",
+     "approx": "найн-ТИЙН",
+     "say": "nineteen",
+     "aid": "u0_2.s3.29"
+    },
+    {
+     "n": "20",
+     "en": "twenty",
+     "stress": "**twen**ty",
+     "approx": "ТВЭН-ти",
+     "say": "twenty",
+     "aid": "u0_2.s3.30"
+    }
+   ],
+   "notes": [
+    "-teen-ээр төгссөн тоонд сүүлийн үе урт бөгөөд өргөлттэй байна: thir**teen**, fif**teen**. «тийн» гэж уртаар хэлээрэй.",
+    "Монгол хүн эгшгийн уртыг сайн ялгадаг. Энэ давуу талаа ашиглаарай: -teen-ийг уртаар хэлбэл 3, 13 хоёрыг хэн ч андуурахгүй.",
+    "13 нь threeteen биш, **thirteen**. 15 нь fiveteen биш, **fifteen**. 11, 12 нь өөр хэлбэртэй: **eleven**, **twelve**."
+   ],
+   "exercise": {
+    "instr": "Сонсоод аль тоо болохыг сонгоорой.",
+    "items": [
+     {
+      "k": "mcq",
+      "say": "thirteen",
+      "opts": [
+       "3",
+       "13"
+      ],
+      "a": "13",
+      "aid": "u0_2.s3.31"
+     },
+     {
+      "k": "mcq",
+      "say": "five",
+      "opts": [
+       "5",
+       "15"
+      ],
+      "a": "5",
+      "aid": "u0_2.s3.32"
+     },
+     {
+      "k": "mcq",
+      "say": "fourteen",
+      "opts": [
+       "4",
+       "14"
+      ],
+      "a": "14",
+      "aid": "u0_2.s3.33"
+     },
+     {
+      "k": "mcq",
+      "say": "twelve",
+      "opts": [
+       "12",
+       "20"
+      ],
+      "a": "12",
+      "aid": "u0_2.s3.34"
+     },
+     {
+      "k": "mcq",
+      "say": "eighteen",
+      "opts": [
+       "8",
+       "18"
+      ],
+      "a": "18",
+      "aid": "u0_2.s3.35"
+     }
+    ]
+   },
+   "shadow": [
+    {
+     "en": "thirteen",
+     "say": "thirteen",
+     "aid": "u0_2.s3.36"
+    },
+    {
+     "en": "fifteen",
+     "say": "fifteen",
+     "aid": "u0_2.s3.37"
+    },
+    {
+     "en": "nineteen",
+     "say": "nineteen",
+     "aid": "u0_2.s3.38"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "dialogue",
+   "title": "Ойлгоогүй үед хэрэглэх хэллэг",
+   "min": 3,
+   "scene": "Англи хэлний цахим хичээл дээр багш тоо хэлж, суралцагч бичиж авч байна.",
+   "img": "online_class",
+   "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
+   "lines": [
+    {
+     "who": "Teacher",
+     "en": "Fourteen.",
+     "mn": "Арван дөрөв.",
+     "rate": "fast",
+     "say": "Fourteen.",
+     "aid": "u0_2.s4.39"
+    },
+    {
+     "who": "Student",
+     "en": "Sorry?",
+     "mn": "Уучлаарай, юу гэнээ?",
+     "say": "Sorry?",
+     "aid": "u0_2.s4.40"
+    },
+    {
+     "who": "Teacher",
+     "en": "Fourteen.",
+     "mn": "Арван дөрөв.",
+     "rate": "fast",
+     "say": "Fourteen.",
+     "aid": "u0_2.s4.41"
+    },
+    {
+     "who": "Student",
+     "en": "Slowly, please.",
+     "mn": "Удаан хэлээд өгөөч.",
+     "say": "Slowly, please.",
+     "aid": "u0_2.s4.42"
+    },
+    {
+     "who": "Teacher",
+     "en": "Four... teen. Fourteen.",
+     "mn": "Арван... дөрөв. Арван дөрөв.",
+     "say": [
+      "Four.",
+      "Teen.",
+      "Fourteen."
+     ],
+     "rate": "slow",
+     "aid": "u0_2.s4.43"
+    },
+    {
+     "who": "Student",
+     "en": "Fourteen. Thank you.",
+     "mn": "Арван дөрөв. Баярлалаа.",
+     "say": "Fourteen. Thank you.",
+     "aid": "u0_2.s4.44"
+    },
+    {
+     "who": "Teacher",
+     "en": "Eighteen.",
+     "mn": "Арван найм.",
+     "say": "Eighteen.",
+     "aid": "u0_2.s4.45"
+    },
+    {
+     "who": "Student",
+     "en": "Again, please.",
+     "mn": "Дахиад хэлээд өгөөч.",
+     "say": "Again, please.",
+     "aid": "u0_2.s4.46"
+    },
+    {
+     "who": "Teacher",
+     "en": "Eighteen.",
+     "mn": "Арван найм.",
+     "say": "Eighteen.",
+     "aid": "u0_2.s4.47"
+    },
+    {
+     "who": "Student",
+     "en": "Eighteen. Thank you.",
+     "mn": "Арван найм. Баярлалаа.",
+     "say": "Eighteen. Thank you.",
+     "aid": "u0_2.s4.48"
+    }
+   ],
+   "gist": [
+    {
+     "k": "mcq",
+     "q": "Багш ямар хоёр тоо хэлсэн бэ?",
+     "opts": [
+      "14 ба 18",
+      "4 ба 8",
+      "15 ба 19"
+     ],
+     "a": "14 ба 18"
+    }
+   ],
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно.",
+   "phrases": [
+    {
+     "en": "Sorry?",
+     "mn": "Уучлаарай, юу гэнээ?",
+     "say": "Sorry?",
+     "aid": "u0_2.s4.49"
+    },
+    {
+     "en": "Again, please.",
+     "mn": "Дахиад хэлээд өгөөч.",
+     "say": "Again, please.",
+     "aid": "u0_2.s4.50"
+    },
+    {
+     "en": "Slowly, please.",
+     "mn": "Удаан хэлээд өгөөч.",
+     "say": "Slowly, please.",
+     "aid": "u0_2.s4.51"
+    }
+   ],
+   "notes": [
+    "**Sorry?** гэж дуугаа өргөж асуувал «Юу гэнээ?» гэсэн утгатай. Дуугаа буулгаж **Sorry.** гэвэл «Уучлаарай» гэсэн утгатай."
+   ],
+   "exercise": {
+    "instr": "Нөхцөлийг уншаад тохирох хэллэгийг сонгоорой.",
+    "items": [
+     {
+      "k": "mcq",
+      "q": "Ярилцагч тань хэт хурдан ярьж байна. Юу гэх вэ?",
+      "opts": [
+       "Slowly, please.",
+       "Thank you.",
+       "Hello."
+      ],
+      "a": "Slowly, please."
+     },
+     {
+      "k": "mcq",
+      "q": "Та ярилцагчийнхаа хэлснийг сонсож чадсангүй. Юу гэж асуух вэ?",
+      "opts": [
+       "Goodbye.",
+       "Sorry?",
+       "Thank you."
+      ],
+      "a": "Sorry?"
+     },
+     {
+      "k": "mcq",
+      "q": "Та тоог дахиад нэг удаа сонсмоор байна. Юу гэх вэ?",
+      "opts": [
+       "Hello.",
+       "Goodbye.",
+       "Again, please."
+      ],
+      "a": "Again, please."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "type": "dialogue",
+   "title": "Нэрээ үсэглэх",
+   "min": 3,
+   "scene": "Номин гадаад хүнтэй танилцаж байна. Том түүний нэрийг сайн сонссонгүй.",
+   "img": "two_people_meet",
+   "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
+   "lines": [
+    {
+     "who": "Tom",
+     "en": "Hello! I'm Tom.",
+     "mn": "Сайн байна уу! Би Том.",
+     "say": "Hello! I'm Tom.",
+     "aid": "u0_2.s5.52"
+    },
+    {
+     "who": "Nomin",
+     "en": "Hello, Tom. I'm Nomin.",
+     "mn": "Сайн байна уу, Том. Би Номин.",
+     "say": "Hello, Tom. I'm Nomin.",
+     "aid": "u0_2.s5.53"
+    },
+    {
+     "who": "Tom",
+     "en": "Sorry? How do you spell it?",
+     "mn": "Уучлаарай, юу гэнээ? Ямар үсгээр бичдэг вэ?",
+     "say": "Sorry? How do you spell it?",
+     "aid": "u0_2.s5.54"
+    },
+    {
+     "who": "Nomin",
+     "en": "N-O-M-I-N.",
+     "mn": "N-O-M-I-N.",
+     "say": "N. O. M. I. N.",
+     "aid": "u0_2.s5.55"
+    },
+    {
+     "who": "Tom",
+     "en": "N-O-M-I-N. Nomin! Thank you.",
+     "mn": "N-O-M-I-N. Номин! Баярлалаа.",
+     "say": [
+      "N. O. M. I. N.",
+      "Nomin! Thank you."
+     ],
+     "aid": "u0_2.s5.56"
+    }
+   ],
+   "gist": [
+    {
+     "k": "mcq",
+     "q": "Том Номиноос юу асуусан бэ?",
+     "opts": [
+      "Нэрээ үсэглэхийг",
+      "Хаанахын хүн болохыг",
+      "Хэдэн настайг"
+     ],
+     "a": "Нэрээ үсэглэхийг"
+    }
+   ],
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно.",
+   "phrases": [
+    {
+     "en": "How do you spell it?",
+     "mn": "Ямар үсгээр бичдэг вэ?",
+     "chunk": true,
+     "say": "How do you spell it?",
+     "aid": "u0_2.s5.57"
+    },
+    {
+     "en": "I'm ___.",
+     "mn": "Би ___. (Энэ хэллэгийг 1А хичээлд дэлгэрэнгүй үзнэ.)",
+     "preview": true,
+     "say": "I'm Bat.",
+     "aid": "u0_2.s5.58"
+    }
+   ],
+   "notes": [
+    "Монгол нэрээ англи үсгээр хэрхэн бичихийг 2-р бүлэгт дэлгэрэнгүй үзнэ. Одоохондоо нэрээ гадаад паспортдоо бичсэн хэлбэрээр нь бичээрэй."
+   ],
+   "exercise": {
+    "instr": "Үсэглэж буйг сонсоод нэрийг англи үсгээр бичээрэй. Гар ажиллахгүй бол үсгийн товчлууруудыг дарж бичээрэй.",
+    "items": [
+     {
+      "k": "type",
+      "say": "G. A. N. B. A. T.",
+      "a": [
+       "Ganbat"
+      ],
+      "letterTiles": true,
+      "aid": "u0_2.s5.59"
+     },
+     {
+      "k": "type",
+      "say": "J. A. R. G. A. L.",
+      "a": [
+       "Jargal"
+      ],
+      "letterTiles": true,
+      "aid": "u0_2.s5.60"
+     },
+     {
+      "k": "type",
+      "say": "E. R. D. E. N. E.",
+      "a": [
+       "Erdene"
+      ],
+      "letterTiles": true,
+      "aid": "u0_2.s5.61"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "type": "roleplay",
+   "title": "Ярих",
+   "min": 3,
+   "instr": "Томтой танилцаарай. Том ярихад хариулж, бичлэг хийгээрэй. Нэрээ хэлж, үсэглээд, салах ёс хийгээрэй.",
+   "learner": "You",
+   "lines": [
+    {
+     "who": "Tom",
+     "en": "Hello! I'm Tom.",
+     "mn": "Сайн байна уу! Би Том.",
+     "say": "Hello! I'm Tom.",
+     "aid": "u0_2.s6.62"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "Hello, Tom. I'm [Nomin].",
+     "mn": "Сайн байна уу, Том. Би ___.",
+     "say": "Hello, Tom. I'm Nomin.",
+     "aid": "u0_2.s6.63"
+    },
+    {
+     "who": "Tom",
+     "en": "Sorry? How do you spell it?",
+     "mn": "Уучлаарай, юу гэнээ? Ямар үсгээр бичдэг вэ?",
+     "say": "Sorry? How do you spell it?",
+     "aid": "u0_2.s6.64"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "[N-O-M-I-N].",
+     "mn": "(Нэрээ үсэглээрэй.)",
+     "say": "N. O. M. I. N.",
+     "aid": "u0_2.s6.65"
+    },
+    {
+     "who": "Tom",
+     "en": "Thank you. Goodbye!",
+     "mn": "Баярлалаа. Баяртай!",
+     "say": "Thank you. Goodbye!",
+     "aid": "u0_2.s6.66"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "en": "Goodbye!",
+     "mn": "Баяртай!",
+     "say": "Goodbye!",
+     "aid": "u0_2.s6.67"
+    }
+   ],
+   "passes": [
+    {
+     "showText": true
+    }
+   ],
+   "need": [
+    [
+     "hello",
+     "hi"
+    ],
+    [
+     "i am"
+    ],
+    [
+     "goodbye",
+     "bye"
+    ]
+   ],
+   "grade": "self",
+   "extra": {
+    "instr": "Одоо та асуугаарай. Анна нэрээ хэлэхэд түүнээс нэрээ үсэглэхийг хүсээрэй.",
+    "say": "Hi! I'm Anna.",
+    "who": "Anna",
+    "model": "Sorry? How do you spell it?",
+    "need": [
+     [
+      "spell"
+     ]
+    ],
+    "maxSec": 10,
+    "grade": "self",
+    "aid": "u0_2.s6.68"
+   }
+  },
+  {
+   "id": "s7",
+   "type": "selfcheck",
+   "title": "Өөрийн үнэлгээ",
+   "min": 1,
+   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй."
+  }
+ ],
+ "homework": null,
+ "endNote": "1А хичээлээс эхлэн гэрийн даалгавраа хадгалахын тулд Google-ээр нэвтрэх хэрэгтэй. Нэвтрэхээс өмнөх ахиц тань алга болохгүй. Өөрийн үнэлгээ дуусахад 1А хичээл нээгдэнэ.",
+ "minutes": 18,
+ "audio": [
+  {
+   "id": "u0_2.s1.01",
+   "voice": "N",
+   "say": "Hello.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s1.02",
+   "voice": "N",
+   "say": "Thank you.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s1.03",
+   "voice": "N",
+   "say": "coffee",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s1.04",
+   "voice": "N",
+   "say": "computer",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s1.05",
+   "voice": "N",
+   "say": "taxi",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.06",
+   "voice": "N",
+   "say": "zero",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.07",
+   "voice": "N",
+   "say": "one",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.08",
+   "voice": "N",
+   "say": "two",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.09",
+   "voice": "N",
+   "say": "three",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.10",
+   "voice": "N",
+   "say": "four",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.11",
+   "voice": "N",
+   "say": "five",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.12",
+   "voice": "N",
+   "say": "six",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.13",
+   "voice": "N",
+   "say": "seven",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.14",
+   "voice": "N",
+   "say": "eight",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.15",
+   "voice": "N",
+   "say": "nine",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.16",
+   "voice": "N",
+   "say": "ten",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.17",
+   "voice": "N",
+   "say": "seven",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.18",
+   "voice": "N",
+   "say": "four",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.19",
+   "voice": "N",
+   "say": "nine",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s2.20",
+   "voice": "N",
+   "say": "zero",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.21",
+   "voice": "N",
+   "say": "eleven",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.22",
+   "voice": "N",
+   "say": "twelve",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.23",
+   "voice": "N",
+   "say": "thirteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.24",
+   "voice": "N",
+   "say": "fourteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.25",
+   "voice": "N",
+   "say": "fifteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.26",
+   "voice": "N",
+   "say": "sixteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.27",
+   "voice": "N",
+   "say": "seventeen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.28",
+   "voice": "N",
+   "say": "eighteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.29",
+   "voice": "N",
+   "say": "nineteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.30",
+   "voice": "N",
+   "say": "twenty",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.31",
+   "voice": "N",
+   "say": "thirteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.32",
+   "voice": "N",
+   "say": "five",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.33",
+   "voice": "N",
+   "say": "fourteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.34",
+   "voice": "N",
+   "say": "twelve",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.35",
+   "voice": "N",
+   "say": "eighteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.36",
+   "voice": "N",
+   "say": "thirteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.37",
+   "voice": "N",
+   "say": "fifteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s3.38",
+   "voice": "N",
+   "say": "nineteen",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.39",
+   "voice": "Teacher",
+   "say": "Fourteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.40",
+   "voice": "Student",
+   "say": "Sorry?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.41",
+   "voice": "Teacher",
+   "say": "Fourteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.42",
+   "voice": "Student",
+   "say": "Slowly, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.43",
+   "voice": "Teacher",
+   "say": [
+    "Four.",
+    "Teen.",
+    "Fourteen."
+   ],
+   "rate": "slow",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.44",
+   "voice": "Student",
+   "say": "Fourteen. Thank you.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.45",
+   "voice": "Teacher",
+   "say": "Eighteen.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.46",
+   "voice": "Student",
+   "say": "Again, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.47",
+   "voice": "Teacher",
+   "say": "Eighteen.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.48",
+   "voice": "Student",
+   "say": "Eighteen. Thank you.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.49",
+   "voice": "N",
+   "say": "Sorry?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.50",
+   "voice": "N",
+   "say": "Again, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s4.51",
+   "voice": "N",
+   "say": "Slowly, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.52",
+   "voice": "Tom",
+   "say": "Hello! I'm Tom.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.53",
+   "voice": "Nomin",
+   "say": "Hello, Tom. I'm Nomin.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.54",
+   "voice": "Tom",
+   "say": "Sorry? How do you spell it?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.55",
+   "voice": "Nomin",
+   "say": "N. O. M. I. N.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.56",
+   "voice": "Tom",
+   "say": [
+    "N. O. M. I. N.",
+    "Nomin! Thank you."
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.57",
+   "voice": "N",
+   "say": "How do you spell it?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.58",
+   "voice": "N",
+   "say": "I'm Bat.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.59",
+   "voice": "N",
+   "say": "G. A. N. B. A. T.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.60",
+   "voice": "N",
+   "say": "J. A. R. G. A. L.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s5.61",
+   "voice": "N",
+   "say": "E. R. D. E. N. E.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.62",
+   "voice": "Tom",
+   "say": "Hello! I'm Tom.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.63",
+   "voice": "N",
+   "say": "Hello, Tom. I'm Nomin.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.64",
+   "voice": "Tom",
+   "say": "Sorry? How do you spell it?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.65",
+   "voice": "N",
+   "say": "N. O. M. I. N.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.66",
+   "voice": "Tom",
+   "say": "Thank you. Goodbye!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.67",
+   "voice": "N",
+   "say": "Goodbye!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.s6.68",
+   "voice": "Anna",
+   "say": "Hi! I'm Anna.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.new.69",
+   "voice": "N",
+   "say": "Sorry?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.new.70",
+   "voice": "N",
+   "say": "Again, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.new.71",
+   "voice": "N",
+   "say": "Slowly, please.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.new.72",
+   "voice": "N",
+   "say": "How do you spell it?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_2.new.73",
+   "voice": "N",
+   "say": "Goodbye.",
+   "rate": "normal",
+   "slow": true
+  }
+ ]
+}

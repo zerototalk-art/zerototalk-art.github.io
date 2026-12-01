@@ -1,0 +1,1361 @@
+{
+ "schema": "ztt-lesson/2",
+ "id": "u1_3",
+ "code": "1В",
+ "unit": 1,
+ "kind": "V",
+ "title": "Өдөр тутмын англи хэл: Мэндлэх, салах ёс хийх",
+ "goal": "Энэ хичээлийн дараа та өглөө, орой цагт тохирох мэндчилгээ хэлж, **How are you?** асуултад хариулж, ойлгоогүй үедээ эелдгээр дахин хэлүүлж чадна.",
+ "login": true,
+ "after": {
+  "priceCard": "emphasis",
+  "card": [
+   "**Анхан түвшин — 79 000₮**",
+   "Анхан түвшний бүх хичээл (56 хичээл). Дуусгасны дараа та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж чадна.",
+   "Гэрийн даалгаврын бичлэг бүрт хиймэл оюун санал өгнө.",
+   "Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй. Нэг хичээл 1 400₮ орчим.",
+   "6 сарын дараа эрхээ 3 сараар 29 000₮-өөр сунгаж болно. Үзсэн хичээл, өдрийн давтлага тань үнэгүй нээлттэй хэвээр үлдэнэ."
+  ],
+  "buttons": [
+   "QPay-ээр төлөх",
+   "Дараа шийдье"
+  ]
+ },
+ "voices": {
+  "N": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "James": {
+   "lang": "en-GB",
+   "gender": "M"
+  },
+  "Saraa": {
+   "lang": "en-GB",
+   "gender": "F"
+  },
+  "Anna": {
+   "lang": "en-AU",
+   "gender": "F"
+  }
+ },
+ "new": {
+  "words": [
+   {
+    "en": "meeting",
+    "mn": "хурал",
+    "stress": "**mee**ting",
+    "approx": "МИЙ-тиң",
+    "say": "meeting",
+    "aid": "u1_3.new.59"
+   },
+   {
+    "en": "room",
+    "mn": "өрөө",
+    "stress": "room",
+    "approx": "рүүм",
+    "say": "room",
+    "aid": "u1_3.new.60"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Good morning! / Good evening!",
+    "mn": "Өглөөний мэнд! / Оройн мэнд!",
+    "when": "Өглөө 12 цаг хүртэл, орой 18 цагаас хойш уулзахдаа хэлнэ. Найзтайгаа **Hi!** гэвэл хангалттай.",
+    "say": [
+     "Good morning!",
+     "Good evening!"
+    ],
+    "aid": "u1_3.new.49"
+   },
+   {
+    "en": "How are you?",
+    "mn": "Сайн байна уу? Ямар байна?",
+    "when": "Таньдаг хүнтэйгээ мэндлэхдээ асууна.",
+    "say": "How are you?",
+    "aid": "u1_3.new.50"
+   },
+   {
+    "en": "I'm fine, thanks.",
+    "mn": "Сайн, баярлалаа.",
+    "when": "**How are you?** асуултад хариулахдаа хэлнэ.",
+    "say": "I'm fine, thanks.",
+    "aid": "u1_3.new.51"
+   },
+   {
+    "en": "Not bad.",
+    "mn": "Гайгүй ээ.",
+    "when": "Танил хүний **How are you?** асуултад энгийнээр хариулахдаа хэлнэ.",
+    "say": "Not bad.",
+    "aid": "u1_3.new.52"
+   },
+   {
+    "en": "See you later.",
+    "mn": "Дараа уулзъя.",
+    "when": "Салахдаа хэлнэ. **Bye!** гэж эхэлж болно.",
+    "say": "See you later.",
+    "aid": "u1_3.new.53"
+   },
+   {
+    "en": "Have a nice day! — Thanks, you too!",
+    "mn": "Өдрийг сайхан өнгөрүүлээрэй! — Баярлалаа, та ч гэсэн!",
+    "when": "Өдрийн цагаар салахдаа хэлнэ. Дэлгүүр, кафед ч үүнийг олон сонсоно.",
+    "say": [
+     "Have a nice day!",
+     "Thanks, you too!"
+    ],
+    "aid": "u1_3.new.54"
+   },
+   {
+    "en": "Can you repeat that, please?",
+    "mn": "Дахиад хэлж өгөхгүй юу?",
+    "when": "Сонсоогүй, ойлгоогүй үедээ эелдгээр хүснэ.",
+    "chunk": true,
+    "say": "Can you repeat that, please?",
+    "aid": "u1_3.new.55"
+   },
+   {
+    "en": "Can you speak more slowly, please?",
+    "mn": "Арай удаан ярьж өгөхгүй юу?",
+    "when": "Ярилцагч тань хэт хурдан ярьж байвал хүснэ.",
+    "chunk": true,
+    "say": "Can you speak more slowly, please?",
+    "aid": "u1_3.new.56"
+   },
+   {
+    "en": "Good afternoon!",
+    "mn": "Өдрийн мэнд!",
+    "when": "Өдөр 12–18 цагт уулзахдаа хэлнэ.",
+    "receptive": true,
+    "say": "Good afternoon!",
+    "aid": "u1_3.new.57"
+   },
+   {
+    "en": "Good night!",
+    "mn": "Сайхан амраарай! Сайхан нойрсоорой!",
+    "when": "Зөвхөн салахдаа, ихэвчлэн унтахын өмнө хэлнэ.",
+    "receptive": true,
+    "say": "Good night!",
+    "aid": "u1_3.new.58"
+   }
+  ],
+  "closed": [],
+  "recognition": [
+   "OK.",
+   "Bye!"
+  ]
+ },
+ "srs": [
+  {
+   "mn": "Өглөөний мэнд!",
+   "en": "Good morning!"
+  },
+  {
+   "mn": "Оройн мэнд! (орой уулзахдаа)",
+   "en": "Good evening!"
+  },
+  {
+   "mn": "Сайн байна уу? (таньдаг хүнээсээ)",
+   "en": "How are you?"
+  },
+  {
+   "mn": "Сайн, баярлалаа.",
+   "en": "I'm fine, thanks.",
+   "alt": [
+    "I'm fine, thank you.",
+    "Fine, thanks."
+   ]
+  },
+  {
+   "mn": "Гайгүй ээ.",
+   "en": "Not bad."
+  },
+  {
+   "mn": "Дараа уулзъя.",
+   "en": "See you later."
+  },
+  {
+   "mn": "Өдрийг сайхан өнгөрүүлээрэй!",
+   "en": "Have a nice day!"
+  },
+  {
+   "mn": "Дахиад хэлж өгөхгүй юу?",
+   "en": "Can you repeat that, please?"
+  },
+  {
+   "mn": "Арай удаан ярьж өгөхгүй юу?",
+   "en": "Can you speak more slowly, please?",
+   "alt": [
+    "Can you speak slowly, please?"
+   ]
+  }
+ ],
+ "canDo": [
+  "Одоо би өглөө, орой цагт тохирох мэндчилгээ хэлж чадна.",
+  "Одоо би **How are you?** асуултад хариулж, буцааж асууж чадна.",
+  "Одоо би **See you later.**, **Have a nice day!** гэж салах ёс хийж чадна.",
+  "Одоо би ойлгоогүй үедээ эелдгээр дахин хэлүүлж, удаан ярихыг хүсэж чадна."
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "type": "recall",
+   "title": "Өмнөх хичээлийн давтлага",
+   "min": 2,
+   "instr": "Монгол утгыг хараад англиар хэлээрэй. Дараа нь зөв хариултыг сонсоорой.",
+   "items": [
+    {
+     "mn": "Энэ бол миний хамт ажилладаг хүн.",
+     "en": "This is my colleague.",
+     "say": "This is my colleague.",
+     "aid": "u1_3.s1.01"
+    },
+    {
+     "mn": "Таны нэр хэн бэ?",
+     "en": "What's your name?",
+     "alt": [
+      "What is your name?"
+     ],
+     "say": "What's your name?",
+     "aid": "u1_3.s1.02"
+    },
+    {
+     "mn": "Миний нэр Бат.",
+     "en": "My name's Bat.",
+     "alt": [
+      "My name is Bat.",
+      "I'm Bat."
+     ],
+     "say": "My name's Bat.",
+     "aid": "u1_3.s1.03"
+    },
+    {
+     "mn": "Тэр (эрэгтэй) солонгос хүн.",
+     "en": "He's Korean.",
+     "alt": [
+      "He is Korean."
+     ],
+     "say": "He's Korean.",
+     "aid": "u1_3.s1.04"
+    },
+    {
+     "mn": "Монголд тавтай морилно уу!",
+     "en": "Welcome to Mongolia!",
+     "say": "Welcome to Mongolia!",
+     "aid": "u1_3.s1.05"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "context",
+   "title": "Нөхцөл",
+   "min": 1,
+   "scene": "Сараа Улаанбаатар дахь олон улсын компанид ажилладаг. Өглөө 8:30-д ажилдаа ирэхэд Их Британиас ирсэн хамт ажилладаг Жеймс нь угтлаа. Үд дунд Сараа ажлаар гадагш явна.",
+   "img": "office_morning",
+   "instr": "Нөхцөлийг уншаад таамаглаарай.",
+   "items": [
+    {
+     "k": "mcq",
+     "q": "Өглөө хүнтэй уулзахдаа англиар юу гэж мэндлэх вэ?",
+     "opts": [
+      "Good morning!",
+      "Good night!",
+      "Goodbye!"
+     ],
+     "a": "Good morning!"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "dialogue",
+   "title": "Яриа сонсох",
+   "min": 3,
+   "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай. Хоёр яриа хоорондоо завсартай.",
+   "scenes": [
+    "Өглөө 8:30-д ажлын байранд уулзаж байна.",
+    "Үд дунд 12:30-д байгууллагын үүдэнд салж байна."
+   ],
+   "img": "office_morning",
+   "sceneImg": [
+    "office_morning",
+    "office_door_noon"
+   ],
+   "lines": [
+    {
+     "scene": 0,
+     "who": "James",
+     "en": "Good morning, Saraa!",
+     "mn": "Өглөөний мэнд, Сараа!",
+     "say": "Good morning, Saraa!",
+     "aid": "u1_3.s3.06"
+    },
+    {
+     "scene": 0,
+     "who": "Saraa",
+     "en": "Good morning, James. How are you?",
+     "mn": "Өглөөний мэнд, Жеймс. Сайн байна уу?",
+     "say": "Good morning, James. How are you?",
+     "aid": "u1_3.s3.07"
+    },
+    {
+     "scene": 0,
+     "who": "James",
+     "en": "I'm fine, thanks. And you?",
+     "mn": "Сайн, баярлалаа. Та сайн байна уу?",
+     "say": "I'm fine, thanks. And you?",
+     "aid": "u1_3.s3.08"
+    },
+    {
+     "scene": 0,
+     "who": "Saraa",
+     "en": "Not bad, thanks.",
+     "mn": "Гайгүй ээ, баярлалаа.",
+     "say": "Not bad, thanks.",
+     "aid": "u1_3.s3.09"
+    },
+    {
+     "scene": 0,
+     "who": "James",
+     "en": "The meeting's in room fourteen.",
+     "mn": "Хурал 14 тоот өрөөнд болно.",
+     "rate": "fast",
+     "say": "The meeting's in room fourteen.",
+     "aid": "u1_3.s3.10"
+    },
+    {
+     "scene": 0,
+     "who": "Saraa",
+     "en": "Sorry? Can you repeat that, please?",
+     "mn": "Уучлаарай, юу гэнээ? Дахиад хэлж өгөхгүй юу?",
+     "say": "Sorry? Can you repeat that, please?",
+     "aid": "u1_3.s3.11"
+    },
+    {
+     "scene": 0,
+     "who": "James",
+     "en": "Sorry! The meeting's in room fourteen.",
+     "mn": "Уучлаарай! Хурал 14 тоот өрөөнд болно.",
+     "rate": "fast",
+     "say": "Sorry! The meeting's in room fourteen.",
+     "aid": "u1_3.s3.12"
+    },
+    {
+     "scene": 0,
+     "who": "Saraa",
+     "en": "Can you speak more slowly, please?",
+     "mn": "Арай удаан ярьж өгөхгүй юу?",
+     "say": "Can you speak more slowly, please?",
+     "aid": "u1_3.s3.13"
+    },
+    {
+     "scene": 0,
+     "who": "James",
+     "en": "OK. Room... four... teen.",
+     "mn": "За. Өрөө... арван... дөрөв.",
+     "say": [
+      "OK.",
+      "Room.",
+      "Four.",
+      "Teen."
+     ],
+     "rate": "slow",
+     "aid": "u1_3.s3.14"
+    },
+    {
+     "scene": 0,
+     "who": "Saraa",
+     "en": "Room fourteen. Thank you, James!",
+     "mn": "14 тоот өрөө. Баярлалаа, Жеймс!",
+     "say": "Room fourteen. Thank you, James!",
+     "aid": "u1_3.s3.15"
+    },
+    {
+     "scene": 1,
+     "who": "James",
+     "en": "Bye, Saraa!",
+     "mn": "Баяртай, Сараа!",
+     "pauseBefore": 1.5,
+     "say": "Bye, Saraa!",
+     "aid": "u1_3.s3.16"
+    },
+    {
+     "scene": 1,
+     "who": "Saraa",
+     "en": "Bye, James. See you later!",
+     "mn": "Баяртай, Жеймс. Дараа уулзъя!",
+     "say": "Bye, James. See you later!",
+     "aid": "u1_3.s3.17"
+    },
+    {
+     "scene": 1,
+     "who": "James",
+     "en": "See you later. Have a nice day!",
+     "mn": "Дараа уулзъя. Өдрийг сайхан өнгөрүүлээрэй!",
+     "say": "See you later. Have a nice day!",
+     "aid": "u1_3.s3.18"
+    },
+    {
+     "scene": 1,
+     "who": "Saraa",
+     "en": "Thanks, you too!",
+     "mn": "Баярлалаа, та ч гэсэн!",
+     "say": "Thanks, you too!",
+     "aid": "u1_3.s3.19"
+    }
+   ],
+   "gist": [
+    {
+     "k": "mcq",
+     "q": "Хурал хэдэн тоот өрөөнд болох вэ?",
+     "opts": [
+      "4",
+      "14",
+      "15"
+     ],
+     "a": "14"
+    },
+    {
+     "k": "mcq",
+     "q": "Хоёр дахь ярианд Сараа, Жеймс хоёр юу хийж байна вэ?",
+     "opts": [
+      "Мэндэлж байна.",
+      "Салах ёс хийж байна.",
+      "Танилцаж байна."
+     ],
+     "a": "Салах ёс хийж байна."
+    }
+   ],
+   "after": "Одоо бичвэртэй нь дахин сонсоорой. Мөр бүрийг дарж сонсож болно. Монгол утгыг харах бол «Утга» товчийг дараарай.",
+   "audioNote": "Хурдан, удаан мөр, үсэглэсэн мөр, аялгууны асуулт бүрийг нийтлэхээс өмнө хүн сонсож батална."
+  },
+  {
+   "id": "s4",
+   "type": "phrases",
+   "title": "Шинэ үг, бэлэн хэллэг",
+   "min": 4,
+   "instr": "Хэллэг бүрийг сонсоод дагаж хэлээрэй. Монгол утга, хэзээ хэрэглэхийг хараарай.",
+   "useNew": true,
+   "notes": [
+    "**Can you…, please?** — Бэлэн хэллэг (дүрмийг хожим үзнэ).",
+    "0.2 хичээлийн **Again, please.** нь хичээл дээр тохиромжтой. Ажил дээр, танихгүй хүнтэй ярихдаа **Can you repeat that, please?** гэвэл илүү эелдэг.",
+    "**Good afternoon!**, **Good night!** хоёрыг танихад хангалттай. Өдрийн давтлагад оруулахгүй."
+   ],
+   "errors": [
+    {
+     "mn": "Монгол хүн «орой» гэдгийг night гэж боддог тул англиар орой уулзахдаа «Good night!» гэж алддаг. **Good night** нь «Сайхан амраарай» гэсэн утгатай. Үүнийг зөвхөн салахдаа, ихэвчлэн унтахын өмнө хэлнэ.",
+     "wrong": "Good night! How are you?",
+     "right": "Good evening! How are you?",
+     "say": "Good evening! How are you?",
+     "aid": "u1_3.s4.20"
+    },
+    {
+     "mn": "Монголоор «Дахиад хэлээч» гэж шууд хэлж болдог тул англиар «Repeat!» гэж алддаг. Энэ нь тушаал мэт бүдүүлэг сонсогдоно.",
+     "wrong": "Repeat!",
+     "right": "Can you repeat that, please?",
+     "say": "Can you repeat that, please?",
+     "aid": "u1_3.s4.21"
+    },
+    {
+     "mn": "**How are you?** асуултад хариулаад буцааж асуухаа мартдаг. Монголоор «Сайн, та сайн байна уу?» гэж буцааж асуудаг шиг англиар ч **And you?** гэж асуугаарай.",
+     "wrong": "I'm fine.",
+     "right": "I'm fine, thanks. And you?",
+     "fold": true,
+     "say": "I'm fine, thanks. And you?",
+     "aid": "u1_3.s4.22"
+    }
+   ],
+   "exercise": {
+    "parts": [
+     {
+      "instr": "Цагийг хараад тохирох мэндчилгээг сонгоорой.",
+      "items": [
+       {
+        "k": "mcq",
+        "q": "08:00. Та хамт ажилладаг хүнтэйгээ уулзлаа. Юу гэж мэндлэх вэ?",
+        "img": "clock:08:00",
+        "opts": [
+         "Good morning!",
+         "Good afternoon!",
+         "Good evening!",
+         "Good night!"
+        ],
+        "a": "Good morning!"
+       },
+       {
+        "k": "mcq",
+        "q": "15:00. Та хамт ажилладаг хүнтэйгээ уулзлаа. Юу гэж мэндлэх вэ?",
+        "img": "clock:15:00",
+        "opts": [
+         "Good morning!",
+         "Good afternoon!",
+         "Good evening!",
+         "Good night!"
+        ],
+        "a": "Good afternoon!"
+       },
+       {
+        "k": "mcq",
+        "q": "19:30. Та зочид буудлын ажилтантай уулзлаа. Юу гэж мэндлэх вэ?",
+        "img": "clock:19:30",
+        "opts": [
+         "Good morning!",
+         "Good afternoon!",
+         "Good evening!",
+         "Good night!"
+        ],
+        "a": "Good evening!"
+       },
+       {
+        "k": "mcq",
+        "q": "23:00. Та унтахаар орохдоо гэрийнхэндээ юу гэж хэлэх вэ?",
+        "img": "clock:23:00",
+        "opts": [
+         "Good morning!",
+         "Good afternoon!",
+         "Good evening!",
+         "Good night!"
+        ],
+        "a": "Good night!"
+       }
+      ]
+     },
+     {
+      "instr": "Тохирох хариултыг сонгоорой.",
+      "items": [
+       {
+        "k": "mcq",
+        "say": "How are you?",
+        "q": "How are you?",
+        "opts": [
+         "I'm fine, thanks.",
+         "I'm from Mongolia.",
+         "Nice to meet you."
+        ],
+        "a": "I'm fine, thanks.",
+        "aid": "u1_3.s4.23"
+       },
+       {
+        "k": "mcq",
+        "say": "Have a nice day!",
+        "q": "Have a nice day!",
+        "opts": [
+         "Not bad.",
+         "Thanks, you too!",
+         "Good morning!"
+        ],
+        "a": "Thanks, you too!",
+        "aid": "u1_3.s4.24"
+       },
+       {
+        "k": "mcq",
+        "q": "Ярилцагч тань хэт хурдан ярьж байна. Юу гэх вэ?",
+        "opts": [
+         "See you later.",
+         "How are you?",
+         "Can you speak more slowly, please?"
+        ],
+        "a": "Can you speak more slowly, please?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "type": "pron",
+   "title": "Дуудлага, аялгуу",
+   "min": 2,
+   "instr": "Сонсоод сонгоорой. Дараа нь аялгууг дуурайж дагаж хэлэхдээ бичлэг хийгээрэй.",
+   "explain": [
+    "**How are you?** гэж асуухад дуу төгсгөлдөө доошилно (↘).",
+    "**And you?** гэж буцааж асуухад дуу дээшилнэ (↗). Энд **you** өргөлттэй: And **YOU**?",
+    "**Where are you from?** гэх мэт where, what, how зэрэг асуух төлөөний үгтэй асуултад дуу доошилно (↘). Ойлгоогүй үедээ **Sorry?** гэж дуугаа өргөж (↗) асуудгийг 0.2 хичээлд үзсэн."
+   ],
+   "parts": [
+    {
+     "instr": "Сонсоод дуу дээшилж (↗) байна уу, доошилж (↘) байна уу гэдгийг сонгоорой.",
+     "items": [
+      {
+       "k": "mcq",
+       "say": "How are you?",
+       "opts": [
+        "↗",
+        "↘"
+       ],
+       "a": "↘",
+       "aid": "u1_3.s5.25"
+      },
+      {
+       "k": "mcq",
+       "say": "And you?",
+       "opts": [
+        "↗",
+        "↘"
+       ],
+       "a": "↗",
+       "aid": "u1_3.s5.26"
+      },
+      {
+       "k": "mcq",
+       "say": "Where are you from?",
+       "opts": [
+        "↗",
+        "↘"
+       ],
+       "a": "↘",
+       "aid": "u1_3.s5.27"
+      },
+      {
+       "k": "mcq",
+       "say": "Sorry?",
+       "opts": [
+        "↗",
+        "↘"
+       ],
+       "a": "↗",
+       "aid": "u1_3.s5.28"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "instr": "Аялгууг дуурайж дагаж хэлэхдээ бичлэг хийгээрэй. Дараа нь бичлэгээ загвартай харьцуулж сонсоорой.",
+    "lines": [
+     {
+      "en": "Good morning! How are you?",
+      "say": "Good morning! How are you?",
+      "aid": "u1_3.s5.29"
+     },
+     {
+      "en": "I'm fine, thanks. And you?",
+      "say": "I'm fine, thanks. And you?",
+      "aid": "u1_3.s5.30"
+     },
+     {
+      "en": "Can you repeat that, please?",
+      "say": "Can you repeat that, please?",
+      "aid": "u1_3.s5.31"
+     }
+    ],
+    "record": true
+   }
+  },
+  {
+   "id": "s6",
+   "type": "roleplay",
+   "title": "Дүрд тоглох",
+   "min": 5,
+   "instr": "Та Сараагийн дүрд тоглоорой. Жеймс ярихад хариулж, бичлэг хийгээрэй. Эхний удаа бичвэрийг хараад, хоёр дахь удаа бичвэргүй хэлээрэй.",
+   "learner": "Saraa",
+   "lines": [
+    {
+     "who": "James",
+     "en": "Good morning, Saraa!",
+     "mn": "Өглөөний мэнд, Сараа!",
+     "say": "Good morning, Saraa!",
+     "aid": "u1_3.s6.32"
+    },
+    {
+     "who": "Saraa",
+     "you": true,
+     "en": "Good morning, James. How are you?",
+     "mn": "Өглөөний мэнд, Жеймс. Сайн байна уу?",
+     "say": "Good morning, James. How are you?",
+     "aid": "u1_3.s6.33"
+    },
+    {
+     "who": "James",
+     "en": "I'm fine, thanks. And you?",
+     "mn": "Сайн, баярлалаа. Та сайн байна уу?",
+     "say": "I'm fine, thanks. And you?",
+     "aid": "u1_3.s6.34"
+    },
+    {
+     "who": "Saraa",
+     "you": true,
+     "en": "Not bad, thanks.",
+     "mn": "Гайгүй ээ, баярлалаа.",
+     "say": "Not bad, thanks.",
+     "aid": "u1_3.s6.35"
+    },
+    {
+     "who": "James",
+     "en": "The meeting's in room fourteen.",
+     "mn": "Хурал 14 тоот өрөөнд болно.",
+     "rate": "fast",
+     "say": "The meeting's in room fourteen.",
+     "aid": "u1_3.s6.36"
+    },
+    {
+     "who": "Saraa",
+     "you": true,
+     "en": "Sorry? Can you repeat that, please?",
+     "mn": "Уучлаарай, юу гэнээ? Дахиад хэлж өгөхгүй юу?",
+     "say": "Sorry? Can you repeat that, please?",
+     "aid": "u1_3.s6.37"
+    },
+    {
+     "who": "James",
+     "en": "The meeting's in room fourteen.",
+     "mn": "Хурал 14 тоот өрөөнд болно.",
+     "rate": "slow",
+     "say": "The meeting's in room fourteen.",
+     "aid": "u1_3.s6.38"
+    },
+    {
+     "who": "Saraa",
+     "you": true,
+     "en": "Room fourteen. Thank you! See you later.",
+     "mn": "14 тоот өрөө. Баярлалаа! Дараа уулзъя.",
+     "say": "Room fourteen. Thank you! See you later.",
+     "aid": "u1_3.s6.39"
+    },
+    {
+     "who": "James",
+     "en": "See you later. Have a nice day!",
+     "mn": "Дараа уулзъя. Өдрийг сайхан өнгөрүүлээрэй!",
+     "say": "See you later. Have a nice day!",
+     "aid": "u1_3.s6.40"
+    },
+    {
+     "who": "Saraa",
+     "you": true,
+     "en": "Thanks, you too!",
+     "mn": "Баярлалаа, та ч гэсэн!",
+     "say": "Thanks, you too!",
+     "aid": "u1_3.s6.41"
+    }
+   ],
+   "passes": [
+    {
+     "showText": true
+    },
+    {
+     "showText": false
+    }
+   ],
+   "need": [
+    [
+     "good morning"
+    ],
+    [
+     "how are you"
+    ],
+    [
+     "repeat"
+    ],
+    [
+     "see you later",
+     "you too"
+    ]
+   ],
+   "grade": "self"
+  },
+  {
+   "id": "s7",
+   "type": "selfcheck",
+   "title": "Өөрийн үнэлгээ",
+   "min": 1,
+   "instr": "Мөр бүрийг уншаад «Чадна» эсвэл «Дахиад үзье» гэж тэмдэглээрэй. Дараа нь гэрийн даалгаврын тайлбарыг хараарай."
+  }
+ ],
+ "homework": {
+  "minutes": 10,
+  "write": {
+   "task": "Гадаадын хамт ажилладаг хүндээ өглөө богино зурвас бичээрэй (3–4 өгүүлбэр). Мэндлээд, ямар байгааг нь асуугаад, хурлын өрөөний дугаарыг хэлээд, салах ёсны хэллэгээр төгсгөөрэй.",
+   "fill": [
+    [
+     {
+      "p": "мэндчилгээ"
+     },
+     ", ",
+     {
+      "p": "нэр"
+     },
+     "!"
+    ],
+    [
+     {
+      "p": "асуулт"
+     }
+    ],
+    [
+     "The meeting's in room ",
+     {
+      "p": "дугаар"
+     },
+     "."
+    ],
+    [
+     {
+      "p": "салах ёсны хэллэг"
+     }
+    ]
+   ],
+   "example": "Good morning, James! How are you? The meeting's in room 14. Have a nice day!",
+   "min": 3,
+   "focus": "greetings, How are you?, goodbyes",
+   "target": "Good morning/evening + name; How are you?; The meeting's in room + number; See you later / Have a nice day",
+   "ai": "Хиймэл оюун мэндчилгээ цагт тохирсон эсэх, том үсэг, цэг таслалыг шалгаж, монголоор тайлбар бичнэ."
+  },
+  "speak": [
+   {
+    "id": "hw1",
+    "task": "Орой Анна танд мэндэллээ. Сонсоод хариулаарай. Буцааж асуухаа мартуузай.",
+    "say": "Good evening! How are you?",
+    "who": "Anna",
+    "model": "Good evening! I'm fine, thanks. And you?",
+    "need": [
+     [
+      "good evening"
+     ],
+     [
+      "fine",
+      "not bad"
+     ],
+     [
+      "and you"
+     ]
+    ],
+    "maxSec": 15,
+    "fallback": [
+     "type",
+     "self"
+    ],
+    "modelSay": "Good evening! I'm fine, thanks. And you?",
+    "aid": "u1_3.hw.42",
+    "modelAid": "u1_3.hw.47",
+    "modelAudio": {
+     "say": "Good evening! I'm fine, thanks. And you?",
+     "aid": "u1_3.hw.47"
+    }
+   },
+   {
+    "id": "hw2",
+    "task": "Жеймс хурдан ярилаа. Эелдгээр дахин хэлүүлээрэй.",
+    "say": "The meeting's in room fifteen.",
+    "who": "James",
+    "rate": "fast",
+    "model": "Sorry? Can you repeat that, please?",
+    "need": [
+     [
+      "repeat",
+      "slowly"
+     ]
+    ],
+    "maxSec": 10,
+    "fallback": [
+     "type",
+     "self"
+    ],
+    "modelSay": "Sorry? Can you repeat that, please?",
+    "aid": "u1_3.hw.43",
+    "modelAid": "u1_3.hw.48",
+    "modelAudio": {
+     "say": "Sorry? Can you repeat that, please?",
+     "aid": "u1_3.hw.48"
+    }
+   }
+  ],
+  "aiNote": "Хиймэл оюун таны бичлэгийг сонсоно. Та хэлэх ёстой хэллэгээ хэлсэн эсэх, яриа тань ойлгомжтой эсэхийг шалгана. Дүрмийг харин бичих даалгавраар шалгана. Микрофон ажиллахгүй бол хариултаа бичиж, эсвэл «Сонсоод өөрөө шалгах» товчийг дараад чангаар хэлээд илгээгээрэй. Даалгавар тань илгээгдсэнд тооцогдоно.",
+  "quizInstr": "Богино сорилын 5 асуултад хариулаарай. Энэ нь дадлага тул дараагийн хичээл нээгдэхэд нөлөөлөхгүй.",
+  "quiz": [
+   {
+    "k": "mcq",
+    "q": "Орой 19:00 цагт та хамт ажилладаг хүнтэйгээ уулзлаа. Юу гэж мэндлэх вэ?",
+    "opts": [
+     "Good evening!",
+     "Good night!",
+     "Good morning!"
+    ],
+    "a": "Good evening!"
+   },
+   {
+    "k": "mcq",
+    "q": "How are you? — ___",
+    "say": "How are you?",
+    "opts": [
+     "I'm from Erdenet.",
+     "I'm fine, thanks.",
+     "Nice to meet you."
+    ],
+    "a": "I'm fine, thanks.",
+    "aid": "u1_3.hw.44"
+   },
+   {
+    "k": "mcq",
+    "q": "Have a nice day! — ___",
+    "say": "Have a nice day!",
+    "opts": [
+     "Thanks, you too!",
+     "Good morning!",
+     "Not bad."
+    ],
+    "a": "Thanks, you too!",
+    "aid": "u1_3.hw.45"
+   },
+   {
+    "k": "mcq",
+    "q": "«Арай удаан ярьж өгөхгүй юу?» гэдгийг англиар яаж хэлэх вэ?",
+    "opts": [
+     "Can you repeat that, please?",
+     "Can you speak more slowly, please?",
+     "See you later."
+    ],
+    "a": "Can you speak more slowly, please?"
+   },
+   {
+    "k": "mcq",
+    "q": "Сонсоод утгыг нь сонгоорой.",
+    "say": "See you later.",
+    "opts": [
+     "Дараа уулзъя.",
+     "Өглөөний мэнд.",
+     "Баярлалаа."
+    ],
+    "a": "Дараа уулзъя.",
+    "aid": "u1_3.hw.46"
+   }
+  ],
+  "unlocks": "u1_4"
+ },
+ "endNote": "Гэрийн даалгавраа илгээхэд 1Г хичээл нээгдэнэ. Энэ хичээлийн дараа тодруулсан үнийн карт гарна (1В бол шинэ дүрэмгүй, «маргаашаас хэрэглэж болно» гэж мэдрэгдэх хичээл).",
+ "minutes": 18,
+ "audio": [
+  {
+   "id": "u1_3.s1.01",
+   "voice": "N",
+   "say": "This is my colleague.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s1.02",
+   "voice": "N",
+   "say": "What's your name?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s1.03",
+   "voice": "N",
+   "say": "My name's Bat.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s1.04",
+   "voice": "N",
+   "say": "He's Korean.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s1.05",
+   "voice": "N",
+   "say": "Welcome to Mongolia!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.06",
+   "voice": "James",
+   "say": "Good morning, Saraa!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.07",
+   "voice": "Saraa",
+   "say": "Good morning, James. How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.08",
+   "voice": "James",
+   "say": "I'm fine, thanks. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.09",
+   "voice": "Saraa",
+   "say": "Not bad, thanks.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.10",
+   "voice": "James",
+   "say": "The meeting's in room fourteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.11",
+   "voice": "Saraa",
+   "say": "Sorry? Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.12",
+   "voice": "James",
+   "say": "Sorry! The meeting's in room fourteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.13",
+   "voice": "Saraa",
+   "say": "Can you speak more slowly, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.14",
+   "voice": "James",
+   "say": [
+    "OK.",
+    "Room.",
+    "Four.",
+    "Teen."
+   ],
+   "rate": "slow",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.15",
+   "voice": "Saraa",
+   "say": "Room fourteen. Thank you, James!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.16",
+   "voice": "James",
+   "say": "Bye, Saraa!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.17",
+   "voice": "Saraa",
+   "say": "Bye, James. See you later!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.18",
+   "voice": "James",
+   "say": "See you later. Have a nice day!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s3.19",
+   "voice": "Saraa",
+   "say": "Thanks, you too!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s4.20",
+   "voice": "N",
+   "say": "Good evening! How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s4.21",
+   "voice": "N",
+   "say": "Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s4.22",
+   "voice": "N",
+   "say": "I'm fine, thanks. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s4.23",
+   "voice": "N",
+   "say": "How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s4.24",
+   "voice": "N",
+   "say": "Have a nice day!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.25",
+   "voice": "N",
+   "say": "How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.26",
+   "voice": "N",
+   "say": "And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.27",
+   "voice": "N",
+   "say": "Where are you from?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.28",
+   "voice": "N",
+   "say": "Sorry?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.29",
+   "voice": "N",
+   "say": "Good morning! How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.30",
+   "voice": "N",
+   "say": "I'm fine, thanks. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s5.31",
+   "voice": "N",
+   "say": "Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.32",
+   "voice": "James",
+   "say": "Good morning, Saraa!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.33",
+   "voice": "Saraa",
+   "say": "Good morning, James. How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.34",
+   "voice": "James",
+   "say": "I'm fine, thanks. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.35",
+   "voice": "Saraa",
+   "say": "Not bad, thanks.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.36",
+   "voice": "James",
+   "say": "The meeting's in room fourteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.37",
+   "voice": "Saraa",
+   "say": "Sorry? Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.38",
+   "voice": "James",
+   "say": "The meeting's in room fourteen.",
+   "rate": "slow",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.39",
+   "voice": "Saraa",
+   "say": "Room fourteen. Thank you! See you later.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.40",
+   "voice": "James",
+   "say": "See you later. Have a nice day!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.s6.41",
+   "voice": "Saraa",
+   "say": "Thanks, you too!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.42",
+   "voice": "Anna",
+   "say": "Good evening! How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.43",
+   "voice": "James",
+   "say": "The meeting's in room fifteen.",
+   "rate": "fast",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.44",
+   "voice": "N",
+   "say": "How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.45",
+   "voice": "N",
+   "say": "Have a nice day!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.46",
+   "voice": "N",
+   "say": "See you later.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.47",
+   "voice": "N",
+   "say": "Good evening! I'm fine, thanks. And you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.hw.48",
+   "voice": "N",
+   "say": "Sorry? Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.49",
+   "voice": "N",
+   "say": [
+    "Good morning!",
+    "Good evening!"
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.50",
+   "voice": "N",
+   "say": "How are you?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.51",
+   "voice": "N",
+   "say": "I'm fine, thanks.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.52",
+   "voice": "N",
+   "say": "Not bad.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.53",
+   "voice": "N",
+   "say": "See you later.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.54",
+   "voice": "N",
+   "say": [
+    "Have a nice day!",
+    "Thanks, you too!"
+   ],
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.55",
+   "voice": "N",
+   "say": "Can you repeat that, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.56",
+   "voice": "N",
+   "say": "Can you speak more slowly, please?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.57",
+   "voice": "N",
+   "say": "Good afternoon!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.58",
+   "voice": "N",
+   "say": "Good night!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.59",
+   "voice": "N",
+   "say": "meeting",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u1_3.new.60",
+   "voice": "N",
+   "say": "room",
+   "rate": "normal",
+   "slow": true
+  }
+ ]
+}
