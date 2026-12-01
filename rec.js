@@ -33,7 +33,7 @@
     queued: 'Таны бичлэгийг хүлээн авлаа. Хиймэл оюун одоо завгүй байна. 1 цагийн дотор шалгана. Хариу энэ хичээлийн хуудсанд гарна. Энэ хооронд дараагийн хичээлээ үргэлжлүүлж болно.',
     failed: 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийгээд илгээж болно. Эсвэл жишээг сонсоод өөрөө харьцуулж шалгана уу.',
     net: 'Интернэт холболтоо шалгаад дахин илгээнэ үү.',
-    server: 'Сервер түр ажиллахгүй байна. Түр хүлээгээд дахин илгээнэ үү.',
+    server: 'Цахим хуудас түр ажиллахгүй байна. Түр хүлээгээд дахин илгээнэ үү.',
     auth: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрсний дараа бичлэгээ дахин илгээнэ үү.',
     norec: 'Илгээх бичлэг байхгүй байна. Эхлээд бичлэг хийнэ үү.',
     big: 'Бичлэг хэт урт байна. Арай богино ярьж дахин бичлэг хийнэ үү.',
@@ -263,7 +263,7 @@
       (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна уу.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоно уу.</li></ol>') +
       '<button type="button" data-z="copy"' + (direct ? '' : ' class="ztr-pri" data-focus') + '>Холбоосыг хуулах</button>' +
       '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
-      '<button type="button" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
+      '<button type="button" data-z="self">Сонсоод өөрөө шалгах</button>' +
       '<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>';
   }
   // Бие даасан хэрэглээ: хуудас нээгдэхэд дуудаж болно. onContinue() — «Энд үргэлжлүүлэх»
@@ -275,7 +275,7 @@
     var E = env(), url = opts.url || global.location.href;
     emit('inapp', { app: E.inAppName });
     var O = card = new Overlay(true);
-    O.set(inAppHtml(E, url).replace('Микрофонгүйгээр үргэлжлүүлэх', 'Энд үргэлжлүүлэх').replace('<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>', ''), 'Хөтөч солих');
+    O.set(inAppHtml(E, url).replace('Сонсоод өөрөө шалгах', 'Энд үргэлжлүүлэх').replace('<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>', ''), 'Хөтөч солих');
     O.on(function (z, b, e) {
       if (z === 'copy') return copyAndTell(O, url);
       if (z === 'self') { O.close(); card = null; if (opts.onContinue) opts.onContinue(); }
@@ -364,7 +364,7 @@
         '<p class="ztr-ins">Бэлэн болмогц «Бичлэг хийх»-ийг дарна уу. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
         ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + '-ийг дарна уу.</p>' +
         '<button type="button" class="ztr-rec" data-z="start" data-focus>Бичлэг хийх</button>' +
-        '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn);
+        '<button type="button" class="ztr-link" data-z="self">Сонсоод өөрөө шалгах</button>' + closeBtn);
     }
     function viewAsking() {
       // Android-ийн зөвшөөрлийн цонх доороос гарч ирдэг тул зааврыг хамгийн дээр байрлуулна
@@ -376,8 +376,8 @@
     function showStuck() {
       var el = O.box && O.box.querySelector('#ztr-stuck'); if (!el) return;
       emit('mic_stuck', { ios: E.ios, android: E.android, inApp: E.inAppName });
-      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл микрофонгүйгээр үргэлжлүүлнэ үү.</div>' +
-        '<button type="button" class="ztr-pri" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
+      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл «Сонсоод өөрөө шалгах» товчийг дарна уу.</div>' +
+        '<button type="button" class="ztr-pri" data-z="self">Сонсоод өөрөө шалгах</button>' +
         '<button type="button" data-z="start">Дахин оролдох</button>';
     }
     function viewRec() {
@@ -386,7 +386,7 @@
         '<div class="ztr-time" id="ztr-t" aria-live="off">0:00 / ' + mmss(maxSec) + '</div><div class="ztr-bar"><i id="ztr-b"></i></div>' +
         '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.</p>' +
         '<p class="ztr-ins" id="ztr-w" aria-live="polite"></p>' +
-        (S.sr ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньж байна:</p><p id="ztr-tr" lang="en"></p>' : '') +
+        (S.sr ? '<p class="ztr-ins">Таны хэлснийг ингэж таньж байна:</p><p id="ztr-tr" lang="en"></p>' : '') +
         '<button type="button" class="ztr-pri" data-z="stop" data-focus>Зогсоох</button>');
     }
     function isShort() { return S.dur < 0.8 || !S.blob || S.blob.size < 200; }
@@ -403,12 +403,12 @@
       var html = head(true) + modelBox();
       if (short) {
         html += '<div class="ztr-warn" role="alert">Бичлэг хэт богино байна. «Дахин бичлэг хийх»-ийг дараад ярьж эхэлнэ үү.</div>' +
-          again(true) + '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn;
+          again(true) + '<button type="button" class="ztr-link" data-z="self">Сонсоод өөрөө шалгах</button>' + closeBtn;
       } else {
         html += '<p class="ztr-ins ztr-ok"><b>Бичлэг бэлэн боллоо</b> (' + mmss(S.dur) + '). Бичлэгээ сонсож шалгаад «' + esc(doneLabel) + '»-ийг дарна уу.</p>' +
           (quiet ? '<div class="ztr-warn" role="alert">Таны дуу бараг сонсогдсонгүй. Утасны доод хэсэгт байдаг микрофоныг хуруугаараа таглаагүй эсэхээ шалгана уу. Дараа нь утсаа ойртуулж, чанга ярьж дахин бичлэг хийнэ үү.' +
             (E.android ? '<br>Утасны дээд цэсний «Microphone access» унтарсан бол асаана уу.' : '') + '</div>' : '') +
-          (S.text ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньлаа:</p><p lang="en">«' + esc(S.text) + '»</p>' : '') +
+          (S.text ? '<p class="ztr-ins">Таны хэлснийг ингэж таньлаа:</p><p lang="en">«' + esc(S.text) + '»</p>' : '') +
           '<p class="ztr-ins ztr-bad" id="ztr-pm" aria-live="polite"></p>' +
           (quiet ? again(true) + listen + '<button type="button" data-z="done">' + esc(doneLabel) + '</button>'
                  : '<button type="button" class="ztr-pri" data-z="done" data-focus>' + esc(doneLabel) + '</button>' + listen + again(false)) +
@@ -427,16 +427,16 @@
       var m = micErr(err, E);
       show('error', head(true) + '<div class="ztr-warn ztr-bad" role="alert">' + esc(m.msg) + '</div>' +
         (m.steps.length ? '<ol class="ztr-steps">' + m.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
-        '<button type="button" class="ztr-pri" data-z="self" data-focus>Микрофонгүйгээр үргэлжлүүлэх</button>' +
+        '<button type="button" class="ztr-pri" data-z="self" data-focus>Сонсоод өөрөө шалгах</button>' +
         '<button type="button" data-z="start">Дахин оролдох</button>' + closeBtn);
     }
     function viewSelf() {
       O.full(false);
-      show('self', '<h2 id="ztr-h">Микрофонгүйгээр дасгал хийх</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
+      show('self', '<h2 id="ztr-h">Сонсоод өөрөө шалгах</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
         '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлнэ үү. Дараа нь «Би чангаар хэлсэн»-ийг дарна уу.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн»-ийг дарна уу.') + '</p>' +
         (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
         '<button type="button" class="ztr-pri" data-z="said" data-focus>Би чангаар хэлсэн</button>' +
-        (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
+        (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Сонсоод өөрөө шалгах');
     }
     function viewInApp() { O.full(true); show('inapp', inAppHtml(E, opts.url || global.location.href) + closeBtn, 'Хөтөч солих'); }
     function askClose() {
