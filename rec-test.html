@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Zero to Talk — бичлэгийн туршилт</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="rec.js"></script>
+<style>
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.kv b{font-weight:700}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:8px;border-radius:12px;border:1px solid var(--line)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+  pre{white-space:pre-wrap;word-break:break-all;font-size:12px;background:var(--soft);padding:8px;border-radius:10px;max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Бичлэгийн туршилт</h1>
+    <p class="mute">Эзэмшигчид зориулсан хуудас. Бичлэг хийж, сонсоод, хиймэл оюунд илгээж үзнэ. Суралцагчид харагдахгүй.</p>
+    <div class="kv" id="env"></div>
+  </div>
+
+  <div class="card">
+    <label for="task">Даалгавар</label>
+    <textarea id="task" rows="2">Өөрийгөө англиар 3 өгүүлбэрээр танилцуулаарай: нэр, хаанаас ирсэн, мэргэжил.</textarea>
+    <label for="model">Жишээ хариулт</label>
+    <textarea id="model" rows="2">Hello! I'm Bold. I'm from Darkhan. I'm a teacher.</textarea>
+    <label for="need">Заавал хэлэх хэллэг (| тэмдгээр тусгаарлана)</label>
+    <input type="text" id="need" value="I'm | from">
+    <label for="max">Дээд урт (секунд)</label>
+    <input type="text" id="max" value="40" inputmode="numeric">
+    <label><input type="checkbox" id="mock"> Туршилтын горим (сервергүйгээр хуурамч хариу)</label>
+    <label><input type="checkbox" id="mockq"> Туршилтын горимд «дараалалд орсон» хариу</label>
+    <label><input type="checkbox" id="auto"> Танилцуулгагүйгээр бичлэгийг шууд эхлүүлэх</label>
+    <button type="button" class="primary wide" id="rec" style="margin-top:12px">Бичлэг хийх</button>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <h2 style="margin-top:0">Бичлэг</h2>
+    <div class="kv" id="info"></div>
+    <audio id="player" controls playsinline style="width:100%;margin:10px 0"></audio>
+    <div class="row"><button type="button" id="send" class="primary">Хиймэл оюунд илгээх</button><button type="button" id="wav">WAV болгож сонсох</button></div>
+    <div id="grade" style="margin-top:12px"></div>
+    <button type="button" id="poll" class="wide" hidden>Хариуг дахин шалгах</button>
+    <details style="margin-top:10px"><summary class="mute">Серверийн хариу (JSON)</summary><pre id="raw"></pre></details>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Үйл явдлын бүртгэл</h2>
+    <pre id="log"></pre>
+    <button type="button" id="card">Апп доторх хөтчийн анхааруулгыг харах</button>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var C = window.ZTT_CONFIG || {}, last = null, lastId = '';
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var log = function (t, d) { $('#log').textContent = new Date().toLocaleTimeString() + ' ' + t + ' ' + JSON.stringify(d || {}) + '\n' + $('#log').textContent; };
+  ZTTRec.onEvent = log;
+  var mockParam = /[?&]mock=1/.test(location.search) || !C.API_URL;
+  $('#mock').checked = mockParam;
+  var token = null; try { token = JSON.parse(localStorage.getItem('ztt:token')); } catch (e) {}
+
+  var E = ZTTRec.env(), yes = function (b) { return b ? 'тийм' : 'үгүй'; };
+  $('#env').innerHTML = [
+    ['Утас', E.ios ? 'iPhone / iPad' : E.android ? 'Android' : 'Компьютер / бусад'],
+    ['Нүүр дэлгэцээс нээсэн', yes(E.standalone)],
+    ['Апп доторх хөтөч', E.inApp ? E.inAppName : 'үгүй'],
+    ['Аюулгүй холболт (https)', yes(E.secure)],
+    ['Микрофон авах боломж', yes(E.hasGUM)],
+    ['Бичлэг хийх боломж', yes(E.hasMR)],
+    ['Бичлэгийн хэлбэр', E.mimeType || 'хөтчийн өөрийн'],
+    ['Яриа таних (туслах)', yes(E.hasSR)],
+    ['Сервер', C.API_URL ? 'холбогдсон' : 'холбогдоогүй'],
+    ['Нэвтэрсэн', yes(!!token)]
+  ].map(function (r) { return '<b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span>'; }).join('');
+
+  function say(t, o) {
+    o = o || {};
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.85; u.onend = function () { if (o.end) o.end(); }; speechSynthesis.speak(u); }
+    catch (e) { if (o.end) o.end(); }
+  }
+  $('#rec').onclick = function () {
+    ZTTRec.record({ title: 'Ярих дасгал', prompt: $('#task').value, modelText: $('#model').value, say: say,
+      maxSec: Number($('#max').value) || 40, doneLabel: 'Илгээх', autoStart: $('#auto').checked }).then(function (r) {
+      log('result', { ok: r.ok, selfCheck: r.selfCheck, cancelled: r.cancelled, mime: r.mimeType, dur: r.durationSec, size: r.blob && r.blob.size, transcript: r.transcript, quiet: r.quiet });
+      if (!r.ok || !r.blob) return;
+      if (last && last.url) URL.revokeObjectURL(last.url);   // өмнөх бичлэгийн холбоосыг чөлөөлнө
+      if (wavUrl) { URL.revokeObjectURL(wavUrl); wavUrl = ''; }
+      last = r; $('#out').hidden = false; $('#grade').innerHTML = ''; $('#raw').textContent = ''; $('#poll').hidden = true;
+      $('#player').src = r.url;
+      $('#info').innerHTML = '<b>Хэлбэр</b><span>' + esc(r.mimeType) + '</span><b>Урт</b><span>' + esc(r.durationSec) + ' сек</span><b>Хэмжээ</b><span>' + Math.round(r.blob.size / 1024) + ' КБ</span>' +
+        (r.quiet ? '<b>Анхааруулга</b><span>дуу сул</span>' : '') +
+        (r.transcript ? '<b>Хөтөч таньсан</b><span>' + esc(r.transcript) + '</span>' : '');
+    });
+  };
+  var wavUrl = '';
+  $('#wav').onclick = function () {
+    if (!last) return;
+    var pl = $('#player');
+    try { pl.pause(); pl.load(); } catch (e) {}          // iOS: товч дарсан агшинд тоглуулагчийг бэлдэнэ
+    ZTTRec.toWav(last.blob).then(function (w) {
+      if (wavUrl) URL.revokeObjectURL(wavUrl);
+      wavUrl = URL.createObjectURL(w.blob); pl.src = wavUrl; log('wav', { size: w.blob.size, dur: w.durationSec });
+      var p = pl.play(); if (p && p.catch) p.catch(function () { log('wav_play_blocked', {}); });
+    }, function (e) { log('wav_error', { e: String(e) }); });
+  };
+  function show(j) {
+    $('#raw').textContent = JSON.stringify(j, null, 2);
+    $('#grade').innerHTML = ZTTRec.renderGrade(j);
+    lastId = j && j.queued && j.id ? j.id : ''; $('#poll').hidden = !lastId;
+  }
+  $('#send').onclick = function () {
+    if (!last) return;
+    var b = $('#send'); b.disabled = true;
+    var mock = $('#mock').checked ? ($('#mockq').checked ? 'queued' : true) : false;
+    $('#raw').textContent = '';
+    // grade(): «шалгаж байна» мессеж, хариу, «Дахин илгээх» (бичлэг хадгалагдана) бүгдийг #grade дотор харуулна
+    ZTTRec.grade($('#grade'), last, { task: $('#task').value, model: $('#model').value, need: $('#need').value.split('|').map(function (x) { return x.trim(); }).filter(Boolean), kind: 'test', mock: mock,
+      onAgain: function () { $('#rec').click(); }, onResult: function (j) { $('#raw').textContent = JSON.stringify(j, null, 2); lastId = j && j.queued && j.id ? j.id : ''; $('#poll').hidden = !lastId; } })
+      .then(function () { b.disabled = false; });
+  };
+  $('#poll').onclick = function () { if (lastId) ZTTRec.check(lastId, { mock: $('#mock').checked }).then(show); };
+  $('#card').onclick = function () { ZTTRec.inAppCard({ onContinue: function () { log('inapp_continue'); } }); };
+})();
+</script>
+</body>
+</html>
