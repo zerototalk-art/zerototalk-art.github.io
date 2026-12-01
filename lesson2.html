@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to Talk — Үнэгүй хэсэг (0, 1-р бүлэг)</title>
+<meta name="description" content="Англи хэлийг тэгээс нь: монгол тайлбартай, утас болон компьютер дээр. Эхний 6 хичээл үнэгүй.">
+<meta name="theme-color" content="#2563EB">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!-- Үсгийн хэлбэр хуудсыг хүлээлгэхгүй: ачаалагдах хүртэл системийн үсэг (font-display:swap) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="lesson2.css">
+<style>
+  html,body{margin:0;background:#F4F7FE}
+  @media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+  .wrap2{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .hdr{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;padding:6px 0}
+  .hdr a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:#1D4ED8;font:800 19px Montserrat,system-ui,sans-serif}
+  @media (prefers-color-scheme:dark){.hdr a{color:#9DBBFF}}
+  .hdr a svg{margin-right:10px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;color:#14213D;padding:8px;z-index:9}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#l2">Агуулга руу шилжих</a>
+<div class="wrap2">
+  <div class="hdr"><a href="#" aria-label="Нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>Zero to Talk</a></div>
+  <main id="l2" class="l2" tabindex="-1"><p>Ачаалж байна…</p></main>
+</div>
+<script src="rec.js"></script>
+<script src="lesson2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.ZTT_CONFIG || {};
+  // Шинэ үнэ (79 000₮) сервер дээр нээгдэх хүртэл false: «QPay-ээр төлөх» нь «Төлбөрийн хэсэг удахгүй нээгдэнэ» гэж харуулна,
+  // хуучин 59 000₮-ийн хуудас руу очихгүй. Нээхдээ config.js-д L2_PAY_LIVE: true нэмнэ (engine_hooks.md §10).
+  var PAY_LIVE = C.L2_PAY_LIVE === true;
+  var get = function (k, d) { try { var v = localStorage.getItem('ztt:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  var set = function (k, v) { try { localStorage.setItem('ztt:' + k, JSON.stringify(v)); } catch (e) {} };
+  // app.js-ийн api()-тай ижил хэлбэр: { action, token, ... } → JSON. Хугацаа хэтэрвэл (ms) тасална → { error:'net' }.
+  function api(action, data, ms) {
+    if (!C.API_URL) return Promise.resolve({ ok: false, error: 'noapi' });
+    var body = { action: action, token: get('token', null) };
+    Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    var txt = JSON.stringify(body), ctl = null, tm = null;
+    try { if (window.AbortController) ctl = new AbortController(); } catch (e) { ctl = null; }
+    var o = { method: 'POST', body: txt };              // Content-Type-гүй (text/plain): CORS preflight үүсэхгүй
+    if (ctl) { o.signal = ctl.signal; tm = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 30000); }
+    if (action === 'progress2' && txt.length < 60000) o.keepalive = true;   // таб хаагдах үед ч илгээгдэнэ
+    return fetch(C.API_URL, o).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(tm);
+      if (j && j.error === 'auth') { try { localStorage.removeItem('ztt:token'); localStorage.removeItem('ztt:me'); } catch (e) {} }
+      return j;
+    }, function () { clearTimeout(tm); return { ok: false, error: 'net' }; });
+  }
+  // Google-ээр нэвтрэх скриптийг зөвхөн хэрэгтэй үед ачаална
+  var gsi = null;
+  function loadGsi() {
+    if (window.google && google.accounts && google.accounts.id) return;
+    if (gsi) return;
+    gsi = document.createElement('script'); gsi.src = 'https://accounts.google.com/gsi/client'; gsi.async = true; gsi.defer = true;
+    document.head.appendChild(gsi);
+  }
+  function signIn(el, done) {
+    if (!el) return;
+    // Facebook, Instagram зэрэг апп доторх хөтөчид Google нэвтрэлтийг хаадаг: эхлээд тайлбар (rec.js-ийн карт)
+    var env = window.ZTTRec && ZTTRec.env ? ZTTRec.env() : {};
+    if (env.inApp) {
+      el.innerHTML = '<p>Энэ апп дотор Google-ээр нэвтрэх боломжгүй. Хуудсыг ' + (env.ios ? 'Safari-аар' : env.android ? 'Chrome-оор' : 'Chrome эсвэл Safari-аар') + ' нээгээд нэвтэрээрэй.</p>' +
+        '<button type="button" class="l2-primary l2-wide" id="l2-inapp">Хэрхэн нээх вэ?</button>';
+      var b = el.querySelector('#l2-inapp');
+      b.onclick = function () { if (ZTTRec.inAppCard) ZTTRec.inAppCard({}); };
+      if (ZTTRec.inAppCard) ZTTRec.inAppCard({});
+      return;
+    }
+    loadGsi();
+    var tries = 0;
+    (function mount() {
+      if (!document.body.contains(el)) return;
+      if (!(window.google && google.accounts && google.accounts.id)) { if (tries++ < 60) setTimeout(mount, 250); else el.textContent = 'Google-ээр нэвтрэх товч ачаалагдсангүй. Интернэт холболтоо шалгаад хуудсаа дахин ачаалаарай.'; return; }
+      google.accounts.id.initialize({ client_id: C.CLIENT_ID, ux_mode: 'popup', callback: function (resp) {
+        el.textContent = 'Нэвтэрч байна…';
+        api('login', { credential: resp.credential, device: navigator.userAgent.slice(0, 60) }, 20000).then(function (r) {
+          if (r && r.ok && r.token) {
+            set('token', r.token); set('me', r);
+            // Утсан дээрх явцыг сервертэй хоёр талаас нь тааруулж, хүлээгдэж буй даалгаврыг илгээнэ (e1 C1)
+            E.pull().then(function () { return E.push(); }).then(function () { return E.flushOutbox(); }).then(function () { if (done) done(); }, function () { if (done) done(); });
+          } else el.textContent = (r && r.message) || 'Нэвтэрч чадсангүй. Дахин оролдоорой.';
+        });
+      } });
+      google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', text: 'signin_with', locale: 'mn' });
+    })();
+  }
+  var root = document.getElementById('l2');
+  var E = window.ZTTL2.create({
+    base: 'lessons2/', api: api, rec: window.ZTTRec, hashSync: true, payLive: PAY_LIVE,
+    user: function () { var me = get('me', null); return { token: get('token', null), paid: !!(me && me.status === 'active') }; },
+    onSignIn: signIn,
+    onPay: function () { location.href = 'index.html#buy'; },
+    onNav: function (route) { if (location.hash.slice(1) === route) E.show(root, route); else location.hash = route; }
+  });
+  if (window.ZTTRec) window.ZTTRec.onEvent = function (n, d) { E.ev('rec_' + n, d); };
+  function route() { E.show(root, location.hash.slice(1)); }
+  window.addEventListener('hashchange', route);
+  route();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>

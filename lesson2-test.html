@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Урьдчилсан харагдац — шинэ хичээл (туршилт)</title>
+<link rel="stylesheet" href="lesson2.css">
+<style>
+  html,body{margin:0;background:#F4F7FE}
+  @media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+  .wrap2{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  #panel{max-width:680px;margin:0 auto 10px;background:#FFF4E5;border:2px dashed #FF5A36;border-radius:16px;padding:6px 14px;font:16px/1.5 system-ui,sans-serif;color:#14213D}
+  #panel summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+  #panel label{display:flex;align-items:center;min-height:44px;margin:2px 0}
+  #panel input[type=checkbox]{width:24px;height:24px;margin-right:10px}
+  #panel select,#panel button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid #C9D3E8;padding:6px 10px;margin:4px 6px 4px 0;background:#fff;color:#14213D}
+  #panel button.go{background:#2563EB;color:#fff;border-color:#2563EB}
+  #pnote{max-width:680px;margin:0 auto 8px;background:#FFF4E5;border-left:4px solid #C2410C;border-radius:10px;padding:8px 12px;font:16px/1.5 system-ui,sans-serif;color:#14213D}
+  #log{max-height:180px;overflow:auto;font:14px/1.4 ui-monospace,monospace;background:#fff;border-radius:10px;padding:6px;white-space:pre-wrap}
+</style>
+<script>window.ZTT_CONFIG = { API_URL: '', CLIENT_ID: '' };</script>
+</head>
+<body>
+<div class="wrap2">
+  <p id="pnote" role="note"><b>Урьдчилсан харагдац.</b> Энэ хуудас эзэнд зориулсан туршилт: зөвхөн үнэгүй 6 хичээл, хуурамч сервертэй ажиллана. Ахиц энэ хөтөчид тусдаа хадгалагдана, төлбөр төлөгдөхгүй, төлбөртэй хичээл нээгдэхгүй.</p>
+  <details id="panel">
+    <summary>Туршилтын самбар (сервергүй, хуурамч горим)</summary>
+    <p>Энэ хуудас серверт юу ч илгээхгүй. Хиймэл оюуны үнэлгээ хуурамч. «Төлбөр төлсөн гэж үзэх» нь зөвхөн дэлгэцийн харагдацыг өөрчилнө, төлбөртэй хичээлийг нээхгүй.</p>
+    <div>
+      <select id="lid" aria-label="Хичээл"></select>
+      <select id="step" aria-label="Алхам"><option value="">Хадгалсан алхмаас</option></select>
+      <button type="button" class="go" id="open">Нээх</button>
+    </div>
+    <label><input type="checkbox" id="o-login">Нэвтэрсэн гэж үзэх</label>
+    <label><input type="checkbox" id="o-paid">Төлбөр төлсөн гэж үзэх</label>
+    <label><input type="checkbox" id="o-all" checked>Бүх хичээлийг нээх (нээгдэх журмыг алгасах)</label>
+    <label><input type="checkbox" id="o-nomic">Микрофонгүй утас (зөвшөөрөл өгөөгүй)</label>
+    <label><input type="checkbox" id="o-offline">Интернэтгүй (сервер хариу өгөхгүй)</label>
+    <div>
+      <button type="button" id="home">Нүүр</button>
+      <button type="button" id="rev">Өдрийн давтлага</button>
+      <button type="button" id="hw">Гэрийн даалгавар</button>
+      <button type="button" id="fin">Төгсгөлийн дэлгэц (1Г)</button>
+      <button type="button" id="reset">Явцыг арилгах</button>
+    </div>
+    <p><b>Үйлдлийн бүртгэл</b></p>
+    <div id="log" aria-live="off"></div>
+  </details>
+  <main id="l2" class="l2" tabindex="-1"><p>Ачаалж байна…</p></main>
+</div>
+<script src="rec.js"></script>
+<script src="lesson2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PRE = 'ztt:l2test:';
+  var cfgGet = function () { try { return JSON.parse(localStorage.getItem(PRE + 'cfg')) || {}; } catch (e) { return {}; } };
+  var cfg = cfgGet(); if (cfg.all == null) cfg.all = true;
+  var $ = function (id) { return document.getElementById(id); };
+  ['login', 'paid', 'all', 'nomic', 'offline'].forEach(function (k) {
+    var el = $('o-' + k); el.checked = !!cfg[k];
+    el.addEventListener('change', function () { cfg[k] = el.checked; localStorage.setItem(PRE + 'cfg', JSON.stringify(cfg)); location.reload(); });
+  });
+  if (cfg.nomic && navigator.mediaDevices) {
+    try { navigator.mediaDevices.getUserMedia = function () { var e = new Error('denied'); e.name = 'NotAllowedError'; return Promise.reject(e); }; } catch (e) {}
+  }
+  var logEl = $('log');
+  function log(t) { var d = new Date(); logEl.textContent = ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2) + ' ' + t + '\n' + logEl.textContent.slice(0, 4000); }
+  // Хуурамч сервер: progress2, homework, lesson2 (engine_hooks.md-ийн хэлбэр). Жинхэнэ сервертэй огт холбогдохгүй.
+  var srv = { state: { pos: {}, done: {}, self: {}, hw: {} }, sids: {} };
+  function api(action, data) {
+    log('api ' + action + ' ' + JSON.stringify(data).slice(0, 160));
+    return new Promise(function (res) {
+      setTimeout(function () {
+        if (cfg.offline) return res({ ok: false, error: 'net' });
+        if (action === 'progress2') {
+          if (data.set) { srv.state.pos = data.set.pos; srv.state.done = data.set.done; srv.state.self = data.set.self; }
+          return res({ ok: true, state: srv.state, unlocked: [], paid: !!cfg.paid });
+        }
+        if (action === 'homework') {
+          if (data.get) return res({ ok: true, attempts: [] });
+          if (srv.sids[data.sid]) return res({ ok: true, dup: true, result: srv.sids[data.sid] });
+          srv.state.hw[data.lid] = { status: 'checked' };
+          var out = { status: 'checked', score: 84, praise: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцуулсан.',
+            corrections: [{ wrong: 'i am from darkhan', right: "I'm from Darkhan.", why: 'Өгүүлбэр том үсгээр эхэлж, хотын нэрийг том үсгээр бичнэ.' }],
+            corrected: data.text, tip: 'Өгүүлбэр бүрийн төгсгөлд цэг тавиарай.' };
+          srv.sids[data.sid] = out;
+          return res({ ok: true, result: out });
+        }
+        if (action === 'lesson2') return res({ ok: false, error: 'n', message: 'Урьдчилсан харагдацад төлбөртэй хичээл байхгүй.' });
+        res({ ok: false, error: 'unknown' });
+      }, 300);
+    });
+  }
+  var root = $('l2');
+  var E = window.ZTTL2.create({
+    base: 'lessons2/', prefix: PRE, dbName: 'ztt-l2test', mock: true, allOpen: !!cfg.all, api: api, rec: window.ZTTRec, pushMs: 400, payLive: false,
+    user: function () { return { token: cfg.login ? 'MOCK' : null, paid: !!cfg.paid }; },
+    onSignIn: function (el, done) {
+      el.innerHTML = '<button type="button" class="l2-primary">Туршилт: нэвтэрсэн гэж үзэх</button>';
+      el.firstChild.onclick = function () { cfg.login = true; $('o-login').checked = true; localStorage.setItem(PRE + 'cfg', JSON.stringify(cfg)); done(); };
+    },
+    onEvent: function (n, d) { log('event ' + n + ' ' + JSON.stringify(d)); },
+    onPay: function () { log('ТӨЛБӨР: туршилтад төлбөрийн хуудас нээгдэхгүй'); },
+    onNav: function (r) { if (location.hash.slice(1) === r) E.show(root, r); else location.hash = r; }
+  });
+  window.ZTTL2_TEST = E;
+  if (window.ZTTRec) window.ZTTRec.onEvent = function (n, d) { log('rec ' + n + ' ' + JSON.stringify(d)); };
+  E.ready.then(function () {
+    fetch('lessons2/index.json').then(function (r) { return r.json(); }).then(function (ix2) {
+      $('lid').innerHTML = ix2.lessons.map(function (m) { return '<option value="' + m.id + '">' + m.code + ' — ' + m.title + '</option>'; }).join('');
+      var fill = function () {
+        fetch('lessons2/' + $('lid').value + '.json').then(function (r) { return r.json(); }).then(function (L) {
+          $('step').innerHTML = '<option value="">Хадгалсан алхмаас</option>' + L.steps.map(function (s, i) { return '<option value="' + s.id + '">' + (i + 1) + '. ' + s.title + ' (' + s.type + ')</option>'; }).join('');
+        });
+      };
+      $('lid').onchange = fill; fill();
+    });
+  });
+  $('open').onclick = function () { var r = $('lid').value + ($('step').value ? '/' + $('step').value : ''); location.hash = r; if (location.hash.slice(1) === r) E.show(root, r); };
+  $('home').onclick = function () { location.hash = ''; E.show(root, ''); };
+  $('rev').onclick = function () { location.hash = 'review'; };
+  $('hw').onclick = function () { location.hash = ($('lid').value || 'u1_1') + '/hw'; };
+  $('fin').onclick = function () { location.hash = 'u1_4/end'; };
+  $('reset').onclick = function () { if (confirm('Туршилтын явцыг бүгдийг арилгах уу?')) { E.reset(); location.hash = ''; location.reload(); } };
+  function route() { E.show(root, location.hash.slice(1)); }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
