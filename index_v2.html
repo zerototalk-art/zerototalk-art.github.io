@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to Talk — Англиар ярьж эхэлцгээе</title>
+<meta name="description" content="Монгол тайлбартай англи хэлний сургалт. Хичээл бүрт та англиар ярьж, бичлэг хийнэ. Эхний хичээлүүд үнэгүй. Анхан түвшин 29 900₮, эрх 6 сарын турш хүчинтэй.">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:site_name" content="Zero to Talk">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:title" content="Zero to Talk — Англиар ярьж эхэлцгээе">
+<meta property="og:description" content="Монгол тайлбартай англи хэлний сургалтыг утсаараа үзнэ. Эхний хичээлүүд үнэгүй.">
+<meta property="og:image" content="https://zerototalk-art.github.io/icons/home-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zero to Talk — Англиар ярьж эхэлцгээе. Эхний хичээлүүд үнэгүй.">
+<meta property="og:url" content="https://zerototalk-art.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zerototalk-art.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Zero to Talk — Анхан түвшин","description":"Монгол тайлбартай англи хэлний сургалт. Англи хэлийг тэгээс нь сурна.","inLanguage":"mn","url":"https://zerototalk-art.github.io/","provider":{"@type":"Organization","name":"Zero to Talk","url":"https://zerototalk-art.github.io/"}}
+</script>
+<script>
+  // Хуучин хувилбарын холбоос (index.html#buy, #lesson-3, #me …) хуучин апп руу очно (engine_hooks §22)
+  (function () {
+    var h = location.hash;
+    if (/^#(buy|me|courses|course-|lesson-|hw-|exam-|cert|review|help|placement)/.test(h)) location.replace('app.html' + location.search + h);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="lesson2.css">
+<style>
+  html,body{margin:0;background:#F4F7FE}
+  @media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+  .lp-wrap{padding:max(6px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;color:#14213D;padding:8px;z-index:9}
+  .l2 .lp-hdr{display:flex;align-items:center;justify-content:space-between;padding:2px 0}
+  .l2 .lp-logo{display:flex;align-items:center;min-height:48px;text-decoration:none;color:var(--blue-ink);font:800 19px Montserrat,system-ui,sans-serif}
+  .l2 .lp-logo svg{margin-right:10px;flex:none}
+  .l2 .lp-hdr .lp-in{color:var(--blue-ink);font-weight:600;text-decoration:underline;min-height:48px;display:flex;align-items:center;padding:0 4px}
+  .l2 .lp-fb{background:var(--warn);border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:15px;line-height:1.45}
+  .l2 h1{font-size:28px;line-height:1.2;margin:4px 0 6px}
+  .l2 .lp-who{font-size:16px;color:var(--mute);margin:0 0 8px;line-height:1.45}
+  .l2 .lp-lead{font-size:17px;line-height:1.5;margin:0 0 10px}
+  .l2 .lp-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;border-radius:14px;min-height:48px;padding:13px 16px;margin:10px 0;border:1px solid var(--ctl);background:var(--card);color:var(--blue-ink);line-height:1.3;box-sizing:border-box}
+  .l2 .lp-btn.l2-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .l2 .lp-btn.l2-primary:hover{background:#1D4ED8}
+  @media (prefers-color-scheme:dark){.l2 .lp-btn.l2-primary{border-color:#9DBBFF}}
+  .l2 a:focus{outline:3px solid var(--focus);outline-offset:2px}
+  .l2 .lp-sub{color:var(--mute);font-size:16px;margin:0 0 6px}
+  .l2 .lp-hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px 8px;margin:4px 0 16px}
+  .l2 .lp-hero .lp-btn{margin:8px 0}
+  .l2 .lp-ex{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0 8px}
+  .l2 .lp-ex p{margin:0 0 4px}.l2 .lp-ex p:last-child{margin:0}
+  .l2 .lp-ex .en{font-weight:700;font-size:18px}
+  .l2 .lp-ex .tag{font-size:14px;font-weight:600;color:var(--mute);text-transform:none;margin:0 0 6px}
+  .l2 h2.lp-h2{font-size:22px;margin:26px 0 12px}
+  .l2 .lp-grid{display:grid;grid-template-columns:1fr;grid-gap:12px}
+  @media (min-width:600px){.l2 .lp-grid{grid-template-columns:1fr 1fr}}
+  .l2 .lp-try{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:48px}
+  .l2 .lp-try:hover{border-color:var(--blue)}
+  .l2 .lp-try b{display:block;font-size:18px;color:var(--blue-ink);margin:0 0 6px}
+  .l2 .lp-try span{display:block}
+  .l2 .lp-try .go{margin-top:8px;font-weight:700;color:var(--blue-ink)}
+  .l2 .lp-try span[data-ph]{margin-top:6px;font-weight:600}
+  .l2 .lp-steps{counter-reset:s;list-style:none;margin:0;padding:0}
+  .l2 .lp-steps li{counter-increment:s;position:relative;padding:0 0 0 46px;margin:0 0 14px;min-height:34px}
+  .l2 .lp-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .l2 .lp-steps b{display:block}
+  .l2 .lp-who-card h2{font-size:20px;margin:0 0 6px}
+  .l2 .lp-who-card p{margin:0}
+  .l2 .lp-price{border:2px solid var(--blue)}
+  .l2 .lp-price .amt{font-size:30px;font-weight:800;color:var(--blue-ink);margin:2px 0 6px;white-space:nowrap}
+  .l2 .lp-soon{opacity:.92}
+  .l2 .lp-soon .amt{font-size:22px;color:var(--mute)}
+  .l2 .lp-badge{display:inline-block;background:var(--soft);color:var(--blue-ink);font-weight:700;font-size:14px;border-radius:8px;padding:2px 8px}
+  .l2 .lp-ticks{margin:8px 0 10px;padding-left:22px}.l2 .lp-ticks li{margin:0 0 6px}
+  .l2 details.lp-faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+  .l2 details.lp-faq summary{border:0;background:none;display:block;width:100%;text-align:left;border-radius:14px;padding:14px 16px;box-sizing:border-box}
+  .l2 details.lp-faq p{padding:0 16px 6px;margin:0 0 8px}
+  .l2 .lp-foot{color:var(--mute);text-align:center;margin:28px 0 10px;font-size:16px}
+  .l2 .lp-foot p{margin:0}
+  .l2 .lp-foot a{color:var(--blue-ink);display:inline-block;min-height:44px;line-height:44px;padding:0 4px}
+  .l2 .lp-back{border:2px solid var(--ok)}
+  .l2 .lp-back p{margin:0 0 6px}
+  /* Гар утсанд: эхний дэлгэцийн товч харагдахгүй болсон үед доод талд наалддаг товч (landing N2) */
+  .lp-stick{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(244,247,254,.96);border-top:1px solid #D5DDEE}
+  @media (prefers-color-scheme:dark){.lp-stick{background:rgba(11,18,36,.96);border-top-color:#2B3858}}
+  .lp-stick a{display:block;max-width:680px;margin:0 auto;text-align:center;text-decoration:none;font:700 17px/1.3 Montserrat,system-ui,sans-serif;border-radius:14px;min-height:48px;padding:13px 16px;box-sizing:border-box;background:#2563EB;color:#fff}
+  .lp-stick a:focus{outline:3px solid #C2410C;outline-offset:2px}
+  .lp-stick[hidden]{display:none}
+  @media (min-width:600px){.lp-stick{display:none!important}}
+  /* Том дэлгэцэнд эхний хэсэг хоёр баганатай (landing N4) */
+  @media (min-width:1024px){
+    .l2#main{max-width:960px}
+    .l2 .lp-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-column-gap:36px;padding:24px 28px 16px}
+    .l2 .lp-hero > *{grid-column:1}
+    .l2 .lp-hero .lp-ex{grid-column:2;grid-row:1 / span 8;align-self:center;margin:0}
+    .l2 h1{font-size:34px}
+  }
+</style>
+<script src="config.js"></script>
+<script src="src.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Агуулга руу шилжих</a>
+<div class="lp-wrap">
+<main id="main" class="l2" tabindex="-1">
+  <header class="lp-hdr">
+    <a class="lp-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>Zero to Talk</a>
+    <a class="lp-in" href="lesson2.html">Хичээл рүү</a>
+  </header>
+
+  <div class="l2-card lp-back" id="lp-back" hidden>
+    <p><b>Та өмнө нь хичээл үзэж эхэлсэн байна.</b></p>
+    <a class="lp-btn l2-primary" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a>
+  </div>
+
+  <div class="l2-card lp-back" id="lp-old" hidden>
+    <p><b>Өмнөх сургалт</b></p>
+    <p>Та Zero to Talk сургалтын өмнөх хувилбараар хичээллэж байсан бол хичээл, батламж, төлбөрийн мэдээллээ тэндээс хараарай.</p>
+    <a class="lp-btn l2-primary" href="app.html">Өмнөх сургалт руу очих</a>
+    <a class="lp-btn" href="lesson2.html" data-cta="lesson">Шинэ сургалтыг эхлэх</a>
+  </div>
+
+  <section class="lp-hero" aria-labelledby="lp-h1">
+    <h1 id="lp-h1">Англиар ярьж эхэлцгээе</h1>
+    <p class="lp-who">Англи хэл огт мэдэхгүй, эсвэл сургуульд үзээд мартсан бол эндээс эхлээрэй.</p>
+    <p class="lp-lead">Англи хэлийг тэгээс нь, монгол тайлбартай сурна. Эхний хичээлээсээ л англиар ярьж, бичлэг хийнэ. Хиймэл оюун таны бичлэгийг сонсоод алдааг монголоор тайлбарлана.</p>
+    <a class="lp-btn l2-primary" href="lesson2.html" data-cta="lesson" id="lp-cta">Үнэгүй хичээл эхлэх</a>
+    <p class="lp-fb" id="lp-fb" role="note" hidden>Та <span id="lp-fbname">Facebook</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
+    <p class="lp-sub" data-ph="early">Төлбөрийн хэсэг нээгдэх хүртэл 0 ба 1-р бүлгийн 6 хичээл бүгд үнэгүй. Эхлээд 0.1, 0.2 гэсэн хоёр оршил хичээл үзнэ. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
+    <p class="lp-sub" data-ph="launch" hidden>Эхлээд 0.1, 0.2 гэсэн хоёр оршил хичээл, дараа нь 1А «Танилцах» хичээлийг үзнэ. Энэ гурван хичээл үнэгүй. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
+    <a class="lp-btn" href="place.html" data-cta="place">Түвшнээ шалгах · 12 минут</a>
+    <div class="lp-ex" aria-label="1А хичээлээс жишээ">
+      <p class="tag">1А «Танилцах» хичээлээс</p>
+      <p class="en" lang="en">Hi! I'm Bat. I'm from Mongolia.</p>
+      <p>Сайн уу! Би Бат. Би Монгол Улсын хүн.</p>
+    </div>
+  </section>
+
+  <h2 class="lp-h2">Үнэгүй туршаад үзээрэй</h2>
+  <p>Доорх дөрвөн зүйл бүгд үнэгүй.</p>
+  <div class="lp-grid">
+    <a class="lp-try" href="lesson2.html" data-cta="lesson">
+      <b>1А хичээл «Танилцах»</b>
+      <span>Англиар мэндэлж, өөрийгөө танилцуулж, хүнээс хаанахын хүн болохыг асууж сурна. 0.1, 0.2 оршил хичээлийн дараа нээгдэнэ. Гэрийн даалгавраа хадгалахын тулд Google бүртгэлээрээ нэвтэрнэ.</span>
+      <span data-ph="early">Төлбөрийн хэсэг нээгдэх хүртэл 1Б, 1В, 1Г хичээл ч үнэгүй.</span>
+      <span class="go">Хичээл эхлэх →</span>
+    </a>
+    <a class="lp-try" href="place.html" data-cta="place">
+      <b>Түвшин тогтоох сорил</b>
+      <span>Сонсох, унших, дүрэм, үгийн сангийн 28 асуултад хариулна. 12 минут орчим үргэлжилнэ. Дүнгээ хараад хаанаас эхлэхээ мэдээрэй.</span>
+      <span class="go">Сорил өгөх →</span>
+    </a>
+    <a class="lp-try" href="game.html" data-cta="game">
+      <b>Англи хэлний тоглоом</b>
+      <span>Өдөр бүр хэдэн минут тоглоод англи үгээ давтаарай. Оноогоо найзуудтайгаа хуваалцаж болно.</span>
+      <span class="go">Тоглох →</span>
+    </a>
+    <a class="lp-try" href="learn.html" data-cta="learn">
+      <b>Суралцах булан</b>
+      <span>Дүрэм, дуудлага, яриа, үгийн сангийн богино хичээлүүд байна. Бүгд монгол тайлбартай, дуутай. Сонсож, давтаж хэлээд хариугаа шууд шалгаарай.</span>
+      <span class="go">Нээх →</span>
+    </a>
+  </div>
+
+  <h2 class="lp-h2">Сургалт хэрхэн явагддаг вэ?</h2>
+  <div class="l2-card">
+    <ol class="lp-steps">
+      <li><b>Юу хийхээ бодох шаардлагагүй.</b>Хичээлийн нүүр хуудас таны дараагийн алхмыг ганц товчоор заана. Нэг хичээл 20 минут орчим үргэлжилнэ.</li>
+      <li><b>Монгол хүнд зориулсан тайлбартай.</b>Хичээл бүрт «Монгол хүн ихэвчлэн ингэж алддаг» хэсэг бий. Монголоор сэтгэхэд гардаг алдааг тэнд урьдчилан тайлбарлана.</li>
+      <li><b>Хичээл бүрт та англиар ярина.</b>Та дагаж хэлж, яриа сонсож, өөрөө ярьж бичлэг хийнэ. Хөтөч таны яриаг таньж бичвэр болгоно.</li>
+      <li><b>Гэрийн даалгаврыг тань хиймэл оюун шалгана.</b>Бичлэгийг тань сонсоод алдааг засаж, монголоор тайлбарлана. Оноо хэд байхаас үл хамааран даалгавраа илгээхэд дараагийн хичээл нээгдэнэ.<span data-ph="launch" hidden> 1Б хичээлээс эхлэн төлбөртэй.</span></li>
+      <li><b>Та ахицаа өөрөө харна.</b>Хичээл бүрийн төгсгөлд «Өөрийн үнэлгээ» хийнэ. Бүлгийн төгсгөлд эхний ба сүүлийн бичлэгээ харьцуулж сонсоно.</li>
+    </ol>
+  </div>
+
+  <div class="l2-card lp-who-card">
+    <h2>Сургалтыг хэн бэлтгэсэн бэ?</h2>
+    <p>Англи хэлний багш, боловсролын салбарт 25 жил ажилласан.</p>
+  </div>
+
+  <h2 class="lp-h2" id="une">Үнэ</h2>
+  <p>Сар бүр төлөхгүй. Нэг удаа төлөөд 6 сарын турш үзнэ.</p>
+  <div class="l2-card lp-price">
+    <p><span class="lp-badge" data-ph="early">Эхний 6 хичээл одоо нээлттэй</span><span class="lp-badge" data-ph="launch" hidden>Одоо суралцаж болно</span></p>
+    <h3>Анхан түвшин</h3>
+    <p class="amt">29&nbsp;900₮</p>
+    <p>Англи хэл огт мэдэхгүй, эсвэл сургуульд үзээд мартсан хүнд зориулсан.</p>
+    <ul class="lp-ticks">
+      <li>Анхан түвшин 56 хичээлтэй. Одоогоор <span id="lp-pub">6</span> хичээл нийтлэгдсэн. Бусад бүлгийг бид дараалан нийтэлнэ.</li>
+      <li>Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.</li>
+      <li>Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</li>
+      <li data-ph="early">Төлбөрийн хэсэг нээгдэх хүртэл 0 ба 1-р бүлгийн 6 хичээл үнэгүй. Дараа нь 0.1, 0.2, 1А хичээл үнэгүй хэвээр үлдэнэ.</li>
+      <li data-ph="launch" hidden>0.1, 0.2 оршил хичээл ба 1А хичээл үнэгүй.</li>
+      <li id="lp-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд үнэгүй хичээлүүдийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</li>
+    </ul>
+    <p class="l2-note" id="lp-paynote" data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Одоохондоо үнэгүй хичээлүүдээ үзээрэй.</p>
+    <a class="lp-btn l2-primary" href="lesson2.html" data-cta="lesson">Үнэгүй хичээлээс эхлэх</a>
+    <a class="lp-btn" href="app.html#buy" data-cta="buy" id="lp-buy" data-ph="launch" hidden>Анхан түвшнийг авах — 29&nbsp;900₮</a>
+  </div>
+  <div class="lp-grid">
+    <div class="l2-card lp-soon">
+      <p><span class="lp-badge">Удахгүй</span></p>
+      <h3>Дунд түвшин</h3>
+      <p class="amt">39&nbsp;900₮</p>
+      <p>Удахгүй нээгдэнэ.</p>
+    </div>
+    <div class="l2-card lp-soon">
+      <p><span class="lp-badge">Удахгүй</span></p>
+      <h3>Ахисан түвшин</h3>
+      <p class="amt">49&nbsp;900₮</p>
+      <p>Удахгүй нээгдэнэ.</p>
+    </div>
+  </div>
+  <p class="lp-sub">Түвшнээ мэдэхгүй бол <a href="place.html">түвшин тогтоох сорил</a> өгөөрэй.</p>
+
+  <h2 class="lp-h2">Асуулт, хариулт</h2>
+  <details class="lp-faq"><summary>Англи хэл огт мэдэхгүй. Би сурч чадах уу?</summary><p>Тийм. Анхан түвшин англи үсэг, авианаас эхэлнэ. Бүх тайлбарыг монголоор бичсэн.</p></details>
+  <details class="lp-faq"><summary>Юу хэрэгтэй вэ?</summary><p>Ухаалаг утас эсвэл компьютер, интернэт хэрэгтэй. Ярих дасгалд микрофон хэрэгтэй. 1А хичээлээс эхлэн гэрийн даалгавраа хадгалахын тулд Google бүртгэлээрээ (Gmail) нэвтэрнэ.</p></details>
+  <details class="lp-faq"><summary>Утсандаа хэрэглүүр суулгах шаардлагатай юу?</summary><p>Үгүй. Утасныхаа Chrome эсвэл Safari хөтчөөр нээнэ.</p></details>
+  <details class="lp-faq"><summary>Нүүр дэлгэцэндээ нэмж болох уу?</summary><p>Тийм. Chrome хөтөчид ⋮ цэсийг дараад «Нүүр дэлгэцэнд нэмэх» (Add to Home screen) гэснийг сонгоорой. Safari хөтөчид «Хуваалцах» товчийг дараад «Add to Home Screen» гэснийг сонгоорой.</p></details>
+  <details class="lp-faq"><summary>Facebook дотроос нээвэл ажиллах уу?</summary><p>Facebook болон Messenger доторх хөтөчид бичлэг хийх, Google бүртгэлээр нэвтрэх үйлдэл ажиллахгүй байж болно. Холбоосыг Chrome эсвэл Safari хөтчөөр нээгээрэй.</p></details>
+  <details class="lp-faq"><summary>Хөтөч миний яриаг үргэлж зөв таних уу?</summary><p>Үргэлж биш. Таны дуудлага, орчны чимээнээс хамаарч хөтөч зарим үгийг буруу таньж болно. Ийм үед дахин хэлж, эсвэл хариултаа бичиж болно.</p></details>
+  <details class="lp-faq"><summary>Хэрхэн төлөх вэ?</summary><p data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа дансаар нэг удаа шилжүүлж, гүйлгээний утгад захиалгын кодоо бичнэ. Төлбөр баталгаажсаны дараа эрх тань нээгдэнэ.</p><p data-ph="launch" hidden>Дансаар нэг удаа шилжүүлнэ. Гүйлгээний утгад захиалгын кодоо бичнэ. Төлбөр баталгаажсаны дараа эрх тань нээгдэнэ.</p></details>
+  <details class="lp-faq" id="lp-faq-refund"><summary>Төлбөрөө буцааж авч болох уу?</summary><p>Үгүй. Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд үнэгүй хичээлүүдийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></details>
+  <details class="lp-faq"><summary>Эрх хэр удаан хүчинтэй вэ?</summary><p>Төлбөр баталгаажсан өдрөөс хойш 6 сар.</p></details>
+
+  <a class="lp-btn l2-primary" href="lesson2.html" data-cta="lesson" id="lp-cta2" style="margin-top:20px">Үнэгүй хичээл эхлэх</a>
+
+  <footer class="lp-foot">
+    <p>Асуулт байвал: <a href="mailto:zerototalk@gmail.com">zerototalk@gmail.com</a></p>
+    <p><a href="https://www.facebook.com/zerototalk.mn" rel="noopener">Facebook хуудас</a></p>
+    <p><a href="privacy.html">Нууцлалын бодлого</a></p>
+    <p><a href="app.html">Өмнөх сургалт</a></p>
+  </footer>
+</main>
+</div>
+<div class="lp-stick" id="lp-stick" hidden><a href="lesson2.html" data-cta="lesson">Үнэгүй хичээл эхлэх</a></div>
+<script>
+(function () {
+  'use strict';
+  var C = window.ZTT_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  // Үе (engine_hooks §22): config.js-ийн L2_PAY_LIVE ганц дохио. false/байхгүй = эрт нээлт (0, 1-р бүлгийн 6 хичээл үнэгүй),
+  // true = нээлт (0.1, 0.2, 1А үнэгүй, төлбөр нээлттэй). HTML-д early хувилбар нээлттэй тул JS ажиллахгүй үед ч одоогийн үнэн харагдана.
+  var phase = C.L2_PAY_LIVE === true ? 'launch' : 'early';
+  var ph = document.querySelectorAll('[data-ph]');
+  for (var i = 0; i < ph.length; i++) ph[i].hidden = ph[i].getAttribute('data-ph') !== phase;
+  document.documentElement.setAttribute('data-phase', phase);
+  // Facebook, Instagram, Messenger доторх хөтөч: бичлэг, Google нэвтрэлт ажиллахгүй байж болно (landing S4)
+  var ua = navigator.userAgent || '';
+  var app = /Instagram/i.test(ua) ? 'Instagram' : /FBAN\/Messenger|MessengerForiOS|MessengerLite|Orca-Android|FB_IAB\/MESSENGER/i.test(ua) ? 'Messenger' : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua) ? 'Facebook' : '';
+  if (app) { $('lp-fbname').textContent = app; $('lp-fb').hidden = false; }
+  // Өмнө нь хичээл үзсэн бол «Үргэлжлүүлэх»; зөвхөн хуучин сургалтын суралцагч бол «Өмнөх сургалт» (code S4)
+  try {
+    var p = JSON.parse(localStorage.getItem('ztt:l2:prog') || 'null');
+    if (p && ((p.done && Object.keys(p.done).length) || (p.pos && Object.keys(p.pos).length))) $('lp-back').hidden = false;
+    // ztt:me-г шинэ сургалт ч бичдэг тул зөвхөн хуучин аппын түлхүүрээр таньна
+    if ($('lp-back').hidden && (localStorage.getItem('ztt:started') || localStorage.getItem('ztt:local'))) $('lp-old').hidden = false;
+  } catch (e) {}
+  // Нийтлэгдсэн хичээлийн тоо (landing M3): lessons2/index.json-ийн order доторх uN_M хичээл
+  try {
+    if (window.fetch) fetch('lessons2/index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (ix) {
+      var o = ix && ix.order, n = 0;
+      if (o && o.length) for (var j = 0; j < o.length; j++) if (/^u\d+_\d+$/.test(o[j])) n++;
+      if (n > 0) $('lp-pub').textContent = String(n);
+    }).catch(function () {});
+  } catch (e) {}
+  // Гар утсанд наалддаг товч: эхний ба доод товч хоёулаа харагдахгүй үед л (landing N2)
+  try {
+    if (window.IntersectionObserver) {
+      var seen = {}, stick = $('lp-stick');
+      var io = new IntersectionObserver(function (es) {
+        for (var k = 0; k < es.length; k++) seen[es[k].target.id] = es[k].isIntersecting;
+        stick.hidden = seen['lp-cta'] !== false || seen['lp-cta2'] === true;
+      });
+      io.observe($('lp-cta')); io.observe($('lp-cta2'));
+    }
+  } catch (e) {}
+  // ?src= хадгалагдсан тул дараагийн хуудсанд дамжуулах шаардлагагүй (src.js)
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
