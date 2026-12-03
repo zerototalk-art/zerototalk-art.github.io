@@ -627,14 +627,16 @@ app.addEventListener('click', async e => {
 
 /* ---------- Төлбөр ---------- */
 async function buyView() {
-  notice(''); V = null; $('#sub').textContent = 'Бүтэн курс авах';
+  notice(''); V = null; $('#sub').textContent = 'Анхан түвшин';
+  // Төлбөрийн хэсэг нээгдэх хүртэл (config.js L2_PAY_LIVE) шинэ захиалга авахгүй. Эрхээ сунгах, хүлээгдэж буй захиалга хэвээр (engine_hooks §22)
+  if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>Төлбөрийн хэсэг нээгдэх хүртэл 0 ба 1-р бүлгийн 6 хичээлийг үнэгүй үзэж болно.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү очих</a></div>'; return; }
   if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд Google-ээр нэвтэрнэ үү.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
-  if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Таны эрх нээлттэй</h1><p>${day(me.until)} хүртэл.</p><a class="btn primary wide" href="#">Хичээл рүү</a></div>`; return; }
+  if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Таны эрх нээлттэй</h1><p>${day(me.until)} хүртэл.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a></div>`; return; }
   app.innerHTML = '<p class="mute">Ачаалж байна…</p>';
   const r = await api('order');
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   const p = r.pay;
-  app.innerHTML = `<div class="card"><h1>Бүтэн курс: ${money(p.amount)}</h1><p>Level 1-ийн 20 хичээл, 4 шалгалт, батламж. Эрх 6 сар хүчинтэй.</p></div>
+  app.innerHTML = `<div class="card"><h1>Анхан түвшин: ${money(p.amount)}</h1><p>Анхан түвшний бүх хичээл багтана. Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</p><p class="note" id="buy-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд үнэгүй хичээлүүдийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></div>
   <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
@@ -645,7 +647,7 @@ async function buyView() {
     <p class="mute" id="wait">Төлбөр хүлээж байна…</p></div>`;
   pollTimer = setInterval(async () => {
     const m = await api('me'); setMe(m);
-    if (m.ok && m.status === 'active') { clearInterval(pollTimer); app.innerHTML = `<div class="card"><h1>Таны эрх нээгдлээ!</h1><p>${day(m.until)} хүртэл бүх хичээл нээлттэй.</p><a class="btn primary wide" href="#lesson-${Math.min(freeCount() + 1, totalCount())}">Үргэлжлүүлэх</a></div>`; }
+    if (m.ok && m.status === 'active') { clearInterval(pollTimer); app.innerHTML = `<div class="card"><h1>Таны эрх нээгдлээ!</h1><p>${day(m.until)} хүртэл бүх хичээл нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a></div>`; }
   }, 30000);
 }
 document.addEventListener('click', e => {
