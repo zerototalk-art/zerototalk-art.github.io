@@ -79,6 +79,11 @@
   // strict: үсэглэх даалгавар (letterTiles) — үсгийн алдааг зөвд тооцохгүй
   function typedOk(val, answers, cs, strict) {
     if (hasCyr(val)) return 'cyr';
+    // Тоо, үнэ: 3000 = 3,000 = 3 000 = 3.000 = 3000₮ = 3000 tugriks (u3_ux S4, u3_engine_needs 7)
+    if ((answers || []).length && answers.every(function (a) { return /^[\d ,.]+$/.test(String(a)); })) {
+      var nv = String(val == null ? '' : val).toLowerCase().replace(/₮|\btugriks?\b/g, '').replace(/[\s,.]/g, '');
+      if (/^\d+$/.test(nv)) return answers.some(function (a) { return String(a).replace(/[\s,.]/g, '') === nv; });
+    }
     var v = normTyped(val, cs);
     if (!v) return false;
     var list = (answers || []).map(function (a) { return normTyped(a, cs); });
@@ -108,6 +113,8 @@
   function needNorm(t) {
     t = ' ' + String(t || '').toLowerCase().replace(/[’‘`]/g, "'") + ' ';
     CONTR.forEach(function (c) { t = t.replace(c[0], c[1]); });
+    // Яриа таних хэрэгсэл «at», «dot»-ыг @, . болгодог: буцааж үг болгоно (u2_elt M2, u2_ux M7)
+    t = t.replace(/@/g, ' at ').replace(/([a-z0-9])\.(?=[a-z0-9])/g, '$1 dot ');
     return ' ' + t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   }
   // need: [["i am"], ["fine","not bad"]] → { ok, hit: [bool...] }
@@ -252,6 +259,8 @@
     return this.probe;
   };
   Player.prototype.url = function (id) { return this.base + id + '.mp3'; };
+  // strict (шалгалт): mp3 байхгүй/ачаалагдахгүй бол хөтчийн дуу биш, onMiss дуудна (шалгалтын дуу бол хариултын түлхүүр)
+  Player.prototype.miss = function (o, end) { try { if (this.onMiss) this.onMiss(o); } catch (e) {} if (end) end(); };
   Player.prototype.stop = function () {
     this.tok++;
     clearTimeout(this.timer);
@@ -280,7 +289,7 @@
     var id = o.aid, pr = 1;
     if (id && (slowMode || slowReq) && entry.slow && self.hasFile(id + '.slow')) id = id + '.slow';
     else if (id && (slowMode || slowReq)) pr = slowMode && slowReq ? 0.65 : 0.75;
-    if (!id || !self.hasFile(id)) return tts();
+    if (!id || !self.hasFile(id)) return self.strict ? self.miss(o, done) : tts();
     try {
       var a = self.audio(), failed = false;
       var fail = function (e) {
@@ -290,6 +299,7 @@
           self.onBlocked(function () { self.play(o, end); });
           return;
         }
+        if (self.strict) return self.miss(o, done);   // шалгалт: хөтчийн дуугаар орлуулахгүй
         tts();
       };
       a.onended = done; a.onerror = function () { fail({ name: 'MediaError' }); };
@@ -359,6 +369,7 @@
     var m;
     if ((m = /^flag:([A-Z]{2})$/i.exec(name))) return '<span class="l2-pic">' + flagSvg(m[1]) + '</span>';
     if ((m = /^person_flag:([A-Z]{2})$/i.exec(name))) return '<span class="l2-pic l2-pflag"><span class="l2-emo" aria-hidden="true">🧑</span>' + flagSvg(m[1]) + '</span>';
+    if ((m = /^emo:(.+)$/.exec(name))) return '<span class="l2-pic l2-emo">' + esc(m[1]) + '</span>';
     if ((m = /^clock:(\d{1,2}:\d{2})$/.exec(name))) return '<span class="l2-pic">' + clockSvg(m[1]) + '</span>';
     if (EMOJI[name]) return '<span class="l2-pic l2-emo" role="img" aria-label="' + esc(name) + '">' + EMOJI[name] + '</span>';
     if (imgs && !imgs[name]) return '';
@@ -627,7 +638,7 @@
     [lo, Math.round((lo + 100) / 20) * 10, 100].forEach(function (v) { h += '<line class="l2-rg" x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="l2-ax" x="' + (l - 6) + '" y="' + (Y(v) + 5).toFixed(1) + '" text-anchor="end">' + v + '%</text>'; });
     h += '<polyline class="l2-lv" points="' + pts.map(function (p) { return X(p.d).toFixed(1) + ',' + Y(p.v).toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function (p) {
-      var x = X(p.d), y = Y(p.v), tip = '<title>' + esc(dateMn(p.d) + ': ' + p.v + '%' + (p.test ? ' (шалгалт)' : '')) + '</title>';
+      var x = X(p.d), y = Y(p.v), tip = '<title>' + esc(dateMn(p.d) + ': ' + p.v + '%' + (p.test ? ' (сорил)' : '')) + '</title>';
       h += p.test ? '<rect class="l2-lp" x="' + (x - 5).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" width="10" height="10">' + tip + '</rect>' : '<circle class="l2-lp" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5">' + tip + '</circle>';
     });
     var ds = [d0]; if (pts.length > 5 && d1 - d0 > 4) ds.push(pts[Math.floor(pts.length / 2)].d); if (d1 !== d0) ds.push(d1);
@@ -644,6 +655,16 @@
   'use strict';
   var U = global.ZTTL2_UTIL, doc = global.document, A = global.ZTTL2_ASSESS;
   var esc = U.esc, fmt = U.fmt, rich = U.rich, plain = U.plain;
+  // Догол мөр ба «- » эхтэй мөрийг жагсаалт болгоно (шалгалтын бичих даалгавар «Юу бичих вэ:», exam2_ux_mn Б13). «\n»-гүй бичвэр өмнөх шигээ нэг <p>.
+  function paras(t) {
+    var out = '', ul = false;
+    String(t || '').split(/\n+/).forEach(function (ln) {
+      var li = /^- /.test(ln);
+      if (li && !ul) { out += '<ul class="l2-ticks">'; ul = true; } else if (!li && ul) { out += '</ul>'; ul = false; }
+      out += li ? '<li>' + fmt(ln.slice(2)) + '</li>' : '<p>' + fmt(ln) + '</p>';
+    });
+    return out + (ul ? '</ul>' : '');
+  }
 
   var T = {   // суралцагчид харагдах бичвэр (нэг газар)
     next: 'Дараах', back: 'Буцах', finish: 'Дуусгах', exit: 'Гарах', listen: 'Сонсох', listenAll: 'Бүгдийг сонсох', stop: 'Зогсоох',
@@ -653,14 +674,18 @@
     myRec: 'Миний бичлэг', model: 'Жишээ', both: 'Дараалуулж сонсох', slowBtn: 'Удаан сонсох', speed: 'Дууны хурд',
     stopHere: 'Энд зогсоод маргааш үргэлжлүүлж болно. Таны явц хадгалагдсан.', canDo: 'Чадна', redo: 'Дахиад үзье',
     selfDone: 'Та чангаар хэллээ.', optional: '(хүсвэл нэмээрэй)', example: 'Жишээ харах', otherErrors: 'Бусад алдаа',
-    errorsHead: 'Монгол хүн ихэвчлэн ингэж алддаг', notesHead: 'Тайлбар', hint: 'Санамж: ', clear: 'Арилгах', relisten: 'Дахин сонсох (удаан)',
+    errorsHead: 'Монгол хүн ихэвчлэн ингэж алддаг', notesHead: 'Тайлбар', hint: 'Монгол утга: ', clear: 'Арилгах', relisten: 'Дахин сонсох (удаан)',
     reviewOk: 'Зөв хэлсэн', reviewMiss: 'Мэдээгүй, маргааш дахиад', home: 'Нүүр хуудас', cont: 'Үргэлжлүүлэх',
     netQueued: 'Интернэт тасарсан эсвэл цахим хуудас түр ажиллахгүй байна. Даалгавар тань энэ төхөөрөмжид хадгалагдсан, интернэтэд холбогдоход өөрөө илгээгдэнэ.',
     authQueued: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрмэгц даалгавар тань өөрөө илгээгдэнэ.',
     noStore: 'Энэ хөтөч таны явцыг хадгалж чадахгүй байна (хувийн горим эсвэл санах ой дүүрсэн). Хуудсыг хаавал явц алдагдаж болно.',
     payLater: 'Төлбөрийн хэсэг удахгүй нээгдэнэ. Одоохондоо үнэгүй хичээлүүдээ үргэлжлүүлээрэй.'
   };
-  var TMO = { progress2: 12000, homework: 60000, lesson2: 20000, assess2: 12000 };
+  var TMO = { progress2: 12000, homework: 60000, lesson2: 20000, assess2: 12000, exam2: 60000 };
+  // Шалгалтын модуль (exam2.js) lesson2.js-ийн хажууд байна. Хуудсанд script нэмэх шаардлагагүй: хэрэгтэй үед өөрөө ачаална.
+  // ?v= — хувилбар солигдоход хөтөч, service worker хуучин файлыг ашиглахгүй (exam2_code N2). exam2.js-ийн ZTTExam2.version-тай хамт өсгөнө.
+  var EXAM_V = '1.2', EXAM_MIN = 102;
+  var EXAM_JS = (function () { try { var s = doc && doc.currentScript && doc.currentScript.src; return (s ? s.replace(/[^\/?#]*([?#].*)?$/, 'exam2.js') : 'exam2.js') + '?v=' + EXAM_V; } catch (e) { return 'exam2.js?v=' + EXAM_V; } })();
   var RETRY = { net: 1, server: 1, busy: 1, auth: 1, noapi: 1, unknown: 1 };
   function withTimeout(p, ms, v) {
     return new Promise(function (res) {
@@ -689,6 +714,70 @@
     var INDEX = null, IMGS = null, LESSONS = {}, serverOff = false, pushT = null, pushing = null, pushAgain = false, flushing = null, retryT = null;
     var srvPaid = false, storageBad = false, navSeq = 0, seenPay = {}, syncing = null, assessOff = false, tmr = null;
     var root = null, R = null;
+    /* ---------- Давтлага (Д), шалгалт (Ш): engine_hooks §21 ----------
+       X — exam2.js-ийн модуль (шалгалтын дэлгэц, цаг, дүн, дахин өгөх). Нээгдэх журам (isOpen, nextUp, нүүрний бичвэр) энд, модульгүйгээр ажиллана.
+       P.exams[n] = { att: [оролдлого], passed: t, cur: {эхэлсэн оролдлого}, rv: {сул сэдвийн давтлага} } (exam2.js-ийн тайлбарыг үзнэ үү). */
+    var X = null, xLoad = null;
+    if (!P.exams || typeof P.exams !== 'object') P.exams = {};
+    function examReady() {
+      if (X) return Promise.resolve(X);
+      if (xLoad) return xLoad;
+      xLoad = new Promise(function (res) {
+        var att = function () {
+          try { var v = String(global.ZTTExam2.version || '0').split('.'); if (Number(v[0]) * 100 + (Number(v[1]) || 0) < EXAM_MIN) throw new Error('old exam2.js'); X = global.ZTTExam2.attach(XAPI); } catch (e) { X = null; }
+          if (!X) xLoad = null; res(X);
+        };
+        if (global.ZTTExam2) return att();
+        if (!doc || !doc.head) { xLoad = null; return res(null); }
+        var sc = doc.createElement('script'); sc.src = opts.examJs || EXAM_JS; sc.async = true;
+        sc.onload = function () { if (global.ZTTExam2) att(); else { xLoad = null; res(null); } };
+        sc.onerror = function () { xLoad = null; res(null); };
+        doc.head.appendChild(sc);
+      });
+      return xLoad;
+    }
+    function xKind(m) { return !!(m && (m.kind === 'exam' || m.kind === 'review')); }
+    function noun(m) { return m && m.kind === 'exam' ? 'шалгалт' : 'хичээл'; }
+    function exRec(m) { var n = m && m.exam && m.exam.n; return n ? (P.exams[n] || null) : null; }
+    function exPassed(m) { var x = exRec(m); return !!(x && x.passed); }
+    function exSoon(x) { return !!(x && !x.passed && x.soon && Date.now() - x.soon < 12 * 3600e3); }   // exam2.js «Шалгалт удахгүй нээгдэнэ» харуулсан
+    // Шалгалтын дараагийн алхам (нүүр хуудасны гол товч): тэнцээгүй бол эхлээд сул сэдвээ давтана, дараа нь дахин өгнө
+    function exNext(m) {
+      var x = exRec(m), rm = m.exam && m.exam.review ? meta(m.exam.review) : null;
+      if (x && x.cur) return { id: m.id, kind: 'lesson', label: 'Шалгалтаа үргэлжлүүлэх: ' + m.code + ' ' + m.title };
+      if (exSoon(x) && rm) return { id: rm.id, kind: 'lesson', label: rm.code + ' хичээлийг давтах' };   // шалгалтын бичлэг бэлэн болоогүй (exam2_ux_mn Ч10)
+      if (x && x.att && x.att.length && !x.passed) {
+        if (x.rv && !x.rv.done && (x.rv.steps || []).length && rm) return { id: rm.id, kind: 'lesson', label: 'Сул сэдвээ давтах: ' + rm.code + ' (' + (x.rv.min || 10) + ' минут орчим)' };
+        return { id: m.id, kind: 'lesson', label: 'Шалгалт дахин өгөх: ' + m.code + ' ' + m.title };
+      }
+      return { id: m.id, kind: 'lesson', label: 'Шалгалт өгөх: ' + m.code + ' ' + m.title };
+    }
+    function exSub(m) {
+      if (m.kind === 'review') {
+        var em = m.review && m.review.exam ? meta(m.review.exam) : null, y = exRec(em);
+        return y && y.rv && !y.rv.done && !y.passed && (y.rv.steps || []).length ? 'Сул сэдвийн давтлага таныг хүлээж байна' : '';
+      }
+      if (m.kind !== 'exam') return '';
+      var x = exRec(m);
+      if (!x) return '';
+      if (x.passed) return '✓ Тэнцсэн';
+      if (x.cur) return 'Эхэлсэн шалгалтаа үргэлжлүүлээрэй';
+      if (exSoon(x)) return 'Шалгалт удахгүй нээгдэнэ';
+      if (x.att && x.att.length) return x.rv && !x.rv.done && (x.rv.steps || []).length ? 'Сул сэдвээ давтаад дахин өгөөрэй' : 'Дахин өгч болно';
+      return '';
+    }
+    // Сервер: state.ex = { n: { p: тэнцсэн цаг } } (өөр төхөөрөмж, хуучин шалгалтаас шилжүүлсэн, эзэн нээсэн)
+    function mergeEx(ex) {
+      Object.keys(ex || {}).forEach(function (n) {
+        var v = ex[n]; if (!v || !v.p) return;
+        var x = P.exams[n] = P.exams[n] || { att: [] };
+        if (!x.passed) x.passed = Number(v.p) || Date.now();
+        ((INDEX && INDEX.lessons) || []).forEach(function (m) { if (m.kind === 'exam' && m.exam && String(m.exam.n) === String(n) && !m.hidden && !P.done[m.id]) P.done[m.id] = x.passed; });
+      });
+    }
+    function xCached(id) { var L = st.get('xl:' + id, null); return L && L.id === id ? (LESSONS[id] = L) : null; }   // exam2.js бичнэ
+    function lvDone() { var o = {}; Object.keys(P.done).forEach(function (k) { var m = meta(k); if (!(m && m.kind === 'exam')) o[k] = P.done[k]; }); return o; }
+    function spBox(ro) { return R && R.exam && X ? X.spStore() : ro ? (P.att[R.lid] || { sp: {} }) : attOf(R.lid); }
 
     function save() { var ok = st.set('prog', P); if (!ok) storageBad = true; return ok; }
     try { if (global.navigator && global.navigator.storage && global.navigator.storage.persist) global.navigator.storage.persist().then(null, function () {}); } catch (e) {}
@@ -739,6 +828,7 @@
       var pos = s.pos || {};
       Object.keys(pos).forEach(function (k) { var a = P.pos[k], b = pos[k]; if (b && (!a || (b.t || 0) > (a.t || 0))) P.pos[k] = b; });
       var d = s.done || {}; Object.keys(d).forEach(function (k) { if (!P.done[k]) P.done[k] = d[k]; });
+      if (s.ex) mergeEx(s.ex);
       var h = s.hw || {};
       Object.keys(h).forEach(function (k) {
         var a = P.hw[k], b = h[k]; if (!b) return;
@@ -795,6 +885,7 @@
     }
     // Хуудас нуугдахад (апп солих, таб хаах) хүлээж буй push-ийг шууд илгээнэ (e1 M14)
     if (doc && doc.addEventListener) doc.addEventListener('visibilitychange', function () {
+      if (R && R.kind === 'lesson') { if (doc.visibilityState === 'hidden') { tmFlush(); save(); } else R.av = Date.now(); }   // §23
       if (doc.visibilityState === 'hidden' && pushT && token()) push();
       if (doc.visibilityState === 'visible' && P.outbox.length) flushOutbox();
     });
@@ -894,6 +985,8 @@
       var man = r[0];
       player.setManifest(Array.isArray(man) ? man : (man && man.files) || []);
       setImgs(r[1]);
+      // Давтлага/шалгалт нээлттэй эсвэл эхэлсэн шалгалт байгаа үед л модулийг урьдчилан ачаална (сул утсанд илүү ачаалал өгөхгүй, exam2_code N3)
+      if (((INDEX && INDEX.lessons) || []).some(function (m) { return xKind(m) && !m.hidden && isOpen(m.id); }) || Object.keys(P.exams).some(function (n) { return P.exams[n] && P.exams[n].cur; })) examReady();
       syncing = sync();
       return E;
     });
@@ -914,28 +1007,39 @@
     function loadLesson(id) {
       if (LESSONS[id]) return Promise.resolve(LESSONS[id]);
       if (isPaidLesson(id)) {   // 2-р бүлгээс хойш: зөвхөн нэвтэрсэн, төлсөн суралцагчид серверээс (e3 C2)
-        return call('lesson2', { lid: id }).then(function (j) { if (j && j.ok && j.lesson && j.lesson.id === id) { LESSONS[id] = j.lesson; return j.lesson; } return null; });
+        return call('lesson2', { lid: id }).then(function (j) { if (j && j.ok && j.lesson && j.lesson.id === id) { LESSONS[id] = j.lesson; return j.lesson; } return xCached(id); });
       }
-      return fetchJson(base + id + '.json', 15000).then(function (L) { if (L && L.id === id) LESSONS[id] = L; return L; });
+      // Нийтийн файл олдохгүй бол серверээс (Drive, эсвэл нийтийн сайт). Үеийн шилжилтийн үед файл зөөх дараалал хамаагүй болно (engine_hooks §22)
+      return fetchJson(base + id + '.json', 15000).then(function (L) {
+        if (L && L.id === id) { LESSONS[id] = L; return L; }
+        return call('lesson2', { lid: id }).then(function (j) { return j && j.ok && j.lesson && j.lesson.id === id ? (LESSONS[id] = j.lesson) : null; });   // §21 2e-ийн зангуутай давхцахгүй
+      });
     }
     function prevOf(id) { var o = order(), i = o.indexOf(id); return i > 0 ? meta(o[i - 1]) : null; }
-    function nextOf(id) { var o = order(), i = o.indexOf(id); return i >= 0 && i < o.length - 1 ? meta(o[i + 1]) : null; }
+    function nextOf(id) { var L0 = LESSONS[id], u = L0 && L0.homework && L0.homework.unlocks; if (u) return meta(u); var o = order(), i = o.indexOf(id); return i >= 0 && i < o.length - 1 ? meta(o[i + 1]) : null; }
     function hwSent(id) { return !!P.hw[id]; }
     function lessonComplete(id) { var m = meta(id); return !!P.done[id] && (!m || !m.hasHw || hwSent(id)); }
-    function isPaidLesson(id) { return unitOf(id) >= 2; }
+    // Үнэгүй хэсэг = index.json-ийн freeIds (эрт нээлт: 0, 1-р бүлэг; нээлт: 0.1, 0.2, 1А). freeIds-гүй хуучин index: 2-р бүлгээс хойш төлбөртэй (engine_hooks §22)
+    function isPaidLesson(id) { var f = INDEX && INDEX.freeIds; return Array.isArray(f) ? f.indexOf(id) < 0 : unitOf(id) >= 2; }
+    function payLocked(m) { return !!(m && isPaidLesson(m.id) && !paid()); }
+    function payNextText(nx) { return nx.code + ' хичээлээс төлбөртэй хэсэг эхэлнэ. Гэрийн даалгавраа илгээвэл хиймэл оюун шалгаж, алдааг тань монголоор тайлбарлана.'; }
+    function freeCodes() { var f = (INDEX && INDEX.freeIds) || []; return f.map(function (x) { var m = meta(x); return m ? m.code : ''; }).filter(String).join(', '); }
     function isOpen(id) {
       var m = meta(id);
       if (!m) return false;
+      if (m.hidden && m.main) return m.main !== id && isOpen(m.main);   // шалгалтын бусад хувилбар (d1_exam_b): үндсэн хувилбартай адил
       if (isPaidLesson(id) && !paid()) return false;
       if (opts.allOpen) return true;
       if (P.srv.unlocked.indexOf(id) >= 0) return true;
       var p = prevOf(id);
       if (!p) return true;
+      if (p.kind === 'exam') return exPassed(p);   // шалгалтын дараах хичээл: зөвхөн тэнцсэн үед (plan §8.5, d1_engine_needs 1)
       return p.hasHw ? hwSent(p.id) : !!P.done[p.id];
     }
     function lockReason(id) {
       if (isPaidLesson(id) && !paid()) return 'Энэ хичээл төлбөртэй хэсэгт багтана';
       var p = prevOf(id); if (!p) return '';
+      if (p.kind === 'exam') return p.code + ' шалгалтад тэнцэхэд нээгдэнэ';   // «Ш1 шалгалтад …» (exam2_ux_mn Б11)
       return p.hasHw ? p.code + ' хичээлийн гэрийн даалгаврыг илгээхэд нээгдэнэ' : p.code + ' хичээлийг дуусгахад нээгдэнэ';
     }
     function nextUp() {
@@ -943,6 +1047,7 @@
       for (var i = 0; i < o.length; i++) {
         var id = o[i], m = meta(id);
         if (!isOpen(id)) continue;
+        if (m.kind === 'exam' && !P.done[id]) return exNext(m);
         if (!P.done[id]) {
           var p = P.pos[id];
           return { id: id, kind: 'lesson', label: p && p.i > 0 ? 'Үргэлжлүүлэх: ' + m.code + ', ' + (p.i + 1) + '-р алхам' : (i === 0 && !Object.keys(P.done).length ? 'Эхлэх: ' : 'Дараагийн хичээл: ') + m.code + ' ' + m.title };
@@ -992,6 +1097,15 @@
       if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(function (k) { delete P.days[k]; });
     }
     function attOf(lid) { return P.att[lid] || (P.att[lid] = { t0: Date.now(), it: {}, sp: {} }); }
+    // Хичээлийн идэвхтэй хугацаа (engine_hooks §23): дэлгэц харагдаж байсан хугацааг нэмнэ, нэг удаад 10 минутаас ихгүй.
+    // Хичээлийг хэд хэдэн удаа нээж дуусгасан ч нийлбэрээр нь тоолно. P.tm[lid] = { t0: анх нээсэн цаг, act: мс }; lesson_done-д илгээгээд устгана.
+    function tmOpen(lid) { if (!P.tm || typeof P.tm !== 'object') P.tm = {}; if (!P.tm[lid]) P.tm[lid] = { t0: Date.now(), act: 0 }; R.av = Date.now(); }
+    function tmFlush(lid) {
+      if (!R || R.kind !== 'lesson' || !P.tm) return null;
+      var x = P.tm[lid || R.lid]; if (!x) return null;
+      if (R.av) { x.act += Math.max(0, Math.min(Date.now() - R.av, 600000)); R.av = doc && doc.visibilityState === 'hidden' ? 0 : Date.now(); }
+      return x;
+    }
     // Асуултын эхний хариултыг нэг удаа тэмдэглэнэ (дахин нээсэн ч, буцаж ирсэн ч өөрчлөгдөхгүй)
     function noteItem(key, it, s) {
       if (!R || R.kind !== 'lesson' || !it || !it.skill || it.k === 'say' || it.k === '_recall') return;
@@ -1006,7 +1120,7 @@
       a.it[key] = ok ? [1, si, key.split('.')[0]] : [0, si, key.split('.')[0], (it.rv || []).slice(0, 3)];
       save();
     }
-    function assessNow() { return { lv: A.level(P.res, P.tests, P.done), pf: A.profile(P.res, P.tests) }; }
+    function assessNow() { return { lv: A.level(P.res, P.tests, lvDone()), pf: A.profile(P.res, P.tests) }; }   // шалгалт хичээлийн тоонд орохгүй (d1_engine_needs 10)
     // Өдөр бүр нэг мөр: p — хамрах хүрээ %, s — дундаж зөв хариулт %, k — чадвар бүрийн хувь (график, чадвар тус бүрээр)
     function snapshot() {
       var x = assessNow(), d = today(), last = P.hist[P.hist.length - 1], row = { d: d, p: x.lv.p, b: x.lv.b, s: x.lv.acc, k: x.pf.p };
@@ -1076,7 +1190,7 @@
     function aiDay() { if (P.ai.d !== today()) P.ai = { d: today(), n: 0, lim: 0 }; return P.ai; }
     function aiBlock() {
       if (!opts.mock && !token()) return 'noauth';
-      var x = aiDay(); if (x.lim || x.n >= aiCap() + (R && R.kind === 'test' ? 1 : 0)) return 'limit';   // 7 хоногийн шалгалтад нэг илгээлт үлдээнэ (as_elt I8)
+      var x = aiDay(); if (x.lim || x.n >= aiCap() + (R && R.kind === 'test' ? 1 : R && R.exam ? 2 : 0)) return 'limit';   // 7 хоногийн шалгалтад нэг илгээлт үлдээнэ (as_elt I8)
       return '';
     }
     function clampN(v) { return Math.max(0, Math.min(100, Math.round(Number(v) || 0))); }
@@ -1116,7 +1230,7 @@
       var n = (cur.n || 0) + 1;
       if (!cur.st || cur.st !== 'ok') c.sp[key] = { st: 'wait', n: n }; else cur.n = n;
       save(); aiRefresh(key);
-      var o = U.assign({ n: R && R.lid ? R.lid : 'test', kind: R && R.kind === 'test' ? 'test' : 'lesson', mock: opts.mock ? 'ok' : undefined }, g);
+      var o = U.assign({ n: R && R.lid ? R.lid : 'test', kind: R && R.kind === 'test' ? 'test' : R && R.exam ? 'exam' : 'lesson', mock: opts.mock ? 'ok' : undefined }, g);
       var fin = function (j) {
         var x = spState(j); x.n = n;
         spNote(c, key, x);
@@ -1140,8 +1254,8 @@
     }
     function aiRefresh(key) {
       var el = doc.getElementById('l2ai-' + key); if (!el || !R) return;
-      var c = R.kind === 'test' ? R.T : R.lid ? P.att[R.lid] : null, x = c && c.sp ? c.sp[key] : null;
-      el.textContent = aiText(x);
+      var c = R.kind === 'test' ? R.T : R.exam && X ? X.spStore() : R.lid ? P.att[R.lid] : null, x = c && c.sp ? c.sp[key] : null;
+      el.textContent = (R.exam && X ? X.aiText : aiText)(x);
     }
     // Хариу удаж дараалалд орсон (queued) бичлэгийг «Миний ахиц» нээхэд шалгаж, дүнд нэмнэ
     function checkQueued() {
@@ -1303,21 +1417,21 @@
       R.items[key] = it;
       var s = S(key);
       if (it.k === '_recall') return '<div class="l2-card l2-recall" id="l2i-' + esc(key) + '" data-k="' + esc(key) + '"' + (s.said ? '' : ' data-open="1"') + '>' + recallInner(it.x, key) + '</div>';
-      var body = (ITEM[it.k] || ITEM._)(it, key, s);
+      var body = (R.exam && X && X.item(it, key, s)) || (ITEM[it.k] || ITEM._)(it, key, s);
       return '<div class="l2-item l2-k-' + esc(it.k) + '" id="l2i-' + esc(key) + '" data-k="' + esc(key) + '"' + (resolved(it, s) ? '' : ' data-open="1"') + '>' + body + '</div>';
     }
     function refresh(key, focusSel) {
       var el = doc.getElementById('l2i-' + key); if (!el) return;
       var tmp = doc.createElement('div'); tmp.innerHTML = itemHtml(R.items[key], key);
       var nu = tmp.firstChild; el.parentNode.replaceChild(nu, el);
-      U.hideBrokenImgs(nu);
+      U.hideBrokenImgs(nu); if (R.exam && X) X.decorate(nu);
       if (focusSel) { var f = nu.querySelector(focusSel); if (f && f.focus) f.focus(); }
       var it = R.items[key], s = R.st[key];
       if (it && s && it.k !== 'say' && it.k !== '_recall') { var t = it.k === 'match' ? (s.done ? 'Бүгдийг холболоо!' : s.msg || '') : fbText(s, it); if (t) announce(t); }
     }
     function afterAnswer(key) {
       var it = R.items[key], s = S(key);
-      if (s.done) { if (R.kind === 'test') testNote(key, s); else noteItem(key, it, s); }
+      if (s.done) { if (R.kind === 'test') testNote(key, s); else if (R.exam && X) X.note(key, it, s); else noteItem(key, it, s); }
       if (R.onAnswer) R.onAnswer(key, it, s);
       var stp = R.steps && R.steps[R.i];
       if (stp && stp.type === 'setup' && key.indexOf(stp.id + '.') === 0) { if (s.ok) { P.kbd = null; save(); } redrawBody(); announce(s.ok ? 'Сайн байна! Англи гар тань бэлэн боллоо.' : fbText(s, it)); if (s.done) { var nb0 = root.querySelector('[data-a="next"]'); if (nb0 && nb0.focus) nb0.focus(); } return; }
@@ -1331,6 +1445,7 @@
     // Хариултын мессеж. Дэлгэц уншигчид нэг байнгын aria-live бүсээр (announce) хэлнэ (e1 I7).
     function wrongText(it) { return it && (it.k === 'gap' || it.k === 'type') ? T.wrongType : T.wrong1; }
     function fbText(s, it) {
+      if (R && R.exam && X) return X.fbText(s, it);   // шалгалт: зөв/буруу гэж хэлэхгүй
       if (s.msg === 'cyr') return U.MSG_CYR;
       if (s.ok) return T.right + (s.note ? ' ' + plain(s.note) : '') + (it.why ? ' ' + plain(it.why) : '');
       if (s.reveal) return T.answer + plain(revealText(it)) + '. ' + (it.why ? plain(it.why) : T.nextQ);
@@ -1372,7 +1487,7 @@
           if (b < segs.length - 1) {
             var cls = s.bad && s.bad.indexOf(b) >= 0 ? ' bad' : (s.ok || s.reveal) ? ' good' : '';
             h += '<input class="l2-in' + cls + '" data-in="gap" data-k="' + esc(key) + '" data-b="' + b + '" value="' + esc(s.vals[b] || '') + '" aria-label="Хоосон зай ' + (b + 1) + '"' +
-              ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done" size="' + Math.max(4, Math.min(12, String((it.a[b] || [''])[0]).length + 2)) + '"' + (s.done ? ' readonly' : '') + '>';
+              ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"' + inputModeFor(it.a[b]) + ' size="' + Math.max(4, Math.min(12, String((it.a[b] || [''])[0]).length + 2)) + '"' + (s.done ? ' readonly' : '') + '>';
           }
         });
         h += '</p>' + (it.hint ? '<p class="l2-hint">' + T.hint + fmt(it.hint) + '</p>' : '');
@@ -1385,7 +1500,7 @@
         if (it.prompt) h += '<p class="l2-q">Ингэж бичээрэй: <b lang="en">' + esc(it.prompt) + '</b></p>';
         if (it.say) h += playBtn({ say: it.say, aid: it.aid, en: '' }, null, T.listen);
         h += '<p><input class="l2-in l2-wide' + (s.ok || s.reveal ? ' good' : s.tries && !s.done ? ' bad' : '') + '" data-in="type" data-k="' + esc(key) + '" data-b="0" value="' + esc(s.vals[0] || '') + '" aria-label="Хариулт"' +
-          ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"' + (s.done ? ' readonly' : '') + '></p>';
+          ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"' + inputModeFor(it.a) + (s.done ? ' readonly' : '') + '></p>';
         if (it.letterTiles && !s.done) {
           h += '<div class="l2-tiles" role="group" aria-label="Үсгийн товчлуур">' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (L) {
             return '<button type="button" data-a="tile" data-k="' + esc(key) + '" data-l="' + L + '">' + L + '</button>';
@@ -1416,7 +1531,7 @@
         if (!s.r) s.r = U.seedShuffle(it.pairs.map(function (_, i) { return i; }), key);
         if (!s.m) s.m = {};
         if (!s.t) s.t = {};
-        var cell = function (v) { var m = /^flag:([A-Z]{2})$/i.exec(v); return m ? img(v) : '<span lang="en">' + esc(v) + '</span>'; };
+        var cell = function (v) { return /^(flag:[A-Z]{2}|emo:.+)$/i.test(v) ? img(v) : '<span lang="en">' + esc(v) + '</span>'; };
         var h = '<div class="l2-match"><div class="l2-col" role="group" aria-label="Зүүн тал">' + it.pairs.map(function (p, i) {
           var on = s.m[i] != null;
           return '<button type="button" class="l2-mb' + (on ? ' done' : '') + (s.sel === i ? ' sel' : '') + '" data-a="ml" data-k="' + esc(key) + '" data-i="' + i + '"' + (on ? ' disabled' : '') + ' aria-pressed="' + (s.sel === i) + '">' + cell(p[0]) + '</button>';
@@ -1475,15 +1590,16 @@
     }
     function tableHtml(t) {
       if (!t) return '';
-      var cell = function (c) {
+      var noTts = t.noTts || [];
+      var cell = function (c, j) {
         var p = plain(c), m = /\(([A-Za-z ]+)\)/.exec(p);
-        if (!U.hasLatin(p) || p === '—') return fmt(c);
+        if (!U.hasLatin(p) || p === '—' || noTts.indexOf(j) >= 0) return fmt(c);
         return ttsBtn(m ? m[1] : p.replace(/\([^)]*[Ѐ-ӿ][^)]*\)/g, '').replace(/…/g, '').replace(/\s*[→—]\s*/g, ', ').trim(), fmt(c));
       };
       // Нарийн дэлгэцэнд (<480px) мөр бүр карт болно: нүд бүрийн өмнө баганын нэр (data-h) харагдана (v2 N1, ELT m13)
       var heads = (t.head || []).map(function (h) { return plain(h); });
       return '<div class="l2-tw"><table class="l2-table l2-stack"><thead><tr>' + t.head.map(function (h) { return '<th scope="col">' + fmt(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        t.rows.map(function (r) { return '<tr>' + r.map(function (c, j) { return '<td data-h="' + esc(heads[j] || '') + '">' + cell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+        t.rows.map(function (r) { return '<tr>' + r.map(function (c, j) { return '<td data-h="' + esc(heads[j] || '') + '">' + cell(c, j) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     }
     function lineRow(o, who, extra, label) {
       var wn = who2(who) || label || '';
@@ -1494,16 +1610,36 @@
       R.seqs[key] = list;
       return '<button type="button" class="l2-playall" data-a="playall" data-k="' + esc(key) + '"><span aria-hidden="true">▶</span> ' + esc(label || T.listenAll) + '</button>';
     }
+    // Утасны гар: хариулт бүхэлдээ тоо бол тоон гар, @ байвал цахим шуудангийн гар (u2_ux S9)
+    function inputModeFor(ans) {
+      var list = [];
+      [].concat(ans == null ? [] : ans).forEach(function (x) { list = list.concat(Array.isArray(x) ? x : [x]); });
+      list = list.map(String);
+      if (!list.length) return '';
+      if (list.every(function (x) { return /^[\d ,.]+$/.test(x); })) return ' inputmode="numeric"';   // 3,000 / 3 000 (u3_ux S4)
+      if (list.some(function (x) { return x.indexOf('@') >= 0; })) return ' inputmode="email"';
+      return '';
+    }
+    function fillAttrs(x, start) {
+      var p = String(x.p || ''), kb = x.kb;
+      if (kb === 'email' || (!kb && p.indexOf('@') >= 0)) return ' inputmode="email" autocapitalize="off"';
+      if (kb === 'tel' || (!kb && /^[\d -]{7,}$/.test(p))) return ' inputmode="tel" autocapitalize="off"';
+      if (kb === 'numeric') return ' inputmode="numeric" autocapitalize="off"';
+      if (x.cap === true || (x.cap == null && /нэр|овог|хот|аймаг|улс|үндэс/.test(p))) return ' autocapitalize="words"';
+      return (x.cap === 'sentences' || (x.cap == null && start)) ? ' autocapitalize="sentences"' : ' autocapitalize="off"';
+    }
     function fillHtml(fill, ns, vals) {
       var j = 0;
       return '<div class="l2-fill" lang="en">' + fill.map(function (row) {
         var opt = row.some(function (x) { return x && x.optional; });
-        return '<div class="l2-fillrow' + (opt ? ' opt' : '') + '">' + row.map(function (x) {
+        return '<div class="l2-fillrow' + (opt ? ' opt' : '') + '">' + row.map(function (x, n) {
           if (typeof x === 'string') return '<span>' + esc(x) + '</span>';
           if (x && x.p != null) {
             var k = j++;
+            // {p, from: "s3.0"}: хоосон (хэзээ ч бичээгүй) бол 3-р алхмын 1-р зайн утгаар урьдчилан бөглөнө (u2_ux S10)
+            if (x.from && vals[k] == null && R && R.lid) { var fm = /^(\w+)\.(\d+)$/.exec(x.from), fv = fm ? prepVals(R.lid, fm[1])[Number(fm[2])] : ''; if (fv && String(fv).trim()) vals[k] = String(fv).trim(); }
             return '<input class="l2-in" data-in="fill" data-ns="' + esc(ns) + '" data-j="' + k + '" value="' + esc(vals[k] || '') + '" placeholder="' + esc(x.p) + '" aria-label="' + esc(x.p) + '"' +
-              ' autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" lang="en">';
+              fillAttrs(x, n === 0 || /[.!?]\s*$/.test(typeof row[n - 1] === 'string' ? row[n - 1] : '')) + ' autocomplete="off" autocorrect="off" spellcheck="false" lang="' + (x.mn ? 'mn" data-mn="1' : 'en') + '">';
           }
           return '';
         }).join('') + (opt ? ' <small class="l2-mute">' + T.optional + '</small>' : '') + '</div>';
@@ -1523,7 +1659,24 @@
       });
       return { text: out.join(' ').replace(/\s+/g, ' ').trim(), req: req, full: full, missing: missing };
     }
+    // Гэрийн даалгавар илгээхэд юу нээгдэхийг хэлнэ. Дараагийн хичээл байхгүй (бүлгийн төгсгөл) бол худлаа амлахгүй (u2_ux S12)
+    function hwOpensText(nx) {
+      return 'Гэрийн даалгавраа маргааш хийж болно. ' + (nx ? 'Илгээхэд ' + nx.code + ' хичээл нээгдэнэ. Оноо хэд байх нь хамаагүй.'
+        : 'Гэрийн даалгавраа илгээснээр ' + R.L.unit + '-р бүлэг дуусна. Дараагийн хичээл (давтлагын хичээл ба шалгалт) нээгдэхэд нүүр хуудсанд харагдана.');
+    }
     function prepVals(lid, sid) { P.prep[lid] = P.prep[lid] || {}; return P.prep[lid][sid] || (P.prep[lid][sid] = []); }
+    // fillFrom (u5_ux S1): an empty field takes the value of the field with the same `key` in step s.fillFrom
+    function fillVals(s) {
+      var dv = prepVals(R.lid, s.id);
+      if (!s.fillFrom || !s.fill) return dv;
+      var src = null; (R.steps || []).forEach(function (x) { if (x.id === s.fillFrom) src = x; });
+      if (!src || !src.fill) return dv;
+      var sv = prepVals(R.lid, src.id), by = {}, j = 0;
+      src.fill.forEach(function (row) { row.forEach(function (x) { if (x && x.p != null) { var k = j++; if (x.key && sv[k]) by[x.key] = sv[k]; } }); });
+      j = 0;
+      s.fill.forEach(function (row) { row.forEach(function (x) { if (x && x.p != null) { var k = j++; if (x.key && !dv[k] && by[x.key]) dv[k] = by[x.key]; } }); });
+      return dv;
+    }
 
     /* =============== Алхмын төрлүүд =============== */
     var STEP = {
@@ -1600,6 +1753,7 @@
             var ls = (g.lines || []).filter(function (n) { return seq[n]; }).map(function (n) { return { o: seq[n].o }; });
             if (ls.length) { R.seqs[k + '.ls'] = ls; R.relisten[k] = k + '.ls'; } else R.relisten[k] = s.id + '.all';
           });
+          if (R.exam) return head + seqBtn(seq, s.id + '.all', 'Яриаг сонсох') + '<div class="l2-gist">' + itemsHtml(s.gist, s.id + '.g') + '</div>';   // мөр бүрийг дахин сонсохгүй, бичвэргүй (NEW-S3)
           return head + seqBtn(seq, s.id + '.all', 'Яриаг сонсох') + '<div class="l2-gist">' + itemsHtml(s.gist, s.id + '.g') + '</div>' +
             '<button type="button" class="l2-wide" data-a="gist-text">Бичвэртэй нь үзэх</button>';
         }
@@ -1647,24 +1801,30 @@
       },
       roleplay: function (s) { return roleplayHtml(s); },
       record: function (s) { return recordHtml(s); },
-      task: function (s) { return '<div class="l2-card"><p>' + fmt(s.text) + '</p></div>' + itemsHtml(s.items, s.id + '.i'); },
+      task: function (s) { return '<div class="l2-card">' + paras(s.text) + '</div>' + itemsHtml(s.items, s.id + '.i'); },   // догол мөр (шалгалтын журам)
       prepare: function (s) {
-        return fillHtml(s.fill, s.id, prepVals(R.lid, s.id)) + (s.example ? '<details class="l2-exmp"><summary>' + T.example + '</summary><p lang="en">' + esc(s.example) + '</p></details>' : '') + notesHtml(s.notes);
+        return fillHtml(s.fill, s.id, fillVals(s)) + (s.example ? '<details class="l2-exmp"><summary>' + T.example + '</summary><p lang="en">' + esc(s.example) + '</p></details>' : '') + notesHtml(s.notes);
       },
       read: function (s) {
         var h = (s.scene ? '<p class="l2-scene">' + fmt(s.scene) + '</p>' : '');
-        if ((s.texts || []).length) h += '<p class="l2-hint">Үгийг дарж сонсож болно.</p>';
+        if ((s.texts || []).length && !R.exam) h += '<p class="l2-hint">Үгийг дарж сонсож болно.</p>';
         (s.texts || []).forEach(function (t) {
-          h += '<article class="l2-card l2-post">' + (t.img ? img(t.img) : '') + '<h3 lang="en">' + esc(t.title || t.who) + '</h3><p class="l2-read" lang="en">' +
-            String(t.en).split(/(\s+)/).map(function (w) { var c = w.replace(/[^A-Za-z'-]/g, ''); return c ? ttsBtn(c, esc(w), true) : esc(w); }).join('') + '</p>' +
-            playBtn(t, t.who, 'Бүтнээр нь сонсох') + (t.mn ? '<details class="l2-mean"><summary>' + T.meaning + '</summary><p>' + fmt(t.mn) + '</p></details>' : '') + '</article>';
+          h += '<article class="l2-card l2-post">' + (t.img ? img(t.img) : '') + '<h3 lang="en">' + esc(t.title || t.who) + '</h3><p class="l2-read" lang="en">' + (R.exam ? esc(t.en) : '') +
+            (R.exam ? [] : String(t.en).split(/(\s+)/)).map(function (w, j, arr) {
+              // Утас (7000-0040), цахим шуудан, үнэ товчгүй. 7 am / 10 pm-ийн am, pm-ийг үсгээр уншуулна (2Г зар)
+              var c = w.replace(/[^A-Za-z'-]/g, '').replace(/^[-']+|[-']+$/g, '');
+              if (!c || w.indexOf('@') >= 0) return esc(w);
+              if (/^(am|pm)$/i.test(c) && /\d$/.test(arr[j - 2] || '')) c = c.toUpperCase().split('').join(' ');
+              return ttsBtn(c, esc(w), true);
+            }).join('') + '</p>' +
+            (R.exam ? '' : playBtn(t, t.who, 'Бүтнээр нь сонсох')) + (t.mn && !R.exam ? '<details class="l2-mean"><summary>' + T.meaning + '</summary><p>' + fmt(t.mn) + '</p></details>' : '') + '</article>';
         });
         if (s.glossary && s.glossary.length) h += '<h3>Шинэ үг</h3><div class="l2-lines">' + s.glossary.map(function (g) { return lineRow(g, null); }).join('') + '</div>';
         return h + itemsHtml(s.items, s.id + '.i');
       },
       write: function (s) {
         return '<ol class="l2-rules">' + (s.rules || []).map(function (r) { return '<li>' + fmt(r) + '</li>'; }).join('') + '</ol>' + errorsHtml(s.errors) +
-          exHtml(s.exercise, s.id + '.x') + (s.task ? '<div class="l2-card"><h3>Бичих даалгавар</h3><p>' + fmt(s.task) + '</p>' + (s.fill ? fillHtml(s.fill, s.id, prepVals(R.lid, s.id)) : '') +
+          exHtml(s.exercise, s.id + '.x') + (s.task ? '<div class="l2-card"><h3>Бичих даалгавар</h3>' + paras(s.task) + (s.fill ? fillHtml(s.fill, s.id, fillVals(s)) : '') +
           (s.example ? '<details class="l2-exmp"><summary>' + T.example + '</summary><p lang="en">' + esc(s.example) + '</p></details>' : '') +
           (s.toHomework ? '<p class="l2-mute">Энд бичсэнийг тань гэрийн даалгаврын хуудсанд урьдчилан бөглөж өгнө.</p>' : '') + '</div>' : '');
       },
@@ -1699,8 +1859,8 @@
         if (Object.keys(marks).some(function (k) { return marks[k] === 'again'; })) h += '<p class="l2-note">' + (s.scope === 'unit' ? 'Энэ бүлгийн' : 'Энэ хичээлийн') + ' хэллэгүүдийг өнөөдрийн давтлагад нэмлээ.</p>';
         var hw = R.L.homework, nx = nextOf(R.lid);
         if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
-          (hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : 'Илгээхэд ' + (nx ? nx.code + ' хичээл' : 'дараагийн хичээл') + ' нээгдэнэ. Оноо хэд байх нь хамаагүй.') + '</p></div>';
-        else h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн хичээл нээгдэнэ.</p>';
+          (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
+        else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
         return h;
       }
     };
@@ -1749,13 +1909,13 @@
     function canDoFor(s) {
       if (s.scope !== 'unit' || !INDEX) return R.L.canDo || [];
       var out = [];
-      (INDEX.lessons || []).forEach(function (m) { if (m.unit === R.L.unit) (m.id === R.lid ? R.L.canDo : m.canDo || []).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); });
+      (INDEX.lessons || []).forEach(function (m) { if (m.unit === R.L.unit && !xKind(m)) (m.id === R.lid ? R.L.canDo : m.canDo || []).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); });
       return out;
     }
     function srsForScope(s) {
       if (s.scope !== 'unit' || !INDEX) return (R.L.srs || []).map(function (x) { return U.assign({ lid: R.lid }, x); });
       var out = [];
-      (INDEX.lessons || []).forEach(function (m) { if (m.unit === R.L.unit) (m.srs || []).forEach(function (x) { out.push(U.assign({ lid: m.id }, x)); }); });
+      (INDEX.lessons || []).forEach(function (m) { if (m.unit === R.L.unit && !xKind(m)) (m.srs || []).forEach(function (x) { out.push(U.assign({ lid: m.id }, x)); }); });
       return out;
     }
 
@@ -1800,8 +1960,8 @@
       var atts = s.attempts && s.attempts.length ? s.attempts : [{ showText: true }];
       var fr = frameInfo(s), h = '';
       if (s.pre && s.pre.length) h += '<div class="l2-lines">' + s.pre.map(function (l) { return lineRow(l, 'N'); }).join('') + '</div>';
-      if (s.frameFrom && !fr.own) h += '<p class="l2-note">' + stepNo(s.frameFrom) + '-р алхмын хоосон зайг бөглөвөл энд өөрийн танилцуулга тань гарна. Одоохондоо Туулын жишээгээр, нэр, хотоо өөрийнхөөрөө сольж хэлээрэй.</p>';
-      h += '<div class="l2-card"><p class="l2-mute">' + (fr.own ? 'Таны бичсэн танилцуулга:' : 'Жишээ:') + '</p><p class="l2-big" lang="en">' + rich(fr.text) + '</p>' +
+      if (s.frameFrom && !fr.own) h += '<p class="l2-note">' + stepNo(s.frameFrom) + '-р алхмын хоосон зайг бөглөвөл энд өөрийн танилцуулга тань гарна. ' + (s.frameNote ? fmt(s.frameNote) : 'Одоохондоо доорх жишээн дэх мэдээллийг өөрийнхөөрөө сольж хэлээрэй.') + '</p>';
+      h += '<div class="l2-card"><p class="l2-mute">' + (fr.own ? esc(s.frameLabel || 'Таны бичсэн танилцуулга:') : 'Жишээ:') + '</p><p class="l2-big" lang="en">' + rich(fr.text) + '</p>' +
         playBtn({ say: s.modelSay, aid: s.aid, en: s.model }, 'N', T.model) + '</div>';
       if (s.permission && !P.micOk && !P.micAsked) h += '<p class="l2-note">' + fmt(s.permission) + '</p>';
       atts.forEach(function (a, n) {
@@ -1853,14 +2013,14 @@
       h += '<div class="l2-rp">';
       s.lines.forEach(function (l, i) {
         if (i > st.pos) return;
-        var me = !!l.you, lg = st.log[i];
+        var me = !!l.you && !skipTurn(s, st, i), lg = st.log[i];
         if (!me) {
           h += '<div class="l2-line' + (i === st.pos && st.wait == null && !st.fin[st.pass] ? ' now' : '') + '"><div class="l2-lt"><b class="l2-who">' + esc(who2(l.who) || l.who) + ':</b> ' +
             (show ? '<span lang="en">' + rich(l.en) + '</span>' : '<span class="l2-mute">(сонсоорой)</span>') +
-            '<details class="l2-mean"><summary>' + T.meaning + '</summary><p>' + fmt(l.mn) + '</p></details></div>' + playBtn(l, l.who, '') + '</div>';
+            (R.exam ? '' : '<details class="l2-mean"><summary>' + T.meaning + '</summary><p>' + fmt(l.mn) + '</p></details>') + '</div>' + (R.exam ? '' : playBtn(l, l.who, '')) + '</div>';
         } else if (st.wait === i) {
           var sf = st.self;
-          h += '<div class="l2-you" id="l2you"><p class="l2-q">Таны ээлж:</p>' + (show ? '<p class="l2-big" lang="en">' + rich(l.en) + '</p>' : '<p>' + fmt(l.mn) + '</p><details class="l2-mean"><summary>Бичвэр харах</summary><p lang="en">' + rich(l.en) + '</p></details>') +
+          h += '<div class="l2-you" id="l2you"><p class="l2-q">Таны ээлж:</p>' + (show ? '<p class="l2-big" lang="en">' + rich(l.en) + '</p>' : '<p>' + fmt(l.mn) + '</p>' + (R.exam ? '' : '<details class="l2-mean"><summary>Бичвэр харах</summary><p lang="en">' + rich(l.en) + '</p></details>')) +
             (/\[/.test(l.en) && show ? '<p class="l2-hint">Доогуур зураастай үгийг өөрийнхөөрөө солиорой.</p>' : '') +
             (aiLine(s, i, st) ? '<p class="l2-mute">Энэ ээлжийн бичлэгийг хиймэл оюун шалгаж, ярих чадварын дүнд оруулна.</p>' : '');
           if (sf && !show && !st.modelOn) {   // бичвэргүй: жишээг суралцагч хэлсний дараа л сонсоно (v2 personas I8)
@@ -1878,7 +2038,7 @@
           // Суралцагчийн хэлсэн мөрөнд жишээний нэрийг (Bat) биш «…»-ыг харуулна (v2 personas M6)
           h += '<div class="l2-line l2-mine"><div class="l2-lt"><b class="l2-who">' + esc(who2(l.who) || l.who) + ':</b> <span lang="en">' + rich(l.en).replace(/<u class="l2-slot">[^<]*<\/u>/g, '<u class="l2-slot">…</u>') + '</span> <span class="l2-good">✓</span></div>' +
             (lg && lg.url ? '<button type="button" data-a="playurl" data-u="' + esc(lg.url) + '" aria-label="' + T.myRec + '">▶</button>' : '') + '</div>' +
-            (aiLine(s, i, st) ? '<p class="l2-ai" id="l2ai-' + esc(s.id + '.l' + i) + '">' + esc(aiText((P.att[R.lid] || { sp: {} }).sp[s.id + '.l' + i])) + '</p>' : '');
+            (aiLine(s, i, st) ? '<p class="l2-ai" id="l2ai-' + esc(s.id + '.l' + i) + '">' + esc((R.exam && X ? X.aiText : aiText)(spBox(true).sp[s.id + '.l' + i])) + '</p>' : '');
         }
       });
       h += '</div>';
@@ -1886,10 +2046,10 @@
       if (st.pos >= 0 && st.wait == null && !st.fin[st.pass] && !st.playing) h += '<button type="button" class="l2-primary l2-wide" data-a="rp-cont">' + T.cont + '</button>';
       if (st.pos === -1) h += '<button type="button" class="l2-primary l2-wide" data-a="rp-start">Яриаг эхлүүлэх</button>';
       if (st.fin[st.pass]) {
-        h += '<p class="l2-fb l2-good">Сайн байна! Яриа дууслаа.</p><div class="l2-row"><button type="button" data-a="rp-start">Яриаг дахин эхлүүлэх</button>' +
+        h += '<p class="l2-fb l2-good">Сайн байна! Яриа дууслаа.</p><div class="l2-row">' + (R.exam ? '' : '<button type="button" data-a="rp-start">Яриаг дахин эхлүүлэх</button>') +
           (st.pass < passes.length - 1 ? '<button type="button" class="l2-primary" data-a="rp-pass" data-n="' + (st.pass + 1) + '">' + (st.pass + 2) + '-р удаа: ' + (passes[st.pass + 1].showText !== false ? 'бичвэртэй' : 'бичвэргүй') + '</button>' : '') + '</div>';
         // Бичлэгийн яриа танисан бичвэр байвал ✓ / ✗ (v2 personas I4)
-        if (s.need) h += needList(s.need, heardOf(st), s.needShow);
+        if (s.need && !R.exam) h += needList(s.need, heardOf(st), s.needShow);
       }
       if (s.extra && (Object.keys(st.fin).some(function (k) { return st.fin[k]; }) || S(s.id + '.x').res)) {   // дүрд тоглолт дууссаны дараа (хурдан суралцагчид)
         var x = s.extra, xs = S(s.id + '.x');
@@ -1902,7 +2062,9 @@
       return h;
     }
     // `grade: "ai"` мөрийг зөвхөн сүүлийн (ихэвчлэн бичвэргүй) удаад хиймэл оюунаар шалгана
-    function aiLine(s, i, st) { var l = s.lines[i]; return !!(l && l.you && l.grade === 'ai' && st.pass === passes(s).length - 1); }
+    function aiLine(s, i, st) { var l = s.lines[i]; return !!(l && l.you && l.grade === 'ai' && st.pass === passes(s).length - 1 && !skipTurn(s, st, i)); }
+    // passes[n].only: [мөрийн дугаар]: энэ удаад зөвхөн эдгээр ээлжийг суралцагч хэлнэ. Бусад ээлжийг жишээ дуугаар тоглуулна (u2_elt S15)
+    function skipTurn(s, st, i) { var p = passes(s)[st.pass] || {}; return !!(p.only && s.lines[i] && s.lines[i].you && p.only.indexOf(i) < 0); }
     function lineNeed(s, l) { var t = plain(l.en); return (s.need || []).filter(function (g) { return U.needCheck(t, [g]).ok; }); }
     function heardOf(st) { return Object.keys(st.log || {}).map(function (n) { return (st.log[n] && st.log[n].transcript) || ''; }).join(' ').trim(); }
     function noText(s) { return !passes(s).some(function (p) { return p.showText !== false; }); }
@@ -1912,7 +2074,7 @@
       st.pos++; st.self = false; st.modelOn = false; st.playing = false;
       if (st.pos >= s.lines.length) { st.wait = null; st.fin[st.pass] = true; st.pos = s.lines.length - 1; rpRedraw(s, '[data-a="rp-start"]'); announce('Сайн байна! Яриа дууслаа.'); return; }
       var l = s.lines[st.pos];
-      if (l.you) { st.wait = st.pos; rpRedraw(s, noMic ? '[data-a="rp-self"]' : '[data-a="rp-rec"]'); announce('Таны ээлж: ' + (passes(s)[st.pass].showText !== false ? plain(l.en) : plain(l.mn))); return; }
+      if (l.you && !skipTurn(s, st, st.pos)) { st.wait = st.pos; rpRedraw(s, noMic ? '[data-a="rp-self"]' : '[data-a="rp-rec"]'); announce('Таны ээлж: ' + (passes(s)[st.pass].showText !== false ? plain(l.en) : plain(l.mn))); return; }
       st.wait = null; st.playing = true; rpRedraw(s);
       announce((who2(l.who) || l.who) + ': ' + (passes(s)[st.pass].showText !== false ? plain(l.en) : '(сонсоорой)'));
       var pos = st.pos;
@@ -1950,7 +2112,7 @@
     }
     // Шинэ дэлгэц: өмнөх дуу, микрофон, blob холбоосыг чөлөөлж, удаан хариу хуучин дэлгэцийг дарж бичихээс сэргийлнэ (e1 I6, I17, M3)
     function newView() {
-      player.stop(); srStop(); revokeAll(); clearInterval(tmr); testPause();
+      player.stop(); srStop(); revokeAll(); clearInterval(tmr); testPause(); if (X) X.pause();
       if (root && root.classList) root.classList.remove('l2-dashv');
       var ub = doc.getElementById('l2-unblock'); if (ub && ub.parentNode) ub.parentNode.removeChild(ub);
       return ++navSeq;
@@ -1977,18 +2139,26 @@
         return loadLesson(id).then(function (L) {
           if (my !== navSeq) return;
           if (!L) return offlineCard(el, id);
-          var steps = L.steps.slice();
+          // exam2.js ачаалагдаагүй ч давтлагын хичээл (Д1) энгийн хичээл шиг нээгдэнэ (exam2_code S7)
+          if (xKind(L)) return examReady().then(function (x) { if (my !== navSeq) return null; if (x) return x.open(el, id, L, stepId, my); return L.kind === 'review' ? startLesson(el, id, L, stepId) : offlineCard(el, id); });
+          return startLesson(el, id, L, stepId);
+        });
+      });
+    }
+    // Хичээлийн дэлгэцийг эхлүүлнэ. extra.steps — харуулах алхам (давтлагын горим), extra.r — R-д нэмэх талбар (R.exam, R.rvw)
+    function startLesson(el, id, L, stepId, extra) {
+          extra = extra || {};
+          var steps = extra.steps || L.steps.slice();
           // «Дараа тохируулъя» гэсэн англи гарын алхам зөвхөн дараагийн хичээлийн эхэнд нэг удаа гарна (SCHEMA §4)
           if (P.kbd && P.kbd.next === id && !P.done[id]) { var k = U.clone(P.kbd.step); k.id = 'kbd'; steps.unshift(k); }
           var AM = {}; (L.audio || []).forEach(function (a) { AM[a.id] = a; });
           var pos = P.pos[id], i = 0, resumed = false;
           if (stepId) { steps.forEach(function (s, j) { if (s.id === stepId) i = j; }); if (P.res[id]) freshStep(id, stepId); }
           else if (pos && !P.done[id] && pos.i > 0) { steps.forEach(function (s, j) { if (s.id === pos.id) i = j; }); resumed = i > 0; }
-          R = { kind: 'lesson', lid: id, L: L, steps: steps, i: i, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], resumed: resumed, t0: Date.now() };
-          ev('lesson_open', { lid: id, step: steps[i].id });
+          R = U.assign({ kind: 'lesson', lid: id, L: L, steps: steps, i: i, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], resumed: resumed && !extra.r, t0: Date.now() }, extra.r);
+          tmOpen(id);
+          ev('lesson_open', { lid: id, step: steps[i].id, res: resumed ? 1 : 0 });
           drawStep(true);
-        });
-      });
     }
     function lockedView(el, id) {
       var m = meta(id), paidLock = isPaidLesson(id) && !paid();
@@ -2014,15 +2184,15 @@
     function topBar() {
       var L = R.L, n = R.steps.length;
       return '<div class="l2-top"><button type="button" class="l2-x" data-a="exit" aria-label="' + T.exit + '">✕ ' + T.exit + '</button>' +
-        '<div class="l2-tt"><b>' + esc(L.code) + '</b><span class="l2-ttl"> ' + esc(L.title) + '</span></div>' + (R.steps[R.i] && R.steps[R.i].type === 'result' ? '<span></span>' : speedBtn()) + '</div>' +
+        '<div class="l2-tt"><b>' + esc(L.code) + '</b><span class="l2-ttl"> ' + esc(L.title) + '</span></div>' + (R.exam && X ? X.topRight() : R.steps[R.i] && R.steps[R.i].type === 'result' ? '<span></span>' : speedBtn()) + '</div>' +
         '<div class="l2-prog" role="progressbar" aria-valuemin="1" aria-valuemax="' + n + '" aria-valuenow="' + (R.i + 1) + '" aria-label="Алхам ' + (R.i + 1) + ' / ' + n + '">' +
         R.steps.map(function (s, j) { return '<i class="' + (j < R.i ? 'done' : j === R.i ? 'now' : '') + '"></i>'; }).join('') + '</div>';
     }
     function bodyHtml() {
       var s = R.steps[R.i], mid = Math.floor(R.steps.length / 2);
       R.pl = []; R.items = {}; R.sw = {}; R.seqs = {}; R.relisten = {};
-      var h = '<p class="l2-ltitle">' + esc(R.L.code + ' ' + R.L.title) + '</p><p class="l2-stepno">Алхам ' + (R.i + 1) + ' / ' + R.steps.length + ' · ' + (s.min || 1) + ' минут</p>' +
-        '<h2 class="l2-h" tabindex="-1">' + fmt(s.title) + '</h2>' + (s.instr ? '<p class="l2-instr">' + fmt(s.instr) + '</p>' : '');
+      var h = '<p class="l2-ltitle">' + esc(R.L.code + ' ' + R.L.title) + '</p>' + (R.i === 0 && R.L.goal ? '<p class="l2-goal">' + fmt(R.L.goal) + '</p>' : '') + '<p class="l2-stepno">Алхам ' + (R.i + 1) + ' / ' + R.steps.length + (R.exam ? '' : ' · ' + (s.min || 1) + ' минут') + '</p>' +
+        '<h2 class="l2-h" tabindex="-1">' + fmt(s.title) + '</h2>' + (s.instr ? '<p class="l2-instr">' + fmt(s.instr) + '</p>' : '') + ((R.exam || R.rvw) && X ? X.stepNote(s) : '');
       var fn = STEP[s.type];
       var body = fn ? fn(s) : notesHtml(s.notes) + exHtml(s.exercise, s.id + '.x');
       var consumed = { dialogue: 1, context: 1, read: 1 };
@@ -2032,13 +2202,13 @@
       var used = { letters_lookalike: 1, alphabet: 1, numbers: 1, dialogue: 1, vocab: 1, phrases: 1, exercise: 1, prepare: 1, repeat: 1 };
       if (!used[s.type] && s.notes) h += notesHtml(s.notes);
       if (s.errors && !{ grammar: 1, vocab: 1, phrases: 1, write: 1 }[s.type]) h += errorsHtml(s.errors);
-      if (R.i === mid && R.steps.length > 4) h += '<p class="l2-note">⏸ ' + T.stopHere + '</p>';
+      if (R.i === mid && R.steps.length > 4 && !R.exam) h += '<p class="l2-note">⏸ ' + T.stopHere + '</p>';
       return h;
     }
     function navHtml() {
       var last = R.i === R.steps.length - 1;
-      return '<div class="l2-nav">' + (R.i > 0 ? '<button type="button" data-a="back">' + T.back + '</button>' : '<span></span>') +
-        '<button type="button" class="l2-primary" data-a="next">' + (last ? T.finish : T.next) + '</button></div>';
+      return '<div class="l2-nav">' + (R.i > 0 && !R.exam ? '<button type="button" data-a="back">' + T.back + '</button>' : '<span></span>') +   // шалгалтад буцахгүй
+        '<button type="button" class="l2-primary" data-a="next">' + ((R.exam && X && X.nextLabel()) || (last ? T.finish : T.next)) + '</button></div>';
     }
     function drawStep(first) {
       player.stop(); srStop();
@@ -2048,6 +2218,7 @@
       var s = R.steps[R.i];
       if (s.type === 'record' && s.compare) fillCompare(s);
       savePos();
+      if (R.exam && X) { X.decorate(root); X.onStep(first); }
       focusHead(first);
       if (!first) { try { global.scrollTo(0, 0); } catch (e) {} }
       if (opts.hashSync && global.history && global.history.replaceState && s.id !== 'kbd') { try { global.history.replaceState(null, '', '#' + R.lid + '/' + s.id); } catch (e) {} }
@@ -2055,7 +2226,7 @@
     }
     function redrawBody(focusSel) {
       var b = doc.getElementById('l2-body'); if (!b) return;
-      b.innerHTML = bodyHtml(); U.hideBrokenImgs(b);
+      b.innerHTML = bodyHtml(); U.hideBrokenImgs(b); if (R.exam && X) X.decorate(b);
       var s = R.steps[R.i]; if (s.type === 'record' && s.compare) fillCompare(s);
       if (focusSel) { var f = b.querySelector(focusSel); if (f && f.focus) f.focus(); }
     }
@@ -2069,39 +2240,45 @@
       if (i < 0) return;
       var s = R.steps[R.i];
       markDay(1);
+      tmFlush();
       ev('lesson_step_done', { lid: R.lid, step: s.id });
       noteFix(R.lid, s.id);
       if (i >= R.steps.length) return finishLesson();
       R.i = i; R.resumed = false; drawStep(false);
     }
     function finishLesson() {
+      if (R.exam && X) return X.finish();
       var L = R.L, id = R.lid;
       P.done[id] = P.done[id] || Date.now();
       P.pos[id] = { i: 0, id: L.steps[0].id, t: Date.now(), fin: 1 };
-      commitLesson(id);
+      if (!R.rvw) commitLesson(id);   // сул сэдвийн давтлагын хэсэгчилсэн дүн Д1-ийн дүнг дарахгүй (exam2_code N11)
       var added = addSrs((L.srs || []).map(function (x) { return U.assign({ lid: id }, x); }), id, today() + 1);
-      ev('lesson_done', { lid: id, min: Math.round((Date.now() - R.t0) / 60000) });
+      var tm = tmFlush(id);
+      ev('lesson_done', { lid: id, min: Math.round((Date.now() - R.t0) / 60000), act: tm ? Math.round(tm.act / 60000) : -1, t0: tm ? tm.t0 : 0 });
+      if (tm) delete P.tm[id];
       save(); schedulePush(3000);
       endView(added);
     }
     function endView(added) {
       newView();
+      if (X && R.L && R.L.kind === 'review' && X.endView(added)) return;   // давтлагын хичээлийн төгсгөл: шалгалт руу (exam2.js)
       var L = R.L, id = R.lid, hw = L.homework, nx = nextOf(id), after = L.after || null;
       R.kind = 'end'; R.pl = [];
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }   // дахин ачаалахад нүүр хуудас
-      var head = hw ? 'Баяр хүргэе! ' + L.code + ' хичээлийн хэсэг дууслаа.' + (hw.paid ? ' Гэрийн даалгавраа илгээгээд 1-р бүлгийн ахицаа хараарай.' : nx ? ' Гэрийн даалгавраа илгээхэд ' + nx.code + ' нээгдэнэ.' : '') : 'Баяр хүргэе! ' + L.code + ' хичээл дууслаа.';
+      var head = hw ? 'Баяр хүргэе! ' + L.code + ' хичээлийн хэсэг дууслаа.' + (payLocked(nx) ? ' Гэрийн даалгавраа илгээгээрэй. Хиймэл оюун алдааг тань монголоор тайлбарлана.' : hw.paid ? ' Гэрийн даалгавраа илгээгээд 1-р бүлгийн ахицаа хараарай.' : nx ? ' Гэрийн даалгавраа илгээхэд ' + nx.code + ' нээгдэнэ.' : '') : 'Баяр хүргэе! ' + L.code + ' хичээл дууслаа.';
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + esc(head) + '</h2>' +
+        (L.endNote && L.endNoteShow ? '<p>' + fmt(L.endNote) + '</p>' : '') +
         ((L.srs || []).length ? '<p>Энэ хичээлийн ' + L.srs.length + ' үг, хэллэг өдрийн давтлагад нэмэгдлээ. Маргаашнаас өдөр бүр 5 минут давтаарай.</p>' : '') +
         (P.res[id] && P.res[id].ov != null ? '<p>Хичээлийн дүн: <b>' + P.res[id].ov + '%</b>.</p>' : '') +
         '<button type="button" class="l2-wide" data-a="progress">Миний ахиц</button></div>';
       if (hw) {
         if (hwSent(id)) h += '<div class="l2-card"><p class="l2-good">✓ Гэрийн даалгавар илгээсэн.</p>' + (nx && isOpen(nx.id) ? '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code) + ' хичээл рүү</button>' : '') + '</div>';
         else h += '<div class="l2-card l2-hwc"><h3>Гэрийн даалгавар · ' + (hw.minutes || 10) + ' минут</h3><p>Бичих, ярих, богино сорил. ' +
-          (hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : 'Илгээхэд ' + (nx ? nx.code + ' хичээл' : 'дараагийн хичээл') + ' нээгдэнэ. Оноо хэд байх нь хамаагүй.') + '</p>' +
+          (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : hwOpensText(nx)) + '</p>' +
           '<button type="button" class="l2-primary l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх</button>' +
           '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
       } else if (nx) {
-        h += '<div class="l2-card"><p class="l2-good">' + esc(nx.code) + ' хичээл нээгдлээ.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code + ' ' + nx.title) + '</button></div>';
+        h += '<div class="l2-card"><p class="l2-good">' + esc(nx.code) + ' ' + noun(nx) + ' нээгдлээ.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code + ' ' + nx.title) + '</button></div>';
       }
       if (after && after.priceCard && !paid() && !after.final) h += priceCard(after, after.priceCard, id);
       root.innerHTML = h;
@@ -2109,8 +2286,8 @@
     }
 
     /* ---------- Үнийн карт ---------- */
-    // Төлбөрийн шинэ хэсэг (79 000₮) сервер дээр нээгдэх хүртэл opts.payLive=false: «QPay-ээр төлөх» нь хуучин 59 000₮-ийн хуудас руу
-    // ОЧИХГҮЙ, «Төлбөрийн хэсэг удахгүй нээгдэнэ» гэж харуулна (engine_hooks.md, L2_PAY_LIVE).
+    // Төлбөр (Анхан түвшин 29 900₮) нээгдэх хүртэл opts.payLive=false: «Төлбөр төлөх» нь «Төлбөрийн хэсэг удахгүй нээгдэнэ» гэж харуулна
+    // (engine_hooks.md §10, §22; L2_PAY_LIVE). Нээгдсэний дараа opts.onPay → app.html#buy.
     function priceCard(after, variant, lid, laterHome) {
       var card = after.card || [], more = after.more || [], btn = after.buttons || ['QPay-ээр төлөх', 'Дараа шийдье'];
       var seen = variant + '|' + (lid || (R && R.lid) || '');
@@ -2138,6 +2315,7 @@
           if (!L.homework) { R = { kind: 'nohw', st: {}, items: {}, sw: {}, seqs: {}, pl: [] }; el.innerHTML = '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Энэ хичээлд гэрийн даалгавар байхгүй.</h2><button type="button" data-a="home">' + T.home + '</button></div>'; return; }
           var AM = {}; (L.audio || []).forEach(function (a) { AM[a.id] = a; });
           R = { kind: 'hw', lid: id, L: L, H: L.homework, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], steps: L.steps };
+          ev('hw_open', { lid: id, sent: hwSent(id) ? 1 : 0 });   // §23: гэрийн даалгаврын эхлэх цаг (дуусах нь hw_submit)
           var d = P.hwDraft[id] || {};
           R.hv = { vals: d.vals || prefill(L), sp: {}, quiz: d.quiz || {}, typed: d.typed || {} };
           Object.keys(R.hv.typed).forEach(function (i) { if (String(R.hv.typed[i] || '').trim()) R.hv.sp[i] = { method: 'typed', showType: true }; });   // e1 M1
@@ -2215,7 +2393,8 @@
       var L = R.L, H = R.H, w = H.write || {}, id = R.lid;
       var errs = [];
       if (L.login && !token()) errs.push('Эхлээд Google-ээр нэвтэрнэ үү.');
-      var cyr = R.hv.vals.some(U.hasCyr) || Object.keys(R.hv.typed).some(function (k) { return R.hv.sp[k] && R.hv.sp[k].method === 'typed' && U.hasCyr(R.hv.typed[k]); });
+      var mnF = []; (w.fill || []).forEach(function (row) { row.forEach(function (x) { if (x && x.p != null) mnF.push(!!x.mn); }); });
+      var cyr = R.hv.vals.some(function (v, j) { return !mnF[j] && U.hasCyr(v); }) || Object.keys(R.hv.typed).some(function (k) { return R.hv.sp[k] && R.hv.sp[k].method === 'typed' && U.hasCyr(R.hv.typed[k]); });
       if (cyr) errs.push(U.MSG_CYR);
       var c = w.fill ? compose(w.fill, R.hv.vals) : { text: '', req: 0, full: 0, missing: 0 };
       if (c.missing) errs.push('Бичих хэсгийн хоосон зайг бөглөөрэй (' + c.full + ' / ' + c.req + ' өгүүлбэр бүрэн).');
@@ -2283,18 +2462,26 @@
       h += '</div>';
       var recs = (fresh && R.sendRecs) ? R.sendRecs.filter(Boolean) : [];
       var stored = !recs.length && x.recRes ? Object.keys(x.recRes) : [];
+      // Дараагийн хичээл төлбөртэй, төлөөгүй: «1Б нээгдлээ» биш, үнэгүй хэсгийн төгсгөлийн дэлгэц (үнийн карт) харуулна (engine_hooks §22)
+      if (payLocked(nx)) { var H2 = {}; Object.keys(H || {}).forEach(function (k) { H2[k] = H[k]; }); H2.paid = true; H = H2; }
       if (recs.length) h += '<div class="l2-card"><h3>Бичлэгийн санал</h3>' + recs.map(function (q) { return '<p class="l2-q">' + (q.i + 1) + '. ' + fmt(q.sp.task) + '</p><div class="l2-grade" id="l2rg-' + q.i + '"></div>'; }).join('') + '</div>';
       else if (stored.length && getRec() && getRec().renderGrade) h += '<div class="l2-card"><h3>Бичлэгийн санал</h3>' + stored.map(function (i) { var sp = (H.speak || [])[i] || {}; return '<p class="l2-q">' + (Number(i) + 1) + '. ' + fmt(sp.task || '') + '</p><div class="l2-grade">' + getRec().renderGrade(x.recRes[i]) + '</div>'; }).join('') + '</div>';
+      // Бүлгийн эхний ба сүүлийн бичлэгийн харьцуулалт (unitN_first ↔ unitN_last), төлбөртэй/төгсгөлийн дэлгэцээс бусад үед (u2_ux S11)
+      var lastTag = ''; (H.speak || []).forEach(function (sp) { if (/^unit\d+_last$/.test(sp.tag || '')) lastTag = sp.tag; });
+      if (lastTag && !(H.paid || (L.after && L.after.final))) h += '<div class="l2-card l2-cmp" id="l2-ucmp"><h3>Таны ахиц</h3><p class="l2-mute">Ачаалж байна…</p></div>';
       if (H.paid || (L.after && L.after.final)) {
         root.innerHTML = h + '<div id="l2-final"></div>';
         finalInto(doc.getElementById('l2-final'));
       } else {
-        h += nx ? '<div class="l2-card"><p class="l2-good">' + esc(nx.code) + ' хичээл нээгдлээ.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code + ' ' + nx.title) + '</button></div>' : '';
+        h += nx ? '<div class="l2-card"><p class="l2-good">' + esc(nx.code) + ' ' + noun(nx) + ' нээгдлээ.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code + ' ' + nx.title) + '</button></div>'
+          : '<div class="l2-card"><p class="l2-good">' + esc(L.unit + '-р бүлэг дууслаа.') + '</p><p>Дараагийн хичээл (давтлагын хичээл ба шалгалт) нээгдэхэд нүүр хуудсанд харагдана. Тэр болтол өдрийн давтлагаа хийгээрэй.</p>' +
+            '<button type="button" class="l2-primary l2-wide" data-a="review">Өдрийн давтлага</button></div>';
         h += '<button type="button" class="l2-wide" data-a="home">' + T.home + '</button>';
         root.innerHTML = h;
       }
       if (doc.getElementById('l2-signin')) { try { opts.onSignIn(doc.getElementById('l2-signin'), function () { flushOutbox().then(function () { if (R && R.lid === id) hwResult(P.hw[id] || x); }); }); } catch (e) {} }
       focusHead();
+      if (doc.getElementById('l2-ucmp')) unitCompare(lastTag);
       // Бичлэгүүдийг нэг нэгээр нь илгээнэ (сул интернэтэд). Хариуг хадгалж, дараа нь энэ хуудсанд дахин харуулна (e1 M11).
       var rec = getRec();
       if (recs.length && rec && rec.grade) {
@@ -2306,6 +2493,17 @@
           });
         }, Promise.resolve());
       }
+    }
+    function unitCompare(tag) {
+      var my = navSeq;
+      return Promise.all([recdb.get(tag.replace(/_last$/, '_first')), recdb.get(tag)]).then(function (got) {
+        var box = doc.getElementById('l2-ucmp'); if (my !== navSeq || !box) return;
+        var a = got[0] && got[0].blob ? blobUrl(got[0].blob) : '', b = got[1] && got[1].blob ? blobUrl(got[1].blob) : '';
+        if (!a && !b) { box.parentNode.removeChild(box); return; }
+        box.innerHTML = '<h3>Таны ахиц</h3><p>' + (a ? 'Бүлгийн эхний бичлэгээ сүүлийн бичлэгтэйгээ харьцуулж сонсоорой.' : 'Бүлгийн эхний бичлэг энэ утсанд хадгалагдаагүй байна. Өнөөдрийн бичлэгээ сонсоорой.') + '</p><div class="l2-row">' +
+          (a ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(a) + '">▶ Бүлгийн эхний бичлэг</button>' : '') +
+          (b ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(b) + '">▶ Бүлгийн сүүлийн бичлэг</button>' : '') + '</div>';
+      }).catch(function () { var box = doc.getElementById('l2-ucmp'); if (box && box.parentNode) box.parentNode.removeChild(box); });
     }
     function hwRefresh() {
       var id = R.lid, my = navSeq;
@@ -2337,14 +2535,19 @@
       return Promise.all(tags).then(function (got) {
         if (my !== navSeq) return '';
         // Үнэгүй хэсгийн төгсгөл: эхлээд баяр хүргэнэ (e2 N2)
-        var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">Баяр хүргэе! Та үнэгүй 6 хичээлийг бүгдийг нь дуусгалаа.</h2><p>Одоо та англиар өөрийгөө танилцуулж чадна.</p></div>';
+        var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(after.endTitle || 'Баяр хүргэе! Та үнэгүй 6 хичээлийг бүгдийг нь дуусгалаа.') + '</h2><p>' + fmt(after.endLead || 'Одоо та англиар өөрийгөө танилцуулж чадна.') + '</p></div>';
+        // Үнэгүй хэсэг дуусч, дараагийнх нь төлбөртэй (нээлтийн үед 1А-ын дараа). Төлсөн суралцагчид «үнэгүй 6 хичээл» гэж бичихгүй (engine_hooks §22)
+        if (!after.endScreen && payLocked(nextOf(R.lid))) {
+          h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">Баяр хүргэе! Та үнэгүй хичээлүүдийг дуусгалаа.</h2><p>Одоо та англиар мэндэлж, өөрийгөө танилцуулж чадна.</p></div>';
+          list = [{ kind: 'price' }, { kind: 'later', text: 'Үзсэн хичээлүүд, өдрийн давтлага тань үнэгүй нээлттэй хэвээр үлдэнэ.' }];
+        } else if (!after.endTitle && R.L.unit) h = h.replace('Та үнэгүй 6 хичээлийг бүгдийг нь дуусгалаа.', 'Та ' + R.L.unit + '-р бүлгийг дуусгалаа.');
         list.forEach(function (x) {
           if (x.kind === 'compare') {
             var a = got[0] && got[0].blob ? blobUrl(got[0].blob) : '', b = got[1] && got[1].blob ? blobUrl(got[1].blob) : '';
             if (!a && !b) return;   // хоёулаа байхгүй бол картыг харуулахгүй
             h += '<div class="l2-card l2-cmp"><h3>Таны ахиц</h3><p>' + fmt(a && b ? x.text : x.missing) + '</p><div class="l2-row">' +
-              (a ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(a) + '">▶ Анхны бичлэг (1А)</button>' : '') +
-              (b ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(b) + '">▶ Өнөөдрийн бичлэг (1Г)</button>' : '') + '</div></div>';
+              (a ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(a) + '">▶ ' + esc(x.firstLabel || 'Анхны бичлэг (1А)') + '</button>' : '') +
+              (b ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(b) + '">▶ ' + esc(x.nowLabel || 'Өнөөдрийн бичлэг (1Г)') + '</button>' : '') + '</div></div>';
           } else if (x.kind === 'canDo') {
             h += '<div class="l2-card"><h3>' + fmt(x.text) + '</h3><ul class="l2-ticks">' + (x.lines || []).map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul></div>';
           } else if (x.kind === 'next') h += '<div class="l2-card"><p>' + fmt(x.text) + '</p></div>';
@@ -2421,6 +2624,7 @@
     var BAND_NOTE = 'Асуулт 5-аас цөөн бол хувь биш, «Сайн» (80%-иас дээш), «Дунд» (50–79%), «Анхаарах» (50%-иас доош) гэж харуулна.';
     function hasShadow(s) { return !!(s && s.shadow && s.shadow.lines && s.shadow.lines.length); }
     STEP.result = function (s) {
+      if (R.exam && X) return X.result(s);   // шалгалтын дүн: хэсэг тус бүрээр, тэнцсэн эсэх (exam2.js)
       var r = A.fromAtt(P.att[R.lid], unitsOf(R.L)), added = commitMistakes(R.lid), c = nOk(r), sk = A.skipped(r), prev = P.res[R.lid], h = '';
       if (r.ov == null && !r.sk[4][1]) {
         h += '<div class="l2-card"><p>Энэ хичээлд дүн гаргах асуулт байхгүй эсвэл та хариулаагүй. Дараагийн хичээлээ үргэлжлүүлээрэй.</p></div>';
@@ -2443,7 +2647,7 @@
       } else if (r.ov != null) h += '<div class="l2-card l2-next"><h3>Дараа нь</h3><p>Дүнтэй бүх чадвар 80% ба түүнээс дээш байна. Сайн байна! Дараагийн хичээлээ үргэлжлүүлээрэй.</p></div>';
       if (added) h += '<p class="l2-note">Алдсан асуултын ' + added + ' хэллэгийг өнөөдрийн давтлагад нэмлээ.</p>';
       if (s.scope === 'unit' && INDEX) {
-        var rows = (INDEX.lessons || []).filter(function (m) { return m.unit === R.L.unit; }).map(function (m) {
+        var rows = (INDEX.lessons || []).filter(function (m) { return m.unit === R.L.unit && !xKind(m); }).map(function (m) {
           var x = m.id === R.lid && !(prev && prev.ov != null) ? r : P.res[m.id], cn = x && x.sk ? nOk(x).n : 0;
           return '<li><span>' + esc(m.code + ' ' + m.title) + '</span><b>' + (!x || x.ov == null || cn < A.PCT_N ? '—' : x.ov + '%') + (cn ? ' <span class="l2-mute">(' + cn + ' асуулт)</span>' : '') + '</b></li>';
         }).join('');
@@ -2451,8 +2655,8 @@
       }
       var hw = R.L.homework, nx = nextOf(R.lid);
       if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
-        (hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : 'Илгээхэд ' + (nx ? nx.code + ' хичээл' : 'дараагийн хичээл') + ' нээгдэнэ. Оноо хэд байх нь хамаагүй.') + '</p></div>';
-      else h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн хичээл нээгдэнэ.</p>';
+        (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
+      else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
       return h;
     };
     /* Хичээл дуусахад: анхны оролдлогын дүнг хадгална (дахин хийсэн нь дүнг өсгөхгүй, as_elt I4, as_ux_mn Ч17).
@@ -2498,9 +2702,9 @@
       return { ok: true, ids: ids };
     }
     function testLine(ta) {
-      if (ta.ok) return ta.cur ? 'Эхэлсэн 7 хоногийн шалгалтаа үргэлжлүүлээрэй.' : 'Та 7 хоногийн шалгалтаа одоо өгч болно. Шалгалт 10 минут үргэлжилнэ.';
-      if (ta.why === 'wait') return 'Дараагийн 7 хоногийн шалгалт нээгдэх өдөр: ' + A.dateMn(ta.next) + '.';
-      return '7 хоногийн шалгалт ' + (ta.after ? ta.after + ' хичээлийг' : 'эхний 3 хичээлээ') + ' дуусгасны дараа нээгдэнэ. Тэр үед шалгалтад хангалттай олон төрлийн асуулт бүрдэнэ.';
+      if (ta.ok) return ta.cur ? 'Эхэлсэн 7 хоногийн сорилоо үргэлжлүүлээрэй.' : 'Та 7 хоногийн сорилоо одоо өгч болно. Сорил 10 минут үргэлжилнэ.';
+      if (ta.why === 'wait') return 'Дараагийн 7 хоногийн сорил нээгдэх өдөр: ' + A.dateMn(ta.next) + '.';
+      return '7 хоногийн сорил ' + (ta.after ? ta.after + ' хичээлийг' : 'эхний 3 хичээлээ') + ' дуусгасны дараа нээгдэнэ. Тэр үед сорилд хангалттай олон төрлийн асуулт бүрдэнэ.';
     }
     // Илүү анхаарах чадварын даалгавар: тэр чадвар нь хамгийн бага (3-аас доошгүй асуулттай) хичээлийн алхам. Сайн давтсан алхмыг дахин санал болгохгүй.
     function planTask(si) {
@@ -2526,9 +2730,9 @@
       var w = A.weakest(pf.acc).slice(0, 2);
       w.forEach(function (x) { var t = planTask(x.i); if (t) out.push(t); });
       var ta = testAvail(), lt = P.tests[P.tests.length - 1];
-      if (ta.ok) out.push(ta.cur ? { t: '7 хоногийн шалгалт: эхэлсэн шалгалтаа дуусгаарай.', a: 'wtest', b: 'Шалгалтаа үргэлжлүүлэх', min: Math.max(1, Math.ceil(testLeft() / 60)) }
-        : { t: '7 хоногийн шалгалт (10 минут): шалгалтаа өгч, ахицаа хэмжээрэй.', a: 'wtest', b: 'Шалгалт эхлэх', min: 10 });
-      else if (lt && lt.d === d) out.push({ t: '7 хоногийн шалгалт', done: true });
+      if (ta.ok) out.push(ta.cur ? { t: '7 хоногийн сорил: эхэлсэн сорилоо дуусгаарай.', a: 'wtest', b: 'Сорилоо үргэлжлүүлэх', min: Math.max(1, Math.ceil(testLeft() / 60)) }
+        : { t: '7 хоногийн сорил (10 минут): сорилоо өгч, ахицаа хэмжээрэй.', a: 'wtest', b: 'Сорил эхлэх', min: 10 });
+      else if (lt && lt.d === d) out.push({ t: '7 хоногийн сорил', done: true });
       var nu = nextUp();
       if (nu) {
         var m = meta(nu.id), p = P.pos[nu.id];
@@ -2549,7 +2753,7 @@
       return '<div class="l2-card l2-pcard"><div class="l2-pc">' + levelRing(lv) + '<div><h3>Миний ахиц</h3><p>' +
         (any ? 'Түвшин ' + lv.no + ': <b>' + lv.done + ' / ' + lv.of + ' хичээл</b>.' + (lv.acc != null ? ' Дундаж зөв хариулт: <b>' + lv.acc + '%</b>.' : '') + (sk ? ' Тасралтгүй хичээллэсэн өдөр: ' + sk + '.' : '') : 'Эхний хичээлээ дуусгахад таны ахиц энд гарна.') +
         '</p><p class="l2-mute">' + esc(testLine(ta)) + '</p></div></div>' +
-        (ta.ok ? '<button type="button" class="l2-wide" data-a="wtest">' + (ta.cur ? 'Шалгалтаа үргэлжлүүлэх' : 'Шалгалт эхлэх') + '</button>' : '') +
+        (ta.ok ? '<button type="button" class="l2-wide" data-a="wtest">' + (ta.cur ? 'Сорилоо үргэлжлүүлэх' : 'Сорил эхлэх') + '</button>' : '') +
         '<button type="button" class="l2-wide" data-a="progress">Ахицаа дэлгэрэнгүй харах</button></div>';
     }
     function exitBar(title) {
@@ -2577,7 +2781,7 @@
         return '<button type="button" data-a="chart" data-i="' + i + '" aria-pressed="' + (i === ci) + '">' + esc(i < 0 ? CHART_ALL : A.SKN[i]) + '</button>';
       }).join('') + '</div>';
       if (pts.length >= 2) {
-        h += '<div class="l2-chartw">' + A.lineSvg(pts, 'l2ln', name) + '</div><p class="l2-mute">Шугам нь «' + esc(name) + '»-ийн хувийг өдөр бүрээр харуулна. Дугуй цэг нь хичээл хийсэн өдөр, дөрвөлжин цэг нь шалгалт өгсөн өдөр.</p>';
+        h += '<div class="l2-chartw">' + A.lineSvg(pts, 'l2ln', name) + '</div><p class="l2-mute">Шугам нь «' + esc(name) + '»-ийн хувийг өдөр бүрээр харуулна. Дугуй цэг нь хичээл хийсэн өдөр, дөрвөлжин цэг нь сорил өгсөн өдөр.</p>';
       } else h += '<p>' + esc(name) + ': хоёр өөр өдөр дүн гарахад өөрчлөлт энд харагдана.</p>';
       var cell = function (v) { return v == null ? '—' : v + '%'; };
       h += '<details class="l2-exmp"><summary>Хүснэгтээр харах</summary><div class="l2-tscroll"><table class="l2-hist"><thead><tr><th scope="col">Огноо</th><th scope="col">' + CHART_ALL + '</th>' +
@@ -2603,14 +2807,14 @@
           return t.done ? '<li class="l2-pdone"><p>✓ Өнөөдөр хийсэн: ' + nw(fmt(t.t.replace(/ \(\d+ минут\)/, ''))) + '</p></li>' : '<li><p>' + nw(fmt(t.t)) + '</p>' + taskBtn(t, t === open[0]) + '</li>';
         }).join('') + '</ol>' : '') + (!open.length ? '<p>Өнөөдрийн бүх ажлаа хийлээ. Маргааш уулзъя!</p>' : '') + '</section>';
       if (!any) {
-        L2c += '<section class="l2-card" aria-labelledby="l2p-soon"><h3 id="l2p-soon">Удахгүй энд юу харагдах вэ</h3><p>Эхний хичээлээ дуусгахад таны 5 чадварын (сонсох, шинэ үг, дүрэм, дуудлага, ярих) дүн, дүнгийн өөрчлөлт, хичээллэсэн өдөр энд гарна. Эхний 3 хичээл дууссаны дараа 7 хоногийн шалгалт нээгдэнэ.</p></section>';
+        L2c += '<section class="l2-card" aria-labelledby="l2p-soon"><h3 id="l2p-soon">Удахгүй энд юу харагдах вэ</h3><p>Эхний хичээлээ дуусгахад таны 5 чадварын (сонсох, шинэ үг, дүрэм, дуудлага, ярих) дүн, дүнгийн өөрчлөлт, хичээллэсэн өдөр энд гарна. Эхний 3 хичээл дууссаны дараа 7 хоногийн сорил нээгдэнэ.</p></section>';
       } else {
         // 3. Чадвар
         L2c += '<section class="l2-card" aria-labelledby="l2p-sk"><h3 id="l2p-sk">Чадвар</h3>';
         if (pf.any) {
           var labs = A.SK.map(function (_, i) { var v = A.show(pf.acc, i); return v ? v.t : null; });
           L2c += '<div class="l2-radarw">' + A.radarSvg(pf.p, 'l2rad', labs) + '</div><ul class="l2-bars l2-bars-s">' + A.SK.map(function (_, i) { return skillRow(pf.acc, i, 'одоохондоо ' + A.SKG[i] + ' асуулт алга'); }).join('') + '</ul>' +
-            '<p class="l2-mute">Энэ дүнг таны сүүлийн 10 хичээл, 3 шалгалтад эхний оролдлогоор зөв хариулсан асуултаас тооцдог. Ярих чадварыг хиймэл оюун бичлэгээр тань ойролцоогоор үнэлдэг. ' + BAND_NOTE + '</p>' +
+            '<p class="l2-mute">Энэ дүнг таны сүүлийн 10 хичээл, 3 сорилд эхний оролдлогоор зөв хариулсан асуултаас тооцдог. Ярих чадварыг хиймэл оюун бичлэгээр тань ойролцоогоор үнэлдэг. ' + BAND_NOTE + '</p>' +
             (pf.p[4] == null ? '<p class="l2-note">Ярих чадварын дүн одоохондоо алга. Google-ээр нэвтэрч, хичээлийн дүрд тоглох хэсэгт «Энэ ээлжийн бичлэгийг хиймэл оюун шалгана» гэсэн тэмдэглэлтэй ээлжид бичлэг хийгээрэй.</p>' : '');
         } else L2c += '<p>Хичээлийн асуултад хариулахад таны 5 чадварын дүн энд гарна.</p>';
         L2c += '</section>';
@@ -2620,15 +2824,15 @@
       // 5. 7 хоногийн шалгалт ба түүх
       var ta = testAvail();
       if (any) {
-        L1 += '<section class="l2-card" aria-labelledby="l2p-t"><h3 id="l2p-t">7 хоногийн шалгалт</h3><p>' + esc(testLine(ta)) + '</p>' +
-          (ta.ok ? '<button type="button" class="l2-wide l2-primary" data-a="wtest">' + (ta.cur ? 'Шалгалтаа үргэлжлүүлэх' : 'Шалгалт эхлэх') + '</button>' : '');
+        L1 += '<section class="l2-card" aria-labelledby="l2p-t"><h3 id="l2p-t">7 хоногийн сорил</h3><p>' + esc(testLine(ta)) + '</p>' +
+          (ta.ok ? '<button type="button" class="l2-wide l2-primary" data-a="wtest">' + (ta.cur ? 'Сорилоо үргэлжлүүлэх' : 'Сорил эхлэх') + '</button>' : '');
         if (P.tests.length) {
-          L1 += '<table class="l2-hist"><caption class="l2-sr">Шалгалтын түүх</caption><thead><tr><th scope="col">Огноо</th><th scope="col">Дүн</th><th scope="col">Хариулсан</th></tr></thead><tbody>' +
+          L1 += '<table class="l2-hist"><caption class="l2-sr">Сорилын түүх</caption><thead><tr><th scope="col">Огноо</th><th scope="col">Дүн</th><th scope="col">Хариулсан</th></tr></thead><tbody>' +
             P.tests.slice(-10).reverse().map(function (t) {
               var c = nOk(t), na = t.nA != null ? t.nA : c.n;
               return '<tr><td>' + esc(A.dateMn(t.d)) + '</td><td><b>' + (t.ov == null ? '—' : t.ov + '%') + '</b>' + (t.part ? ' <span class="l2-mute">(дүнд ороогүй)</span>' : '') + '</td><td>' + c.n + ' / ' + na + '</td></tr>';
             }).join('') + '</tbody></table>';
-        } else L1 += '<p class="l2-mute">Та одоохондоо 7 хоногийн шалгалт өгөөгүй байна.</p>';
+        } else L1 += '<p class="l2-mute">Та одоохондоо 7 хоногийн сорил өгөөгүй байна.</p>';
         L1 += '</section>';
         // 6. Хичээллэсэн өдөр: энэ ба өмнөх долоо хоног, Даваагаас Ням хүртэл
         var sk = A.streak(P.days, d0), m0 = A.monday(d0) - 7, cells = '';
@@ -2640,7 +2844,7 @@
         L2c += '<section class="l2-card" aria-labelledby="l2p-d"><h3 id="l2p-d">Хичээллэсэн өдөр</h3>' +
           (sk ? '<p><b>Тасралтгүй хичээллэсэн өдөр: ' + sk + '</b></p>' : '<p>Өнөөдөр хичээл хийвэл тасралтгүй өдрийн тоо эхэлнэ.</p>') +
           '<ol class="l2-days" aria-label="Энэ ба өмнөх долоо хоног (Даваагаас Ням)">' + cells + '</ol>' +
-          '<p class="l2-mute">Хичээл, өдрийн давтлага эсвэл шалгалт хийсэн өдөр тоологдоно. Нэг долоо хоногт (Даваагаас Ням хүртэл) 2 хүртэл өдөр алгасвал тоо тань тасрахгүй.</p></section>';
+          '<p class="l2-mute">Хичээл, өдрийн давтлага, сорил эсвэл шалгалт хийсэн өдөр тоологдоно. Нэг долоо хоногт (Даваагаас Ням хүртэл) 2 хүртэл өдөр алгасвал тоо тань тасрахгүй.</p></section>';
       }
       root.classList.add('l2-dashv');
       root.innerHTML = exitBar('') + '<h2 class="l2-h" tabindex="-1">Миний ахиц</h2><div class="l2-dash"><div class="l2-dc">' + L1 + '</div><div class="l2-dc">' + L2c + '</div></div>' +
@@ -2674,7 +2878,7 @@
         var ta = testAvail();
         R = { kind: 'testinfo', st: {}, items: {}, sw: {}, seqs: {}, pl: [] };
         if (!ta.ok) {
-          el.innerHTML = exitBar('') + '<div class="l2-card"><h2 class="l2-h" tabindex="-1">7 хоногийн шалгалт</h2><p>' + esc(testLine(ta)) + '</p>' +
+          el.innerHTML = exitBar('') + '<div class="l2-card"><h2 class="l2-h" tabindex="-1">7 хоногийн сорил</h2><p>' + esc(testLine(ta)) + '</p>' +
             '<button type="button" class="l2-wide l2-primary" data-a="progress">Миний ахиц</button><button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>';
           return focusHead();
         }
@@ -2697,13 +2901,13 @@
     }
     function drawTestIntro() {
       var n = Math.min(A.TEST_N, R.pool.filter(function (x) { return x.it.k !== 'speak'; }).length), sp = R.pool.some(function (x) { return x.it.k === 'speak'; });
-      root.innerHTML = exitBar('') + '<div class="l2-card"><h2 class="l2-h" tabindex="-1">7 хоногийн шалгалт</h2>' +
-        '<p>Шалгалтад таны дуусгасан хичээлүүдээс ' + n + ' асуулт' + (sp ? ', 1 ярих даалгавар' : '') + ' орно. Та сонсох, шинэ үг, дүрэм, дуудлага' + (sp ? ', ярих' : '') + ' чадвараа шалгуулна. Асуултууд хичээлийн дасгалтай яг адилгүй.</p>' +
-        '<ul class="l2-ticks"><li>Шалгалт 10 минут үргэлжилнэ. Үлдсэн хугацаа дээд буланд харагдана.</li><li>Асуулт бүрт нэг л удаа хариулна.</li>' +
-        '<li>Шалгалтаас гарвал цаг зогсоно. Буцаж ирээд үргэлжлүүлж болно.</li>' +
+      root.innerHTML = exitBar('') + '<div class="l2-card"><h2 class="l2-h" tabindex="-1">7 хоногийн сорил</h2>' +
+        '<p>Сорилд таны дуусгасан хичээлүүдээс ' + n + ' асуулт' + (sp ? ', 1 ярих даалгавар' : '') + ' орно. Та сонсох, шинэ үг, дүрэм, дуудлага' + (sp ? ', ярих' : '') + ' чадвараа шалгуулна. Асуултууд хичээлийн дасгалтай яг адилгүй.</p>' +
+        '<ul class="l2-ticks"><li>Сорил 10 минут үргэлжилнэ. Үлдсэн хугацаа дээд буланд харагдана.</li><li>Асуулт бүрт нэг л удаа хариулна.</li>' +
+        '<li>Сорилоос гарвал цаг зогсоно. Буцаж ирээд үргэлжлүүлж болно.</li>' +
         '<li>Хугацаа дуусвал хариулж амжаагүй асуултыг дүнд оруулахгүй. «Алгасах» товчоор алгассан асуултыг алдсанд тооцно.</li>' +
-        '<li>Дүн тань «Миний ахиц» хуудсанд хадгалагдана. Дараагийн шалгалт долоо хоногийн дараа нээгдэнэ.</li></ul>' +
-        '<button type="button" class="l2-wide l2-primary" data-a="tstart">Шалгалт эхлэх</button><button type="button" class="l2-wide" data-a="home">Дараа өгөх</button></div>';
+        '<li>Дүн тань «Миний ахиц» хуудсанд хадгалагдана. Дараагийн сорил долоо хоногийн дараа нээгдэнэ.</li></ul>' +
+        '<button type="button" class="l2-wide l2-primary" data-a="tstart">Сорил эхлэх</button><button type="button" class="l2-wide" data-a="home">Дараа өгөх</button></div>';
       focusHead();
     }
     function testStart() {
@@ -2745,7 +2949,7 @@
       var it = b.it, si = A.SK.indexOf(it.skill), l = testLeft();
       var nQ = C.items.filter(function (_, k) { return !isSpeak(C, k); }).length, qn = C.items.slice(0, j + 1).filter(function (_, k) { return !isSpeak(C, k); }).length;
       var speak = it.k === 'speak', x = C.sp.sp || {}, answered = speak ? !!x.st : !!C.ans[j], last = j === n - 1;
-      var h = '<div class="l2-top"><button type="button" class="l2-x" data-a="home" aria-label="Гарах (цаг зогсоно)">✕ ' + T.exit + '</button><div class="l2-tt"><b>Шалгалт</b></div>' +
+      var h = '<div class="l2-top"><button type="button" class="l2-x" data-a="home" aria-label="Гарах (цаг зогсоно)">✕ ' + T.exit + '</button><div class="l2-tt"><b>Сорил</b></div>' +
         '<span class="l2-timer' + (l <= 60 ? ' low' : '') + '" id="l2-tw" role="timer" aria-label="Үлдсэн хугацаа"><span aria-hidden="true">⏱ </span><span id="l2-timer">' + mmss(l) + '</span></span></div>' +
         '<div class="l2-prog l2-tprog" role="progressbar" aria-valuemin="1" aria-valuemax="' + n + '" aria-valuenow="' + (j + 1) + '" aria-label="' + (speak ? 'Ярих даалгавар' : 'Асуулт ' + qn + ' / ' + nQ) + '">' +
         C.items.map(function (_, k) { return '<i class="' + (k < j ? 'done' : k === j ? 'now' : '') + '"></i>'; }).join('') + '</div>' +
@@ -2821,20 +3025,20 @@
       var sk = function (t) { return [0, 1, 2, 3].filter(function (i) { return t.sk[i][1]; }).join(','); };
       if (sk(rec) === sk(prev) && rec.ov != null && prev.ov != null) {
         var d = rec.ov - prev.ov;
-        return d > 0 ? '<p>Өмнөх шалгалтаас <b>+' + d + '%</b> ахилаа!</p>' : '<p>Өмнөх шалгалтад ' + prev.ov + '% авсан. Нэг шалгалтын дүн хэлбэлзэх нь хэвийн. Чадварын дүнг сүүлийн 3 шалгалтаас тооцдог.</p>';
+        return d > 0 ? '<p>Өмнөх сорилоос <b>+' + d + '%</b> ахилаа!</p>' : '<p>Өмнөх сорилд ' + prev.ov + '% авсан. Нэг сорилын дүн хэлбэлзэх нь хэвийн. Чадварын дүнг сүүлийн 3 сорилоос тооцдог.</p>';
       }
       var both = [0, 1, 2, 3].filter(function (i) { return rec.sk[i][1] && prev.sk[i][1]; });
       if (!both.length) return '';
-      return '<p>Өмнөх шалгалтаас өөр чадвар хэмжсэн тул нийт дүнг харьцуулахгүй. Хоёуланд нь байсан чадвар: ' +
+      return '<p>Өмнөх сорилоос өөр чадвар хэмжсэн тул нийт дүнг харьцуулахгүй. Хоёуланд нь байсан чадвар: ' +
         both.map(function (i) { return A.SKN[i] + ' ' + prev.sk[i][0] + '/' + prev.sk[i][1] + ' → ' + rec.sk[i][0] + '/' + rec.sk[i][1]; }).join(', ') + '.</p>';
     }
     function drawTestResult(rec, prev, added, timeUp) {
       R = { kind: 'testres', st: {}, items: {}, sw: {}, seqs: {}, pl: [] };
       var c = nOk(rec), ok = !timeUp && !rec.part && rec.ov != null && rec.ov >= 50, h = exitBar('');
-      h += '<div class="l2-card' + (ok ? ' l2-win' : '') + '"><h2 class="l2-h" tabindex="-1">7 хоногийн шалгалт дууслаа</h2>' +
+      h += '<div class="l2-card' + (ok ? ' l2-win' : '') + '"><h2 class="l2-h" tabindex="-1">7 хоногийн сорил дууслаа</h2>' +
         (timeUp && rec.nu ? '<p>Хугацаа дууссан. Хариулж амжаагүй ' + rec.nu + ' асуултыг дүнд оруулаагүй. Дүнг хариулсан ' + c.n + ' асуултаас тооцлоо.</p>' : '') +
-        (rec.part ? '<p>Та ' + (rec.nA - rec.nu - rec.ns) + ' асуултад хариулсан. Энэ нь шалгалтын хагасаас цөөн тул энэ удаагийн дүнг чадварын дүнд оруулаагүй. Дараагийн шалгалтаа 10 минут чөлөөтэй үедээ өгөөрэй.</p>' : '') + '</div>';
-      h += '<div class="l2-card l2-resc"><div class="l2-resh"><span class="l2-big2">' + (rec.ov == null ? '—' : rec.ov + '%') + '</span><span><b>Шалгалтын дүн</b><br>' +
+        (rec.part ? '<p>Та ' + (rec.nA - rec.nu - rec.ns) + ' асуултад хариулсан. Энэ нь сорилын хагасаас цөөн тул энэ удаагийн дүнг чадварын дүнд оруулаагүй. Дараагийн сорилоо 10 минут чөлөөтэй үедээ өгөөрэй.</p>' : '') + '</div>';
+      h += '<div class="l2-card l2-resc"><div class="l2-resh"><span class="l2-big2">' + (rec.ov == null ? '—' : rec.ov + '%') + '</span><span><b>Сорилын дүн</b><br>' +
         (c.ok ? c.n + ' асуултаас ' + c.ok + ' нь зөв байлаа.' : 'Энэ удаа зөв хариулт гараагүй.') + '</span></div>' +
         (rec.ov != null ? '<p>' + esc(cheer(rec.ov)) + '</p>' : '') + (rec.ns ? '<p class="l2-mute">«Алгасах» товчоор алгассан ' + rec.ns + ' асуултыг алдсанд тооцлоо.</p>' : '') +
         compareHtml(rec, prev) + barsHtml(rec) + '<p class="l2-mute">' + BAND_NOTE + '</p></div>';
@@ -2860,15 +3064,16 @@
           return;
         }
         var nu = nextUp(), h = '';
-        h += '<div class="l2-card l2-hero"><h2 class="l2-h" tabindex="-1">Үнэгүй хэсэг: 0, 1-р бүлэг</h2><p>6 хичээлийн дараа та англиар өөрийгөө танилцуулж чадна.</p>' +
-          (nu ? '<button type="button" class="l2-primary l2-wide" data-a="' + (nu.kind === 'hw' ? 'hw' : 'open') + '" data-l="' + esc(nu.id) + '">' + esc(nu.label) + '</button>' : '<p>Та үнэгүй хэсгийн бүх хичээлийг үзэж дууслаа.</p>') + '</div>';
+        h += '<div class="l2-card l2-hero"><h2 class="l2-h" tabindex="-1">' + (paid() ? 'Анхан түвшин' : freeCodes() ? 'Үнэгүй хэсэг: ' + freeCodes() + ' хичээл' : 'Үнэгүй хэсэг: 0, 1-р бүлэг') + '</h2><p>' +
+          (paid() ? 'Таны эрх нээлттэй. Дараагийн хичээлээ үргэлжлүүлээрэй.' : freeCodes() ? 'Эдгээр хичээлийн дараа та англиар мэндэлж, өөрийгөө танилцуулж чадна.' : '6 хичээлийн дараа та англиар өөрийгөө танилцуулж чадна.') + '</p>' +
+          (nu ? '<button type="button" class="l2-primary l2-wide" data-a="' + (nu.kind === 'hw' ? 'hw' : 'open') + '" data-l="' + esc(nu.id) + '">' + esc(nu.label) + '</button>' : (paid() ? '<p>Та нийтлэгдсэн бүх хичээлийг үзэж дууслаа. Шинэ хичээл нэмэгдэхэд энд харагдана.</p>' : '<p>Та үнэгүй хэсгийн бүх хичээлийг үзэж дууслаа.</p>')) + '</div>';
         if (storageBad) h += '<p class="l2-note">' + T.noStore + '</p>';
         h += reviewCard();
         h += progressCard();
         h += '<div class="l2-list">' + order().map(function (id) {
           var m = meta(id); if (!m) return '';
           var open = isOpen(id), done = lessonComplete(id), p = P.pos[id];
-          var sub = done ? '✓ Дууссан' : !open ? '🔒 ' + lockReason(id) : P.done[id] && m.hasHw ? 'Гэрийн даалгавар үлдсэн' : p && p.i > 0 && !p.fin ? (p.i + 1) + '-р алхамд зогссон' : (m.minutes || 15) + ' минут';
+          var sub = (open || done) && exSub(m) ? exSub(m) : done ? '✓ Дууссан' : !open ? '🔒 ' + lockReason(id) : P.done[id] && m.hasHw ? 'Гэрийн даалгавар үлдсэн' : p && p.i > 0 && !p.fin ? (p.i + 1) + '-р алхамд зогссон' : (m.minutes || 15) + ' минут';
           return '<button type="button" class="l2-li' + (done ? ' done' : '') + (open ? '' : ' lock') + '" data-a="open" data-l="' + esc(id) + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
             '<span class="l2-code">' + esc(m.code) + '</span><span class="l2-lit"><b>' + esc(m.title) + '</b><small>' + esc(sub) + '</small></span></button>';
         }).join('') + '</div>';
@@ -2910,11 +3115,24 @@
 
     /* =============== Үйлдлүүд =============== */
     function getP(b) { return R.pl[Number(b.getAttribute('data-p'))]; }
+    // Үг, хүснэгтийн товч: ижил бичвэртэй, mp3 файл нь бэлэн бичлэг байвал түүнийг тоглуулна (khuushuur, buuz; u3_ux S6)
+    function clipKey(t) { return String(t || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function clipFor(t) {
+      var k = clipKey(t), hit = null;
+      if (!k || !R || !R.AM) return null;
+      Object.keys(R.AM).some(function (id) {
+        var a = R.AM[id];
+        if (a && typeof a.say === 'string' && clipKey(a.say) === k && player.hasFile(id)) { hit = a; return true; }
+        return false;
+      });
+      return hit;
+    }
     var ACT = {
-      play: function (b) { var o = getP(b); rpInterrupted(); if (o) player.play(o); },
-      tts: function (b) { var t = b.getAttribute('data-t'); rpInterrupted(); player.play({ say: t }); },
+      play: function (b) { var o = getP(b); if (R.exam && X && !X.canPlay(b, o)) return; rpInterrupted(); if (o) player.play(o); },
+      tts: function (b) { var t = b.getAttribute('data-t'), a = clipFor(t); rpInterrupted(); player.play(a ? { aid: a.id, say: a.say, en: t, entry: a } : { say: t }); },
       playall: function (b) {
         var k = b.getAttribute('data-k'), list = R.seqs[k]; if (!list) return;
+        if (R.exam && X && !X.canPlay(b, null, k)) return;
         rpInterrupted();
         var sid = k.split('.')[0];
         player.seq(list, function (i) {
@@ -2950,7 +3168,7 @@
       chip: function (b) {
         var key = b.getAttribute('data-k'), it = R.items[key], s = S(key);
         s.sel.push(Number(b.getAttribute('data-w')));
-        if (s.sel.length === it.words.length) {
+        if (s.sel.length === it.words.length && !R.exam) {   // шалгалт: «Хариулах» товчоор баталгаажуулна (exam2.js)
           var got = s.sel.map(function (w) { return it.words[w]; }).join(' ') + (it.end || '');
           if (got === it.a) { s.ok = true; s.done = true; player.play(pobj({ say: it.say, aid: it.aid, en: it.a })); }
           else { s.tries++; s.sel = []; if (s.tries >= maxTries()) { s.reveal = true; s.done = true; } }
@@ -2962,7 +3180,7 @@
       chipclear: function (b) { var key = b.getAttribute('data-k'); S(key).sel = []; refresh(key, '.l2-pool .l2-chip'); },
       ml: function (b) {
         var key = b.getAttribute('data-k'), it = R.items[key], s = S(key), i = Number(b.getAttribute('data-i'));
-        s.sel = i; s.msg = ''; var t = it.pairs[i][0]; if (U.hasLatin(t) && !/^flag:/.test(t)) player.play({ say: t });
+        s.sel = i; s.msg = ''; var t = it.pairs[i][0]; if (U.hasLatin(t) && !/^(flag|emo):/.test(t)) player.play({ say: t });
         refresh(key, '.l2-col:last-child .l2-mb:not([disabled])');
       },
       mr: function (b) {
@@ -3017,6 +3235,7 @@
       next: function () {
         if (R.kind === 'test') return testNext();
         if (R.kind !== 'lesson') return;
+        if (R.exam && X && X.beforeNext() === false) return;   // шалгалт: хариулаагүй асуултыг нэг удаа сануулна, цаг дууссан г.м.
         var s = R.steps[R.i];
         if (s.summary && !S(s.id).skipOk) {   // хариулаагүй асуулттай бол нэг удаа асууна (хаахгүй, SCHEMA §4)
           var open = stepItems(s).filter(function (k) { return !resolved(R.items[k], S(k)); }).length;
@@ -3119,11 +3338,11 @@
         var s = R.steps[R.i], st2 = S(s.id), l = s.lines[st2.wait], pass = (s.passes || [{}])[st2.pass] || {};
         if (st2.busy) return; st2.busy = true;
         // Бичвэргүй үед бичлэг хийхээс өмнө жишээг сонсгохгүй (v2 personas I8)
-        return recordVia({ title: 'Таны ээлж', prompt: plain(l.mn), modelText: pass.showText !== false ? plain(l.en) : '', modelAudio: pass.showText !== false ? modelUrl(l.aid) : '', maxSec: 15, autoStart: !!P.micOk }).then(function (res) {
+        return recordVia({ title: 'Таны ээлж', prompt: plain(l.mn), modelText: pass.showText !== false ? plain(l.en) : '', modelAudio: pass.showText !== false ? modelUrl(l.aid) : '', maxSec: l.maxSec || s.maxSec || 15, autoStart: !!P.micOk }).then(function (res) {
           st2.busy = false;
           if (res && res.ok && S(s.id).wait === st2.wait) {
             dropRes(st2.log[st2.wait]); st2.log[st2.wait] = track(res);
-            if (aiLine(s, st2.wait, st2)) aiGrade(attOf(R.lid), s.id + '.l' + st2.wait, res, { task: plain(l.mn), model: plain(l.en), need: U.needText(lineNeed(s, l)) });
+            if (aiLine(s, st2.wait, st2)) aiGrade(spBox(), s.id + '.l' + st2.wait, res, { task: plain(l.mn), model: plain(l.en), need: R.exam ? [] : U.needText(lineNeed(s, l)) }, null, R.exam && X ? X.spDone(s.id + '.l' + st2.wait, l, s) : null);   // шалгалт: агуулгаар үнэлнэ, хэллэгээр биш (NEW-M5)
             rpNext(s);
           }
         });
@@ -3134,7 +3353,7 @@
       },
       'rp-model': function () { var s = R.steps[R.i], st2 = S(s.id); st2.modelOn = true; redrawBody('[data-a="rp-said"]'); player.play(pobj(s.lines[st2.wait], null)); },
       'rp-again': function () { var s = R.steps[R.i], st2 = S(s.id); player.play(pobj(s.lines[st2.wait], null)); },
-      'rp-said': function () { var s = R.steps[R.i], st2 = S(s.id); st2.log[st2.wait] = { self: true }; if (aiLine(s, st2.wait, st2)) spNote(attOf(R.lid), s.id + '.l' + st2.wait, { st: 'nomic' }); rpNext(s); },
+      'rp-said': function () { var s = R.steps[R.i], st2 = S(s.id); st2.log[st2.wait] = { self: true }; if (aiLine(s, st2.wait, st2)) spNote(spBox(), s.id + '.l' + st2.wait, { st: 'nomic' }); rpNext(s); },
       'rp-xrec': function () {
         var s = R.steps[R.i], x = s.extra;
         var hide = noText(s);   // бичвэргүй алхмын нэмэлт дасгалд жишээг урьдчилан харуулахгүй
@@ -3167,7 +3386,7 @@
       'hw-submit': function () { return hwSubmit(); },
       'hw-refresh': function () { return hwRefresh(); }
     };
-    function maxTries() { return R && R.kind === 'test' ? 1 : 2; }   // 7 хоногийн шалгалтад нэг удаа хариулна
+    function maxTries() { return R && (R.kind === 'test' || R.exam) ? 1 : 2; }   // 7 хоногийн шалгалтад нэг удаа хариулна
     function cssId(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, function (c) { return '\\' + c; }); }
     function refreshSw(k, focusSel) {
       var el = doc.getElementById('l2i-' + k); if (!el) return redrawBody(focusSel);
@@ -3193,18 +3412,20 @@
             var cut = String(v).replace(new RegExp("\\s*['’‘`]?\\s*" + m[1] + '\\s*[.!?]*\\s*$', 'i'), '');
             if (cut !== String(v) && U.typedOk(cut, ans, it.case) === true) { r = true; cw.push(ans[0]); clitic = "**'" + m[1] + '** нь өгүүлбэрт бичигдсэн байна. Хоосон зайд зөвхөн **' + cw.join('**, **') + '** гэж бичнэ.'; }
           }
+          if (r === 'apos' && it.apos) r = false;   // ' тэмдгийг заадаг асуулт: «Im» буруу (u3_ux S5)
           if (r === 'apos' || r === 'typo') { if (!loose || r === 'typo') loose = r; }
           else if (r !== true) s.bad.push(b);
         });
         if (!s.bad.length) {
           s.ok = true; s.done = true;
           s.note = clitic || (loose === 'apos' ? "Товчилсон үгэнд **'** тэмдэг тавина: **" + it.full + '**' : loose === 'typo' ? 'Зөв бичлэг нь: **' + it.full + '**' : '');
-          player.play(pobj({ say: it.say || it.full, aid: it.aid, en: it.full }));
+          if (!R.exam) player.play(pobj({ say: it.say || it.full, aid: it.aid, en: it.full }));
         } else if (clitic) s.hintMsg = clitic;
         else if (segs.some(function (sg, b) { return b > 0 && /^'(s|m|re)\b/i.test(sg) && /['’‘`]\s*(s|m|re)\s*$/i.test(s.vals[b - 1] || ''); })) s.hintMsg = "**'s**, **'m** нь өгүүлбэрт бичигдсэн байна. Хоосон зайд зөвхөн үгээ бичээрэй.";
       } else if (it.k === 'type') {
         var tv = it.letterTiles ? String(s.vals[0] || '').replace(/[^A-Za-z]/g, '') : s.vals[0];   // «G-E-R-E-L», «G E R E L» (M4)
         var tr = U.typedOk(tv, it.a, it.case, !!it.letterTiles);
+        if (tr === 'apos' && it.apos) tr = false;
         if (tr === true || tr === 'apos' || tr === 'typo') {
           s.ok = true; s.done = true;
           if (tr === 'apos') s.note = "Товчилсон үгэнд **'** тэмдэг тавина: **" + it.a[0] + '**';
@@ -3214,7 +3435,7 @@
       if (!s.ok) {
         if (!s.vals.some(function (v) { return String(v || '').trim(); })) { s.msg = ''; return refresh(key, 'input'); }   // хоосон: оролдлогод тооцохгүй
         s.tries++;
-        if (s.tries >= maxTries()) { s.reveal = true; s.done = true; if (it.k === 'gap') s.vals = it.a.map(function (x) { return x[0]; }); else s.vals = [it.a[0]]; s.bad = []; }
+        if (s.tries >= maxTries()) { s.reveal = true; s.done = true; if (!R.exam) { if (it.k === 'gap') s.vals = it.a.map(function (x) { return x[0]; }); else s.vals = [it.a[0]]; } s.bad = []; }
       }
       var stp = R.steps && R.steps[R.i];
       if (s.done || (stp && stp.type === 'setup' && key.indexOf(stp.id + '.') === 0)) { afterAnswer(key); if (!s.done) { var f = doc.getElementById('l2i-' + key); f = f && f.querySelector('input'); if (f) f.focus(); } }
@@ -3223,7 +3444,7 @@
     function onClick(e) {
       var b = e.target.closest ? e.target.closest('[data-a]') : null;
       if (!b || b.disabled || !root.contains(b)) return;
-      var fn = ACT[b.getAttribute('data-a')];
+      var fn = ACT[b.getAttribute('data-a')] || (X && X.act ? X.act[b.getAttribute('data-a')] : null);
       if (fn) { e.preventDefault(); fn(b, e); }
     }
     function onInput(e) {
@@ -3231,10 +3452,11 @@
       if (kind === 'fill') {
         var ns = t.getAttribute('data-ns'), j = Number(t.getAttribute('data-j'));
         var arr = ns === 'hw' ? R.hv.vals : prepVals(R.lid, ns); arr[j] = t.value;
-        t.classList.toggle('bad', U.hasCyr(t.value));
+        var cy = U.hasCyr(t.value) && !t.getAttribute('data-mn');
+        t.classList.toggle('bad', cy);
         var w = t.parentNode.querySelector('.l2-cyr');
-        if (U.hasCyr(t.value) && !w) { var p = doc.createElement('p'); p.className = 'l2-cyr l2-fb l2-bad'; p.setAttribute('role', 'alert'); p.textContent = U.MSG_CYR; t.parentNode.appendChild(p); }
-        else if (!U.hasCyr(t.value) && w) w.parentNode.removeChild(w);
+        if (cy && !w) { var p = doc.createElement('p'); p.className = 'l2-cyr l2-fb l2-bad'; p.setAttribute('role', 'alert'); p.textContent = U.MSG_CYR; t.parentNode.appendChild(p); }
+        else if (!cy && w) w.parentNode.removeChild(w);
         if (ns === 'hw') saveDraft(); else save();
       } else if (kind === 'hwtext') {
         var i = Number(t.getAttribute('data-i')); R.hv.typed[i] = t.value; R.hv.sp[i].method = t.value.trim() ? 'typed' : null; saveDraft();
@@ -3279,10 +3501,21 @@
       if (route === 'test') return weeklyTest(el);
       if ((m = /^(u\d+_\d+)\/hw$/.exec(route))) return homework(el, m[1]);
       if ((m = /^(u\d+_\d+)\/end$/.exec(route))) return finalScreen(el, m[1]);
-      if ((m = /^(u\d+_\d+)(?:\/(s\d+|kbd))?$/.exec(route))) return lesson(el, m[1], m[2]);
+      if ((m = /^(u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?)(?:\/(s\d+|kbd))?$/.exec(route))) return lesson(el, m[1], m[2]);
       return home(el);
     }
 
+    // exam2.js-д өгөх дотоод функцууд (ZTTExam2.attach). Энэ жагсаалтаас өөр зүйлд exam2.js хүрэхгүй.
+    var XAPI = {
+      P: function () { return P; }, R: function () { return R; }, setR: function (r) { R = r; }, root: function () { return root; }, index: function () { return INDEX; },
+      navSeq: function () { return navSeq; }, opts: opts, U: U, A: A, T: T, player: player, recdb: recdb,
+      save: save, ev: ev, call: call, push: push, schedulePush: schedulePush, token: token, paid: paid, today: today,
+      meta: meta, order: order, prevOf: prevOf, nextOf: nextOf, isOpen: isOpen, loadLesson: loadLesson, startLesson: startLesson, nav: nav,
+      drawStep: drawStep, redrawBody: redrawBody, refresh: refresh, afterAnswer: afterAnswer, S: S, playBtn: playBtn, img: img, announce: announce,
+      focusHead: focusHead, offlineCard: offlineCard, lockedView: lockedView, newView: newView, bindRoot: bindRoot, compose: compose, prepVals: prepVals,
+      addMissSrs: addMissSrs, markDay: markDay, getRec: getRec, needCheck: needCheck, lineNeed: lineNeed, mmss: mmss, exRec: exRec, noun: noun, checkItem: checkItem,
+      LOADING: LOADING, store: st
+    };
     var E = {
       ready: ready, show: show, home: home, lesson: lesson, homework: homework, review: review, finalScreen: finalScreen, progress: progress, weeklyTest: weeklyTest,
       _compare: function (a, b) { return compareHtml(a, b); },   // туршилтад
