@@ -2535,12 +2535,12 @@
       return Promise.all(tags).then(function (got) {
         if (my !== navSeq) return '';
         // Үнэгүй хэсгийн төгсгөл: эхлээд баяр хүргэнэ (e2 N2)
-        var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(after.endTitle || 'Баяр хүргэе! Та үнэгүй 6 хичээлийг бүгдийг нь дуусгалаа.') + '</h2><p>' + fmt(after.endLead || 'Одоо та англиар өөрийгөө танилцуулж чадна.') + '</p></div>';
+        var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(after.endTitle || 'Баяр хүргэе! Та үнэгүй хичээлүүдийг бүгдийг нь дуусгалаа.') + '</h2><p>' + fmt(after.endLead || 'Одоо та англиар өөрийгөө танилцуулж чадна.') + '</p></div>';
         // Үнэгүй хэсэг дуусч, дараагийнх нь төлбөртэй (нээлтийн үед 1А-ын дараа). Төлсөн суралцагчид «үнэгүй 6 хичээл» гэж бичихгүй (engine_hooks §22)
         if (!after.endScreen && payLocked(nextOf(R.lid))) {
           h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">Баяр хүргэе! Та үнэгүй хичээлүүдийг дуусгалаа.</h2><p>Одоо та англиар мэндэлж, өөрийгөө танилцуулж чадна.</p></div>';
           list = [{ kind: 'price' }, { kind: 'later', text: 'Үзсэн хичээлүүд, өдрийн давтлага тань үнэгүй нээлттэй хэвээр үлдэнэ.' }];
-        } else if (!after.endTitle && R.L.unit) h = h.replace('Та үнэгүй 6 хичээлийг бүгдийг нь дуусгалаа.', 'Та ' + R.L.unit + '-р бүлгийг дуусгалаа.');
+        } else if (!after.endTitle && R.L.unit) h = h.replace('Та үнэгүй хичээлүүдийг бүгдийг нь дуусгалаа.', 'Та ' + R.L.unit + '-р бүлгийг дуусгалаа.');
         list.forEach(function (x) {
           if (x.kind === 'compare') {
             var a = got[0] && got[0].blob ? blobUrl(got[0].blob) : '', b = got[1] && got[1].blob ? blobUrl(got[1].blob) : '';
@@ -3065,7 +3065,7 @@
         }
         var nu = nextUp(), h = '';
         h += '<div class="l2-card l2-hero"><h2 class="l2-h" tabindex="-1">' + (paid() ? 'Анхан түвшин' : freeCodes() ? 'Үнэгүй хэсэг: ' + freeCodes() + ' хичээл' : 'Үнэгүй хэсэг: 0, 1-р бүлэг') + '</h2><p>' +
-          (paid() ? 'Таны эрх нээлттэй. Дараагийн хичээлээ үргэлжлүүлээрэй.' : freeCodes() ? 'Эдгээр хичээлийн дараа та англиар мэндэлж, өөрийгөө танилцуулж чадна.' : '6 хичээлийн дараа та англиар өөрийгөө танилцуулж чадна.') + '</p>' +
+          (paid() ? 'Таны эрх нээлттэй. Дараагийн хичээлээ үргэлжлүүлээрэй.' : freeCodes() ? 'Эдгээр хичээлийн дараа та англиар мэндэлж, өөрийгөө танилцуулж чадна.' : 'Эдгээр хичээлийн дараа та англиар өөрийгөө танилцуулж чадна.') + '</p>' +
           (nu ? '<button type="button" class="l2-primary l2-wide" data-a="' + (nu.kind === 'hw' ? 'hw' : 'open') + '" data-l="' + esc(nu.id) + '">' + esc(nu.label) + '</button>' : (paid() ? '<p>Та нийтлэгдсэн бүх хичээлийг үзэж дууслаа. Шинэ хичээл нэмэгдэхэд энд харагдана.</p>' : '<p>Та үнэгүй хэсгийн бүх хичээлийг үзэж дууслаа.</p>')) + '</div>';
         if (storageBad) h += '<p class="l2-note">' + T.noStore + '</p>';
         h += reviewCard();

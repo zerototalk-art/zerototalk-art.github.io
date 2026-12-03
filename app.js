@@ -629,7 +629,7 @@ app.addEventListener('click', async e => {
 async function buyView() {
   notice(''); V = null; $('#sub').textContent = 'Анхан түвшин';
   // Төлбөрийн хэсэг нээгдэх хүртэл (config.js L2_PAY_LIVE) шинэ захиалга авахгүй. Эрхээ сунгах, хүлээгдэж буй захиалга хэвээр (engine_hooks §22)
-  if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>Төлбөрийн хэсэг нээгдэх хүртэл 0 ба 1-р бүлгийн 6 хичээлийг үнэгүй үзэж болно.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү очих</a></div>'; return; }
+  if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>Одоогоор 0.1, 0.2, 1А хичээлийг үнэгүй үзэж болно.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү очих</a></div>'; return; }
   if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд Google-ээр нэвтэрнэ үү.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
   if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Таны эрх нээлттэй</h1><p>${day(me.until)} хүртэл.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a></div>`; return; }
   app.innerHTML = '<p class="mute">Ачаалж байна…</p>';

@@ -1,5 +1,5 @@
 // Апп шиг суулгах, интернэтгүй үед хадгалсан хуудсыг нээх
-const V = 'ztt-v6';
+const V = 'ztt-v7';
 const SHELL = ['./', 'index.html', 'app.html', 'src.js', 'style.css', 'app.js', 'config.js', 'content.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'lessons/01.json', 'lessons/02.json', 'lessons/03.json', 'privacy.html',
   'rec.js', 'lesson2.html', 'lesson2.js', 'lesson2.css', 'lessons2/index.json', 'lessons2/audio/index.json', 'lessons2/img/index.json', 'lessons2/u0_1.json', 'lessons2/u0_2.json', 'lessons2/u1_1.json'];
 const OPT = ['exam2.js?v=1.2'];   // шалгалтын модуль (engine_hooks §21): байхгүй бол суулгалт унахгүй
