@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Дуу бичлэг шалгах</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;max-width:760px;margin:auto;color:#14213D;background:#F4F7FE}
+h1{font-size:20px;margin:4px 0 6px} p{margin:4px 0 12px;font-size:14px;color:#4A5570}
+select,button{font-size:15px;padding:8px 12px;border-radius:10px;border:1px solid #C8D2E8;background:#fff}
+.row{background:#fff;border:1px solid #D5DDEE;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.row button{flex:none;background:#2563EB;color:#fff;border:0;min-width:44px;min-height:44px}
+.row.miss button{background:#B8C2D9}
+.t{font-size:15px;line-height:1.35} .id{font-size:11px;color:#7A86A3;margin-top:2px}
+.flag{flex:none;margin-left:auto}
+#bar{position:sticky;top:0;background:#F4F7FE;padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<h1>Хичээлийн дуу бичлэг шалгах</h1>
+<p>Хичээлээ сонгоод ▶ дээр дарж сонсоорой. Буруу уншсан мөрийн ⚑ тэмдгийг дарна. Дуусаад «Тэмдэглэснээ хуулах» товчийг дарж Claude-д илгээнэ.</p>
+<div id="bar"><select id="les"></select><button id="copy">Тэмдэглэснээ хуулах</button><span id="st"></span></div>
+<div id="list"></div>
+<script src="config.js"></script>
+<script>
+var API = (window.ZTT_CONFIG && ZTT_CONFIG.API_URL) || '';
+var man, have = {}, cache = {}, flags = {};
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function st(t) { document.getElementById('st').textContent = t; }
+Promise.all([
+  fetch('lessons2/audio/manifest.json').then(function (r) { return r.json(); }),
+  fetch(API + '?audio=list').then(function (r) { return r.json(); })
+]).then(function (a) {
+  man = a[0]; (a[1].ids || []).forEach(function (i) { have[i] = 1; });
+  var ls = {}; man.items.forEach(function (x) { ls[x.id.split('.')[0]] = 1; });
+  var s = document.getElementById('les');
+  Object.keys(ls).forEach(function (l) { var o = el('option', '', l); o.value = l; s.appendChild(o); });
+  s.onchange = draw; draw();
+  st(Object.keys(have).length + ' / ' + man.items.length + ' бэлэн');
+}).catch(function () { st('Ачаалж чадсангүй'); });
+function draw() {
+  var l = document.getElementById('les').value, box = document.getElementById('list'); box.innerHTML = '';
+  man.items.filter(function (x) { return x.id.split('.')[0] === l; }).forEach(function (x) {
+    var r = el('div', 'row' + (have[x.id] ? '' : ' miss')), b = el('button', '', '▶'), d = el('div');
+    d.appendChild(el('div', 't', (x.voice !== 'N' ? x.voice + ': ' : '') + [].concat(x.say).join(' / ')));
+    d.appendChild(el('div', 'id', x.id + (have[x.id] ? '' : ' — хараахан бэлэн биш')));
+    var f = el('button', 'flag', flags[x.id] ? '⚑' : '⚐'); f.style.background = flags[x.id] ? '#B42318' : '#fff'; f.style.color = flags[x.id] ? '#fff' : '#14213D';
+    f.onclick = function () { flags[x.id] = !flags[x.id]; draw(); };
+    b.onclick = function () { play(x.id); };
+    r.appendChild(b); r.appendChild(d); r.appendChild(f); box.appendChild(r);
+  });
+}
+function play(id) {
+  if (!have[id]) return;
+  if (cache[id]) { new Audio(cache[id]).play(); return; }
+  st('Ачаалж байна…');
+  fetch(API + '?audio=get&ids=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (j) {
+    var b = j.files && j.files[id]; if (!b) { st('Файл олдсонгүй'); return; }
+    cache[id] = 'data:audio/mpeg;base64,' + b; st(''); new Audio(cache[id]).play();
+  });
+}
+document.getElementById('copy').onclick = function () {
+  var ids = Object.keys(flags).filter(function (k) { return flags[k]; });
+  var t = ids.length ? 'Буруу дуу: ' + ids.join(', ') : 'Бүх дуу зөв';
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { st('Хууллаа: ' + ids.length); }, function () { prompt('Хуулаад Claude-д илгээнэ үү:', t); });
+};
+</script>
+</body></html>

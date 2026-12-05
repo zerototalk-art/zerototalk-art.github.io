@@ -1,0 +1,1501 @@
+/* Zero to Talk — Тоглоомын төв v2 (game.html). Гадны сан, CDN ашиглахгүй.
+   Цэвэр логик: game-core.js (GMCore). Энд: DOM, дуу, хадгалалт, урсгал.
+   v1-ээс хадгалсан: дууг нээх (iOS unlock), дуугүй/дотоод хөтөч илрүүлэх, хуваалцах урсгал, цагийн хамгаалалт (G === g && !g.over),
+   ижил утгын бүлэг (distract), aria-live нэг бүс, ✓/✗ тэмдэг, lang="en".
+   v2.1 (review/game2_fixes_log.md): анхны зочинд «▶ Тоглох», туршлагын оноо, «Шат», ярих 3 түвшин (A/B/C), урилга. */
+(function () {
+  'use strict';
+  var C = window.GMCore;
+  var app = document.getElementById('app'), live = document.getElementById('gm-live');
+  var DATA = null, AUD = {}, timer = null, homeTimer = null, G = null;
+  var SITE = 'https://zerototalk-art.github.io/', GAME_URL = SITE + 'game.html';
+  var UA = navigator.userAgent || '', AND = /Android/i.test(UA), INAPP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(UA);
+  var TTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance), SOUND = TTS, NO_EN_VOICE = false;
+  var PREVIEW = /[?&]preview=1/.test(location.search);
+  var CH = C.parseCh(location.search);
+  var DQ = (function () { var m = /[?&]d=(\d{1,4})(?:&|$)/.exec(location.search); return m ? Number(m[1]) : null; })();
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var GUM = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), MR = !!window.MediaRecorder;
+  var MIC = false;                                     // detectMic() тодорхойлно
+  var RM = false; try { RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  /* ---------- Туслах ---------- */
+  function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function btn(cls, txt, fn) { var b = h('button', cls, txt); b.type = 'button'; if (fn) b.onclick = fn; return b; }
+  function isEn(s) { return /[a-z]/i.test(s) && !/[а-яөүё]/i.test(s); }
+  function en(e) { e.lang = 'en'; return e; }
+  /* design2 (GMFX): дуу, хөдөлгөөн, үгийн дүрс (game-fx.js). Байхгүй бол хуучин дуу, дүрсгүй. */
+  var FXL = window.GMFX || null, MN2EN = null;
+  function picEn(t) { try { return FXL && FXL.pic ? FXL.pic(t) : null; } catch (e) { return null; } }
+  function picMn(t) {                                  // монгол утга → тухайн англи үгийн дүрс (утга аль хэдийн харагдаж байгаа үед л)
+    if (!FXL || !DATA) return null;
+    if (!MN2EN) { MN2EN = {}; DATA.words.forEach(function (w) { if (!Object.prototype.hasOwnProperty.call(MN2EN, w.mn)) MN2EN[w.mn] = w.en; }); }
+    return Object.prototype.hasOwnProperty.call(MN2EN, t) ? picEn(MN2EN[t]) : null;
+  }
+  function bigPic(q, w) { var p = w && picEn(w.en); if (p && q && q.parentNode) { p.className += ' big'; q.parentNode.insertBefore(p, q); } }
+  function burst(host, txt, hot) { try { if (FXL && FXL.burst) FXL.burst(host, txt, hot); } catch (e) {} }
+  function md(tag, cls, s) {                           // «**тод**» → <b>; innerHTML ашиглахгүй
+    var e = h(tag, cls), parts = String(s || '').split(/\*\*(.+?)\*\*/);
+    parts.forEach(function (p, i) {
+      if (!p) return;
+      if (i % 2) { var b = h('b', '', p); if (isEn(p)) b.lang = 'en'; e.appendChild(b); }
+      else e.appendChild(document.createTextNode(p));
+    });
+    if (isEn(String(s || '').replace(/\*\*/g, ''))) e.lang = 'en';
+    return e;
+  }
+  function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+  function fresh() {
+    clearInterval(homeTimer); homeTimer = null; app.innerHTML = ''; window.scrollTo(0, 0);
+    app.classList.remove('gm-hub');
+    try { if (G) document.body.classList.add('gm-on'); else document.body.classList.remove('gm-on'); } catch (e) {}
+    app.classList.remove('gm-enter');
+    if (G && !RM) { void app.offsetWidth; app.classList.add('gm-enter'); }      // дэлгэц бүр зөөлөн гулсаж орж ирнэ
+  }
+  function focusEl(e) { if (!e) return; e.setAttribute('tabindex', '-1'); try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); } }
+  function nowMs() { return Date.now(); }
+  function today() { return C.ubDay(nowMs()); }
+  function pre() { return C.preLaunch(today()); }     // нээхээс өмнө: «Өдрийн 5» №1, хуваалцахгүй (game2_fe M1)
+
+  /* ---------- Хадгалалт: localStorage бүгд try/catch дотор ---------- */
+  var P = 'ztt:game:';
+  function sget(k, def) { try { var r = localStorage.getItem(P + k); if (r == null) return def; var v = JSON.parse(r); return v == null ? def : v; } catch (e) { return def; } }
+  function sset(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} }
+  function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
+
+  /* ---------- Статистик (engine_hooks §18-ийн нэрс) ---------- */
+  function stat(ev, extra) {
+    var api = window.ZTT_CONFIG && window.ZTT_CONFIG.API_URL, b = { action: 'placeStat', ev: ev };
+    if (extra) for (var k in extra) b[k] = extra[k];
+    if (PREVIEW) { if (window.console) console.log('[game] ' + JSON.stringify(b)); return; }
+    if (!api || !window.fetch) return;
+    try { fetch(api, { method: 'POST', body: JSON.stringify(b), keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+
+  /* ---------- Үгийн дуу (v1): нэг <audio>, mp3 байхгүй бол хөтчийн англи хоолой ---------- */
+  var A = null, tok = 0, voice = null;
+  function voices() { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } }
+  function pickVoice() {
+    if (!TTS) return;
+    var vs = voices(), L = function (v) { return String(v.lang || '').replace('_', '-'); };
+    voice = vs.filter(function (v) { return /^en-GB/i.test(L(v)); })[0] || vs.filter(function (v) { return /^en/i.test(L(v)); })[0] || null;
+    NO_EN_VOICE = vs.length > 0 && !voice;
+  }
+  // Хоолой хожуу ачаалагдвал нүүрийг дахин зурна (эхлэхэд 1 секунд хүлээхгүй, game2_fe N6)
+  function onVoices() { var was = SOUND; pickVoice(); if (!DATA) return; evalSound(); if (SOUND !== was && !G) home(); }
+  if (TTS) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', onVoices); } catch (e) { speechSynthesis.onvoiceschanged = onVoices; } }
+  function hasMp3() { for (var k in AUD) return true; return false; }
+  function evalSound() {
+    pickVoice();
+    var empty = TTS && !voices().length;
+    SOUND = hasMp3() || (TTS && !NO_EN_VOICE && !(empty && AND && INAPP));
+  }
+  function audioEl() { if (!A) { A = new Audio(); A.setAttribute('playsinline', ''); A.preload = 'auto'; } return A; }
+  function unlock() {                                  // «Эхлэх» дарсан үйлдэл дотор (iOS)
+    try { var a = audioEl(); if (!a.src && hasMp3()) { a.muted = true; var p = a.play(); if (p && p.catch) p.catch(function () {}); a.pause(); a.muted = false; } } catch (e) {}
+    try { if (TTS) { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+    fxCtx();
+  }
+  function stop() {
+    tok++;
+    if (A) { A.onerror = null; A.onended = null; try { A.pause(); } catch (e) {} }
+    try { if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak(text, my, slow, onend) {
+    if (!TTS || !text || my !== tok) return;
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+    var list = [].concat(text);
+    list.forEach(function (t, i) {
+      try {
+        var u = new SpeechSynthesisUtterance(String(t)); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = slow ? 0.6 : 0.9;
+        if (onend && i === list.length - 1) u.onend = function () { if (my === tok) onend(); };
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    });
+  }
+  function play(aid, sayTxt, slow, onend) {
+    if (!SOUND) return;
+    stop(); var my = tok, done = false;
+    var fb = function () { if (done || my !== tok) return; done = true; speak(sayTxt, my, slow, onend); };
+    if (aid && AUD[aid]) {
+      var a = audioEl(); a.onerror = fb; a.onended = function () { if (my === tok && onend) onend(); };
+      a.src = 'lessons2/audio/' + aid + '.mp3';
+      try { a.playbackRate = slow ? 0.75 : 1; } catch (e) {}
+      try { var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') fb(); }); } catch (e) { fb(); }
+    } else speak(sayTxt, my, slow, onend);
+  }
+  function preload(w) { if (w && w.aid && AUD[w.aid] && window.fetch) { try { fetch('lessons2/audio/' + w.aid + '.mp3').catch(function () {}); } catch (e) {} } }
+  // 🔊 ба 🐢 товч
+  function plays(item, withSlow) {
+    var box = h('div', 'gm-plays');
+    if (!SOUND) return box;
+    var p = btn('gm-play', '', function () { play(item.aid, item.say || item.en); }); p.innerHTML = SVG.spk; p.setAttribute('aria-label', 'Сонсох');
+    box.appendChild(p);
+    if (withSlow) { var s = btn('gm-play slow', '🐢', function () { play(item.aid, item.say || item.en, true); }); s.setAttribute('aria-label', 'Удаан сонсох'); box.appendChild(s); }
+    return box;
+  }
+
+  /* ---------- Тоглоомын дуу: WebAudio-гаар нийлэгжүүлнэ (файлгүй), унтрааж болно ---------- */
+  var FX = { on: sget('fx', 1) !== 0, ctx: null };
+  function fxCtx() {
+    if (!FX.on) return null;
+    try {
+      if (!FX.ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; FX.ctx = new AC(); }
+      if (FX.ctx.state === 'suspended' && FX.ctx.resume) FX.ctx.resume();
+    } catch (e) { return null; }
+    return FX.ctx;
+  }
+  function tone(c, f, t0, dur, type, vol) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function fx(kind, n) {
+    if (!FX.on) return;
+    try { if (navigator.vibrate && AND && (kind === 'bad' || kind === 'ok')) navigator.vibrate(kind === 'bad' ? 30 : 12); } catch (e) {}
+    var c = fxCtx(); if (!c) return;
+    if (FXL && FXL.play) { try { FXL.play(c, kind, n); } catch (e) {} return; }
+    try {
+      var t = c.currentTime + 0.01;
+      if (kind === 'ok') { tone(c, 660, t, 0.12); tone(c, 990, t + 0.09, 0.18); }
+      else if (kind === 'bad') tone(c, 196, t, 0.22, 'triangle', 0.09);
+      else if (kind === 'tap') tone(c, 1200, t, 0.04, 'sine', 0.04);
+      else if (kind === 'combo') { var b = 520 * Math.pow(1.12, Math.min(8, n || 1)); tone(c, b, t, 0.1); tone(c, b * 1.5, t + 0.08, 0.16); }
+      else if (kind === 'win' || kind === 'level') [523, 659, 784, 1047].forEach(function (f, i) { tone(c, f, t + i * 0.11, kind === 'win' ? 0.22 : 0.3, 'triangle', 0.1); });
+    } catch (e) {}
+  }
+  function shake(el) { if (RM || !el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  function floatUp(host, txt) {
+    if (RM || !host) return;
+    var f = h('span', 'gm-float', txt); f.setAttribute('aria-hidden', 'true'); host.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 950);
+  }
+  function confetti() {                                // зөвхөн хувийн дээд амжилтад
+    if (RM) return;
+    try {
+      var cv = h('canvas', 'gm-confetti'); cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+      var W = window.innerWidth || 360, H = window.innerHeight || 640, dpr = Math.min(3, window.devicePixelRatio || 1), t0 = nowMs();
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); var x = cv.getContext('2d'); if (x.setTransform) x.setTransform(dpr, 0, 0, dpr, 0, 0);   // DPR 2–3 дээр бүдэг биш (game2_fe N7)
+      var cols = ['#2563EB', '#FF5A36', '#0F7A4F', '#F59E0B', '#9DBBFF'], ps = [];
+      for (var i = 0; i < 90; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * 0.4, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 6, c: cols[i % cols.length], r: Math.random() * 6 });
+      var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+      (function step() {
+        var el = nowMs() - t0; x.clearRect(0, 0, W, H);
+        ps.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.r += 0.1; x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+        if (el < 1200) raf(step); else if (cv.parentNode) cv.parentNode.removeChild(cv);
+      })();
+    } catch (e) {}
+  }
+
+  /* ---------- Микрофон илрүүлэх (зөвшөөрөл асуухгүй) ---------- */
+  function detectMic() {
+    return new Promise(function (res) {
+      if (!GUM && !SR) return res(false);
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+          navigator.mediaDevices.enumerateDevices().then(function (ds) {
+            ds = ds || []; res(ds.length === 0 ? GUM : ds.some(function (d) { return d.kind === 'audioinput'; }));
+          }, function () { res(GUM); });
+        } else res(GUM);
+      } catch (e) { res(false); }
+    });
+  }
+  // A: SpeechRecognition, B: бичлэг + өөрөө харьцуулах, C: загварыг сонсоод чангаар хэлээд «✓ Хэллээ» (Facebook дотор ч ажиллана, design S1)
+  function speakTier() { if (!MIC || INAPP) return 'C'; return SR ? 'A' : (GUM && MR) ? 'B' : 'C'; }
+
+  /* ---------- Явц: оноо, түвшин, тасралтгүй өдөр, давтлага ---------- */
+  function ltMap() { var m = sget('lt', {}); return m && typeof m === 'object' ? m : {}; }
+  function wKey(w) { return 'w:' + w.en; }
+  function sKey(s) { return 's:' + s.id; }
+  function ltSave(map) { sset('lt', map); }
+  function dueCount() {
+    var m = ltMap(), d = today(), keys = DATA.words.map(wKey).concat((DATA.sentences || []).map(sKey));
+    return C.ltDue(m, keys, d).length;
+  }
+  function xpToday() { var x = sget('xpd', null); return x && x.d === today() ? num(x.x) : 0; }
+  // Тоглоом дуусахад нэг удаа: оноо, өдрийн зорилт, тасралтгүй өдөр, тоглосон өдрийн тоо
+  function strength() { var m = ltMap(), n = 0; DATA.words.forEach(function (w) { var e = m[wKey(w)]; if (e && e.b >= 3) n++; }); return n; }
+  function played() { return num(sget('games', 0)) > 0 || num(sget('xp', 0)) > 0; }
+  function award(g, xp) {
+    if (g.aw) return g.aw;                             // «Өдрийн 5»: 5 дахь хариултын дараа шууд бичсэн (game2_fe M4)
+    var d = today(), before = num(sget('xp', 0)), lv0 = C.level(before).lv;
+    sset('games', num(sget('games', 0)) + 1);
+    xp = Math.max(0, Math.round(xp));
+    sset('xp', before + xp);
+    var xd0 = xpToday(); sset('xpd', { d: d, x: xd0 + xp });
+    var sp = C.streakPlay(sget('streak', null), d); sset('streak', sp.st);
+    var pd = sget('days', { l: -1, n: 0 }); if (pd.l !== d) { pd = { l: d, n: num(pd.n) + 1 }; sset('days', pd); g.newDay = pd.n; }
+    var lv1 = C.level(before + xp).lv;
+    g.aw = { xp: xp, lvUp: lv1 > lv0 ? lv1 : 0, streak: sp, goal: xd0 < C.DAILY_GOAL && xd0 + xp >= C.DAILY_GOAL, days: pd.n };
+    return g.aw;
+  }
+  function lt(key, grade) { if (!key || (G && G.noLt)) return; var m = ltMap(); C.ltUpdate(m, key, grade, today()); ltSave(m); }
+
+  /* ---------- Тоглолтын төлөв, навигаци (v1) ---------- */
+  var rec = null;                                      // идэвхтэй SpeechRecognition / MediaRecorder
+  function stopRec() {
+    if (!rec) return; var r = rec; rec = null;
+    try { if (r.sr) r.sr.abort(); } catch (e) {}
+    try { if (r.mr && r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {}
+    try { if (r.stream) r.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    clearTimeout(r.to);
+  }
+  function quit() { if (G) G.over = true; clearInterval(timer); timer = null; stop(); stopRec(); }
+  function inGame() { return !!(history.state && history.state.gm); }
+  function leave() { if (inGame()) { try { history.back(); return; } catch (e) {} } home(); }
+  window.addEventListener('popstate', function () { if (DATA) home(); });
+  document.addEventListener('visibilitychange', function () {
+    var now = nowMs();
+    if (document.hidden) { stop(); stopRec(); if (G && !G.over) { if (G.clock) G.clock.pause(now); if (G.watch) G.watch.pause(now); if (G.rclock) G.rclock.pause(now); } }
+    else if (G && !G.over) { if (G.clock) G.clock.resume(now); if (G.watch) G.watch.resume(now); if (G.rclock) G.rclock.resume(now); if (G.tick) G.tick(); }
+  });
+  window.addEventListener('pagehide', function () { stop(); stopRec(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+    if (G && !G.over && G.onKey && G.onKey(e)) { e.preventDefault(); return; }
+    if (!/^[1-4]$/.test(e.key)) return;                // 1–4: сонголт
+    var bs = app.querySelectorAll('.gm-opt:not([aria-disabled])'), b = bs[Number(e.key) - 1];
+    if (b) { e.preventDefault(); b.click(); }
+  });
+  (function () {                                       // анхны хүрэлтээр WebAudio-г нээнэ
+    var EV = ['pointerdown', 'keydown', 'touchend', 'click'];
+    var once = function () {
+      var c = fxCtx();
+      if (!FX.on || (c && c.state === 'running')) EV.forEach(function (n) { document.removeEventListener(n, once, true); });
+    };
+    EV.forEach(function (n) { document.addEventListener(n, once, true); });
+  })();
+
+  /* ---------- Дэлгэцийн хэсгүүд ---------- */
+  function header(label, right) {
+    var top = h('div', 'gm-top');
+    var x = btn('gm-x', '✕', leave); x.setAttribute('aria-label', 'Тоглоомоос гарах'); top.appendChild(x);
+    top.appendChild(h('span', 'gm-lab', label));
+    var sn = btn('gm-snd', '', function () {
+      FX.on = !FX.on; sset('fx', FX.on ? 1 : 0); sndPaint(sn); sndOff(); if (FX.on) { fxCtx(); fx('tap'); }
+      say(FX.on ? 'Дохионы дуу асаалттай.' : 'Дохионы дуу унтраалттай.');
+    });
+    sndPaint(sn); top.appendChild(sn);
+    var r = h('span', 'gm-time', right); top.appendChild(r); app.appendChild(top); return { top: top, right: r };
+  }
+  var SVG = {
+    bell: '<svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+    off: '<svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.2A6 6 0 0 1 18 11v5l1.5 2H8M6 11v5l-1.5 2"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.5 3.5l17 17"/></svg>',
+    spk: '<svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" class="f"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    logo: '<svg width="34" height="31" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>'
+  };
+  function sndOff() { if (!FX.on && FX.ctx && FX.ctx.suspend) { try { FX.ctx.suspend(); } catch (e) {} } }   // унтраахад WebAudio зогсоно (code 10)
+  function sndPaint(b) { b.innerHTML = FX.on ? SVG.bell : SVG.off; b.setAttribute('aria-label', 'Дохионы дуу'); b.setAttribute('aria-pressed', FX.on ? 'true' : 'false'); b.title = FX.on ? 'Дохионы дуу асаалттай' : 'Дохионы дуу унтраалттай'; }
+  function brandLink() { var a = h('a', 'gm-brand'); a.href = SITE; a.innerHTML = SVG.logo + '<span>Zero to Talk</span>'; return a; }
+  function bar(p) { var b = h('div', 'gm-bar'), s = h('span'); b.setAttribute('aria-hidden', 'true'); s.style.width = Math.round(p * 100) + '%'; b.appendChild(s); app.appendChild(b); return s; }
+  function options(list, correct, onDone, host) {
+    var box = h('div', 'gm-opts'), locked = false, btns = [];
+    list.filter(function (o, i) { return list.indexOf(o) === i; }).forEach(function (o) {
+      var b = btn('gm-opt', o); b.dataset.ok = o === correct ? '1' : '';
+      if (isEn(o)) b.lang = 'en'; else { var pc = picMn(o); if (pc) b.insertBefore(pc, b.firstChild); }
+      b.onclick = function () {
+        if (locked) return; locked = true;
+        var ok = b.dataset.ok === '1';
+        btns.forEach(function (c) {
+          c.setAttribute('aria-disabled', 'true');
+          if (c.dataset.ok === '1') { c.classList.add('ok'); c.insertBefore(document.createTextNode('✓ '), c.firstChild); }
+        });
+        if (!ok) { b.classList.add('bad'); b.insertBefore(document.createTextNode('✗ '), b.firstChild); shake(b); }
+        fx(ok ? 'ok' : 'bad');
+        say(ok ? 'Зөв.' : 'Буруу. Зөв хариулт: ' + correct);
+        onDone(ok, box);
+      };
+      btns.push(b); box.appendChild(b);
+    });
+    (host || app).appendChild(box); return box;
+  }
+  function feedback(kind, title, extra) {              // kind: ok | bad | mid
+    var f = h('div', 'gm-fb');
+    f.appendChild(h('p', 'gm-res ' + kind, title));
+    (extra || []).forEach(function (e) { if (e) f.appendChild(typeof e === 'string' ? md('p', '', e) : e); });
+    app.appendChild(f); return f;
+  }
+  function missOf(w) { return { en: w.en, mn: w.mn, aid: w.aid, say: w.say, l: w.l }; }
+  function wordLine(enTxt, mn) { var p = h('p', 'gm-wl'), pc = picEn(enTxt); if (pc) p.appendChild(pc); p.appendChild(en(h('b', '', enTxt))); p.appendChild(document.createTextNode(' — ' + mn)); return p; }
+  function nextBtn(fn, last) {
+    var b = btn('gm-btn', last ? 'Дүнгээ харах' : 'Үргэлжлүүлэх', fn); app.appendChild(b);
+    try { b.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    try { b.focus({ preventScroll: true }); } catch (e) {}
+    return b;
+  }
+
+  /* ---------- Нүүр ---------- */
+  // [түлхүүр, дүрс, нэр, нэг мөр тайлбар] — дэлгэрэнгүй дүрэм нь эхлэхийн өмнөх дэлгэц эсвэл эхний даалгаварт (design M1)
+  var MODES = [
+    ['race', '⏱', '1 минутын уралдаан', '1 минутад хэдэн англи үгийн утгыг олох вэ?'],
+    ['match', '🧩', 'Хос олох уралдаан', 'Англи үгийг монгол утгатай нь аль болох хурдан хослуулаарай.'],
+    ['spell', '🔤', 'Үг угсрах', 'Монгол утгыг хараад англи үгийг үсгээр нь угсраарай.'],
+    ['sent', '🧱', 'Өгүүлбэр угсрах', 'Монгол өгүүлбэрийн утгаар англи өгүүлбэр угсраарай.'],
+    ['speak', '🎤', 'Хэлээд үз', 'Англи өгүүлбэр, бэлэн хэллэгийг чангаар хэлээрэй.'],
+    ['listen', '🎧', 'Сонсоод таних', 'Англи үгийг сонсоод аль үг болохыг сонгоорой.'],
+    ['quiz', '🧠', 'Сорил', 'Хичээлүүдийн 10 асуултад хариулаад тайлбарыг нь хараарай.']
+  ];
+  var RULES = {
+    race: '1 минутад аль болох олон англи үгийн монгол утгыг сонгоорой. Дараалан 3 удаа зөв хариулбал хариулт бүрт 2 дахин, 6 удаа зөв хариулбал 3 дахин их оноо авна. Буруу хариулт бүрт цаг тань 3 секундээр багасна.',
+    match: 'Англи үгийг монгол утгатай нь хослуулаарай. Нийт 3 тойрог байна. Тойрог бүрт өмнөхөөсөө бага хугацаа өгнө. Буруу хос бүрт хугацаа тань 2 секундээр нэмэгдэнэ.'
+  };
+  // Шат ахих тусам нээгдэх хувилбар (design S7)
+  var UNLOCK = { match: [3, 'Шат 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Шат 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
+  function lv() { return C.level(num(sget('xp', 0))).lv; }
+  function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
+  function chromeLink() {
+    var c = h('a', 'gm-btn', 'Chrome хөтчөөр нээх'), url = 'https://' + location.host + location.pathname + location.search;
+    c.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    c.onclick = function () { stat('game_inapp', { to: 'chrome', inapp: 1, tts: SOUND ? 1 : 0 }); };
+    return c;
+  }
+  // Нэг мөр + «Chrome-д нээх» + дэлгэрэнгүй (design M1, game2_fe S4, game2_mn M1, S10, S11)
+  function gate() {
+    if (!INAPP && SOUND) return null;
+    var box = h('div', 'gm-gate'); box.setAttribute('role', 'note');
+    box.appendChild(h('p', '', INAPP
+      ? '🔇 ' + appName() + ' дотор англи үгийн дуудлага сонсогдохгүй, микрофон ажиллахгүй байж магадгүй.'
+      : '🔇 Энэ хөтөч англи үгийг дуудаж чадахгүй байна. Тоглоомыг Chrome эсвэл Safari хөтчөөр нээгээрэй.'));
+    if (AND && INAPP) box.appendChild(chromeLink());
+    var det = h('details', 'gm-det'), sum = h('summary', '', 'Дэлгэрэнгүй');
+    det.appendChild(sum);
+    if (INAPP) {
+      det.appendChild(h('p', '', 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'));
+      det.appendChild(h('p', '', 'Хөтөч солиход таны тасралтгүй өдөр, туршлагын оноо шинээр эхэлнэ.'));
+    }
+    if (!SOUND) det.appendChild(h('p', '', 'Англи үгийн дуудлага сонсогдохгүй үед «Сонсоод таних» тоглоомоос бусад бүх тоглоом ажиллана. Сонсох даалгаврын оронд асуултыг бичгээр гаргана.'));
+    if (det.children.length > 1) box.appendChild(det);
+    return box;
+  }
+  function ring(x, goal) {
+    var NS = 'http://www.w3.org/2000/svg', r = 18, L = 2 * Math.PI * r, f = Math.min(1, x / goal);
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 44 44'); s.setAttribute('class', 'gm-ring'); s.setAttribute('aria-hidden', 'true');
+    [['bg', 0], ['fg', 1]].forEach(function (k) {
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', '22'); c.setAttribute('cy', '22'); c.setAttribute('r', String(r)); c.setAttribute('class', k[0]);
+      if (k[1]) { c.setAttribute('stroke-dasharray', String(L)); c.setAttribute('stroke-dashoffset', String(L * (1 - f))); }
+      s.appendChild(c);
+    });
+    return s;
+  }
+  function statsPanel() {
+    var d = today(), sv = C.streakView(sget('streak', null), d), xp = num(sget('xp', 0)), L = C.level(xp), xd = xpToday();
+    var box = h('div', 'gm-stats');
+    var a = h('div', 'gm-stat');
+    var fire = h('b', 'gm-fire' + (sv.today ? '' : ' off'), '🔥 ' + sv.s); a.appendChild(fire);
+    a.appendChild(h('small', '', 'өдөр тасралтгүй'));
+    if (sv.f) a.appendChild(h('small', '', '🛡 хамгаалалт: ' + sv.f));
+    a.setAttribute('aria-label', 'Тасралтгүй өдөр: ' + sv.s + (sv.f ? '. Хамгаалалт: ' + sv.f : '') + (sv.today ? '. Өнөөдөр тоглосон.' : '.'));
+    var b = h('div', 'gm-stat');
+    b.appendChild(h('b', '', 'Шат ' + L.lv));
+    var xb = h('div', 'gm-xpbar'), xs = h('span'); xs.style.width = (L.max ? 100 : Math.round(100 * L.into / L.need)) + '%'; xb.appendChild(xs); xb.setAttribute('aria-hidden', 'true'); b.appendChild(xb);
+    b.appendChild(h('small', '', L.max ? 'Хамгийн дээд шат' : 'Дараагийн шат хүртэл: ' + (L.need - L.into) + ' туршлагын оноо'));
+    b.setAttribute('aria-label', 'Шат: ' + L.lv + '. Нийт туршлагын оноо: ' + xp + '.');
+    var c = h('div', 'gm-stat');
+    c.appendChild(ring(xd, C.DAILY_GOAL));
+    c.appendChild(h('small', '', 'Өнөөдөр: ' + Math.min(xd, 999) + '/' + C.DAILY_GOAL));
+    c.setAttribute('aria-label', 'Өдрийн зорилт: ' + C.DAILY_GOAL + ' туршлагын оноо. Өнөөдөр авсан: ' + xd + '.');
+    [a, b, c].forEach(function (x) { x.setAttribute('role', 'group'); box.appendChild(x); });
+    var out = [box];
+    if (sv.risk) out.push(h('p', 'gm-risk', sv.freeze ? 'Та өчигдөр тоглоогүй байна. Өнөөдөр тоглобол хамгаалалт ашиглагдаж, тасралтгүй өдрийн тоо тань хадгалагдана.' : 'Тасралтгүй өдрийн тоогоо хадгалахын тулд өнөөдөр нэг тоглоом тоглоорой.'));
+    else if (sv.lost >= 2) out.push(h('p', 'gm-risk', 'Тасралтгүй өдрийн тоо тань тэглэгдсэн байна. Өнөөдрөөс дахин эхлээрэй!'));
+    return out;
+  }
+  function d5Rec(day) { var r = sget('d5:' + day, null); return r && Array.isArray(r.res) ? r : null; }
+  function d5Aria(res) { return 'Дүн: 4 асуултаас ' + C.gridScore(res) + ' зөв.' + (res.length > 4 ? (C.spoke(res[4]) ? ' Ярих даалгаврыг хийсэн.' : ' Ярих даалгаврыг алгассан.') : ''); }
+  function dailyCard(secondary) {
+    var d = today(), no = C.dayNo(d), r = d5Rec(d), done = r && r.res.length >= 5;
+    var box = h('section', 'gm-daily' + (secondary ? ' sec' : '')); box.setAttribute('aria-labelledby', 'gm-d5h');
+    var t = h('h2', '', 'Өдрийн 5 · №' + no); t.id = 'gm-d5h'; box.appendChild(t);
+    if (done) {
+      var gr = h('p', 'gm-grid', C.grid(r.res)); gr.setAttribute('aria-label', d5Aria(r.res)); box.appendChild(gr);
+      box.appendChild(h('p', '', 'Та өнөөдрийн 5 асуултад хариулж дууслаа. Маргааш шинэ 5 асуулт гарна.'));
+      if (!pre()) box.appendChild(btn('gm-btn', 'Дүнгээ хуваалцах', function () { shareDaily(no, r.res); }));
+    } else {
+      box.appendChild(h('p', '', 'Өдөр бүр шинэ 5 асуулт гарна. Асуулт нь бүх хүнд адилхан. Та нэг л удаа оролдоно.'));
+      var started = r && r.res.length;
+      box.appendChild(btn('gm-btn', started ? 'Үргэлжлүүлэх (' + r.res.length + '/5)' : 'Эхлэх', function () { start('daily'); }));
+    }
+    var cd = h('p', 'gm-count-dn'); cd.setAttribute('role', 'timer'); box.appendChild(cd);
+    var upd = function () { cd.textContent = 'Шинэ асуулт гарах хүртэл: ' + C.hms(C.msToNext(nowMs())); if (today() !== d && !G) home(); };
+    upd(); clearInterval(homeTimer); homeTimer = setInterval(upd, 1000);
+    return box;
+  }
+  function modeCard(m) {
+    var k = m[0], b = btn('gm-card'), t = h('b'), ic = h('span', '', m[1] + ' '); ic.setAttribute('aria-hidden', 'true');
+    t.appendChild(ic); t.appendChild(document.createTextNode(m[2])); b.appendChild(t);
+    var off = '';
+    if (k === 'listen' && !SOUND) off = 'Энэ тоглоомыг тоглохын тулд хуудсаа Chrome эсвэл Safari хөтчөөр нээгээрэй.';
+    b.appendChild(h('span', '', off || m[3]));
+    var best = sget('best:' + k, null);
+    if (typeof best === 'number' && isFinite(best) && !off) b.appendChild(h('span', 'gm-best', 'Таны дээд амжилт: ' + C.scoreText(k, best)));
+    var u = UNLOCK[k];
+    if (u && !off && SOUND && lv() < u[0]) b.appendChild(h('span', 'gm-lock', '🔒 ' + u[1]));
+    if (off) b.setAttribute('aria-disabled', 'true'); else b.onclick = function () { start(k); };
+    return b;
+  }
+  function chalCard() {
+    var ch = h('section', 'gm-chal gm-hero'); var p = h('p', 'gm-hero-t', C.chalText(CH)); ch.appendChild(p);
+    ch.appendChild(btn('gm-btn coral', 'Одоо тоглох', function () { start(CH.k, { ch: CH }); }));
+    return ch;
+  }
+  function pastDayCard() {
+    var pd = h('section', 'gm-chal gm-hero');
+    pd.appendChild(h('p', 'gm-hero-t', 'Энэ холбоосоор өмнөх өдрийн «Өдрийн 5 · №' + DQ + '» асуултууд нээгдэнэ. Та эдгээрт хариулж үзээрэй. Энэ бол дасгал тул өнөөдрийн оролдлогод тань нөлөөлөхгүй.'));
+    pd.appendChild(btn('gm-btn coral', 'Тэр өдрийн асуултад хариулах', function () { start('daily', { day: C.noToDay(DQ) }); }));
+    return pd;
+  }
+  // Анхны зочин: шууд тоглох товч (og:title-ийн амлалт), хялбар үгсээр эхэлнэ (design M1, M6)
+  function firstHero() {
+    var s = h('section', 'gm-hero gm-first');
+    s.appendChild(h('p', 'gm-hero-t', 'Та 1 минутад хэдэн англи үгийн утгыг олох вэ?'));
+    s.appendChild(btn('gm-btn coral gm-big', '▶ Тоглох · 1 минут', function () { start('race'); }));
+    s.appendChild(h('p', 'gm-note', 'Дараа нь «Өдрийн 5» асуултад хариулаарай.'));
+    return s;
+  }
+  function lastChCard() {
+    var lc = sget('lastCh', null);
+    if (!lc || lc.d !== today() || !C.own(C.MODE_NAME, lc.k)) return null;
+    sset('lastCh', null);
+    var box = h('div', 'gm-chal');
+    box.appendChild(h('p', '', (lc.n || 'Найз тань') + ' таныг «' + C.MODE_NAME[lc.k] + '» тоглоомд урьсан. Таны амжилт: ' + (lc.mine == null ? '—' : C.scoreText(lc.k, lc.mine)) + '. Түүний амжилт: ' + C.scoreText(lc.k, lc.theirs) + '.'));
+    box.appendChild(btn('gm-btn sec', 'Дахин тоглох', function () { start(lc.k); }));
+    return box;
+  }
+  function home() {
+    quit(); G = null; evalSound(); fresh();
+    var r5 = d5Rec(today());                           // 5 дахь хариултын дараа хуудсаа хаасан бол оноог нөхөж бичнэ (game2_fe M4)
+    if (r5 && r5.res.length >= 5 && !r5.aw) { award({}, C.xpFor('daily', { res: r5.res })); sset('d5:' + today(), { res: r5.res, aw: 1 }); }
+    if (!CH && DQ == null && /[?&](ch|d)=/.test(location.search)) stripParams();
+    app.appendChild(brandLink());
+    var d = today(), hero = null, first = !played();
+    if (CH) hero = chalCard();
+    else if (DQ != null && C.noToDay(DQ) < d && C.noToDay(DQ) >= C.LAUNCH) hero = pastDayCard();
+    if (hero) app.appendChild(hero);
+    var h1 = h('h1', 'gm-h1', 'Англи хэлний тоглоом'); app.appendChild(h1);
+    if (first && !hero) { hero = firstHero(); app.appendChild(hero); }
+    var gt = gate(); if (gt) app.appendChild(gt);
+    app.appendChild(h('p', 'gm-lead', 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно. Англи үгийг сонсохын тулд утас, компьютерийнхоо дууг асаагаарай.'));
+    var lc = lastChCard(); if (lc) app.appendChild(lc);
+    if (!first) statsPanel().forEach(function (e) { app.appendChild(e); });   // анхны зочинд тэгтэй самбар харуулахгүй
+    var inv = invite('home'); if (inv) app.appendChild(inv);
+    app.appendChild(dailyCard(!!(CH || (hero && !hero.classList.contains('gm-first')))));
+    var due = dueCount();
+    if (due >= 5) {
+      var rv = btn('gm-card gm-review'), rt = h('b', '', '🔁 Давтах');
+      rv.appendChild(rt); rv.appendChild(h('span', '', 'Давтах хугацаа нь болсон үг, өгүүлбэр: ' + due + '. Одоо давтвал удаан хугацаанд мартахгүй.'));
+      rv.onclick = function () { start('review'); }; app.appendChild(rv);
+    }
+    if (!first) {                                      // цээжилсэн үг (box ≥3), design S8
+      var sn = strength(), tot = DATA.words.length, sb = h('div', 'gm-strength');
+      sb.appendChild(h('p', '', 'Таны цээжилсэн үг: ' + sn + '/' + tot));
+      var bb = h('div', 'gm-xpbar'), bs = h('span'); bs.style.width = Math.round(100 * sn / tot) + '%'; bb.appendChild(bs); bb.setAttribute('aria-hidden', 'true'); sb.appendChild(bb);
+      app.appendChild(sb);
+    }
+    app.appendChild(h('h2', 'gm-h2', 'Тоглоомууд'));
+    MODES.forEach(function (m) { var c = modeCard(m); if (c) app.appendChild(c); });
+    var row = h('div', 'gm-row');
+    var tg = btn('gm-tog', '', function () {
+      FX.on = !FX.on; sset('fx', FX.on ? 1 : 0); paint(); sndOff(); if (FX.on) { fxCtx(); fx('ok'); }
+      say(FX.on ? 'Дохионы дуу асаалттай.' : 'Дохионы дуу унтраалттай.');
+    });
+    var paint = function () { tg.innerHTML = (FX.on ? SVG.bell : SVG.off) + '<span>' + (FX.on ? 'Дохионы дуу: асаалттай' : 'Дохионы дуу: унтраалттай') + '</span>'; tg.setAttribute('aria-pressed', FX.on ? 'true' : 'false'); };
+    paint(); row.appendChild(tg); app.appendChild(row);
+    app.appendChild(h('p', 'gm-note', 'Дохионы дуу гэдэг нь зөв, буруу хариулт, цагийн богино дохио юм. Энэ товчийг унтраасан ч англи үгийн дуудлага сонсогдоно. Дуудлагыг «Сонсох» товчоор дахин сонсож болно.'));
+    app.appendChild(h('p', 'gm-note', 'Тоглоомын үгсийг Zero to Talk сургалтын эхний ' + lessons().length + ' хичээлээс авсан. Туршилтын хичээлийг үнэгүй үзэж болно.'));
+    hubLayout();
+    mascot('home');
+    focusEl(hero && hero.firstChild ? hero.firstChild : h1);
+  }
+  // design2: «Тоглоомууд» гарчгаас өмнөх бүхнийг зүүн багананд, тоглоомуудыг баруун багананд (утсан дээр нэг багана хэвээр)
+  function hubLayout() {
+    var kids = [].slice.call(app.children), A = h('div', 'gm-hub-a'), B = h('div', 'gm-hub-b'), M = h('div', 'gm-modes'), inB = false, snd = false;
+    kids.forEach(function (k) {
+      if (k.classList.contains('gm-h2')) inB = true;
+      if (!inB) A.appendChild(k);
+      else if (k.classList.contains('gm-card')) { if (!M.parentNode) B.appendChild(M); M.appendChild(k); }
+      else if (k.classList.contains('gm-row')) { A.appendChild(k); snd = true; }
+      else if (snd && k.classList.contains('gm-note')) { A.appendChild(k); snd = false; }   // дууны тайлбар товчтойгоо хамт
+      else B.appendChild(k);
+    });
+    app.appendChild(A); app.appendChild(B); app.classList.add('gm-hub');
+  }
+  /* ---------- Хичээл рүү: алдсан үгийн хичээл (нээлттэй бол), эсвэл эхний нээлттэй хичээл (design M9) ---------- */
+  function lessons() { var out = []; Object.keys(DATA.units || {}).sort(function (a, b) { return a - b; }).forEach(function (u) { (DATA.units[u] || []).forEach(function (x) { out.push(x); }); }); return out; }
+  function l2prog() { try { var v = JSON.parse(localStorage.getItem('ztt:l2:prog') || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function lessonOpen(id, P) {                         // lesson2.js isOpen()-той ижил дүрэм (1-р бүлэг хүртэл үнэгүй)
+    var ls = lessons(), i = -1, k;
+    for (k = 0; k < ls.length; k++) if (ls[k].id === id) i = k;
+    if (i <= 0) return i === 0 && !!(P.srv && Array.isArray(P.srv.unlocked) && P.srv.unlocked.indexOf(id) >= 0);   // 2026-12-03: сургалтын хичээл бүгд төлбөртэй
+    var p = ls[i - 1], srv = (P.srv && Array.isArray(P.srv.unlocked)) ? P.srv.unlocked : [];
+    if (srv.indexOf(id) >= 0) return true;
+    return p.hw ? !!(P.hw && P.hw[p.id]) : !!(P.done && P.done[p.id]);
+  }
+  function lessonCta(g) {
+    var P = l2prog(), ls = lessons(), cnt = {}, words = {}, best = null, i;
+    ((g && g.miss) || []).forEach(function (m) {
+      if (!m.l) return; cnt[m.l] = (cnt[m.l] || 0) + 1; words[m.l] = words[m.l] || [];
+      var t = m.en || ''; if (t && words[m.l].length < 3 && words[m.l].indexOf(t) < 0) words[m.l].push(t);
+    });
+    Object.keys(cnt).forEach(function (l) { if (!best || cnt[l] > cnt[best]) best = l; });
+    var meta = null; for (i = 0; i < ls.length; i++) if (ls[i].id === best) meta = ls[i];
+    if (meta && lessonOpen(best, P)) return { href: 'lesson2.html#' + best, lesson: meta, words: words[best].length ? words[best] : null };
+    var f = null;
+    for (i = 0; i < ls.length; i++) if (lessonOpen(ls[i].id, P) && !(P.done && P.done[ls[i].id])) { f = ls[i]; break; }
+    if (!f) return { href: 'lesson2.html#u0_0', lesson: null, words: null, trial: true };   // нээлттэй хичээлгүй бол туршилтын хичээл
+    return { href: 'lesson2.html#' + f.id, lesson: f, words: null };
+  }
+  function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : c.lesson.code + ' хичээлийг үзэх'; }
+  function ctaText(c) {
+    if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + c.lesson.code + ' ' + c.lesson.title + '» хичээлд заадаг. Энэ хичээлээ давтаарай.';
+    return 'Тоглоомын үгсийг Zero to Talk сургалтын хичээлүүдэд заадаг. 10 минутын туршилтын хичээлийг үнэгүй үзэж болно.';
+  }
+  // 3 дахь өдрөө тоглосон суралцагчид түвшин тогтоох сорил санал болгоно
+  function invite(where) {
+    var pd = sget('days', { n: 0 }), off = sget('inv', -99);
+    if (num(pd.n) < 3 || sget('placeGo', 0) || today() - num(off) < 7) return null;
+    var box = h('div', 'gm-invite');
+    box.appendChild(h('p', '', 'Та 3 өөр өдөр тоглолоо. Одоо түвшин тогтоох сорил өгөөд өөрт тохирох хичээлээс эхлээрэй.'));
+    var go = h('a', 'gm-btn', 'Түвшин тогтоох сорил өгөх (4–12 минут)'); go.href = 'place.html';
+    go.onclick = function () { sset('placeGo', 1); stat('game_cta', { form: G ? G.kind : 'home', to: 'place_d3' }); };
+    box.appendChild(go);
+    if (where === 'end') {
+      var c = lessonCta(G), L = h('a', 'gm-btn sec', ctaLabel(c)); L.href = c.href;
+      L.onclick = function () { stat('game_cta', { form: G ? G.kind : '', to: 'lesson' }); };
+      box.appendChild(L);
+    }
+    if (where === 'home') box.appendChild(btn('gm-link', 'Дараа өгье', function () { sset('inv', today()); if (box.parentNode) box.parentNode.removeChild(box); say('Санал 7 хоногийн дараа дахин гарна.'); }));
+    return box;
+  }
+  function mascot(pose) { return null; }               // ДАРААГИЙН ШАТ: унага дүрийн SVG (game_benchmark §3.8)
+  function lbSubmit(g) {}                              // ДАРААГИЙН ШАТ: долоо хоногийн эрэмбийн самбар (game_benchmark §3.6)
+
+  /* ---------- Тоглоом эхлүүлэх ---------- */
+  // Шинэ зүйлс хичээлийн дарааллаар (games.json дахь байрлал) ирнэ (design M6)
+  function pickIdx(list, keyFn, n, rnd, ord) { return C.ltPick(list, keyFn, ltMap(), today(), n, rnd, null, ord || function (x) { return list.indexOf(x); }); }
+  function idxOf(arr, items) { return items.map(function (x) { return arr.indexOf(x); }); }
+  function fromIdx(arr, str) { var ix = C.decIdx(str, arr.length); return ix ? ix.map(function (i) { return arr[i]; }) : null; }
+  function phrases() { return DATA.words.filter(function (w) { return / /.test(w.en) && !/_/.test(w.en) && C.speakable(w); }); }
+  function speakPool() { return (DATA.sentences || []).filter(C.speakable).concat(phrases()); }
+  function start(kind, o) {
+    o = o || {};
+    quit(); unlock();
+    try { if (inGame()) history.replaceState({ gm: 1 }, ''); else history.pushState({ gm: 1 }, ''); } catch (e) {}
+    var ch = o.ch || null, seed = ch ? ch.seed : C.newSeed(), W = DATA.words, S = DATA.sentences || [];
+    G = { kind: kind, score: 0, n: 0, ok: 0, miss: [], again: [], t0: nowMs(), run: 0, maxRun: 0, over: false, ch: ch, seed: seed, xp: 0, res: [], i: 0, spoke: 0, stars3: 0, str0: strength() };
+    stat('game_start', { form: kind, inapp: INAPP ? 1 : 0, tts: SOUND ? 1 : 0, chal: ch ? 1 : 0 });
+    var rnd = C.rng(seed + ':' + kind), r;
+    if (kind === 'race') {
+      var order;
+      if (ch) order = fromIdx(W, ch.i) || C.shuffle(W, rnd);
+      else {
+        var lm = ltMap(), novice = !Object.keys(lm).length;
+        // Зээлсэн үг (taxi, bank…) 1 удаа таньсны дараа уралдаанд гарахгүй, үг угсрахад гарна (design S5)
+        var rw = W.filter(function (w) { var e = lm[wKey(w)]; return !(w.k === 'loan' && e && e.b >= 1); });
+        order = pickIdx(rw, wKey, Math.min(rw.length, 30), rnd, novice ? function (w) { return C.easyRank(w, W.indexOf(w)); } : null);
+      }
+      order = order.concat(C.shuffle(W.filter(function (w) { return order.indexOf(w) < 0; }), rnd));
+      G.pool = order; G.idx = C.encIdx(idxOf(W, order.slice(0, C.IDX_MAX)));
+      return intro(raceStart);
+    }
+    if (kind === 'match') {
+      var mw = ch ? fromIdx(W, ch.i) : null, rounds;
+      if (mw && mw.length === C.MATCH_ROUNDS * C.MATCH_PAIRS) { rounds = []; for (r = 0; r < C.MATCH_ROUNDS; r++) rounds.push(mw.slice(r * 5, r * 5 + 5)); }
+      else if (ch) rounds = C.matchRounds(W, rnd);
+      else { var mp = W.filter(C.matchable), pref = pickIdx(mp, wKey, 15, rnd); rounds = C.matchRounds(pref.concat(C.shuffle(W, rnd)), rnd, 3, 5, true); }
+      G.rounds = rounds; G.idx = C.encIdx(idxOf(W, [].concat.apply([], rounds)));
+      G.clean = 0; G.wrongs = 0;
+      return intro(matchStart);
+    }
+    if (kind === 'daily') {
+      var day = o.day != null ? o.day : today();
+      G.day = day; G.practice = day !== today(); G.noLt = G.practice;
+      G.tasks = C.daily(DATA, day);
+      var prev = G.practice ? null : d5Rec(day);
+      if (prev && prev.res.length < 5) {
+        G.res = prev.res.slice(); G.i = prev.res.length;
+        if (prev.open === prev.res.length) G.capY = true;          // даалгавраа нээгээд гарсан: дахин 🟩 авахгүй (game2_fe S3)
+      }
+      if (!G.practice && !prev) sset('d5:' + day, { res: [] });
+      return nextTask();
+    }
+    var tasks = [], items;
+    if (kind === 'spell') {
+      items = ch ? fromIdx(W, ch.i) : null;
+      if (items && !items.every(C.spellable)) items = null;
+      if (!items) items = ch ? C.shuffle(W.filter(C.spellable), rnd).slice(0, 8) : pickIdx(W.filter(C.spellable), wKey, 8, rnd);
+      G.idx = C.encIdx(idxOf(W, items));
+      items.forEach(function (w, i) { tasks.push({ t: 'spell', w: w, tiles: C.spellTiles(w.en, C.rng(seed + ':sp:' + i)) }); });
+    } else if (kind === 'sent') {
+      items = ch ? fromIdx(S, ch.i) : null;
+      if (!items) items = ch ? C.shuffle(S, rnd).slice(0, 6) : pickIdx(S, sKey, 6, rnd);
+      G.idx = C.encIdx(idxOf(S, items));
+      items.forEach(function (s, i) { tasks.push({ t: 'sent', s: s, tiles: C.sentTiles(s, C.rng(seed + ':st:' + i)) }); });
+    } else if (kind === 'speak') {
+      var sp = speakPool();
+      pickIdx(sp, function (x) { return x.id ? sKey(x) : wKey(x); }, 5, rnd).forEach(function (s) { tasks.push({ t: 'speak', s: s }); });
+    } else if (kind === 'listen') {
+      var simOnly = lv() >= UNLOCK.listen[0];
+      pickIdx(W.filter(function (w) { return w.en.length <= 24; }), wKey, C.ROUNDS, rnd).forEach(function (w) {
+        tasks.push({ t: 'listen', w: w, opts: C.listenOpts(w, 4, W, rnd, simOnly), optsMn: C.distract(w, 'mn', 4, W, rnd), auto: true });
+      });
+    } else if (kind === 'quiz') {
+      C.pickQuiz(DATA.quiz, C.ROUNDS, SOUND, rnd).forEach(function (q) { tasks.push({ t: 'quiz', q: q }); });
+    } else if (kind === 'review') {
+      var m = ltMap(), d = today(), due = [];
+      W.forEach(function (w) { if (C.ltIsDue(m[wKey(w)], d)) due.push({ k: wKey(w), w: w, e: m[wKey(w)] }); });
+      S.forEach(function (s) { if (C.ltIsDue(m[sKey(s)], d)) due.push({ k: sKey(s), s: s, e: m[sKey(s)] }); });
+      due.sort(function (a, b) { return (a.e.d - b.e.d) || (a.e.b - b.e.b); });
+      due.slice(0, 10).forEach(function (x, i) {
+        if (x.s) tasks.push({ t: 'sent', s: x.s, tiles: C.sentTiles(x.s, rnd) });
+        else if (x.e.b >= 2 && C.spellable(x.w)) tasks.push({ t: 'spell', w: x.w, tiles: C.spellTiles(x.w.en, rnd) });   // санах нь танихаас хүчтэй (design S6)
+        else if (i % 2) tasks.push({ t: 'recall', w: x.w, opts: C.distract(x.w, 'en', 4, W, rnd) });
+        else tasks.push({ t: 'meaning', w: x.w, opts: C.distract(x.w, 'mn', 4, W, rnd) });
+      });
+      tasks = C.shuffle(tasks, rnd);
+    }
+    G.tasks = tasks;
+    if (!tasks.length) return home();
+    nextTask();
+  }
+
+  /* ---------- Даалгаврын дараалал (Өдрийн 5, угсрах, хэлэх, сонсох, сорил, давтах) ---------- */
+  var TITLE = { daily: 'Өдрийн 5', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', speak: 'Хэлээд үз', listen: 'Сонсоод таних', quiz: 'Сорил', review: 'Давтах' };
+  function nextTask() {
+    var g = G; if (!g || g.over) return;
+    if (g.i >= g.tasks.length) return finish();
+    var t = g.tasks[g.i]; g.onKey = null;
+    g.head = function () {                             // дэлгэцийг цэвэрлээд дээд мөрийг зурна (хэлэх → сонгох руу шилжихэд ч)
+      fresh();
+      header(TITLE[g.kind] + ' · ' + (g.i + 1) + '/' + g.tasks.length, g.kind === 'daily' || g.kind === 'speak' ? '' : 'Оноо: ' + g.score);
+      if (g.kind === 'daily') {
+        var gr = h('p', 'gm-streak', C.grid(g.res.concat(['', '', '', '', ''].slice(0, Math.max(0, 5 - g.res.length)))));
+        gr.setAttribute('aria-hidden', 'true'); app.appendChild(gr);
+      } else bar(g.i / g.tasks.length);
+    };
+    g.head();
+    if (g.kind === 'daily' && !g.practice) sset('d5:' + g.day, { res: g.res, open: g.i });   // нээсэн даалгаврын тэмдэг (game2_fe S3)
+    var done = function (r) {                          // r = {grade, key, lg, pts, miss}; ярих: grade 's' (хэлсэн) / 'n' (алгассан)
+      if (G !== g || g.over || t.done) return; t.done = true;
+      if (g.capY && r.grade === 'g') r.grade = 'y'; g.capY = false;
+      g.res.push(r.grade); g.n++;
+      if (r.grade === 'g' || r.grade === 'y' || r.grade === 's') { g.ok++; g.run++; if (g.run > g.maxRun) g.maxRun = g.run; } else if (r.grade === 'r') g.run = 0;
+      var pts = r.pts != null ? r.pts : (r.grade === 'g' ? 10 : r.grade === 'y' ? 5 : 0);
+      g.score += pts;
+      if (r.key && r.grade !== 'n') lt(r.key, r.lg || r.grade);
+      if (r.miss && r.grade === 'r') g.miss.push(r.miss);
+      if (g.kind === 'daily' && !g.practice) {
+        var rec = { res: g.res };
+        if (g.res.length >= 5) { award(g, C.xpFor('daily', { res: g.res })); rec.aw = 1; }   // 5 дахь хариултаар шууд (game2_fe M4)
+        sset('d5:' + g.day, rec);
+      }
+      g.i++;
+    };
+    var go = function () { if (G === g && !g.over) nextTask(); };
+    var last = g.i === g.tasks.length - 1;
+    RENDER[t.t](t, done, go, last);
+  }
+  var RENDER = {
+    listen: function (t, done, go, last) {
+      var w = t.w, g = G, hear = SOUND, q;
+      if (hear) {
+        q = h('h1', 'gm-q', 'Ямар үг сонсогдов?'); app.appendChild(q);
+        app.appendChild(plays(w, true)); play(w.aid, w.say);
+      } else {
+        app.appendChild(h('p', 'gm-hint', 'Монгол утгад тохирох англи үгийг сонгоорой.'));
+        q = h('h1', 'gm-mnp', w.mn); app.appendChild(q); bigPic(q, w);
+      }
+      focusEl(q); preload((g.tasks[g.i + 1] || {}).w);
+      options(t.opts, w.en, function (ok) {
+        done({ grade: ok ? 'g' : 'r', lg: ok ? 'm' : 'r', key: wKey(w), miss: missOf(w) });
+        feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв!' : '✗ Буруу.', [wordLine(w.en, w.mn)]);
+        if (ok && t.auto) setTimeout(function () { if (G === g && !g.over) go(); }, 1200);
+        else nextBtn(go, last);
+      });
+    },
+    meaning: function (t, done, go, last) {             // англи → монгол
+      var w = t.w;
+      var wd = en(h('h1', 'gm-word', w.en)); app.appendChild(wd);
+      app.appendChild(plays(w, false)); play(w.aid, w.say);
+      app.appendChild(h('p', 'gm-hint', 'Монгол утгыг нь сонгоорой.'));
+      focusEl(wd);
+      options(t.opts, w.mn, function (ok) {
+        done({ grade: ok ? 'g' : 'r', lg: ok ? 'm' : 'r', key: wKey(w), miss: missOf(w) });
+        feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв!' : '✗ Буруу.', [wordLine(w.en, w.mn)]);
+        nextBtn(go, last);
+      });
+    },
+    recall: function (t, done, go, last) {              // монгол → англи
+      var w = t.w;
+      app.appendChild(h('p', 'gm-hint', 'Англиар юу гэдгийг сонгоорой.'));
+      var q = h('h1', 'gm-mnp', w.mn); app.appendChild(q); bigPic(q, w); focusEl(q);
+      options(t.opts, w.en, function (ok) {
+        done({ grade: ok ? 'g' : 'r', key: wKey(w), miss: missOf(w) });
+        feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв!' : '✗ Буруу.', [wordLine(w.en, w.mn)]);
+        play(w.aid, w.say); nextBtn(go, last);
+      });
+    },
+    quiz: function (t, done, go, last) {                // v1 сорил
+      var q = t.q, audio = SOUND && C.needsAudio(q);
+      if (q.text) app.appendChild(en(h('p', 'gm-text', q.text)));
+      var qh = md('h1', 'gm-q', q.q); app.appendChild(qh);
+      if (audio) { app.appendChild(plays(q, false)); play(q.aid, q.say); }
+      focusEl(qh);
+      options(C.shuffle(q.opts), q.a, function (ok) {
+        done({ grade: ok ? 'g' : 'r', miss: { q: q.q, a: q.a, aid: q.aid, say: q.say, l: q.l } });
+        var extra = [];
+        if (!ok) { var p = h('p', '', 'Зөв хариулт: '); p.appendChild(isEn(q.a) ? en(h('b', '', q.a)) : h('b', '', q.a)); extra.push(p); }
+        if (C.needsAudio(q) && q.say) { var hp = h('p', '', 'Сонсогдсон нь: '); hp.appendChild(en(h('b', '', [].concat(q.say).join(' ')))); extra.push(hp); }
+        if (q.why) extra.push(md('p', '', q.why));
+        feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв!' : '✗ Буруу.', extra);
+        nextBtn(go, last);
+      });
+    },
+    match: function (t, done, go, last) {              // «Өдрийн 5»: 4 хос, цаггүй
+      app.appendChild(h('h1', 'gm-q', 'Англи үгийг монгол утгатай нь хослуулаарай.'));
+      focusEl(app.lastChild);
+      var errs = 0, bad = {};
+      // Буруу хос: эхэлж дарсан үг 'r', хосын нөгөө үг 'y' (game2_fe N3 + design S6)
+      board(t.ws, t.right, function (a, b) { bad[a.en] = 'r'; if (bad[b.en] !== 'r') bad[b.en] = 'y'; errs++; }, function () {
+        var grade = errs === 0 ? 'g' : errs <= 2 ? 'y' : 'r';
+        t.ws.forEach(function (w) { lt(wKey(w), bad[w.en] || 'm'); });
+        done({ grade: grade });
+        feedback(grade === 'g' ? 'ok' : grade === 'y' ? 'mid' : 'bad', grade === 'g' ? '✓ Бүгдийг алдаагүй хослууллаа!' : 'Бүх хосыг оллоо. Алдсан удаа: ' + errs + '.', t.ws.map(function (w) { return wordLine(w.en, w.mn); }));
+        nextBtn(go, last);
+      });
+    },
+    spell: function (t, done, go, last) { spellTask(t, done, go, last); },
+    sent: function (t, done, go, last) { sentTask(t, done, go, last); },
+    speak: function (t, done, go, last) { speakTask(t, done, go, last); }
+  };
+
+  /* ---------- Хос олох самбар (Өдрийн 5 ба уралдаанд нийтлэг) ---------- */
+  // audio: англи талын картууд зөвхөн 🔊 (Шат 3-аас, design S7). wrap.flash(w): зөв хосыг 1 секунд тодруулна.
+  function board(ws, right, onMiss, onDone, onHit, audio) {
+    var wrap = h('div', 'gm-match'), L = h('div', 'gm-col'), R = h('div', 'gm-col'), sel = null, left = ws.length, lock = false;
+    L.setAttribute('role', 'group'); L.setAttribute('aria-label', 'Англи үгс'); R.setAttribute('role', 'group'); R.setAttribute('aria-label', 'Монгол утга');
+    var all = [], ai = 0;
+    var mk = function (w, side) {
+      var aud = audio && side === 'en';
+      var b = btn('gm-mc', aud ? '🔊' : side === 'en' ? w.en : w.mn); if (side === 'en' && !aud) b.lang = 'en';
+      if (aud) { ai++; b.setAttribute('aria-label', 'Англи үг ' + ai + '. Дарж сонсоно.'); b.classList.add('aud'); }
+      if (side === 'mn') { var pc = picEn(w.en); if (pc) b.insertBefore(pc, b.firstChild); }
+      all.push(b);
+      b.setAttribute('aria-pressed', 'false'); b._w = w; b._side = side;
+      b.onclick = function () {
+        if (lock || b.classList.contains('gone')) return;
+        if (!sel || sel._side === side) {             // эхний сонголт (эсвэл нэг багананд солих)
+          if (sel) sel.setAttribute('aria-pressed', 'false');
+          if (sel === b) { sel = null; return; }
+          sel = b; b.setAttribute('aria-pressed', 'true'); fx('tap');
+          if (side === 'en') play(w.aid, w.say);
+          return;
+        }
+        var a = sel; sel = null; a.setAttribute('aria-pressed', 'false');
+        if (a._w === w) {
+          [a, b].forEach(function (x) { x.classList.add('ok', 'pop'); x.setAttribute('aria-disabled', 'true'); });
+          fx('ok'); left--; say('Зөв: ' + w.en + ' — ' + w.mn + '.');
+          if (onHit) onHit(w);
+          lock = true;
+          setTimeout(function () { lock = false; [a, b].forEach(function (x) { x.classList.add('gone'); }); if (!left) onDone(); else { var nx = wrap.querySelector('.gm-mc:not(.gone)'); if (nx) try { nx.focus({ preventScroll: true }); } catch (e) {} } }, 260);
+        } else {
+          [a, b].forEach(function (x) { x.classList.add('bad'); shake(x); });
+          fx('bad'); onMiss(a._w, w); say('Буруу хос. Дахин оролдоорой.');
+          setTimeout(function () { [a, b].forEach(function (x) { x.classList.remove('bad'); }); }, 450);
+        }
+      };
+      return b;
+    };
+    ws.forEach(function (w) { L.appendChild(mk(w, 'en')); });
+    right.forEach(function (w) { R.appendChild(mk(w, 'mn')); });
+    wrap.appendChild(L); wrap.appendChild(R); app.appendChild(wrap); fx('flip');
+    wrap.flash = function (w) {
+      var ps = all.filter(function (x) { return x._w === w && !x.classList.contains('gone'); });
+      ps.forEach(function (x) { x.classList.add('hint'); });
+      setTimeout(function () { ps.forEach(function (x) { x.classList.remove('hint'); }); }, 1000);
+    };
+    return wrap;
+  }
+
+  /* ---------- Үг угсрах ---------- */
+  function spellTask(t, done, go, last) {
+    var g = G, w = t.w, word = w.en, lw = word.toLowerCase(), pos = 0, errs = 0, hinted = false, finished = false;
+    app.appendChild(h('p', 'gm-hint', 'Англиар бичээрэй. Үсгүүдийг зөв дарааллаар нь сонгоорой.' + (g.i === 0 && g.kind === 'spell' ? ' Үсгүүдийн дунд хэрэггүй хоёр үсэг холилдсон байна.' : '')));
+    var q = h('h1', 'gm-mnp', w.mn); app.appendChild(q); bigPic(q, w);
+    if (SOUND) { app.appendChild(plays(w, true)); play(w.aid, w.say); }
+    var slots = h('div', 'gm-slots'); slots.setAttribute('aria-hidden', 'true');
+    var sl = lw.split('').map(function () { var s = h('span', 'gm-slot', ''); slots.appendChild(s); return s; });
+    app.appendChild(slots);
+    var prog = h('p', 'l2-sr', ''); prog.setAttribute('aria-live', 'polite'); app.appendChild(prog);
+    var tiles = h('div', 'gm-tiles'); tiles.setAttribute('role', 'group'); tiles.setAttribute('aria-label', 'Үсгүүд');
+    var bs = t.tiles.map(function (x) {
+      var b = btn('gm-tile', x.ch); b.lang = 'en'; b._ch = x.ch;
+      b.onclick = function () { tap(b); }; tiles.appendChild(b); return b;
+    });
+    app.appendChild(tiles);
+    var hintP = h('p', 'gm-note', ''); hintP.setAttribute('aria-live', 'polite'); app.appendChild(hintP);
+    var giveUp = btn('gm-link', 'Хариуг харах', function () { reveal(); });
+    app.appendChild(giveUp);
+    var mark = function () { sl.forEach(function (s, i) { s.classList.toggle('next', i === pos); }); prog.textContent = 'Бичсэн нь: ' + word.slice(0, pos) + '. Үсгийн тоо: ' + lw.length + '.'; };
+    var showHint = function () {
+      hinted = true; bs.forEach(function (b) { b.classList.remove('hint'); });
+      var nb = bs.filter(function (b) { return !b.classList.contains('used') && b._ch === lw[pos]; })[0];
+      if (nb) nb.classList.add('hint');
+      hintP.textContent = 'Зөвлөгөө: дараагийн үсэг нь «' + lw[pos] + '». Шараар тодруулсан үсгийг дараарай.';
+    };
+    function wrong(b) {
+      errs++; fx('bad');
+      if (b) { shake(b); b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 400); }
+      if (errs >= C.SPELL_REVEAL) return reveal();     // 4 алдаа: хариуг харуулж 🟥 (design M3)
+      say('Энэ үсэг биш. Дахин оролдоорой.');
+      if (errs >= 2) showHint();
+    }
+    function tap(b) {
+      if (finished || b.classList.contains('used') || G !== g || g.over) return;
+      if (b._ch === lw[pos]) {
+        b.classList.add('used'); b.classList.remove('hint'); b.setAttribute('aria-disabled', 'true');
+        sl[pos].textContent = word[pos]; sl[pos].classList.add('on'); pos++; fx('tap');
+        hintP.textContent = '';
+        if (pos >= lw.length) return finish();
+        mark();
+        if (hinted && errs >= 2) showHint();
+        var nx = bs.filter(function (x) { return !x.classList.contains('used'); })[0]; if (document.activeElement === b && nx) try { nx.focus({ preventScroll: true }); } catch (e) {}
+      } else wrong(b);
+    }
+    function finish(revealed) {
+      finished = true; giveUp.parentNode && giveUp.parentNode.removeChild(giveUp);
+      bs.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); b.classList.remove('hint'); });
+      var grade = C.spellGrade(errs, hinted, revealed);
+      done({ grade: grade, key: wKey(w), miss: missOf(w) });
+      if (grade !== 'r') fx('ok');
+      floatUp(q, grade === 'g' ? '+10' : grade === 'y' ? '+5' : '');
+      g.onKey = null;
+      feedback(grade === 'g' ? 'ok' : grade === 'y' ? 'mid' : 'bad', grade === 'g' ? '✓ Алдаагүй бичлээ!' : grade === 'y' ? '✓ Зөв бичлээ.' : 'Зөв бичих нь:', [wordLine(w.en, w.mn)]);
+      say(grade === 'r' ? 'Зөв бичих нь: ' + word : 'Зөв. ' + word);
+      play(w.aid, w.say); nextBtn(go, last);
+    }
+    function reveal() { if (finished) return; for (var i = pos; i < lw.length; i++) { sl[i].textContent = word[i]; } pos = lw.length; finish(true); }
+    g.onKey = function (e) {
+      if (finished) return false;
+      var k = String(e.key || '').toLowerCase(); if (!/^[a-z]$/.test(k)) return false;
+      var b = bs.filter(function (x) { return !x.classList.contains('used') && x._ch === k; })[0];
+      if (b) tap(b); else say('Энэ үсэг хавтан дээр алга.');   // хавтан дээр байхгүй үсгийг алдаа гэж тооцохгүй
+      return true;
+    };
+    mark(); focusEl(q);
+  }
+
+  /* ---------- Өгүүлбэр угсрах ---------- */
+  function sentTask(t, done, go, last) {
+    var g = G, s = t.s, tries = 0, finished = false;
+    app.appendChild(h('p', 'gm-hint', 'Үгсийг дарж англи өгүүлбэр угсраарай. ' + (g.i === 0 && g.kind === 'sent' ? 'Үгсийн дунд монгол хүн ихэвчлэн алддаг нэг илүү үг холилдсон байна.' : 'Нэг үг илүү байна.')));
+    var q = h('h1', 'gm-mnp', s.mn); app.appendChild(q);
+    var ans = h('div', 'gm-ans'); ans.setAttribute('role', 'group'); ans.setAttribute('aria-label', 'Таны өгүүлбэр'); ans.dataset.empty = 'Үгээ доороос дараарай.';
+    app.appendChild(ans);
+    var bank = h('div', 'gm-tiles'); bank.setAttribute('role', 'group'); bank.setAttribute('aria-label', 'Үгс');
+    app.appendChild(bank);
+    var msg = h('p', 'gm-note', ''); msg.setAttribute('aria-live', 'polite'); app.appendChild(msg);
+    var placed = [];                                   // хариултад байгаа хавтангууд (дарааллаар)
+    var all = t.tiles.map(function (x) {
+      var b = btn('gm-tile word', x.w); b.lang = 'en'; b._w = x.w; b.setAttribute('aria-label', x.w);
+      b.onclick = function () { if (finished) return; if (b._in) out(b); else put(b); };
+      bank.appendChild(b); return b;
+    });
+    var chk = btn('gm-btn', 'Шалгах', check); app.appendChild(chk);
+    function sync() {
+      while (ans.firstChild) ans.removeChild(ans.firstChild);
+      placed.forEach(function (b) { ans.appendChild(b); });
+      all.forEach(function (b) { if (!b._in) bank.appendChild(b); });
+      chk.setAttribute('aria-disabled', placed.length ? 'false' : 'true');
+    }
+    function put(b) { b._in = true; placed.push(b); b.classList.remove('bad'); fx('tap'); sync(); say(b._w); try { b.focus({ preventScroll: true }); } catch (e) {} }
+    function out(b) {
+      b._in = false; placed.splice(placed.indexOf(b), 1); b.classList.remove('bad'); fx('tap'); sync();
+      try { b.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function check() {
+      if (finished || !placed.length) return;
+      var words = placed.map(function (b) { return b._w; });
+      if (words.length !== s.t.length) {
+        msg.textContent = words.length > s.t.length ? 'Нэг үг илүү байна. Хэрэггүй үгийг дарж буцаагаарай.' : 'Хэрэгтэй бүх үгийг байрлуулаарай.';
+        say(msg.textContent); shake(ans); return;
+      }
+      tries++;
+      if (C.sentCheck(words, s)) return finish(tries === 1 ? 'g' : 'y');
+      fx('bad'); shake(ans);
+      if (tries >= 2) return finish('r');
+      C.sentWrongAt(words, s).forEach(function (i) { if (placed[i]) placed[i].classList.add('bad'); });
+      var usedDecoy = words.indexOf(s.d) >= 0;
+      msg.textContent = usedDecoy ? 'Бараг болсон. Нэг үг энэ өгүүлбэрт хэрэггүй. Улаанаар тэмдэглэсэн үгсийг засаад дахин шалгаарай.' : 'Бараг болсон. Улаанаар тэмдэглэсэн үгсийн байрыг засаад дахин шалгаарай.';
+      say(msg.textContent);
+    }
+    function finish(grade) {
+      finished = true; g.onKey = null;
+      all.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
+      if (chk.parentNode) chk.parentNode.removeChild(chk); msg.textContent = '';
+      done({ grade: grade, key: sKey(s), miss: { en: s.en, mn: s.mn, aid: s.aid, say: s.say, l: s.l } });
+      if (grade !== 'r') { fx('ok'); placed.forEach(function (b) { b.classList.add('ok'); }); floatUp(q, grade === 'g' ? '+10' : '+5'); }
+      var full = h('p', ''); full.appendChild(en(h('b', '', s.en)));
+      var extra = [full];
+      if (grade === 'r' || placed.some(function (b) { return b._w === s.d; }) || tries > 1) extra.push(s.why);
+      feedback(grade === 'g' ? 'ok' : grade === 'y' ? 'mid' : 'bad', grade === 'g' ? '✓ Зөв!' : grade === 'y' ? '✓ Хоёр дахь оролдлогоор зөв.' : '✗ Зөв өгүүлбэр нь:', extra);
+      say(grade === 'r' ? 'Зөв өгүүлбэр нь: ' + s.en : 'Зөв. ' + s.en);
+      play(s.aid, s.say); nextBtn(go, last);
+    }
+    g.onKey = function (e) {
+      if (finished) return false;
+      if (e.key === 'Backspace' && placed.length) { out(placed[placed.length - 1]); return true; }
+      if (e.key === 'Enter' && document.activeElement === chk) return false;
+      return false;
+    };
+    sync(); focusEl(q);
+  }
+
+  /* ---------- Хэлээд үз ----------
+     Үр дүнг хэзээ ч ✗/🟥/«алдсан» гэж харуулахгүй (design M10). «Өдрийн 5»-д: 's' хэлсэн (🎤), 'n' алгассан (·), оноонд орохгүй (design M4).
+     Бусад үед: 3★ → 'g', бусад хэлсэн → 'y', алгассан → 'n'. Туршлагын оноо: хэлсэн бүрт 15, 3★ бол +5. */
+  function speakTask(t, done, go, last) {
+    var g = G, s = t.s, tier = speakTier(), best = 0, takes = 0, heard = false, finished = false, myUrl = null, B = null, daily = g.kind === 'daily';
+    var key = s.id ? sKey(s) : wKey(s), again = { en: s.en, mn: s.mn, aid: s.aid, say: s.say };
+    if (tier === 'C') return speakSelf(t, done, go, last);
+    app.appendChild(h('p', 'gm-hint', 'Загварыг сонсоод чангаар хэлээрэй.'));
+    var line = en(h('h1', 'gm-say', s.en)); app.appendChild(line);
+    app.appendChild(h('p', 'gm-sub', s.mn));
+    app.appendChild(plays(s, true));
+    app.appendChild(h('p', 'gm-note', tier === 'A'
+      ? 'Чангаар, тайван хэлээрэй. Хөтөч яриаг үргэлж зөв таньж чаддаггүй тул одыг зөвхөн чиглүүлэг гэж үзээрэй.'
+      : 'Чангаар, тайван хэлээрэй. Дараа нь өөрийн бичлэгийг загвартай харьцуулж сонсоорой.'));
+    if (tier === 'A' && !sget('micNote', 0)) { sset('micNote', 1); app.appendChild(h('p', 'gm-note gm-tip', 'Хөтөч заримдаа зөв хэлсэн үгийг ч танихгүй. Энэ нь таны алдаа биш.')); }
+    var out = h('div', ''); out.setAttribute('aria-live', 'polite'); app.appendChild(out);
+    var mic = btn('gm-btn gm-mic', tier === 'A' ? '🎤 Хэлэх' : '🎤 Бичлэг хийх', function () { if (!rec) (tier === 'A' ? listen : record)(); else stopRec2(); });
+    app.appendChild(mic);
+    var skip = btn('gm-link', 'Одоо чангаар ярих боломжгүй байна', function () { if (finished) return; best = 0; heard = false; end(true, true); });
+    app.appendChild(skip);
+    var tools = h('div', ''); app.appendChild(tools);
+    focusEl(line); play(s.aid, s.say);
+    function cleanup() { if (myUrl) { try { URL.revokeObjectURL(myUrl); } catch (e) {} myUrl = null; } if (B) { try { B.pause(); } catch (e) {} } }
+    function micErr(name) {
+      mic.classList.remove('on'); mic.textContent = tier === 'A' ? '🎤 Дахин хэлэх' : '🎤 Дахин бичлэг хийх';
+      out.textContent = '';
+      var denied = name === 'not-allowed' || name === 'NotAllowedError' || name === 'service-not-allowed' || name === 'SecurityError';
+      out.appendChild(h('p', 'gm-risk', denied
+        ? 'Та микрофон ашиглах зөвшөөрөл өгөөгүй байна. Загварыг сонсоод өөрөө чангаар давтаарай.'
+        : name === 'no-speech' ? 'Дуу сонсогдсонгүй. Микрофондоо ойртож, дахин хэлээрэй.' : 'Микрофон ажилласангүй. Дахин оролдоорой.'));
+      if (denied) out.appendChild(btn('gm-btn sec', 'Микрофонгүйгээр хэлэх', function () { if (finished) return; finished = true; stopRec(); cleanup(); g.head(); speakSelf(t, done, go, last); }));
+    }
+    function listen() {                               // Tier A: SpeechRecognition (en-GB)
+      stop();
+      var sr; try { sr = new SR(); } catch (e) { return micErr('x'); }
+      sr.lang = 'en-GB'; sr.interimResults = false; sr.maxAlternatives = 5; sr.continuous = false;
+      var got = false; rec = { sr: sr };
+      sr.onresult = function (e) {
+        got = true; var alts = [];
+        try { var r0 = e.results[0]; for (var i = 0; i < r0.length; i++) alts.push(r0[i].transcript); } catch (x) {}
+        rec = null; mic.classList.remove('on');
+        if (G === g && !g.over && !finished) show(C.spCompare(s.en, alts));
+      };
+      sr.onerror = function (e) { rec = null; if (G === g && !g.over && !finished) micErr(e && e.error); };
+      sr.onend = function () { if (rec && rec.sr === sr) rec = null; mic.classList.remove('on'); if (!got && G === g && !g.over && !finished && mic.textContent.indexOf('Сонсож') >= 0) micErr('no-speech'); };
+      try { sr.start(); mic.textContent = 'Сонсож байна… (дарвал зогсоно)'; mic.classList.add('on'); say('Одоо хэлээрэй.'); } catch (e) { rec = null; micErr('x'); }
+    }
+    function show(r) {
+      takes++; out.textContent = '';
+      while (line.firstChild) line.removeChild(line.firstChild);
+      r.words.forEach(function (x, i) {
+        var sp = h('span', x.ok ? 'ok' : 'miss', x.w); line.appendChild(sp); if (i < r.words.length - 1) line.appendChild(document.createTextNode(' '));
+      });
+      if (r.words.some(function (x) { return x.ok; })) heard = true;     // ≥1 үг танигдсан = хэлсэн
+      best = Math.max(best, r.stars);
+      var st = h('p', 'gm-stars', '★★★'.slice(0, r.stars) + '☆☆☆'.slice(0, 3 - r.stars)); st.setAttribute('aria-label', 'Авсан од: ' + r.stars + '. Хамгийн ихдээ 3 од авна.'); out.appendChild(st);
+      var miss = r.words.filter(function (x) { return !x.ok; }).map(function (x) { return x.w.replace(/[.,!?]/g, ''); });
+      out.appendChild(h('p', 'gm-sub', r.stars === 3 ? 'Маш сайн! Таны хэлсэн үг бүр танигдлаа.' : r.stars === 2 ? 'Сайн байна! Шар зураастай үгсээ дахин нэг хэлээд үзээрэй.' : 'Сайн оролдлого боллоо. Загварыг удаан сонсоод дахин хэлээрэй.'));
+      if (miss.length) { var mp = h('p', 'gm-note', 'Дахин хэлж үзэх үг: '); mp.appendChild(en(h('b', '', miss.join(', ')))); out.appendChild(mp); }
+      fx(r.stars === 3 ? 'ok' : 'tap');
+      say(r.stars === 3 ? 'Маш сайн! 3 од.' : 'Од: ' + r.stars + '. Дахин хэлж үзэх үг: ' + miss.join(', '));
+      mic.textContent = '🎤 Дахин хэлэх';
+      if (r.stars === 3 || takes >= 3) end(); else ensureNext();
+    }
+    var nb = null;
+    function ensureNext() { if (nb) return; nb = btn('gm-btn sec', last ? 'Дүнгээ харах' : 'Үргэлжлүүлэх', function () { end(true); }); app.appendChild(nb); }
+    function end(user, skipped) {
+      if (finished) return; finished = true; stopRec(); cleanup();
+      var did = !skipped && (heard || (tier === 'B' && takes > 0));
+      var grade = daily ? (did ? 's' : 'n') : !did ? 'n' : best >= 3 ? 'g' : 'y';
+      if (did) { g.spoke++; if (best >= 3) g.stars3++; }
+      if (!did || best < 3) g.again.push(again);
+      done({ grade: grade, key: key, lg: best >= 3 ? 'g' : 'y', pts: did ? 15 + (best >= 3 ? 5 : 0) : 0 });
+      if (mic.parentNode) mic.parentNode.removeChild(mic); if (skip.parentNode) skip.parentNode.removeChild(skip);
+      if (user) return go();
+      if (nb && nb.parentNode) nb.parentNode.removeChild(nb);
+      nextBtn(go, last);
+    }
+    function record() {                               // Tier B: MediaRecorder + загвар, дараа нь миний бичлэг
+      stop();
+      var chunks = [];
+      try {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          if (G !== g || g.over || finished) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }
+          var mr; try { mr = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach(function (x) { x.stop(); }); return micErr('x'); }
+          rec = { mr: mr, stream: stream };
+          mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          mr.onstop = function () {
+            try { stream.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {}
+            rec = null; mic.classList.remove('on'); mic.textContent = '🎤 Дахин бичлэг хийх';
+            if (G !== g || g.over || finished || !chunks.length) return;
+            cleanup(); try { myUrl = URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'audio/webm' })); } catch (e) { return micErr('x'); }
+            takes++; selfCheck();
+          };
+          mr.start(); mic.classList.add('on'); mic.textContent = '⏹ Зогсоох'; say('Бичлэг эхэллээ. Одоо хэлээрэй.');
+          rec.to = setTimeout(function () { stopRec2(); }, Math.max(3000, s.en.split(' ').length * 700 + 2000));
+        }, function (e) { micErr(e && e.name); });
+      } catch (e) { micErr('x'); }
+    }
+    function stopRec2() { if (!rec) return; if (rec.sr) { try { rec.sr.stop(); } catch (e) {} return; } if (rec.mr && rec.mr.state !== 'inactive') { clearTimeout(rec.to); try { rec.mr.stop(); } catch (e) {} } }
+    function playMine(then) { if (!myUrl) return; stop(); try { if (!B) { B = new Audio(); B.setAttribute('playsinline', ''); } B.onended = then || null; B.src = myUrl; var p = B.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function selfCheck() {
+      tools.textContent = '';
+      var row = h('div', 'gm-row');
+      row.appendChild(btn('gm-tog', '▶ Миний бичлэг', function () { playMine(); }));
+      if (SOUND) row.appendChild(btn('gm-tog', '🔁 Загвар, дараа нь миний бичлэг', function () { play(s.aid, s.say, false, function () { setTimeout(function () { playMine(); }, 300); }); }));
+      tools.appendChild(row);
+      tools.appendChild(h('p', 'gm-q', 'Таны дуудлага загвартай ойролцоо байна уу?'));
+      tools.appendChild(btn('gm-btn', '👍 Тийм, ойролцоо байна', function () { best = 3; end(); }));
+      tools.appendChild(btn('gm-btn sec', 'Арай өөр байна. Үргэлжлүүлэх', function () { best = Math.max(best, 2); end(true); }));
+      say('Бичлэг бэлэн боллоо. Өөрийн бичлэгийг загвартай харьцуулж сонсоорой.');
+    }
+    g.onKey = null;
+  }
+  // Tier C (микрофонгүй, Facebook дотор): загварыг сонсоод 2 удаа чангаар хэлээд «✓ Хэллээ» (design S1). Өгүүлбэрийн урттай
+  // тэнцэх хугацаа өнгөрөхөөс өмнө товч идэвхгүй: хурдан дарж оноо хуримтлуулахаас сэргийлнэ.
+  function speakSelf(t, done, go, last) {
+    var g = G, s = t.s, daily = g.kind === 'daily', finished = false;
+    var key = s.id ? sKey(s) : wKey(s), again = { en: s.en, mn: s.mn, aid: s.aid, say: s.say };
+    app.appendChild(h('p', 'gm-hint', SOUND ? 'Загварыг сонсоод чангаар 2 удаа давтан хэлээрэй.' : 'Энэ өгүүлбэрийг чангаар 2 удаа хэлээрэй.'));
+    var line = en(h('h1', 'gm-say', s.en)); app.appendChild(line);
+    app.appendChild(h('p', 'gm-sub', s.mn));
+    if (SOUND) { app.appendChild(plays(s, true)); play(s.aid, s.say); }
+    app.appendChild(h('p', 'gm-note', 'Энд таны дуудлагыг шалгахгүй. Чангаар хэлсэн бол «✓ Хэллээ» товчийг дараарай.'));
+    var wait = 1500 + 600 * s.en.split(/\s+/).length * 2, ok = btn('gm-btn', '✓ Хэллээ', function () {
+      if (finished || ok.getAttribute('aria-disabled') === 'true') return; fin(true);
+    });
+    ok.setAttribute('aria-disabled', 'true'); app.appendChild(ok);
+    setTimeout(function () { if (G === g && !finished) ok.setAttribute('aria-disabled', 'false'); }, wait);
+    var sk = btn('gm-link', 'Алгасах', function () { if (!finished) fin(false); }); app.appendChild(sk);
+    focusEl(line);
+    function fin(did) {
+      finished = true;
+      if (did) g.spoke++; else g.again.push(again);
+      done({ grade: daily ? (did ? 's' : 'n') : did ? 'y' : 'n', key: key, lg: 'y', pts: did ? 15 : 0 });
+      [ok, sk].forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+      if (did) { fx('ok'); floatUp(line, '+15'); }
+      feedback(did ? 'ok' : 'mid', did ? '✓ Сайн байна! Та чангаар хэллээ.' : 'Энэ удаа алгаслаа. Дараа дахин хэлж үзээрэй.', []);
+      nextBtn(go, last);
+    }
+    g.onKey = null;
+  }
+
+  /* ---------- Дүрэм ба 3-2-1 ---------- */
+  // Тоглоом бүрийн анхны удаад дүрмийг уншаад «Эхлэх» дарна; дараагийн удаа шууд 3-2-1 (дүрэм нь доор бичигдэнэ).
+  function intro(then) {
+    var g = G, k = g.kind;
+    if (sget('seen:' + k, 0)) return countdown(3, then);
+    fresh();
+    header(k === 'race' ? '1 минутын уралдаан' : 'Хос олох уралдаан', '');
+    var t = h('h1', 'gm-q', 'Дүрэм'); app.appendChild(t);
+    app.appendChild(h('p', 'gm-rules', RULES[k]));
+    if (g.ch) app.appendChild(h('p', 'gm-sub', 'Найзын тань амжилт: ' + C.scoreText(k, g.ch.s) + '. Үүнийг давж үзээрэй.'));
+    app.appendChild(btn('gm-btn coral', 'Эхлэх', function () { if (G !== g || g.over) return; sset('seen:' + k, 1); countdown(3, then); }));
+    focusEl(t);
+  }
+  function countdown(n, then) {
+    var g = G; fresh();
+    header(g.kind === 'race' ? 'Уралдаан эхлэх гэж байна' : 'Хос олох уралдаан эхлэх гэж байна', '');
+    var c = h('h1', 'gm-count', String(n)); c.setAttribute('aria-live', 'off'); app.appendChild(c);
+    app.appendChild(h('p', 'gm-hint', g.kind === 'race' ? 'Англи үгийн монгол утгыг аль болох хурдан сонгоорой.' : 'Англи үгийг монгол утгатай нь аль болох хурдан хослуулаарай.'));
+    if (g.ch) app.appendChild(h('p', 'gm-sub', 'Найзын тань амжилт: ' + C.scoreText(g.kind, g.ch.s) + '. Үүнийг давж үзээрэй.'));
+    app.appendChild(h('p', 'gm-note', RULES[g.kind]));
+    focusEl(c); fx('count', n);
+    setTimeout(function () {
+      if (G !== g || g.over) return;
+      if (n > 1) return countdown(n - 1, then);
+      then();
+    }, 700);
+  }
+
+  /* ---------- 1 минутын уралдаан (v1 дүрэм + ×2/×3 + хурдны оноо) ---------- */
+  var timeEl = null, barEl = null, penEl = null, ringEl = null;
+  function raceStart() {
+    var g = G, now = nowMs();
+    g.clock = new C.Clock(C.RACE_SEC, now); if (document.hidden) g.clock.pause(now);
+    g.tick = raceTick; g.qi = 0;
+    clearInterval(timer); timer = setInterval(raceTick, 250);
+    raceQ();
+  }
+  function raceTick() {
+    var g = G; if (!g || g.kind !== 'race' || g.over || !g.clock) return;
+    var now = nowMs(), left = g.clock.left(now);
+    if (timeEl) { timeEl.textContent = left + ' с'; timeEl.classList.toggle('low', left <= 10); }
+    if (ringEl) ringEl.set(g.clock.frac(now), left <= 10);
+    if (left <= 5 && left > 0 && g.lastTick !== left) { g.lastTick = left; fx('tick', left); }
+    if (barEl) barEl.style.width = (g.clock.frac(now) * 100) + '%';
+    if (left <= 10 && !g.warned && left > 0) { g.warned = true; say('10 секунд үлдлээ.'); }
+    if (left <= 0) raceEnd();
+  }
+  function raceQ() {
+    var g = G; if (!g || g.over) return;
+    if (g.i >= g.pool.length) { var lastW = g.pool[g.pool.length - 1]; g.pool = C.shuffle(DATA.words, C.rng(g.seed + ':re:' + g.qi)); if (g.pool[0] === lastW && g.pool.length > 1) g.pool.push(g.pool.shift()); g.i = 0; }
+    var w = g.pool[g.i++], qi = g.qi++; fresh();
+    var hd = header('Оноо: ' + g.score, g.clock.left(nowMs()) + ' с'); timeEl = hd.right; timeEl.setAttribute('aria-hidden', 'true');
+    penEl = h('span', 'gm-pen', ''); penEl.setAttribute('aria-hidden', 'true'); hd.top.insertBefore(penEl, timeEl);
+    ringEl = FXL && FXL.ring ? FXL.ring() : null; if (ringEl) hd.top.insertBefore(ringEl.el, timeEl);
+    barEl = bar(g.clock.frac(nowMs()));
+    if (g.ch) app.appendChild(h('p', 'gm-opp', '🏁 ' + (g.ch.n || 'Найз тань') + ': ' + g.ch.s + ' оноо'));   // давах тоо харагдана (design S10)
+    var m = C.comboMult(g.run);
+    app.appendChild(h('p', 'gm-streak' + (g.run >= 6 ? ' hot x3' : g.run >= 3 ? ' hot' : ''), g.run >= 3 ? '🔥 Дараалан ' + g.run + ' удаа зөв · ×' + m : ''));
+    var wd = en(h('h1', 'gm-word', w.en)); app.appendChild(wd);
+    if (SOUND) app.appendChild(plays(w, false));
+    app.appendChild(h('p', 'gm-hint', typeof w.n === 'number' ? 'Энэ ямар тоо вэ?' : 'Монгол утгыг нь сонгоорой.'));
+    focusEl(wd); raceTick();
+    play(w.aid, w.say); preload(g.pool[g.i] || null);
+    var shown = nowMs(), paused0 = g.clock.paused;
+    options(C.distract(w, 'mn', 4, DATA.words, C.rng(g.seed + ':q:' + qi)), w.mn, function (ok) {
+      if (g.over) return;
+      g.n++;
+      if (ok) {
+        g.ok++; g.run++; if (g.run > g.maxRun) g.maxRun = g.run;
+        var pts = C.racePoints(g.run, paused0 ? 99999 : nowMs() - shown); g.score += pts;
+        floatUp(wd, '+' + pts);
+        var rp = picEn(w.en); if (rp) { rp.className += ' pop'; wd.appendChild(rp); }
+        if (g.run === 3 || g.run === 6 || (g.run >= 10 && g.run % 5 === 0)) {
+          fx(g.run >= 6 ? 'streak' : 'combo', g.run);
+          burst(wd, g.run >= 10 ? '🔥 ' + g.run : '×' + C.comboMult(g.run), g.run >= 6);
+          say(g.run === 3 ? 'Дараалан 3 удаа зөв! Одоо хариулт бүрт 2 дахин их оноо авна.' : g.run === 6 ? 'Дараалан 6 удаа зөв! Одоо хариулт бүрт 3 дахин их оноо авна.' : 'Гайхалтай! Дараалан ' + g.run + ' удаа зөв!');
+        }
+        lt(wKey(w), 'm');
+      } else {
+        g.run = 0; if (!g.miss.some(function (x) { return x.en === w.en; })) g.miss.push(missOf(w));
+        g.clock.penalty(C.PENALTY_MS); lt(wKey(w), 'r');
+        if (penEl) { var pe = penEl; pe.textContent = '−3 с'; setTimeout(function () { pe.textContent = ''; }, 800); }
+        raceTick();
+      }
+      setTimeout(function () { if (G === g && !g.over) raceQ(); }, ok ? 350 : 1300);
+    });
+  }
+  // «Цаг дууслаа!» гэсэн богино мөч (0,8 с), дараа нь дүн (design S3)
+  function raceEnd() {
+    var g = G; if (!g || g.over) return; g.over = true; clearInterval(timer); timer = null; stop();
+    fresh(); var t = h('h1', 'gm-count gm-timeup', 'Цаг дууслаа!'); app.appendChild(t); focusEl(t); fx('timeup');
+    setTimeout(function () { if (G === g) results(g); }, 800);
+  }
+
+  /* ---------- Хос олох уралдаан ---------- */
+  function matchStart() {
+    var g = G, now = nowMs();
+    g.watch = new C.Watch(now); g.round = 0; g.pairs = 0; g.tick = matchTick;
+    if (document.hidden) g.watch.pause(now);
+    clearInterval(timer); timer = setInterval(matchTick, 100);
+    matchRound();
+  }
+  function matchTick() {
+    var g = G; if (!g || g.kind !== 'match' || g.over || !g.watch) return;
+    var now = nowMs();
+    if (timeEl) timeEl.textContent = C.secs(Math.floor(g.watch.ms(now) / 100)) + ' с';
+    if (g.rclock) {
+      if (barEl) barEl.style.width = (g.rclock.frac(now) * 100) + '%';
+      var l = g.rclock.left(now);
+      if (ringEl) ringEl.set(g.rclock.frac(now), l <= 5);
+      if (l <= 5 && l > 0 && g.lastTick !== l) { g.lastTick = l; fx('tick', l); }
+      if (l <= 5 && !g.warned && l > 0) { g.warned = true; say('5 секунд үлдлээ.'); }
+      if (l <= 0) { g.timeout = true; matchEnd(false); }
+    }
+  }
+  function matchRound() {
+    var g = G; if (!g || g.over) return;
+    if (g.round >= g.rounds.length) return matchEnd(true);
+    var ws = g.rounds[g.round], now = nowMs(); fresh(); g.warned = false;
+    g.rclock = new C.Clock(C.MATCH_LIMIT[g.round] || 25, now); if (document.hidden) g.rclock.pause(now);
+    var hd = header('Тойрог ' + (g.round + 1) + '/' + g.rounds.length, ''); timeEl = hd.right; timeEl.setAttribute('aria-hidden', 'true');
+    penEl = h('span', 'gm-pen', ''); penEl.setAttribute('aria-hidden', 'true'); hd.top.insertBefore(penEl, timeEl);
+    ringEl = FXL && FXL.ring ? FXL.ring() : null; if (ringEl) hd.top.insertBefore(ringEl.el, timeEl);
+    g.lastTick = 0; barEl = bar(1);
+    var aud = SOUND && lv() >= UNLOCK.match[0] && g.round === g.rounds.length - 1;
+    var q = h('h1', 'gm-q', (aud ? 'Англи үгийг сонсоод хосыг нь олоорой. ' : 'Хосыг нь олоорой. ') + 'Энэ тойрогт ' + (C.MATCH_LIMIT[g.round] || 25) + ' секунд өгнө.'); app.appendChild(q); focusEl(q);
+    var bad = {}, rw = 0, bd;
+    // Буруу хос: нийт ба тойргийн цагт +2 с; тойрогт 3 буруу тутамд зөв хосыг 1 с үзүүлж +4 с (design M2)
+    bd = board(C.shuffle(ws, C.rng(g.seed + ':L' + g.round)), C.shuffle(ws, C.rng(g.seed + ':R' + g.round)), function (a, b) {
+      if (g.over) return; var pen = C.MATCH_PEN; g.n++; g.run = 0; rw++; g.wrongs++;
+      bad[a.en] = 'r'; if (bad[b.en] !== 'r') bad[b.en] = 'y';
+      if (!g.miss.some(function (x) { return x.en === a.en; })) g.miss.push(missOf(a));
+      if (rw % C.MATCH_CAP === 0) { pen += C.MATCH_CAP_PEN; bd.flash(a); say('Зөв хос: ' + a.en + ' — ' + a.mn + '.'); }
+      g.watch.penalty(pen); if (g.rclock) g.rclock.penalty(pen);
+      if (penEl) { var pe = penEl; pe.textContent = '+' + pen / 1000 + ' с'; setTimeout(function () { pe.textContent = ''; }, 800); }
+      matchTick();
+    }, function () {
+      if (g.over) return;
+      ws.forEach(function (w) { lt(wKey(w), bad[w.en] || 'm'); });
+      g.round++; g.rclock = null;
+      if (g.round < g.rounds.length) { fx('combo', g.round * 2); say('Тойрог дууслаа. Дараагийн тойрогт хугацаа бага өгнө.'); }
+      setTimeout(function () { if (G === g && !g.over) matchRound(); }, 300);
+    }, function (w) { if (g.over) return; g.pairs++; g.n++; g.ok++; g.run++; if (g.run > g.maxRun) g.maxRun = g.run; if (!bad[w.en]) g.clean++; }, aud);
+    matchTick();
+  }
+  function matchEnd(complete) {
+    var g = G; if (!g || g.over) return;
+    g.over = true; clearInterval(timer); timer = null; stop();
+    g.done = complete; g.ms = g.watch.ms(nowMs());
+    g.score = complete ? Math.max(50, Math.round(g.ms / 100)) : 0;
+    results(g);
+  }
+
+  function finish() { var g = G; if (!g || g.over) return; g.over = true; stop(); stopRec(); results(g); }
+
+  /* ---------- Дүн ---------- */
+  function xpOf(g) { return C.xpFor(g.kind, { ok: g.ok, res: g.res, clean: g.clean, wrongs: g.wrongs, done: g.done, ms: g.ms, spoke: g.spoke, stars3: g.stars3, practice: g.practice }); }
+  // Урилгын ба өнгөрсөн өдрийн параметрийг хаягаас хасна (тоглосны дараа дахин гарахгүй, design S10)
+  function stripParams() {
+    try {
+      var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(ch|k|s|i|n|d)=/.test(p); }).join('&');
+      history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) {}
+  }
+  function legend(res) {
+    var ul = h('ul', 'gm-legend');
+    [['🟩', 'нь эхний оролдлогоор зөв хариулсныг илэрхийлнэ.'], ['🟨', 'нь зөвлөгөө авч эсвэл хоёр дахь оролдлогоор зөв хариулсныг илэрхийлнэ.'], ['🟥', 'нь алдсаныг илэрхийлнэ.'], ['🎤', 'нь ярих даалгаврыг чангаар хэлснийг илэрхийлнэ. Энэ нь оноонд орохгүй.']]
+      .forEach(function (x) { var li = h('li'), e = h('span', 'gm-lg-i', x[0]); e.setAttribute('aria-hidden', 'true'); li.appendChild(e); li.appendChild(h('span', '', x[1])); ul.appendChild(li); });
+    return ul;
+  }
+  function missList(title, list, note) {
+    app.appendChild(h('h2', 'gm-h2', title));
+    var ul = h('ul', 'gm-miss'), MAX = 5;
+    list.forEach(function (m, i) {
+      var li = h('li');
+      if (SOUND && (m.aid || m.say || m.en)) { var p = btn('gm-mini', '🔊', function () { play(m.aid, m.say || m.en); }); p.setAttribute('aria-label', 'Сонсох'); li.appendChild(p); }
+      var t = h('span');
+      if (m.en) { t.appendChild(en(h('b', '', m.en))); t.appendChild(document.createTextNode(' — ' + m.mn)); }
+      else { t.appendChild(md('span', '', m.q)); t.appendChild(document.createTextNode(' → ')); t.appendChild(isEn(m.a) ? en(h('b', '', m.a)) : h('b', '', m.a)); }
+      li.appendChild(t); if (i >= MAX) li.hidden = true; ul.appendChild(li);
+    });
+    app.appendChild(ul);
+    if (list.length > MAX) {                           // эхний 5, үлдсэнийг дарж харна (design M6)
+      var more = btn('gm-link', 'Үлдсэнийг харах (' + (list.length - MAX) + ')', function () { Array.prototype.forEach.call(ul.children, function (li) { li.hidden = false; }); if (more.parentNode) more.parentNode.removeChild(more); });
+      app.appendChild(more);
+    }
+    if (note) app.appendChild(h('p', 'gm-note', note));
+  }
+  function results(g) {
+    fresh(); g.onKey = null;
+    var k = g.kind, secsPlayed = Math.round((nowMs() - g.t0) / 1000);
+    var aw = award(g, xpOf(g));
+    stat('game_end', { form: k, total: k === 'match' ? g.pairs : k === 'daily' ? C.gridScore(g.res) : k === 'speak' ? g.spoke : g.score, n: g.n, secs: secsPlayed, run: g.maxRun, chal: g.ch ? 1 : 0 });
+    app.appendChild(brandLink());
+    var sc, lower = C.lowerBetter(k), best = sget('best:' + k, null), up = false, first = false;
+    if (typeof best !== 'number' || !isFinite(best)) best = null;   // эвдэрсэн хадгалалт (game2_fe N2)
+    var hasBest = k === 'race' || k === 'spell' || k === 'sent' || (k === 'match' && g.done);
+    if (hasBest) { first = best == null; up = C.isBest(g.score, best, lower); if ((first && g.score > 0) || up) sset('best:' + k, g.score); }
+    if (k === 'daily') {
+      var no = C.dayNo(g.day);
+      sc = h('h1', 'gm-score', C.gridScore(g.res) + '/' + C.D5_SCORED); app.appendChild(sc);
+      app.appendChild(h('p', 'gm-score-t', 'Өдрийн 5 · №' + no + (g.practice ? ' (дасгал)' : '')));
+      var gr = h('p', 'gm-big-grid', C.grid(g.res)); gr.setAttribute('aria-hidden', 'true'); app.appendChild(gr);
+      app.appendChild(h('p', 'gm-sub', 'Та ' + C.D5_SCORED + ' асуултаас ' + C.gridScore(g.res) + ' асуултад зөв хариуллаа.' + (C.spoke(g.res[4]) ? ' Мөн ярих даалгаврыг хийлээ.' : '')));
+      app.appendChild(legend(g.res));
+    } else if (k === 'match') {
+      sc = h('h1', 'gm-score', g.done ? C.secs(g.score) : String(g.pairs)); app.appendChild(sc);
+      app.appendChild(h('p', 'gm-score-t', g.done ? 'секундэд бүх 15 хосыг оллоо' : 'хос оллоо. Тойргийн цаг дууссан тул тоглоом зогслоо.'));
+    } else if (k === 'speak') {
+      sc = h('h1', 'gm-score', g.spoke + '/' + g.tasks.length); app.appendChild(sc);
+      app.appendChild(h('p', 'gm-score-t', 'өгүүлбэрийг чангаар хэллээ'));
+    } else {
+      sc = h('h1', 'gm-score', String(g.score)); app.appendChild(sc);
+      app.appendChild(h('p', 'gm-score-t', 'оноо'));
+      if (k === 'race') { app.appendChild(h('p', 'gm-rank', C.rank(g.ok))); app.appendChild(h('p', 'gm-sub', '1 минутад зөв олсон үг: ' + g.ok + '.')); }
+      else if (g.tasks) app.appendChild(h('p', 'gm-sub', 'Та ' + g.tasks.length + ' даалгавраас ' + g.ok + ' даалгаврыг зөв гүйцэтгэлээ.'));
+    }
+    if (sc) { sc.classList.add('gm-pop'); try { if (FXL && FXL.countUp) FXL.countUp(sc); } catch (e) {} }
+    if (hasBest) app.appendChild(h('p', 'gm-sub', first ? 'Энэ бол таны анхны амжилт. Дахин тоглоод ахиулаарай!' : up ? '🎉 Та дээд амжилтаа шинэчиллээ!' : 'Таны дээд амжилт: ' + C.scoreText(k, best) + '.'));
+    if (k === 'race' && g.maxRun >= 3) app.appendChild(h('p', 'gm-sub', 'Та хамгийн ихдээ ' + g.maxRun + ' удаа дараалан зөв хариуллаа.'));
+    // Явцын мэдээ: «оноо» = тоглоомын оноо, «туршлагын оноо» = шат ахиулах оноо (design S2)
+    app.appendChild(h('p', 'gm-gain', '+' + aw.xp + ' туршлагын оноо'));
+    var s1 = strength(); if (g.str0 != null && s1 > g.str0) app.appendChild(h('p', 'gm-sub', '💪 Шинээр ' + (s1 - g.str0) + ' үг бататгагдлаа. Таны цээжилсэн үг: ' + s1 + '/' + DATA.words.length + '.'));
+    if (aw.lvUp) { app.appendChild(h('p', 'gm-rank', 'Баяр хүргэе! Та шинэ шатанд хүрлээ: Шат ' + aw.lvUp + '.')); fx('level'); }
+    var sp = aw.streak;
+    if (sp.ev === 'freeze') app.appendChild(h('p', 'gm-sub', 'Та өчигдөр тоглоогүй ч хамгаалалт ашиглагдаж, тасралтгүй өдрийн тоо тань хадгалагдлаа.'));
+    if (sp.ev !== 'same') app.appendChild(h('p', 'gm-sub', sp.st.s >= 2 ? '🔥 Та ' + sp.st.s + ' өдөр тасралтгүй тоглолоо.' : '🔥 Тасралтгүй өдрийн тоолол эхэллээ! Маргааш дахин тоглоод тоогоо нэмэгдүүлээрэй.'));
+    if (sp.earned) app.appendChild(h('p', 'gm-sub', '🛡 Та 7 өдөр тасралтгүй тоглосон тул нэг хамгаалалт авлаа. Хэрэв нэг өдөр тоглож амжихгүй бол хамгаалалт ашиглагдаж, тасралтгүй өдрийн тоо тань хадгалагдана.'));
+    if (aw.goal) app.appendChild(h('p', 'gm-sub', '✅ Та өдрийн зорилтоо биелүүллээ.'));
+    if (up) { confetti(); fx('win'); } else if (!aw.lvUp) fx('finish');
+    // Найзын урилга: хажуу хажуудаа
+    if (g.ch && C.MODE_NAME[k]) {
+      var mine = k === 'match' && !g.done ? null : g.score;
+      var vs = h('div', 'gm-vs'), me = h('div'), fr = h('div'), cmp = mine == null ? -1 : C.chalCmp(k, mine, g.ch.s);
+      me.appendChild(h('b', '', mine == null ? '—' : (k === 'match' ? C.secs(mine) : String(mine)))); me.appendChild(h('span', '', 'Та'));
+      fr.appendChild(h('b', '', k === 'match' ? C.secs(g.ch.s) : String(g.ch.s))); fr.appendChild(h('span', '', g.ch.n || 'Найз тань'));
+      if (cmp > 0) me.className = 'win'; else if (cmp < 0) fr.className = 'win';
+      vs.appendChild(me); vs.appendChild(fr); app.appendChild(vs);
+      app.appendChild(h('p', 'gm-rank', mine == null ? 'Энэ удаа найз тань яллаа. Дахин оролдоод үзээрэй.' : C.chalResult(k, mine, g.ch.s)));
+      stat('game_share', { form: k, how: 'chal_done' });
+      sset('lastCh', { n: g.ch.n, k: k, mine: mine, theirs: g.ch.s, d: today() });
+      if (CH === g.ch) CH = null;
+      stripParams();
+    }
+    if (k === 'daily' && g.practice) { DQ = null; stripParams(); }
+    // Үйлдэл: дахин тоглох нь гол товч (design S3)
+    if (k !== 'daily') app.appendChild(btn('gm-btn', 'Дахин тоглох', function () { start(k); }));
+    else if (!g.practice) {
+      if (!pre()) app.appendChild(btn('gm-btn coral', 'Дүнгээ хуваалцах', function () { shareDaily(no, g.res); }));
+      var cd = h('p', 'gm-sub gm-count-dn'); cd.setAttribute('role', 'timer'); app.appendChild(cd);
+      var upd = function () { cd.textContent = 'Шинэ асуулт гарах хүртэл: ' + C.hms(C.msToNext(nowMs())); };
+      upd(); homeTimer = setInterval(upd, 1000);
+    }
+    if (C.MODE_NAME[k] && g.score > 0) shareBlock(g);
+    var r5 = d5Rec(today());
+    if (k !== 'daily' && !(r5 && r5.res.length >= 5)) app.appendChild(btn('gm-btn sec', '«Өдрийн 5» асуулт таныг хүлээж байна →', function () { start('daily'); }));
+    // Сургалт руу (v1: сайн оноотой бол түвшин тогтоох сорил түрүүлнэ). Анхны тоглоомд зөвхөн нэг холбоос (design S3)
+    var ratio = g.tasks && g.tasks.length ? g.ok / g.tasks.length : 0;
+    var strong = k === 'race' ? g.ok >= 20 : k === 'match' ? g.done && g.score <= 450 : ratio >= 0.8;
+    var inv = aw.days >= 3 ? invite('end') : null, cta = lessonCta(g);
+    var Ll = function (cls) { var L = h('a', cls, ctaLabel(cta)); L.href = cta.href; L.onclick = function () { stat('game_cta', { form: k, to: 'lesson' }); }; return L; };
+    if (inv) app.appendChild(inv);
+    else if (num(sget('games', 0)) <= 1 && !strong) { var qp = h('p', 'gm-quiet'); qp.appendChild(Ll('gm-qlink')); app.appendChild(qp); }
+    else {
+      var fc = h('div', 'gm-funnel');
+      fc.appendChild(h('p', 'gm-q', 'Та англиар ярьж сурмаар байна уу?'));
+      fc.appendChild(md('p', 'gm-note', strong ? 'Та сайн мэдэж байна. Түвшин тогтоох сорил өгөөд өөрт тохирох хичээлээс эхлээрэй.' : ctaText(cta)));
+      var P2 = h('a', 'gm-btn sec', 'Түвшин тогтоох сорил өгөх (4–12 минут)'); P2.href = 'place.html';
+      P2.onclick = function () { sset('placeGo', 1); stat('game_cta', { form: k, to: 'place' }); };
+      if (strong) { fc.appendChild(P2); fc.appendChild(Ll('gm-btn sec')); } else { fc.appendChild(Ll('gm-btn sec')); fc.appendChild(P2); }
+      app.appendChild(fc);
+    }
+    app.appendChild(btn('gm-btn sec', 'Өөр тоглоом сонгох', leave));
+    if (g.miss.length) {
+      if (k === 'race') app.appendChild(h('p', 'gm-sub gm-pos', g.ok ? 'Та ' + g.ok + ' үг зөв таньлаа. Доорх үгсийг давтаад дахин оролдоорой.' : 'Доорх үгсийг давтаад дахин оролдоорой.'));
+      missList(k === 'quiz' ? 'Эдгээр асуултын зөв хариултыг давтаарай:' : 'Эдгээрийг давтаарай:', g.miss, 'Эдгээр нь дараагийн тоглоомуудад түрүүлж гарна.');
+    }
+    if (g.again && g.again.length) missList('Дахин хэлж үзэх:', g.again, '');
+    lbSubmit(g); mascot(up ? 'proud' : 'happy');
+    focusEl(sc);
+    say('Тоглоом дууслаа. ' + (k === 'daily' ? C.D5_SCORED + ' асуултаас ' + C.gridScore(g.res) + ' зөв.' : k === 'match' && g.done ? 'Хугацаа: ' + C.secs(g.score) + ' секунд.' : k === 'speak' ? 'Чангаар хэлсэн өгүүлбэр: ' + g.spoke + '.' : 'Таны оноо: ' + (k === 'match' ? g.pairs : g.score) + '.'));
+  }
+
+  /* ---------- Хуваалцах ---------- */
+  var shareBox = null, toastEl = null;
+  function toast(t) {
+    if (!toastEl || !toastEl.parentNode) { toastEl = h('p', 'gm-note'); toastEl.setAttribute('role', 'status'); (shareBox && shareBox.parentNode ? shareBox.parentNode : app).insertBefore(toastEl, shareBox && shareBox.parentNode ? shareBox.nextSibling : null); }
+    toastEl.textContent = t;
+  }
+  function copy(s, okMsg) {
+    var fail = function () { try { window.prompt('Хуулж аваарай:', s); } catch (e) {} };
+    try {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(s).then(function () { toast(okMsg || 'Бичвэрийг хууллаа. Нийтлэлдээ буулгаарай.'); }, fail);
+      else fail();
+    } catch (e) { fail(); }
+  }
+  function shareDaily(no, res) {
+    var sv = C.streakView(sget('streak', null), today()), text = C.dailyShare(no, res, sv.s);
+    stat('game_share', { form: 'daily', how: 'grid' });
+    if (navigator.share) {
+      try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger-т буулгаарай.'); }); return; } catch (e) {}
+    }
+    copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger-т буулгаарай.');
+  }
+  function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx); }
+  function card(g) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1080; var x = c.getContext('2d');
+    var F = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    x.fillStyle = '#2563EB'; x.fillRect(0, 0, 1080, 1080);
+    x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
+    x.font = '800 64px ' + F; x.fillText('Zero to Talk', 540, 170, 980);
+    x.font = '700 52px ' + F; x.fillText(C.MODE_NAME[g.kind], 540, 280, 980);
+    x.font = '800 280px ' + F; x.fillText(g.kind === 'match' ? C.secs(g.score) : String(g.score), 540, 590, 980);
+    x.font = '700 52px ' + F; x.fillText(g.kind === 'match' ? 'секунд' : 'оноо', 540, 680, 980);
+    if (g.kind === 'race') { x.font = '800 56px ' + F; x.fillText(C.rank(g.ok), 540, 770, 980); }
+    x.font = '600 44px ' + F; x.fillText('Та намайг давж чадах уу?', 540, 870, 980);
+    x.font = '600 36px ' + F; x.fillText('zerototalk-art.github.io/game.html', 540, 970, 980);
+    return c;
+  }
+  // Нэг гол товч «Найзаа уралдаанд урих»; нэрээ эхний удаа л асууна. Бусад арга нь жижиг холбоос (design S3)
+  function shareBlock(g) {
+    var N = navigator, text = C.shareText(g.kind, g.score), LINK_OK = 'Урилгын холбоосыг хууллаа. Messenger-ээр найздаа илгээгээрэй.';
+    g.blob = null; g.canvas = null;
+    try { g.canvas = card(g); if (g.canvas.toBlob) g.canvas.toBlob(function (b) { g.blob = b; }, 'image/png'); } catch (e) { g.canvas = null; }
+    shareBox = h('div', 'gm-share'); app.appendChild(shareBox);
+    var send = function () {
+      var url = chLink(g), how = g.ch ? 'chal' : 'link';
+      if (N.share) {
+        stat('game_share', { form: g.kind, how: how });
+        try { N.share({ title: 'Zero to Talk', text: text, url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text + ' ' + url, LINK_OK); }); }
+        catch (e) { copy(text + ' ' + url, LINK_OK); }
+      } else { stat('game_share', { form: g.kind, how: 'copy' }); copy(text + ' ' + url, LINK_OK); }
+    };
+    var sheet = h('div', 'gm-sheet');
+    var lab = h('label', 'gm-note', 'Найздаа харагдах нэрээ бичээрэй (хүсвэл):'); lab.setAttribute('for', 'gm-nick');
+    var inp = h('input', 'gm-input'); inp.id = 'gm-nick'; inp.maxLength = 16; inp.autocomplete = 'nickname'; inp.value = sget('nick', '');
+    inp.onchange = function () { sset('nick', C.cleanName(inp.value)); };
+    sheet.appendChild(lab); sheet.appendChild(inp);
+    sheet.appendChild(btn('gm-btn coral', 'Илгээх', function () { sset('nick', C.cleanName(inp.value)); send(); }));
+    var b1 = btn('gm-btn coral', g.ch ? 'Найзаа дахин урих' : 'Найзаа уралдаанд урих', function () {
+      if (sget('nick', '')) return send();
+      if (!sheet.parentNode) { shareBox.insertBefore(sheet, b1.nextSibling); try { inp.focus(); } catch (e) {} say('Нэрээ бичээд «Илгээх» товчийг дараарай.'); }
+    });
+    shareBox.appendChild(b1);
+    var canFiles = !!(N.share && N.canShare && window.File);
+    var row = h('p', 'gm-other'); row.appendChild(document.createTextNode('Бусад арга: '));
+    row.appendChild(btn('gm-link', canFiles ? 'Зургаар хуваалцах' : 'Зургийг хадгалах', function () {
+      var file = null;
+      try { if (g.blob && window.File) file = new File([g.blob], 'zero-to-talk-onoo.png', { type: 'image/png' }); } catch (e) {}
+      if (file && N.canShare && N.canShare({ files: [file] })) {
+        stat('game_share', { form: g.kind, how: 'image' });
+        try { N.share({ files: [file], text: text + ' ' + chLink(g) }).catch(function (e) { if (!e || e.name !== 'AbortError') showImage(g); }); }
+        catch (e) { showImage(g); }
+      } else { stat('game_share', { form: g.kind, how: 'save' }); showImage(g); }
+    }));
+    row.appendChild(btn('gm-link', 'Холбоосыг хуулах', function () { stat('game_share', { form: g.kind, how: 'copy' }); if (inp.value) sset('nick', C.cleanName(inp.value)); copy(text + ' ' + chLink(g), 'Холбоосыг хууллаа. Найздаа зурвасаар илгээгээрэй.'); }));
+    shareBox.appendChild(row);
+    if (INAPP) shareBox.appendChild(h('p', 'gm-note', 'Энэ хуудас ' + appName() + ' дотор нээгдсэн байна. «Холбоосыг хуулах» товчийг дараад холбоосыг найздаа зурвасаар илгээгээрэй.'));
+  }
+  function showImage(g) {
+    if (document.getElementById('gm-shot') || !g.canvas) return;
+    var box = h('div'); box.id = 'gm-shot';
+    box.appendChild(h('p', 'gm-note', 'Зураг дээр удаан дараад хадгалаарай.'));
+    var im = h('img', 'gm-shot'); im.alt = C.shareText(g.kind, g.score);
+    try { im.src = g.canvas.toDataURL('image/png'); } catch (e) { return; }
+    box.appendChild(im); shareBox.appendChild(box);
+  }
+
+  /* ---------- Ачаалах ---------- */
+  function fail() {
+    app.innerHTML = '';
+    app.appendChild(h('p', 'gm-lead', 'Тоглоомыг нээж чадсангүй. Интернэт холболтоо шалгаад хуудсаа дахин нээгээрэй.'));
+    app.appendChild(btn('gm-btn', 'Дахин ачаалах', function () { location.reload(); }));
+  }
+  function waitVoices(ms) {
+    return new Promise(function (res) {
+      if (!TTS || voices().length) return res();
+      var done = false, fin = function () { if (!done) { done = true; res(); } };
+      try { speechSynthesis.addEventListener('voiceschanged', fin); } catch (e) {}
+      setTimeout(fin, ms);
+    });
+  }
+  app.textContent = 'Ачаалж байна…';
+  try { history.replaceState(null, ''); } catch (e) {}
+  Promise.all([
+    fetch('games.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+    waitVoices(250),
+    detectMic()
+  ]).then(function (a) {
+    DATA = a[0];
+    if (!DATA || !DATA.words || DATA.words.length < 8 || !DATA.quiz) throw new Error('data');
+    if (!Array.isArray(DATA.sentences) || DATA.sentences.length < 3) DATA.sentences = [];
+    var list = Array.isArray(a[1]) ? a[1] : (a[1] && a[1].files) || [];
+    list.forEach(function (x) { AUD[String(x).replace(/\.mp3$/, '')] = 1; });
+    MIC = !!a[3];
+    evalSound();
+    if (INAPP) stat('game_inapp', { app: appName(), inapp: 1, tts: SOUND ? 1 : 0 });
+    if (CH) stat('game_share', { form: CH.k, how: 'chal_open' });
+    home();
+    if ('serviceWorker' in navigator && !window.GM_TEST) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }   // давтан нээлт, сүлжээгүй үед (game2_fe N1)
+  }).catch(fail);
+  if (window.GM_TEST) window.GM_TEST.api = { start: start, home: home, get G() { return G; }, today: today };
+})();
