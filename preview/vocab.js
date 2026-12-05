@@ -122,7 +122,7 @@
       '<p class="vc-stat"><span data-vc="goal">' + esc(dn >= GOAL ? C.goal_ok : fmt(C.goal, { n: dn, g: GOAL })) + '</span>' +
       (sk ? '<span data-vc="streak">' + esc(fmt(C.streak, { n: sk })) + '</span>' : '') +
       (learned ? '<span data-vc="learned">' + esc(fmt(C.learned, { n: learned })) + '</span>' : '') + '</p>' +
-      (g.ZTTMember && !(g.ZTTMember.isMember && g.ZTTMember.isMember()) && C.member_note ? '<p class="vc-mb">' + esc(C.member_note) + ' <a href="member.html?back=' + encodeURIComponent('learn.html#vocab') + '">' + esc(C.member_link) + '</a></p>' : '') +
+      (g.ZTTMember && g.ZTTMember.active && !(g.ZTTMember.isMember && g.ZTTMember.isMember()) && C.member_note ? '<p class="vc-mb">' + esc(C.member_note) + ' <a href="member.html?back=' + encodeURIComponent('learn.html#vocab') + '">' + esc(C.member_link) + '</a></p>' : '') +
       (storeOk ? '' : '<p class="vc-mb">' + esc(C.no_store) + '</p>') + '</div>';
     D.stages.forEach(function (sg) {
       var list = SETS.filter(function (s) { return s.stage === sg.id; });

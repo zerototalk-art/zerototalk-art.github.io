@@ -418,7 +418,7 @@
   var SS_TXT = {
     none: 'та хиймэл оюун шалгах ярих хэсэгт бичлэг хийгээгүй байна',
     nomic: 'та микрофонгүйгээр хийсэн тул ярих чадварын дүн гараагүй',
-    noauth: 'Google-ээр нэвтэрвэл хиймэл оюун бичлэгийг тань шалгаж, ярих чадварын дүн гарна',
+    noauth: 'Google бүртгэлээрээ нэвтэрвэл хиймэл оюун бичлэгийг тань шалгаж, ярих чадварын дүн гарна',
     limit: 'өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан. Маргааш дахин бичлэг хийгээрэй',
     q: 'хиймэл оюун шалгаж байна, хариу удахгүй гарна',
     err: 'хиймэл оюун бичлэгийг шалгаж чадсангүй'
@@ -678,7 +678,7 @@
     myRec: 'Миний бичлэг', model: 'Жишээ', both: 'Дараалуулж сонсох', slowBtn: 'Удаан сонсох', speed: 'Дууны хурд',
     stopHere: 'Энд зогсоод маргааш үргэлжлүүлж болно. Таны явц хадгалагдсан.', canDo: 'Чадна', redo: 'Дахиад үзье',
     selfDone: 'Та чангаар хэллээ.', optional: '(хүсвэл нэмээрэй)', example: 'Жишээ харах', otherErrors: 'Бусад алдаа',
-    errorsHead: 'Монгол хүн ихэвчлэн ингэж алддаг', notesHead: 'Тайлбар', hint: 'Монгол утга: ', clear: 'Арилгах', relisten: 'Дахин сонсох (удаан)',
+    errorsHead: 'Ихэвчлэн гардаг алдаа', notesHead: 'Тайлбар', hint: 'Монгол утга: ', clear: 'Арилгах', relisten: 'Дахин сонсох (удаан)',
     reviewOk: 'Зөв хэлсэн', reviewMiss: 'Мэдээгүй, маргааш дахиад', home: 'Нүүр хуудас', cont: 'Үргэлжлүүлэх',
     netQueued: 'Интернэт тасарсан эсвэл цахим хуудас түр ажиллахгүй байна. Даалгавар тань энэ төхөөрөмжид хадгалагдсан, интернэтэд холбогдоход өөрөө илгээгдэнэ.',
     authQueued: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрмэгц даалгавар тань өөрөө илгээгдэнэ.',
@@ -688,7 +688,7 @@
   var TMO = { progress2: 12000, homework: 60000, lesson2: 20000, assess2: 12000, exam2: 60000 };
   // Шалгалтын модуль (exam2.js) lesson2.js-ийн хажууд байна. Хуудсанд script нэмэх шаардлагагүй: хэрэгтэй үед өөрөө ачаална.
   // ?v= — хувилбар солигдоход хөтөч, service worker хуучин файлыг ашиглахгүй (exam2_code N2). exam2.js-ийн ZTTExam2.version-тай хамт өсгөнө.
-  var EXAM_V = '1.2', EXAM_MIN = 102;
+  var EXAM_V = '1.3', EXAM_MIN = 103;   // 1.3: эцсийн шалгалт ба «Батламж» (review/final_patch.py)
   var EXAM_JS = (function () { try { var s = doc && doc.currentScript && doc.currentScript.src; return (s ? s.replace(/[^\/?#]*([?#].*)?$/, 'exam2.js') : 'exam2.js') + '?v=' + EXAM_V; } catch (e) { return 'exam2.js?v=' + EXAM_V; } })();
   var RETRY = { net: 1, server: 1, busy: 1, auth: 1, noapi: 1, unknown: 1 };
   function withTimeout(p, ms, v) {
@@ -750,6 +750,8 @@
       var x = exRec(m), rm = m.exam && m.exam.review ? meta(m.exam.review) : null;
       if (x && x.cur) return { id: m.id, kind: 'lesson', label: 'Шалгалтаа үргэлжлүүлэх: ' + m.code + ' ' + m.title };
       if (exSoon(x) && rm) return { id: rm.id, kind: 'lesson', label: rm.code + ' хичээлийг давтах' };   // шалгалтын бичлэг бэлэн болоогүй (exam2_ux_mn Ч10)
+      var xl = x && x.att && x.att.length ? x.att[x.att.length - 1] : null;
+      if (xl && xl.fin && xl.pend && !x.passed) return { id: m.id, kind: 'lesson', label: 'Шалгалтын дүнгээ харах: ' + m.code + ' ' + m.title };   // эцсийн шалгалт: серверийн дүн хүлээгдэж байна
       if (x && x.att && x.att.length && !x.passed) {
         if (x.rv && !x.rv.done && (x.rv.steps || []).length && rm) return { id: rm.id, kind: 'lesson', label: 'Сул сэдвээ давтах: ' + rm.code + ' (' + (x.rv.min || 10) + ' минут орчим)' };
         return { id: m.id, kind: 'lesson', label: 'Шалгалт дахин өгөх: ' + m.code + ' ' + m.title };
@@ -767,6 +769,7 @@
       if (x.passed) return '✓ Тэнцсэн';
       if (x.cur) return 'Эхэлсэн шалгалтаа үргэлжлүүлээрэй';
       if (exSoon(x)) return 'Шалгалт удахгүй нээгдэнэ';
+      if (x.att && x.att.length && x.att[x.att.length - 1].pend) return 'Дүнг шалгаж байна';
       if (x.att && x.att.length) return x.rv && !x.rv.done && (x.rv.steps || []).length ? 'Сул сэдвээ давтаад дахин өгөөрэй' : 'Дахин өгч болно';
       return '';
     }
@@ -1220,7 +1223,7 @@
     }
     var AI_BLOCK = {
       limit: 'Өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан. Бичлэгээ жишээтэй харьцуулж сонсоорой. Энэ удаа ярих чадварын дүн гарахгүй.',
-      noauth: 'Google-ээр нэвтэрсэн үед хиймэл оюун бичлэгийг тань шалгана. Одоохондоо бичлэгээ жишээтэй харьцуулж сонсоорой.',
+      noauth: 'Google бүртгэлээрээ нэвтэрсэн үед хиймэл оюун бичлэгийг тань шалгана. Одоохондоо бичлэгээ жишээтэй харьцуулж сонсоорой.',
       done: 'Энэ ээлжийг хиймэл оюун 2 удаа шалгасан. Сүүлийн дүн хадгалагдсан.'
     };
     function aiGrade(c, key, res, g, box, cb) {
@@ -1253,7 +1256,7 @@
       if (x.st === 'ok') return 'Хиймэл оюуны оноо: ' + x.sc + ' / 100';
       if (x.st === 'wait' || x.st === 'q') return 'Хиймэл оюун шалгаж байна…';
       if (x.st === 'limit') return 'Өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан.';
-      if (x.st === 'noauth') return 'Google-ээр нэвтэрсэн үед хиймэл оюун шалгана.';
+      if (x.st === 'noauth') return 'Google бүртгэлээрээ нэвтэрсэн үед хиймэл оюун шалгана.';
       if (x.st === 'err') return 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийж болно.';
       return '';
     }
@@ -1983,7 +1986,7 @@
             : '<p class="l2-fb l2-good">✓ ' + T.selfDone + '</p>') : '') +
           '<div class="l2-grade' + (R.L && R.L.kind === 'try' && (s.tag === 'try_first' || s.noScore) ? ' l2-noscore' : '') + '" id="l2g-' + esc(s.id) + '-' + n + '">' + (g && getRec() && getRec().renderGrade ? getRec().renderGrade(g) : '') + '</div></div>';
       });
-      if (s.need) h += needList(s.need, lastTranscript(st), s.needShow);
+      if (s.need && !(s.hideModel && !lastTranscript(st))) h += needList(s.need, lastTranscript(st), s.needShow);   // site_fix M1: hideModel → жагсаалтыг бичлэгийн дараа
       if (s.fallback) h += '<p class="l2-mute">' + fmt(s.fallback) + '</p>';
       if (s.compare && Object.keys(st.res).length) h += '<div class="l2-card l2-cmp" id="l2cmp-' + esc(s.id) + '"><p>' + fmt(s.compare.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
       return h;
@@ -2317,7 +2320,7 @@
     // Төлбөр (Анхан түвшин 29 900₮) нээгдэх хүртэл opts.payLive=false: «Төлбөр төлөх» нь «Төлбөрийн хэсэг удахгүй нээгдэнэ» гэж харуулна
     // (engine_hooks.md §10, §22; L2_PAY_LIVE). Нээгдсэний дараа opts.onPay → app.html#buy.
     function priceCard(after, variant, lid, laterHome) {
-      var card = t7PayF(after.card), more = t7PayF(after.more), btn = after.buttons || ['QPay-ээр төлөх', 'Дараа шийдье'];   // try7a: {PAY_CLOSED}
+      var card = t7PayF(after.card), more = t7PayF(after.more), btn = after.buttons || ['Төлбөр төлөх', 'Дараа шийдье'];   // try7a: {PAY_CLOSED}
       var seen = variant + '|' + (lid || (R && R.lid) || '');
       if (!seenPay[seen]) { seenPay[seen] = 1; ev('paywall_view', { lid: lid || (R && R.lid), variant: variant }); }   // нэг удаа (e1 M9)
       var msg = '<div class="l2-paymsg" hidden><p class="l2-note" tabindex="-1">' + T.payLater + '</p><button type="button" class="l2-wide" data-a="pay-back">' + T.back + '</button></div>';
@@ -2370,7 +2373,7 @@
       var needLogin = L.login && !token();
       var h = '<div class="l2-top"><button type="button" class="l2-x" data-a="exit" aria-label="' + T.exit + '">✕ ' + T.exit + '</button><div class="l2-tt"><b>' + esc(L.code) + '</b><span class="l2-ttl"> Гэрийн даалгавар</span></div>' +
         speedBtn() + '</div>' + '<h2 class="l2-h" tabindex="-1">Гэрийн даалгавар · ' + (H.minutes || 10) + ' минут</h2>';
-      if (needLogin) h += '<div class="l2-card l2-login"><p>Гэрийн даалгавраа хадгалж, хиймэл оюунаар шалгуулахын тулд Google-ээр нэвтэрнэ үү. Нэвтрэх нь үнэгүй. Одоог хүртэлх ахиц тань алга болохгүй.</p><div id="l2-signin"></div></div>';
+      if (needLogin) h += '<div class="l2-card l2-login"><p>Гэрийн даалгавраа хадгалж, хиймэл оюунаар шалгуулахын тулд Google бүртгэлээрээ нэвтэрээрэй. Нэвтрэх нь үнэгүй. Одоог хүртэлх ахиц тань алга болохгүй.</p><div id="l2-signin"></div></div>';
       // 1. Бичих
       h += '<div class="l2-card"><h3>1. Бичих</h3><p>' + fmt(w.task) + '</p>' + (w.fill ? fillHtml(w.fill, 'hw', R.hv.vals) : '') +
         (w.example ? '<details class="l2-exmp"><summary>' + T.example + '</summary><p lang="en">' + esc(w.example) + '</p></details>' : '') +
@@ -2420,7 +2423,7 @@
       if (R.sending) return Promise.resolve(false);
       var L = R.L, H = R.H, w = H.write || {}, id = R.lid;
       var errs = [];
-      if (L.login && !token()) errs.push('Эхлээд Google-ээр нэвтэрнэ үү.');
+      if (L.login && !token()) errs.push('Эхлээд Google бүртгэлээрээ нэвтэрээрэй.');
       var mnF = []; (w.fill || []).forEach(function (row) { row.forEach(function (x) { if (x && x.p != null) mnF.push(!!x.mn); }); });
       var cyr = R.hv.vals.some(function (v, j) { return !mnF[j] && U.hasCyr(v); }) || Object.keys(R.hv.typed).some(function (k) { return R.hv.sp[k] && R.hv.sp[k].method === 'typed' && U.hasCyr(R.hv.typed[k]); });
       if (cyr) errs.push(U.MSG_CYR);
@@ -2649,7 +2652,7 @@
         (why ? '<span class="l2-bwhy">' + esc(why.charAt(0).toUpperCase() + why.slice(1)) + '.</span>' : '') + '</li>';
     }
     function barsHtml(r) { return '<ul class="l2-bars">' + A.SK.map(function (_, i) { return skillRow(r, i); }).join('') + '</ul>'; }
-    var BAND_NOTE = 'Асуулт 5-аас цөөн бол хувь биш, «Сайн» (80%-иас дээш), «Дунд» (50–79%), «Анхаарах» (50%-иас доош) гэж харуулна.';
+    var BAND_NOTE = 'Асуулт таваас цөөн бол хувь биш, «Сайн» (80%-иас дээш), «Дунд» (50–79%), «Анхаарах» (50%-иас доош) гэж харуулна.';
     function hasShadow(s) { return !!(s && s.shadow && s.shadow.lines && s.shadow.lines.length); }
     STEP.result = function (s) {
       if (R.exam && X) return X.result(s);   // шалгалтын дүн: хэсэг тус бүрээр, тэнцсэн эсэх (exam2.js)
@@ -2663,7 +2666,7 @@
           (sk ? '<p class="l2-mute">Та ' + sk + ' асуултыг алгассан. Алгассан асуултыг зөвд тооцоогүй.</p>' : '') +
           barsHtml(r) + '<p class="l2-mute">Нийт дүнд зөвхөн асуултын хариулт орно. Ярих чадварыг тусад нь харуулна. ' + BAND_NOTE + '</p></div>';
       }
-      if (prev && prev.ov != null) h += '<p class="l2-note">Та энэ хичээлийг өмнө нь дуусгасан. «Миний ахиц»-д анхны оролдлогын дүн (' + prev.ov + '%) хадгалагдана.</p>';
+      if (prev && prev.ov != null) h += '<p class="l2-note">Та энэ хичээлийг өмнө нь дуусгасан. «Миний ахиц» хэсэгт анхны оролдлогын дүн (' + prev.ov + '%) хадгалагдана.</p>';
       var w = A.weakest(r);
       if (w.length) {
         var si = w[0].i, sid = goSteps(R.steps, r.ms)[si], idx = -1;
@@ -2679,7 +2682,7 @@
           var x = m.id === R.lid && !(prev && prev.ov != null) ? r : P.res[m.id], cn = x && x.sk ? nOk(x).n : 0;
           return '<li><span>' + esc(m.code + ' ' + m.title) + '</span><b>' + (!x || x.ov == null || cn < A.PCT_N ? '—' : x.ov + '%') + (cn ? ' <span class="l2-mute">(' + cn + ' асуулт)</span>' : '') + '</b></li>';
         }).join('');
-        h += '<div class="l2-card"><h3>' + esc(R.L.unit + '-р бүлгийн дүн') + '</h3><ul class="l2-ulist">' + rows + '</ul><p class="l2-mute">5-аас цөөн асуулттай хичээлд «—» гэж харуулна.</p></div>';
+        h += '<div class="l2-card"><h3>' + esc(R.L.unit + '-р бүлгийн дүн') + '</h3><ul class="l2-ulist">' + rows + '</ul><p class="l2-mute">Таваас цөөн асуулттай хичээлд «—» гэж харуулна.</p></div>';
       }
       var hw = R.L.homework, nx = nextOf(R.lid);
       if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
@@ -2809,7 +2812,7 @@
         return '<button type="button" data-a="chart" data-i="' + i + '" aria-pressed="' + (i === ci) + '">' + esc(i < 0 ? CHART_ALL : A.SKN[i]) + '</button>';
       }).join('') + '</div>';
       if (pts.length >= 2) {
-        h += '<div class="l2-chartw">' + A.lineSvg(pts, 'l2ln', name) + '</div><p class="l2-mute">Шугам нь «' + esc(name) + '»-ийн хувийг өдөр бүрээр харуулна. Дугуй цэг нь хичээл хийсэн өдөр, дөрвөлжин цэг нь сорил өгсөн өдөр.</p>';
+        h += '<div class="l2-chartw">' + A.lineSvg(pts, 'l2ln', name) + '</div><p class="l2-mute">Шугам нь «' + esc(name) + '» хэсгийн хувийг өдөр бүрээр харуулна. Дугуй цэг нь хичээл хийсэн өдөр, дөрвөлжин цэг нь сорил өгсөн өдөр.</p>';
       } else h += '<p>' + esc(name) + ': хоёр өөр өдөр дүн гарахад өөрчлөлт энд харагдана.</p>';
       var cell = function (v) { return v == null ? '—' : v + '%'; };
       h += '<details class="l2-exmp"><summary>Хүснэгтээр харах</summary><div class="l2-tscroll"><table class="l2-hist"><thead><tr><th scope="col">Огноо</th><th scope="col">' + CHART_ALL + '</th>' +
@@ -2843,7 +2846,7 @@
           var labs = A.SK.map(function (_, i) { var v = A.show(pf.acc, i); return v ? v.t : null; });
           L2c += '<div class="l2-radarw">' + A.radarSvg(pf.p, 'l2rad', labs) + '</div><ul class="l2-bars l2-bars-s">' + A.SK.map(function (_, i) { return skillRow(pf.acc, i, 'одоохондоо ' + A.SKG[i] + ' асуулт алга'); }).join('') + '</ul>' +
             '<p class="l2-mute">Энэ дүнг таны сүүлийн 10 хичээл, 3 сорилд эхний оролдлогоор зөв хариулсан асуултаас тооцдог. Ярих чадварыг хиймэл оюун бичлэгээр тань ойролцоогоор үнэлдэг. ' + BAND_NOTE + '</p>' +
-            (pf.p[4] == null ? '<p class="l2-note">Ярих чадварын дүн одоохондоо алга. Google-ээр нэвтэрч, хичээлийн дүрд тоглох хэсэгт «Энэ ээлжийн бичлэгийг хиймэл оюун шалгана» гэсэн тэмдэглэлтэй ээлжид бичлэг хийгээрэй.</p>' : '');
+            (pf.p[4] == null ? '<p class="l2-note">Ярих чадварын дүн одоохондоо алга. Google бүртгэлээрээ нэвтэрч, хичээлийн дүрд тоглох хэсэгт «Энэ ээлжийн бичлэгийг хиймэл оюун шалгана» гэсэн тэмдэглэлтэй ээлжид бичлэг хийгээрэй.</p>' : '');
         } else L2c += '<p>Хичээлийн асуултад хариулахад таны 5 чадварын дүн энд гарна.</p>';
         L2c += '</section>';
         // 4. Дүнгийн өөрчлөлт
@@ -4058,7 +4061,7 @@
        model `start` (нэг «▶ Эхлэх»), record `hideModel`/`skip`/`afterMsg`/`noScore`, mcq `style` (pair, tags), roleplay `showEn`,
        нэвтрэлтгүй хиймэл оюун (anon), Facebook-ийн хөтчөөс Chrome руу, төгсгөлийн дэлгэц, нүүрний туршилтын хичээлийн карт.
        Нэг даралт (§26, onetap_block.js) шаардлагатай. Эх: review/try7a_block.js. */
-    var T7I = { mug: '☕', mugs: '☕☕', socks: '🧦', fan: '🪭', postcards: '✉️', umbrella: '☂️' };
+    var T7I = { mug: '☕', mugs: '☕☕', socks: '🧦', fan: '🪭', postcards: '✉️', umbrella: '☂️', gloves: '🧤', painting: '🖼️', magnets: '🧲', scarf: '🧣', keyring: '🔑' };   // u7_1 Наадмын лангуу (indep_fix_log)
     function t7Try() { return !!(R && R.L && R.L.kind === 'try'); }
     function t7Stat(n, d) { try { if (opts.api) opts.api('placeStat', U.assign({ ev: n, lid: R && R.lid }, d || {}), 8000); } catch (e) {} }   // нэргүй тоо (place.gs placeStat)
     function t7InApp() { var ua = (global.navigator && global.navigator.userAgent) || ''; return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|KAKAOTALK/i.test(ua); }
@@ -4458,11 +4461,12 @@
     function t7Price(L) {
       var p = L.price || (INDEX && INDEX.price) || {}, o = (INDEX && INDEX.order) || [];
       var n = o.filter(function (x) { return /^u\d+_\d+$/.test(x); }).length, u7 = o.indexOf(p.ifNoU7 || 'u7_1') >= 0;   // сургалтын 7А нийтлэгдмэгц (data_try.py price.ifNoU7; d3_d4_log.md)
-      var sub = function (t) { return String(t || '').replace(/\{N\}/g, String(n)); };
+      // хичээлийн тоо бичихгүй (review/site_fix_log.md H2): «Одоогоор {N} хичээл бэлэн байна…» өгүүлбэрийг хасна
+      var sub = function (t) { return String(t || '').replace(/\s*Одоогоор \{N\} хичээл бэлэн байна\.(\s*Үлдсэн хичээлүүдийг дараалан нийтэлнэ\.)?/g, '').replace(/\{N\}/g, String(n)).trim(); };
       if (!p.short) return '';
       var card = t7PayF((p.card || []).map(function (t) { if (/^\{IF_NO_U7\}/.test(t)) return u7 ? '' : t.replace(/^\{IF_NO_U7\}/, ''); return t; }).filter(String));
       return '<div class="l2-card l2-price"><p>' + fmt(sub(p.short)) + '</p>' +
-        (card.length ? '<details class="l2-exmp"><summary>Дэлгэрэнгүй</summary>' + card.map(function (t) { return '<p>' + fmt(sub(t)) + '</p>'; }).join('') + '</details>' : '') +
+        (card.length ? '<details class="l2-exmp"><summary>Дэлгэрэнгүй</summary>' + card.map(sub).filter(String).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + '</details>' : '') +
         (opts.payLive ? '<button type="button" class="l2-wide" data-a="pay">' + esc((p.buttons || [])[0] || 'Төлбөр төлөх') + '</button>' :
           (p.notify && L.next && L.next.altHref ? '<a class="l2-wide l2-btna" href="' + esc(L.next.altHref) + '" data-a="trycta">' + esc(p.notify) + '</a>' : '')) + '</div>';
     }
@@ -4494,7 +4498,7 @@
       var both = function () {
         if (my !== navSeq) return;
         var box = doc.getElementById('t7cmp'); if (!box || !cmp) return;
-        box.innerHTML = '<p>' + fmt(urls.f && urls.l ? cmp.text : cmp.missing) + '</p><div class="l2-row">' + (urls.f ? '<button type="button" data-a="playurl" data-u="' + esc(urls.f) + '">▶ Эхний бичлэг</button>' : '') + (urls.l ? '<button type="button" data-a="playurl" data-u="' + esc(urls.l) + '">▶ Сүүлийн бичлэг</button>' : '') + '</div>';
+        box.innerHTML = '<p>' + fmt(urls.f && urls.l ? cmp.text : urls.l || urls.f ? cmp.missing : (cmp.none || 'Энэ удаад бичлэг хийгээгүй тул харьцуулах бичлэг алга. Микрофоноо асаагаад хичээлийг дахин үзвэл ахицаа сонсож харьцуулна.')) + '</p><div class="l2-row">' + (urls.f ? '<button type="button" data-a="playurl" data-u="' + esc(urls.f) + '">▶ Эхний бичлэг</button>' : '') + (urls.l ? '<button type="button" data-a="playurl" data-u="' + esc(urls.l) + '">▶ Сүүлийн бичлэг</button>' : '') + '</div>';
       };
       var gets = cmp ? Promise.all([recdb.get(cmp.first), recdb.get(cmp.last)]) : Promise.resolve([]);
       gets.then(function (r) { if (r[0] && r[0].blob) urls.f = blobUrl(r[0].blob); if (r[1] && r[1].blob) urls.l = blobUrl(r[1].blob); both(); });
@@ -5007,6 +5011,9 @@
       var top = box.querySelector('.pl-top'); if (top) { var t = doc.createElement('div'); t.innerHTML = gpTop(s, x); top.parentNode.replaceChild(t.firstChild, top); }
       if (anim) gpReveal(s);
       if (focusSel) v3Focus(st.querySelector(focusSel));
+      else if (doc.activeElement === doc.body || !doc.activeElement || !doc.contains(doc.activeElement)) {   // идэвхгүй болсон товчны оронд: хариуны мөр (гарын хэрэглэгч байраа алдахгүй)
+        var fbp = st.querySelector('.pl-fb, .gp-done p'); if (fbp && otKbd) { fbp.setAttribute('tabindex', '-1'); v3Focus(fbp); }
+      }
     }
     function gpReveal(s) {
       var x = gpSt(s); x.seen[x.p] = 1;
@@ -5194,6 +5201,7 @@
     }
     var V3_STYLE = {
       timeline: function (it, key, s) {
+        if (!v3TlStops(key, it)) return v3TlEvents(it, key, s);
         var sib = v3Sibs(key), tags = {};
         sib.forEach(function (x, j) { if (x.s.done) { (tags[x.it.a] = tags[x.it.a] || []).push(j + 1); } });
         var h = (it.q ? '<p class="l2-q">' + fmt(it.q) + '</p>' : '') + (it.say ? v3Listen(it) : '');
@@ -5255,16 +5263,31 @@
       }
     };
     function v3Clean(t) { return String(t).replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, ''); }
-    // `why`-ийн сүүлийн бүтэн англи өгүүлбэр (**…**) = засварласан хувилбар; ялгаатай үг = орлох үг
+    // Засвар: `why` дотроос буруу үгийн байрыг хөршүүдээр нь тааруулж орлох үгийг олно (тод бичсэн бүтэн өгүүлбэр, эсвэл «…: I wasn't tired.»).
+    // Олдохгүй бол зөвхөн буруу үгийг зураасаар дарж, тайлбар (why) засварыг хэлнэ.
+    function v3Toks(s) {   // монгол үг «#» болж үлдэнэ: англи үгсийн хөрш нь жинхэнэ хөрш байна
+      return String(s || '').replace(/\*\*/g, ' ').replace(/…/g, ' … ').split(/\s+/).filter(Boolean).map(function (x) { var c = v3Clean(x); return /^[A-Za-z][A-Za-z']*$/.test(c) ? c : '#'; });
+    }
     function v3FixOf(it, sent) {
-      var segs = [], re = /\*\*([^*]+)\*\*/g, m;
-      while ((m = re.exec(String(it.why || '')))) segs.push(m[1].trim());
-      var a = sent.split(/\s+/), best = null;
-      segs.forEach(function (x) { var b = x.split(/\s+/); if (b.length === a.length && x !== sent && /[.?!]$/.test(x)) best = x; });
-      if (!best) return null;
-      var b = best.split(/\s+/), word = '';
-      a.forEach(function (t, j) { if (v3Clean(t) === it.a && v3Clean(b[j]) !== it.a) word = v3Clean(b[j]); });
-      return { sent: best, word: word };
+      var O = sent.split(/\s+/), oc = O.map(function (x) { return v3Clean(x).toLowerCase(); }), w = oc.indexOf(String(it.a).toLowerCase());
+      if (w < 0) return null;
+      var Wt = v3Toks(it.why), wl = Wt.map(function (x) { return x.toLowerCase(); }), best = -1, bs = 0;
+      for (var p = 0; p < Wt.length; p++) {
+        if (Wt[p] === '#' || Wt[p] === v3Clean(O[w])) continue;
+        if ((wl[p] === oc[w + 1] && wl[p + 1] !== oc[w]) || (wl[p] === oc[w - 1] && wl[p - 1] !== oc[w])) continue;   // хөршийн үг: зөвхөн жинхэнэ сэлгэлт
+        var sc = 0, d;
+        for (d = 1; d <= 2; d++) { if (w - d >= 0 && p - d >= 0 && oc[w - d] === wl[p - d]) sc += 3 - d; else break; }
+        for (d = 1; d <= 2; d++) { if (w + d < oc.length && p + d < wl.length && oc[w + d] === wl[p + d]) sc += 3 - d; else break; }
+        if (sc > bs) { bs = sc; best = p; }
+      }
+      if (best < 0 || bs < 1) return null;
+      var word = Wt[best], wlw = word.toLowerCase(), cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+      if (wlw === oc[w + 1] || wlw === oc[w - 1]) {   // дараалал буруу (Where you were…?): хоёр үгийг сольж харуулна
+        var k = wlw === oc[w + 1] ? w + 1 : w - 1, Q = O.slice(), x = v3Clean(O[w]), y = v3Clean(O[k]);
+        Q[w] = O[w].replace(x, y); Q[k] = O[k].replace(y, x);
+        return { sent: cap(Q.join(' ')), word: '' };
+      }
+      return { sent: cap(O.map(function (x, j) { return j === w ? x.replace(v3Clean(x), word) : x; }).join(' ')), word: word };
     }
     var v3OldMcq = ITEM.mcq;
     ITEM.mcq = function (it, key, s) {
@@ -5289,6 +5312,7 @@
     var v3OldPick = ACT.pick;
     ACT.pick = function (b) {
       var key = b.getAttribute('data-k'), it = R.items[key], s = S(key), was = s.tries, styled = it && it.style && V3_STYLE[it.style] && !R.exam;
+      var s0 = S(key); if (styled && it.style === 'game' && !s0.done && s0.t0 && s0.opts && s0.opts[Number(b.getAttribute('data-o'))] === it.a) s0.secs = Math.max(1, Math.round((Date.now() - s0.t0) / 1000));
       v3OldPick(b);
       if (!styled) return;
       var s2 = S(key); v3Tick(!!s2.ok);
@@ -5296,7 +5320,7 @@
     };
 
     /* ---- хэсгийн дүнгийн мөр (хэлбэртэй асуулттай хэсэг дуусахад) ---- */
-    function v3PartScored(p) { return (p.items || []).some(function (it) { return it.k === 'mcq' && it.style && (V3_STYLE[it.style] || it.style === 'pair' || it.style === 'tags'); }); }
+    function v3PartScored(p) { return (p.items || []).some(function (it) { return it.k === 'mcq' && it.style && (V3_STYLE[it.style] || it.style === 'pair' || it.style === 'tags'); }) || !!(p.game && (p.game.motto || p.game.gain)); }
     function v3PartSum(pk) {
       var n = 0, m = 0, open = 0;
       for (var j = 0; R.items[pk + '.' + j]; j++) {
@@ -5304,14 +5328,16 @@
         n++; if (!resolved(it, st)) open++; else if (firstTry(it, st)) m++;
       }
       if (!n || open) return '';
-      return '✅ Хэсэг дууслаа: ' + n + ' асуултаас ' + m + ' нь эхний оролдлогоор зөв.' + (m === n ? ' Гайхалтай!' : ' Алдсан асуулт өдрийн давтлагад орно.');
+      return '✅ Хэсэг дууслаа: ' + n + ' асуултаас ' + m + ' нь эхний оролдлогоор зөв.' + (m === n ? ' Гайхалтай!' : ' Алдсан асуултаа дахин уншаарай. Өдрийн давтлага танд туслана.');
     }
     var v3OldParts = partsHtml;
     partsHtml = function (parts, key) {
       if (R.exam || R.kind !== 'lesson') return v3OldParts(parts, key);
       return (parts || []).map(function (p, j) {
-        var pk = key + '.' + j, sum = v3PartScored(p);
-        return '<div class="l2-part">' + (p.instr ? '<p class="l2-pinstr">' + fmt(p.instr) + '</p>' : '') + itemsHtml(p.items, pk) +
+        var pk = key + '.' + j, sum = v3PartScored(p), gm = p.game || p.play;
+        (R.v3parts = R.v3parts || {})[pk] = p;
+        return '<div class="l2-part">' + (gm && (gm.motto || gm.gain) ? '<p class="gp-cta"><b>🎮 ' + fmt(gm.motto || 'Тоглож байгаад суралцъя') + '</b>' + (gm.gain ? '<span>' + fmt(gm.gain) + '</span>' : '') + '</p>' : '') +
+          (p.instr ? '<p class="l2-pinstr">' + fmt(p.instr) + '</p>' : '') + itemsHtml(p.items, pk) +
           (sum ? '<p class="v3-psum" id="v3ps-' + esc(pk) + '" data-pk="' + esc(pk) + '">' + esc(v3PartSum(pk)) + '</p>' : '') + '</div>';
       }).join('');
     };
@@ -5330,7 +5356,7 @@
     function stHeard(s) { var o = S(s.id); return o.sh || (o.sh = {}); }
     function stSumText(s) {
       var n = (s.texts || []).length, h = Object.keys(stHeard(s)).length;
-      return h >= n ? '✅ ' + n + ' зургийг бүгдийг сонслоо. Одоо асуултад хариулаарай.' : '🎧 ' + n + ' зургаас ' + h + '-ийг сонссон';
+      return h >= n ? '✅ Бүх зургийг сонслоо (' + n + ' / ' + n + '). Одоо асуултад хариулаарай.' : '🎧 Сонссон зураг: ' + h + ' / ' + n;
     }
     STEP.read = function (s) {
       if (!v3Strip(s)) return v3OldRead(s);
@@ -5378,6 +5404,71 @@
       player.seq(R.seqs[s.id + '.strip'] || [], function (k) { if (prev >= 0) stMark(s, prev, false); prev = k; if (k >= 0) stMark(s, k, true); }, function () { stAllDone(s); });
     };
 
+
+
+    /* timeline: сонголт бүх асуултад ижил (цаг хугацааны цэгүүд, 8А) → шугам дээрх цэг; асуулт бүр өөр сонголттой (үйл явдал, 11А ярианы
+       асуулт) → энгийн сонголт + хариулт бүр шугам дээр дарааллаараа нэмэгдэнэ (`when`: цэгийн шошго, байхгүй бол дугаар) */
+    function v3TlStops(key, it) {
+      var p = v3Pfx(key), j, o = JSON.stringify(it.opts);
+      for (j = 0; R.items[p + '.' + j]; j++) if (JSON.stringify(R.items[p + '.' + j].opts) !== o) return false;
+      return true;
+    }
+    function v3TlEvents(it, key, s) {
+      var p = v3Pfx(key), all = [], j;
+      for (j = 0; R.items[p + '.' + j]; j++) all.push({ it: R.items[p + '.' + j], s: S(p + '.' + j), now: p + '.' + j === key });
+      var h = '<ol class="v3-tlev" aria-label="Цагийн шугам">' + all.map(function (x, n) {
+        var shown = x.s.done;
+        return '<li class="' + (shown ? 'on' : '') + (x.now ? ' now' : '') + '"><span class="v3-dot" aria-hidden="true">' + (shown ? '✓' : n + 1) + '</span>' +
+          '<span class="v3-evl">' + (x.it.when ? '<b>' + fmt(x.it.when) + '</b> ' : '') + (shown ? fmt(x.it.a) : '<span class="l2-mute">…</span>') + '</span></li>';
+      }).join('') + '</ol>';
+      h += (it.q ? '<p class="l2-q">' + fmt(it.q) + '</p>' : '') + (it.say ? v3Listen(it) : '');
+      h += '<div class="l2-opts" role="group">' + s.opts.map(function (o, i) { return v3OptBtn(it, key, s, o, '', '<span class="l2-n" aria-hidden="true">' + (i + 1) + '</span><span>' + fmt(o) + '</span>'); }).join('') + '</div>';
+      return h + fb(s, it);
+    }
+
+    /* ---------------------------------------------------------------- 8. mcq `style: "game"` (M15, 11-р бүлэг): хугацаатай тойрог.
+       Хэсгийн `game: {motto, gain, sec}` → уриа, «юу олох вэ» мөр; «▶ Тойрог эхлэх» дуу тоглуулж, `sec` секундийн тоолуур эхэлнэ
+       (сонголт тэр үед идэвхжинэ). Хугацаа дуусвал зөв хариулт гарна (алдсанд тооцно). Тайван горимд (⏩ тайван) хугацаа ×1,5. */
+    var V3T = {};
+    function v3GameOf(key) { var pk = v3Pfx(key), pr = R.v3parts && R.v3parts[pk]; return (pr && pr.game) || {}; }
+    function v3GSec(key) { return Math.round((Number(v3GameOf(key).sec) || 20) * (otMode() === 2 ? 1.5 : 1)); }
+    V3_STYLE.game = function (it, key, s) {
+      var sec = v3GSec(key), left = s.t0 && !s.done ? Math.max(0, sec - Math.floor((Date.now() - s.t0) / 1000)) : sec;
+      var h = (it.q ? '<p class="l2-q">' + fmt(it.q) + '</p>' : '');
+      if (!s.t0 && !s.done) h += '<button type="button" class="l2-primary v3-gstart" data-a="v3-gstart" data-k="' + esc(key) + '"><span aria-hidden="true">▶</span> Тойрог эхлэх · ' + sec + ' секунд</button>';
+      else h += '<div class="v3-grow">' + (it.say ? v3Listen(it, 'Дахин сонсох') : '') +
+        (s.done ? (s.ok && s.secs != null ? '<span class="v3-gt ok">⏱ ' + s.secs + ' секундэд</span>' : s.timeout ? '<span class="v3-gt">⏰ Хугацаа дууслаа</span>' : '') :
+          '<span class="v3-gt" id="v3gt-' + esc(key) + '" role="timer" aria-live="off">⏱ ' + left + '</span>') + '</div>' +
+        (s.done ? '' : '<span class="v3-gbar" aria-hidden="true"><i id="v3gb-' + esc(key) + '" style="width:' + Math.round(100 * left / sec) + '%"></i></span>');
+      h += '<div class="l2-opts v3-gopts" role="group">' + s.opts.map(function (o, i) {
+        var b = v3OptBtn(it, key, s, o, '', '<span class="l2-n" aria-hidden="true">' + (i + 1) + '</span><span>' + fmt(o) + '</span>');
+        return !s.t0 && !s.done ? b.replace('<button ', '<button disabled ') : b;
+      }).join('') + '</div>';
+      if (s.t0 && !s.done) setTimeout(function () { v3GTick(key); }, 0);
+      return h + fb(s, it);
+    };
+    function v3GTick(key) {
+      if (V3T[key]) return;
+      var s = S(key), my = OTT;
+      V3T[key] = setInterval(function () {
+        var el = doc.getElementById('v3gt-' + key), bar = doc.getElementById('v3gb-' + key), sec = v3GSec(key);
+        if (my !== OTT || !el || s.done) { clearInterval(V3T[key]); delete V3T[key]; return; }
+        if (doc.hidden || (R && R.otPause) || !player.idle()) { s.t0 += 250; return; }   // нуугдсан, ⏸, дуу тоглож байхад тоолохгүй
+        var left = Math.max(0, sec - Math.floor((Date.now() - s.t0) / 1000));
+        el.textContent = '⏱ ' + left; if (bar) bar.style.width = Math.round(100 * left / sec) + '%';
+        if (left <= 0) {
+          clearInterval(V3T[key]); delete V3T[key];
+          var it = R.items[key]; if (!it || s.done) return;
+          s.tries = maxTries(); s.reveal = true; s.done = true; s.timeout = 1; v3Tick(false); afterAnswer(key);
+        }
+      }, 250);
+    }
+    ACT['v3-gstart'] = function (b) {
+      var key = b.getAttribute('data-k'), it = R.items[key], s = S(key); if (!it || s.t0 || s.done) return;
+      s.t0 = Date.now(); save();
+      if (it.say) player.play(pobj({ aid: it.aid, say: it.say, en: '' }, it.who));
+      refresh(key, '.v3-gopts .l2-opt:not([disabled])');
+    };
 
     /* ---------------------------------------------------------------- 5. зураг сонгох (M3/M4): mcq `style: "pics"`, `style: "scene"`
        pics: сонголт бүр зураг (`pics: {сонголт: зургийн нэр}`), зураг байхгүй бол `emo: {сонголт: "👜"}` дүрс; `hideText` — бичвэргүй.
@@ -5438,6 +5529,62 @@
       return h + '<section class="l2-card v3-sumc" aria-labelledby="v3sum-' + esc(s.id) + '"><h3 id="v3sum-' + esc(s.id) + '">' + fmt(sm.title || 'Хураангуй') + '</h3>' +
         (sm.text ? [].concat(sm.text).map(function (x) { return '<p>' + fmt(x) + '</p>'; }).join('') : '') + (sm.table ? tableHtml(sm.table) : '') + '</section>';
     };
+
+
+    /* ---------------------------------------------------------------- 9. Давтлагын хичээл `review.weakFirst` (Д1, Д2; plan §9.7)
+       Суралцагчийн алдсан сэдвийн алхам эхэнд: сэдэв бүрийн `from` хичээлүүдэд эхний оролдлогоор алдсан асуултын тоогоор (олон нь эхэнд),
+       тэнцүү бол exam2.js-ийн одоогийн дараалал. Алдаа огт байхгүй бол юу ч өөрчлөхгүй. Шалгалтад тэнцээгүй үеийн сул сэдвийн
+       багц (`extra.r.rvw`) хэвээр. */
+    function v3Miss(lids) {
+      var n = 0;
+      (lids || []).forEach(function (lid) { var a = P.att && P.att[lid]; if (a && a.it) Object.keys(a.it).forEach(function (k) { var x = a.it[k]; if (x && x[0] === 0) n++; }); });
+      return n;
+    }
+    function v3WeakOrder(L, steps) {
+      var tp = (L.review || {}).topics || {}, miss = {}, any = false;
+      Object.keys(tp).forEach(function (k) { miss[k] = v3Miss(tp[k].from); if (miss[k]) any = true; });
+      if (!any) return null;
+      var head = [], mid = [], tail = [];
+      steps.forEach(function (s, j) { if (s.topic) mid.push({ s: s, j: j }); else (mid.length ? tail : head).push(s); });
+      mid.sort(function (a, b) { return (miss[b.s.topic] || 0) - (miss[a.s.topic] || 0) || a.j - b.j; });
+      var weak = Object.keys(miss).filter(function (k) { return miss[k]; }).sort(function (a, b) { return miss[b] - miss[a]; });
+      return { steps: head.concat(mid.map(function (z) { return z.s; }), tail), weak: weak };
+    }
+    var v3OldStart = startLesson;
+    startLesson = function (el, id, L, stepId, extra) {
+      extra = extra || {};
+      if (L && L.kind === 'review' && L.review && L.review.weakFirst && !(extra.r && extra.r.rvw)) {
+        var w = v3WeakOrder(L, extra.steps || L.steps.slice());
+        if (w) { extra = U.assign({}, extra, { steps: w.steps, r: U.assign({}, extra.r || {}, { v3weak: w.weak }) }); }
+      }
+      return v3OldStart(el, id, L, stepId, extra);
+    };
+
+
+    /* ---------------------------------------------------------------- 10. mcq `style: "find"` (10-р бүлэг: зурагнаас хүн, зүйл олох) ба
+       алхмын `table` (task, exercise: бататгах хичээлийн дүрмийн сануулга). find: асуултын (эсвэл хэсгийн) `img` нь дэвсгэр зураг,
+       сонголт бүр «👴 Өвөө» хэлбэртэй: эхний тэмдэг нь зураг байхгүй үеийн дүрс. `spots: {сонголт: [x%, y%]}` байвал зураг дээр байрлана. */
+    function v3EmoSplit(o) { var m = /^([^A-Za-zА-Яа-яӨөҮүЁё0-9«(]+)\s+(.+)$/.exec(String(o)); return m ? [m[1].trim(), m[2]] : ['', String(o)]; }
+    V3_STYLE.find = function (it, key, s) {
+      var em = {}, nm = {}, part = R.v3parts && R.v3parts[v3Pfx(key)], im = it.img || (part && part.img);
+      it.opts.forEach(function (o) { var x = v3EmoSplit(o); em[o] = x[0] || '❓'; nm[o] = x[1]; });
+      var sp = it.spots || {}, placed = it.opts.every(function (o) { return sp[o] && sp[o].length === 2; });
+      var h = (it.q ? '<p class="l2-q">' + fmt(it.q) + '</p>' : '') + (it.say ? v3Listen(it) : '');
+      h += '<div class="v3-scene v3-find' + (placed ? '' : ' grid') + '">' + (im ? '<span class="v3-sbg">' + v3Pic(im, '', true) + '</span>' : '') +
+        '<div class="l2-opts v3-spots" role="group" aria-label="Зураг дээрх хүмүүс, зүйлс">' + s.opts.map(function (o) {
+          var p = sp[o], pos = placed ? ' style="left:' + Number(p[0]) + '%;top:' + Number(p[1]) + '%"' : '';
+          return v3OptBtn(it, key, s, o, 'v3-spot', '<span class="v3-semo" aria-hidden="true">' + esc(em[o]) + '</span><span class="v3-stxt">' + fmt(nm[o]) + '</span>').replace('<button ', '<button' + pos + ' ');
+        }).join('') + '</div></div>';
+      return h + fb(s, it);
+    };
+    var v3OldTask = STEP.task, v3OldExercise = STEP.exercise;
+    STEP.task = function (s) {
+      var h = v3OldTask(s);
+      if (!s.table || R.exam) return h;
+      var i = h.indexOf('</div>');   // даалгаврын картын дараа, асуултын өмнө
+      return i < 0 ? h + tableHtml(s.table) : h.slice(0, i + 6) + tableHtml(s.table) + h.slice(i + 6);
+    };
+    STEP.exercise = function (s) { var h = v3OldExercise(s); return s.table && !R.exam ? tableHtml(s.table) + h : h; };
 
     /* ---------------------------------------------------------------- 4. §26 нэг даралтын дэгээ */
     var v3T7Start = t7Start, v3T7Complete = t7Complete, v3T7Primary = t7Primary;

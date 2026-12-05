@@ -1,0 +1,111 @@
+/* Zero to Talk — winplan v1 (review/winplan_log.md): апп доторх хөтчийн анхааруулга, «Нэг өгүүлбэрээ шалгуулаарай»,
+   «Сургалтын зам» (path.html), «1 минутын сорил» (quick.html). design2-ийн өнгө (--ds-*), iOS 14 (:has(), aspect-ratio ашиглаагүй). */
+
+/* ---------- апп доторх хөтөч ---------- */
+.wp-iab{background:#FFF4E5;color:#14213D;border-bottom:2px solid #F5A524;font:15px/1.45 var(--ds-font,Montserrat,system-ui,sans-serif);position:relative;z-index:5}
+.wp-iab-in{max-width:720px;margin:0 auto;padding:8px 12px 6px;position:relative}
+.wp-iab p{margin:0 0 6px}
+.wp-iab .wp-iab-t{font-size:14px;line-height:1.35;padding-right:40px}
+.wp-iab .wp-iab-t b{font-weight:800}
+.wp-iab-b{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;align-items:center}
+.wp-iab-b a,.wp-iab-b button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border-radius:12px;font:700 14px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid #7A86A1;background:#fff;color:#14213D}
+.wp-iab-b .wp-iab-go{background:#2563EB;border-color:#2563EB;color:#fff}
+.wp-iab-b .wp-iab-x{position:absolute;top:2px;right:4px;background:transparent;border-color:transparent;font-weight:700;min-width:44px;padding:8px}
+.wp-iab details.wp-iab-s summary{cursor:pointer;min-height:24px}
+.wp-iab details.wp-iab-s p{margin:4px 0}
+.wp-iab a:focus,.wp-iab button:focus{outline:3px solid #C2410C;outline-offset:2px}
+.wp-iab .wp-iab-s{font-size:14px;color:#4A5570}
+.wp-iab .wp-iab-cp{font-size:14px;font-weight:600;word-break:break-all;margin:0}
+.wp-iab .wp-iab-cp:empty{display:none}
+body.wp-iab-on .t7-iab{display:none}
+@media (prefers-color-scheme:dark){.wp-iab{background:#2E2412;color:#EEF2FF;border-color:#7A4A00}.wp-iab .wp-iab-s{color:#C9D3EA}.wp-iab-b a,.wp-iab-b button{background:#16213A;color:#EEF2FF}.wp-iab-b .wp-iab-go{background:#2563EB;color:#fff}.wp-iab-b .wp-iab-x{background:transparent}}
+
+/* ---------- шинэ хуудсын нийтлэг ---------- */
+.wp-main{max-width:720px;margin:0 auto;padding:12px 16px 48px}
+.wp-main h1{font:800 26px/1.25 var(--ds-font,Montserrat,system-ui,sans-serif);margin:8px 0 8px;color:var(--ds-ink,#14213D)}
+.wp-val{font-size:14px;font-weight:600;color:var(--ds-mute,#4A5570);margin:4px 0 10px}
+.wp-small{font-size:14px}
+.wp-k{font-size:14px;font-weight:700;color:var(--ds-mute,#4A5570);margin:0 0 6px}
+.wp-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wp-center{text-align:center}
+.wp-en{font-weight:600}
+.wp-big{font-size:21px}
+.l2 .wp-go{margin-top:8px}
+.wp-chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin:0;background:var(--ds-sky-50,#EEF4FF);color:var(--ds-blue-ink,#1D4ED8);white-space:nowrap}
+.wp-free{background:var(--ds-mint-50,#E2F7EE);color:var(--ds-mint-ink,#0F7A4F)}
+.wp-done{background:var(--ds-mint-50,#E2F7EE);color:var(--ds-mint-ink,#0F7A4F)}
+.wp-lock{background:#EEF0F5;color:#4A5570}
+.wp-soon{background:var(--ds-sun-50,#FFF5D6);color:var(--ds-sun-ink,#7A4A00)}
+@media (prefers-color-scheme:dark){.wp-lock{background:#1E2A44;color:#C9D3EA}.wp-main h1{color:#EEF2FF}.wp-val,.wp-k{color:#C9D3EA}}
+
+/* ---------- «Нэг өгүүлбэрээ шалгуулаарай» ---------- */
+.wp-ai h3{margin:0 0 4px}
+.wp-scene{display:flex;gap:12px;align-items:flex-start;background:var(--ds-sky-50,#EEF4FF);border-radius:14px;padding:12px;margin:8px 0}
+.wp-scene p{margin:0}
+.wp-ic{font-size:34px;line-height:1}
+.wp-where{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ds-blue-ink,#1D4ED8)}
+.wp-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.wp-lab{flex-basis:100%;font-weight:700;font-size:14px}
+.wp-form input{flex:1 1 220px;min-height:48px;font:600 18px/1.3 inherit;font-family:inherit;border:1px solid var(--ds-ctl,#7A86A1);border-radius:14px;padding:8px 12px;box-sizing:border-box;background:#fff;color:#14213D}
+.wp-form input:focus{outline:3px solid var(--ds-focus,#C2410C);outline-offset:2px}
+.wp-res{border-radius:14px;padding:12px;margin:8px 0;border:2px solid var(--ds-line,#D5DDEE)}
+.wp-res p{margin:0 0 6px}
+.wp-ok{border-color:var(--ds-mint,#16B67F);background:var(--ds-mint-50,#E2F7EE)}
+.wp-no{border-color:var(--ds-coral,#FF5A36);background:var(--ds-coral-50,#FFEDE6)}
+.wp-verdict{font-weight:800;font-size:18px}
+.wp-ai .wp-verdict:focus,.wp-ai .wp-res:focus{outline:none}
+.wp-ok .wp-verdict{color:var(--ds-mint-ink,#0F7A4F)}
+.wp-no .wp-verdict{color:var(--ds-coral-ink,#B8321A)}
+.wp-fixed{color:var(--ds-mint-ink,#0F7A4F)}
+.wp-course{font-size:14px;font-weight:600}
+.wp-msg:empty{display:none}
+@media (prefers-color-scheme:dark){.wp-scene{background:#16213A}.wp-ok{background:#0F2A20}.wp-no{background:#2E1712}.wp-form input{background:#0B1224;color:#EEF2FF}}
+
+/* ---------- «Сургалтын зам» ---------- */
+.wp-try{border:2px solid var(--ds-mint,#16B67F)}
+.wp-try h2{font-size:20px;margin:8px 0 4px}
+.wp-can{margin:6px 0 4px;padding-left:20px}
+.wp-can li{margin:0 0 4px}
+.wp-bands{list-style:none;margin:16px 0;padding:0}
+.wp-band{margin:0 0 8px}
+.l2 .wp-bh,.l2 .wp-lh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;text-align:left;border-radius:16px}
+.l2 .wp-bh{padding:14px 16px;border:1px solid var(--ds-line,#D5DDEE);background:var(--ds-card,#fff)}
+.l2 .wp-bh::after{content:'▾';margin-left:auto;font-size:18px;transition:transform .15s}
+.l2 .wp-bh[aria-expanded="true"]::after{transform:rotate(180deg)}
+.wp-bl{font-weight:800;color:var(--ds-blue-ink,#1D4ED8);min-width:76px}
+.wp-bn{font-weight:700;flex:1 1 140px}
+.wp-bmeta{font-size:13px;font-weight:600;color:var(--ds-mute,#4A5570)}
+.wp-rev .wp-bl{color:var(--ds-sun-ink,#7A4A00)}
+.wp-later .wp-bh{background:transparent;border-style:dashed}
+.wp-bp{padding:8px 4px 4px 12px}
+.wp-ls{list-style:none;margin:0;padding:0}
+.wp-ls li{margin:0 0 6px}
+.l2 .wp-lh{padding:10px 12px;font-weight:600}
+.wp-code{font-weight:800;min-width:34px}
+.wp-lt{flex:1 1 160px}
+.wp-ld{padding:8px 12px 12px;border-left:3px solid var(--ds-sky-100,#DCE8FF);margin:4px 0 8px 8px}
+@media (prefers-color-scheme:dark){.l2 .wp-bh{background:#101A30;border-color:#2A3A5E}.wp-bmeta{color:#C9D3EA}}
+@media (prefers-reduced-motion:reduce){.l2 .wp-bh::after{transition:none}}
+
+/* ---------- «1 минутын сорил» ---------- */
+.wp-bar{height:8px;background:var(--ds-sky-100,#DCE8FF);border-radius:8px;overflow:hidden;margin:0 0 12px}
+.wp-bar i{display:block;height:100%;background:var(--ds-blue,#2563EB)}
+.wp-qh{font-size:19px;margin:0 0 10px}
+.wp-opts{display:grid;gap:8px;margin:10px 0}
+.l2 .wp-opt{width:100%;text-align:left;font-size:18px}
+.l2 .wp-opt.wp-right{border:2px solid var(--ds-mint,#16B67F);background:var(--ds-mint-50,#E2F7EE);opacity:1}
+.l2 .wp-opt.wp-wrong{border:2px solid var(--ds-coral,#FF5A36);background:var(--ds-coral-50,#FFEDE6);opacity:1}
+.wp-friend{font-weight:700;color:var(--ds-coral-ink,#B8321A)}
+.wp-start{font-size:19px;font-weight:800;color:var(--ds-blue-ink,#1D4ED8);margin:4px 0}
+.wp-sum{list-style:none;padding:0;margin:8px 0}
+.wp-sum li{margin:0 0 4px;font-weight:600}
+.wp-sum .wp-y span[aria-hidden]{color:var(--ds-mint-ink,#0F7A4F)}
+.wp-sum .wp-n span[aria-hidden]{color:var(--ds-coral-ink,#B8321A)}
+.wp-next .l2-btna{margin-top:6px}
+.wp-share h2{font-size:19px;margin:0 0 4px}
+.wp-img{display:block;width:100%;max-width:360px;height:auto;margin:8px auto;border-radius:16px;box-shadow:0 6px 20px -10px rgba(20,33,61,.35)}
+@media (prefers-color-scheme:dark){.l2 .wp-opt.wp-right{background:#0F2A20}.l2 .wp-opt.wp-wrong{background:#2E1712}}
+
+/* ---------- нүүр хуудасны хоёр карт ---------- */
+.wp-home{margin:24px 0}
+.wp-home .lp-grid{margin-top:8px}

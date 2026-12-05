@@ -582,9 +582,28 @@
 .l2 .v3-scene.grid .v3-spots .l2-opt.v3-spot{position:static;transform:none;width:100%}
 .l2 .v3-semo{font-size:30px;line-height:1.1}
 .l2 .v3-stxt{font-size:var(--ds-t-sm,14px);font-weight:700}
+/* timeline (үйл явдал) */
+.l2 .v3-tlev{list-style:none;margin:8px 0 10px;padding:0 0 0 6px;border-left:4px solid var(--line)}
+.l2 .v3-tlev li{display:flex;align-items:center;margin:0 0 6px -22px;min-height:40px}
+.l2 .v3-tlev .v3-dot{width:36px;height:36px;font-size:15px;color:var(--mute);margin-right:8px}
+.l2 .v3-tlev li.on .v3-dot{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.l2 .v3-tlev li.now .v3-dot{border-color:var(--blue)}
+.l2 .v3-evl{font-weight:600}
+/* game (хугацаатай тойрог) */
+.l2 .v3-gstart{width:100%;min-height:52px;margin:6px 0}
+.l2 .v3-grow{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.l2 .v3-gt{font-weight:800;font-size:var(--ds-t-md,18px);font-variant-numeric:tabular-nums}
+.l2 .v3-gt.ok{color:var(--ok)}
+.l2 .v3-gbar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 8px}
+.l2 .v3-gbar i{display:block;height:100%;background:var(--blue);transition:width .25s linear}
 /* result summary */
 .l2 .v3-sumc{margin-top:12px}
 .l2 .v3-sumc h3{margin:0 0 8px}
+/* find */
+.l2 .v3-find.grid{background:none;padding:0}
+.l2 .v3-find.grid .v3-sbg{position:static;display:block;margin:0 0 8px}
+.l2 .v3-find.grid .v3-sbg .v3-pic{aspect-ratio:16/9;height:auto}
+.l2 .v3-find .v3-semo{font-size:36px}
 /* M2 хөдөлгөөнт чат */
 .l2 .v3-dchat .l2-line{border:1px solid var(--line);border-radius:18px 18px 18px 6px;background:var(--card);max-width:90%;margin:6px 0;transition:transform .25s,box-shadow .25s}
 .l2 .v3-dchat .v3-side-b{display:flex;justify-content:flex-end}
@@ -593,5 +612,5 @@
 .l2 .v3-anim .l2-line.now,.l2 .v3-anim .now>.l2-line{animation:pl-pop .35s cubic-bezier(.2,1.6,.4,1)}
 @media (min-width:720px){.l2 .v3-strip{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:359px){.l2 .v3-strip{grid-template-columns:1fr}.l2 .v3-bins .l2-opt.v3-bin{padding:6px 2px}}
-@media (prefers-reduced-motion:reduce){.l2 .gp *,.l2 .v3-psum,.l2 .v3-chat *,.l2 .v3-fx *,.l2 .v3-bins *,.l2 .v3-strip *,.l2 .v3-tl *,.l2 .v3-dchat *,.l2 .v3-scene *,.l2 .v3-pgrid *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.l2 .gp *,.l2 .v3-psum,.l2 .v3-chat *,.l2 .v3-fx *,.l2 .v3-bins *,.l2 .v3-strip *,.l2 .v3-tl *,.l2 .v3-dchat *,.l2 .v3-scene *,.l2 .v3-pgrid *,.l2 .v3-gbar i,.l2 .v3-tlev *{animation:none!important;transition:none!important}}
 /* engine_v3_patch.py end */

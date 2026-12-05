@@ -336,7 +336,9 @@
     ['sent', '🧱', 'Өгүүлбэр угсрах', 'Монгол өгүүлбэрийн утгаар англи өгүүлбэр угсраарай.'],
     ['speak', '🎤', 'Хэлээд үз', 'Англи өгүүлбэр, бэлэн хэллэгийг чангаар хэлээрэй.'],
     ['listen', '🎧', 'Сонсоод таних', 'Англи үгийг сонсоод аль үг болохыг сонгоорой.'],
-    ['quiz', '🧠', 'Сорил', 'Хичээлүүдээс авсан асуултад хариулаад зөв хариултыг нь хараарай.']
+    ['quiz', '🧠', 'Сорил', 'Хичээлүүдээс авсан асуултад хариулаад зөв хариултыг нь хараарай.'],
+    ['fix', '🔍', 'Алдааг ол', 'Өгүүлбэрийн буруу үгийг олоорой.'],   // game_modes v1
+    ['reply', '💬', 'Хариугаа сонго', 'Сонссон мөрт тохирох хариуг сонгоорой.']
   ];
   var RULES = {
     race: '1 минутад аль болох олон англи үгийн монгол утгыг сонгоорой. Дараалан 3 удаа зөв хариулбал хариулт бүрт 2 дахин, 6 удаа зөв хариулбал 3 дахин их оноо авна. Буруу хариулт бүрт цаг тань 3 секундээр багасна.',
@@ -354,13 +356,15 @@
     speak: ['Чангаар хэлж дадцгаая', function () { return '5 англи өгүүлбэрийг чангаар хэлнэ · дахин хэлэх өгүүлбэрээ төгсгөлд нь харна'; }],
     listen: ['Сонсголоо сорьё', function () { return C.ROUNDS + ' англи үгийг сонсоод зөвийг нь сонгоно · оноогоо найздаа илгээж уралдана'; }],
     quiz: ['Мэдлэгээ шалгаад суралцъя', function () { return C.ROUNDS + ' асуулт · алдсан асуултынхаа зөв хариултыг харна · оноогоо найздаа илгээж уралдана'; }],
+    fix: ['Алдааг олж, өөрийгөө сорьё', function () { return C.ROUNDS + ' өгүүлбэр · буруу үгийг олно · засвар, тайлбарыг шууд харна'; }],   // game_modes v1
+    reply: ['Ярианд бэлдэцгээе', function () { return C.ROUNDS + ' мөр сонсоно · зөв хариугаа сонгоно · бодит ярианы хариулт сурна'; }],
     daily: ['Өдөр бүр өөрийгөө сорьё', function () { return '5 асуулт · бүх хүнд ижил · өдөрт нэг удаа оролдоно' + (pre() ? '' : ' · дүнгээ найздаа илгээнэ'); }],
     review: ['Мартахаасаа өмнө давтъя', function (n) { return 'Давтах хугацаа нь болсон ' + n + ' үг, өгүүлбэр · одоо давтвал удаан хугацаанд мартахгүй'; }]
   };
   function ctaVal(k, n) { return CTA[k] ? CTA[k][1](n) : ''; }
   var CH_NOUN = { race: 'үгсээр', match: 'үгсээр', spell: 'үгсээр', listen: 'үгсээр', sent: 'өгүүлбэрүүдээр', quiz: 'асуултуудаар' };
   // Шат ахих тусам нээгдэх хувилбар (design S7)
-  var UNLOCK = { match: [3, 'Шат 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Шат 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
+  var UNLOCK = { match: [3, 'Зэрэг 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Зэрэг 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
   function lv() { return C.level(num(sget('xp', 0))).lv; }
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
   function chromeLink() {
@@ -406,9 +410,9 @@
     if (sv.f) a.appendChild(h('small', '', '🛡 хамгаалалт: ' + sv.f));
     a.setAttribute('aria-label', 'Тасралтгүй өдөр: ' + sv.s + (sv.f ? '. Хамгаалалт: ' + sv.f : '') + (sv.today ? '. Өнөөдөр тоглосон.' : '.'));
     var b = h('div', 'gm-stat');
-    b.appendChild(h('b', '', 'Шат ' + L.lv));
+    b.appendChild(h('b', '', 'Зэрэг ' + L.lv));
     var xb = h('div', 'gm-xpbar'), xs = h('span'); xs.style.width = (L.max ? 100 : Math.round(100 * L.into / L.need)) + '%'; xb.appendChild(xs); xb.setAttribute('aria-hidden', 'true'); b.appendChild(xb);
-    b.appendChild(h('small', '', L.max ? 'Хамгийн дээд шат' : 'Дараагийн шат хүртэл: ' + (L.need - L.into) + ' туршлагын оноо'));
+    b.appendChild(h('small', '', L.max ? 'Хамгийн дээд зэрэг' : 'Дараагийн зэрэг хүртэл: ' + (L.need - L.into) + ' туршлагын оноо'));
     b.setAttribute('aria-label', 'Шат: ' + L.lv + '. Нийт туршлагын оноо: ' + xp + '.');
     var c = h('div', 'gm-stat');
     c.appendChild(ring(xd, C.DAILY_GOAL));
@@ -502,7 +506,7 @@
     var h1 = h('h1', 'gm-h1', 'Тоглоом'); app.appendChild(h1);
     if (first && !hero) { hero = firstHero(); app.appendChild(hero); }
     var gt = gate(); if (gt) app.appendChild(gt);
-    app.appendChild(h('p', 'gm-lead', 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно. Англи үгийг сонсохын тулд утас, компьютерийнхоо дууг асаагаарай.'));
+    app.appendChild(h('p', 'gm-lead', 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно. Англи үгийг сонсохын тулд утас, компьютерийнхээ дууг асаагаарай.'));
     var lc = lastChCard(); if (lc) app.appendChild(lc);
     if (!first) statsPanel().forEach(function (e) { app.appendChild(e); });   // анхны зочинд тэгтэй самбар харуулахгүй
     var inv = invite('home'); if (inv) app.appendChild(inv);
@@ -674,6 +678,10 @@
       if (!qs) qs = C.pickQuiz(QZ, C.ROUNDS, SOUND, rnd);
       G.idx = C.encIdx(idxOf(QZ, qs));
       qs.forEach(function (q) { tasks.push({ t: 'quiz', q: q }); });
+    } else if (kind === 'fix' || kind === 'reply') {   // game_modes v1
+      var GL = (kind === 'fix' ? DATA.fix : DATA.reply) || [], gk = function (x) { return kind.charAt(0) + ':' + x.id; };
+      if (kind === 'reply' && !SOUND) GL = GL.filter(function (x) { return x.ctx || x.say; });
+      pickIdx(GL, gk, Math.min(C.ROUNDS, GL.length), rnd).forEach(function (x) { tasks.push({ t: kind, x: x, key: gk(x) }); });
     } else if (kind === 'review') {
       var m = ltMap(), d = today(), due = [];
       W.forEach(function (w) { if (C.ltIsDue(m[wKey(w)], d)) due.push({ k: wKey(w), w: w, e: m[wKey(w)] }); });
@@ -705,7 +713,7 @@
   }
 
   /* ---------- Даалгаврын дараалал (Өдрийн 5, угсрах, хэлэх, сонсох, сорил, давтах) ---------- */
-  var TITLE = { daily: 'Өдрийн 5', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', speak: 'Хэлээд үз', listen: 'Сонсоод таних', quiz: 'Сорил', review: 'Давтах' };
+  var TITLE = { daily: 'Өдрийн 5', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', speak: 'Хэлээд үз', listen: 'Сонсоод таних', quiz: 'Сорил', review: 'Давтах', fix: 'Алдааг ол', reply: 'Хариугаа сонго' };
   function nextTask() {
     var g = G; if (!g || g.over) return;
     if (g.i >= g.tasks.length) return finish();
@@ -811,7 +819,40 @@
     },
     spell: function (t, done, go, last) { spellTask(t, done, go, last); },
     sent: function (t, done, go, last) { sentTask(t, done, go, last); },
-    speak: function (t, done, go, last) { speakTask(t, done, go, last); }
+    speak: function (t, done, go, last) { speakTask(t, done, go, last); },
+    fix: function (t, done, go, last) {                 // game_modes v1: «Алдааг ол»
+      var x = t.x, tries = 0, over = false;
+      var qh = h('h1', 'gm-q', 'Өгүүлбэрийн буруу үгийг дараарай.'); app.appendChild(qh); focusEl(qh);
+      var box = h('div', 'gm-opts'); app.appendChild(box);
+      var clean = function (w) { return String(w).replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, ''); };
+      String(x.s).split(/\s+/).forEach(function (w) {
+        var b = en(btn('gm-opt', w)); box.appendChild(b);
+        b.onclick = function () {
+          if (over || b.getAttribute('aria-disabled')) return;
+          var ok = clean(w) === x.a; tries++;
+          if (!ok) { b.classList.add('bad'); b.setAttribute('aria-disabled', 'true'); shake(b); fx('bad'); say('Буруу. Дахин оролдоорой.'); if (tries < 2) return; }
+          over = true; if (ok) { b.classList.add('ok'); fx('ok'); }
+          var grade = ok ? (tries === 1 ? 'g' : 'y') : 'r';
+          done({ grade: grade, key: t.key, miss: { q: x.s, a: x.right, l: x.l } });
+          var p = h('p', '', 'Зөв нь: '); p.appendChild(en(h('b', '', x.right)));
+          feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв! Буруу үг: ' + x.a + ' → ' + x.fix : '✗ Буруу үг нь: ' + x.a + ' → ' + x.fix, [p, x.why ? md('p', '', x.why) : null]);
+          nextBtn(go, last);
+        };
+      });
+    },
+    reply: function (t, done, go, last) {               // game_modes v1: «Хариугаа сонго»
+      var x = t.x, audio = SOUND && (x.aid || x.say);
+      if (x.ctx) app.appendChild(md('p', 'gm-hint', x.ctx));
+      var qh = h('h1', 'gm-q', audio ? 'Сонсоод хамгийн тохирох хариуг сонгоорой.' : 'Уншаад хамгийн тохирох хариуг сонгоорой.'); app.appendChild(qh);
+      if (audio) { app.appendChild(plays(x, true)); play(x.aid, x.say); } else app.appendChild(en(h('p', 'gm-text', x.say)));
+      focusEl(qh);
+      options(C.shuffle(x.opts), x.a, function (ok) {
+        done({ grade: ok ? 'g' : 'r', key: t.key, miss: { q: x.say, a: x.a, aid: x.aid, say: x.say, l: x.l } });
+        var hp = h('p', '', (x.who ? x.who + ': ' : 'Сонсогдсон нь: ')); hp.appendChild(en(h('b', '', x.say)));
+        feedback(ok ? 'ok' : 'bad', ok ? '✓ Зөв!' : '✗ Буруу.', [hp, x.why ? md('p', '', x.why) : null]);
+        nextBtn(go, last);
+      });
+    }
   };
 
   /* ---------- Хос олох самбар (Өдрийн 5 ба уралдаанд нийтлэг) ---------- */
@@ -933,7 +974,7 @@
   /* ---------- Өгүүлбэр угсрах ---------- */
   function sentTask(t, done, go, last) {
     var g = G, s = t.s, tries = 0, finished = false;
-    app.appendChild(h('p', 'gm-hint', 'Үгсийг дарж англи өгүүлбэр угсраарай. ' + (g.i === 0 && g.kind === 'sent' ? 'Үгсийн дунд монгол хүн ихэвчлэн алддаг нэг илүү үг холилдсон байна.' : 'Нэг үг илүү байна.')));
+    app.appendChild(h('p', 'gm-hint', 'Үгсийг дарж англи өгүүлбэр угсраарай. ' + (g.i === 0 && g.kind === 'sent' ? 'Үгсийн дунд монгол хүн ихэвчлэн алддаг илүү үг холилдсон байна.' : 'Нэг үг илүү байна.')));
     var q = h('h1', 'gm-mnp', s.mn); app.appendChild(q);
     var ans = h('div', 'gm-ans'); ans.setAttribute('role', 'group'); ans.setAttribute('aria-label', 'Таны өгүүлбэр'); ans.dataset.empty = 'Үгээ доороос дараарай.';
     app.appendChild(ans);
@@ -970,8 +1011,8 @@
       fx('bad'); shake(ans);
       if (tries >= 2) return finish('r');
       C.sentWrongAt(words, s).forEach(function (i) { if (placed[i]) placed[i].classList.add('bad'); });
-      var usedDecoy = words.indexOf(s.d) >= 0;
-      msg.textContent = usedDecoy ? 'Бараг болсон. Нэг үг энэ өгүүлбэрт хэрэггүй. Улаанаар тэмдэглэсэн үгсийг засаад дахин шалгаарай.' : 'Бараг болсон. Улаанаар тэмдэглэсэн үгсийн байрыг засаад дахин шалгаарай.';
+      var usedDecoy = words.indexOf(s.d) >= 0 || (s.d2 && words.indexOf(s.d2) >= 0);   // game_modes v1
+      msg.textContent = usedDecoy ? 'Бараг болсон. Энэ өгүүлбэрт хэрэггүй үг орсон байна. Улаанаар тэмдэглэсэн үгсийг засаад дахин шалгаарай.' : 'Бараг болсон. Улаанаар тэмдэглэсэн үгсийн байрыг засаад дахин шалгаарай.';
       say(msg.textContent);
     }
     function finish(grade) {
@@ -982,7 +1023,7 @@
       if (grade !== 'r') { fx('ok'); placed.forEach(function (b) { b.classList.add('ok'); }); floatUp(q, grade === 'g' ? '+10' : '+5'); }
       var full = h('p', ''); full.appendChild(en(h('b', '', s.en)));
       var extra = [full];
-      if (grade === 'r' || placed.some(function (b) { return b._w === s.d; }) || tries > 1) extra.push(s.why);
+      if (grade === 'r' || placed.some(function (b) { return b._w === s.d || (s.d2 && b._w === s.d2); }) || tries > 1) extra.push(s.why);
       feedback(grade === 'g' ? 'ok' : grade === 'y' ? 'mid' : 'bad', grade === 'g' ? '✓ Зөв!' : grade === 'y' ? '✓ Хоёр дахь оролдлогоор зөв.' : '✗ Зөв өгүүлбэр нь:', extra);
       say(grade === 'r' ? 'Зөв өгүүлбэр нь: ' + s.en : 'Зөв. ' + s.en);
       play(s.aid, s.say); nextBtn(go, last);
@@ -1053,7 +1094,7 @@
       best = Math.max(best, r.stars);
       var st = h('p', 'gm-stars', '★★★'.slice(0, r.stars) + '☆☆☆'.slice(0, 3 - r.stars)); st.setAttribute('aria-label', 'Авсан од: ' + r.stars + '. Хамгийн ихдээ 3 од авна.'); out.appendChild(st);
       var miss = r.words.filter(function (x) { return !x.ok; }).map(function (x) { return x.w.replace(/[.,!?]/g, ''); });
-      out.appendChild(h('p', 'gm-sub', r.stars === 3 ? 'Маш сайн! Таны хэлсэн үг бүр танигдлаа.' : r.stars === 2 ? 'Сайн байна! Шар зураастай үгсээ дахин нэг хэлээд үзээрэй.' : 'Сайн оролдлого боллоо. Загварыг удаан сонсоод дахин хэлээрэй.'));
+      out.appendChild(h('p', 'gm-sub', r.stars === 3 ? 'Маш сайн! Таны хэлсэн үг бүр танигдлаа.' : r.stars === 2 ? 'Сайн байна! Шар зураастай үгсээ дахин нэг хэлээд үзээрэй.' : 'Сайн оролдлоо. Загварыг удаан сонсоод дахин хэлээрэй.'));
       if (miss.length) { var mp = h('p', 'gm-note', 'Дахин хэлж үзэх үг: '); mp.appendChild(en(h('b', '', miss.join(', ')))); out.appendChild(mp); }
       fx(r.stars === 3 ? 'ok' : 'tap');
       say(r.stars === 3 ? 'Маш сайн! 3 од.' : 'Од: ' + r.stars + '. Дахин хэлж үзэх үг: ' + miss.join(', '));
@@ -1337,7 +1378,7 @@
     app.appendChild(brandLink());
     var sc, lower = C.lowerBetter(k), best = sget('best:' + k, null), up = false, first = false;
     if (typeof best !== 'number' || !isFinite(best)) best = null;   // эвдэрсэн хадгалалт (game2_fe N2)
-    var hasBest = k === 'race' || k === 'spell' || k === 'sent' || k === 'listen' || k === 'quiz' || (k === 'match' && g.done);
+    var hasBest = k === 'race' || k === 'spell' || k === 'sent' || k === 'listen' || k === 'quiz' || k === 'fix' || k === 'reply' || (k === 'match' && g.done);
     if (hasBest) { first = best == null; up = C.isBest(g.score, best, lower); if ((first && g.score > 0) || up) sset('best:' + k, g.score); }
     if (k === 'daily') {
       var no = C.dayNo(g.day);
@@ -1364,7 +1405,7 @@
     // Явцын мэдээ: «оноо» = тоглоомын оноо, «туршлагын оноо» = шат ахиулах оноо (design S2)
     app.appendChild(h('p', 'gm-gain', '+' + aw.xp + ' туршлагын оноо'));
     var s1 = strength(); if (g.str0 != null && s1 > g.str0) app.appendChild(h('p', 'gm-sub', '💪 Шинээр ' + (s1 - g.str0) + ' үг бататгагдлаа. Таны цээжилсэн үг: ' + s1 + '/' + DATA.words.length + '.'));
-    if (aw.lvUp) { app.appendChild(h('p', 'gm-rank', 'Баяр хүргэе! Та шинэ шатанд хүрлээ: Шат ' + aw.lvUp + '.')); fx('level'); }
+    if (aw.lvUp) { app.appendChild(h('p', 'gm-rank', 'Баяр хүргэе! Та шинэ зэрэгт хүрлээ: Зэрэг ' + aw.lvUp + '.')); fx('level'); }
     var sp = aw.streak;
     if (sp.ev === 'freeze') app.appendChild(h('p', 'gm-sub', 'Та өчигдөр тоглоогүй ч хамгаалалт ашиглагдаж, тасралтгүй өдрийн тоо тань хадгалагдлаа.'));
     if (sp.ev !== 'same') app.appendChild(h('p', 'gm-sub', sp.st.s >= 2 ? '🔥 Та ' + sp.st.s + ' өдөр тасралтгүй тоглолоо.' : '🔥 Тасралтгүй өдрийн тоолол эхэллээ! Маргааш дахин тоглоод тоогоо нэмэгдүүлээрэй.'));
@@ -1450,9 +1491,9 @@
     var sv = C.streakView(sget('streak', null), today()), text = C.dailyShare(no, res, sv.s);
     stat('game_share', { form: 'daily', how: 'grid' });
     if (navigator.share) {
-      try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger-т буулгаарай.'); }); return; } catch (e) {}
+      try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger дотор буулгаарай.'); }); return; } catch (e) {}
     }
-    copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger-т буулгаарай.');
+    copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger дотор буулгаарай.');
   }
   function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx); }
   function card(g) {
@@ -1471,7 +1512,7 @@
   }
   // Нэг гол товч «Найзаа уралдаанд урих»; нэрээ эхний удаа л асууна. Бусад арга нь жижиг холбоос (design S3)
   function shareBlock(g) {
-    var N = navigator, text = C.shareText(g.kind, g.score), LINK_OK = 'Урилгын холбоосыг хууллаа. Messenger-ээр найздаа илгээгээрэй.';
+    var N = navigator, text = C.shareText(g.kind, g.score), LINK_OK = 'Урилгын холбоосыг хууллаа. Messenger ашиглан найздаа илгээгээрэй.';
     g.blob = null; g.canvas = null;
     try { g.canvas = card(g); if (g.canvas.toBlob) g.canvas.toBlob(function (b) { g.blob = b; }, 'image/png'); } catch (e) { g.canvas = null; }
     shareBox = h('div', 'gm-share'); app.appendChild(shareBox);

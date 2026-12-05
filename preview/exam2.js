@@ -1,6 +1,9 @@
 /* Zero to Talk — давтлагын хичээл (Д) ба шалгалт (Ш) — exam2.js v1.2 (engine_hooks §21, review/d1_engine_needs.md, review/exam2_fixes_log.md).
  * v1.2 (review/d2_engine_needs.md, review/d2_fixes_log.md): ярианы алхмын readSeconds (асуулт унших хугацаа, Ш2 40 секунд), бичсэн үнийн асуултын нэр
  *   (topic cafe), журмын нийт минутыг 5-аар дээш бүхэлтгэнэ (Ш2: 22 → 25; Ш1 20 хэвээр).
+ * v1.3 (review/final_batlamj_log.md, review/final_patch.py): эцсийн шалгалт (exam.final, Ш6). Утас дүн тооцохгүй: түүхий хариултыг (put.v)
+ *   илгээж, серверийн (final.gs) дүнг хүлээнэ («Дүнг шалгаж байна»). Тэнцсэн бол «Батламж авах» (нэрээ нэг удаа баталгаажуулна → batlamj.html),
+ *   «Дараагийн шат: Дунд шат — Удахгүй», зэрэглэл (Онц, Сайн) харуулахгүй, дараагийн хичээл нээгдэхгүй (exam.unlocks = '').
  *
  * lesson2.js (§21 засвартай) энэ файлыг өөрөө ачаалж, ZTTExam2.attach(api) функцийг дуудна. Хуудсанд script нэмэх шаардлагагүй.
  * Шалгалт lesson2.js файлын ердийн алхмын дэлгэцээр явна (R.kind 'lesson', R.exam). Энэ модуль:
@@ -39,7 +42,9 @@
     '.l2 .x2-sec li>b,.l2 .x2-sec li>span:last-child{white-space:nowrap;flex:none}' +
     '.l2 .x2-rev li{margin:10px 0}.l2 .x2-rev .ok{color:var(--ok)}.l2 .x2-rev .no{color:var(--bad)}' +
     '.l2 .x2-calm{background:var(--soft);border-radius:12px;padding:10px 12px}.l2 .x2-calm ul{margin:6px 0;padding-left:20px}.l2 .x2-calm li{margin:4px 0}' +
-    '.l2 .x2-off{opacity:.55}.l2 .x2-tlist{margin:6px 0;padding-left:20px}.l2 .x2-sech{margin:12px 0 2px;font-weight:700}';
+    '.l2 .x2-off{opacity:.55}.l2 .x2-tlist{margin:6px 0;padding-left:20px}.l2 .x2-sech{margin:12px 0 2px;font-weight:700}' +
+    '.l2 .x2-cert{border:2px solid var(--blue)}.l2 .x2-cert .l2-in{margin-top:6px}.l2 a.x2-link{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;min-height:48px}' +
+    '.l2 .x2-stage{background:var(--soft)}';
 
   function attach(api) {
     var U = api.U, esc = U.esc, fmt = U.fmt, plain = U.plain, T = api.T, player = api.player;
@@ -154,7 +159,7 @@
     var flushing = null, again = false, WAIT = { paid: 6 * 3600e3, limit: 6 * 3600e3, auth: 10 * 60e3 };
     function queue(op) { var o = out(); o.push(op); if (o.length > 80) dropOld(o); api.save(); return flush(); }
     function dropOld(o) { for (var i = 0; i < o.length && o.length > 80; i++) if (!keepOp(o[i])) { o.splice(i, 1); i--; } }
-    function keepOp(op) { return /^put:/.test(op.k || '') && !!(findAtt(op.att) || {}).pass; }
+    function keepOp(op) { var a0 = findAtt(op.att) || {}; return /^put:/.test(op.k || '') && !!(a0.pass || a0.pend); }
     function flush() {
       if (flushing) { again = true; return flushing; }
       var list = out().slice(); if (!list.length || !api.token()) return Promise.resolve(0);
@@ -187,6 +192,7 @@
       if (/^put:/.test(op.k || '')) delete a.srv;
       var was = a.w && a.w.st;
       takeSrv(a, j);
+      if (j.fin && /^put:/.test(op.k || '')) finApply(a, j, op.n);   // эцсийн шалгалт: серверийн дүн (final.gs)
       if (j.w && j.w.st === 'ok' && was !== 'ok') api.ev('exam_ai_graded', { n: op.n, part: 'w', sc: j.w.sc });
       if (j.passed && op.n) { var x = xs(op.n); if (!x.passed) x.passed = Date.now(); }
       // M1: утсан дээр тэнцсэн боловч сервер тэнцсэнийг бүртгээгүй → өдөрт нэг удаа (5 хүртэл) дахин илгээнэ (сервер давхардсан put-ээр засна)
@@ -309,10 +315,12 @@
         sec: sc.sec, topics: sc.topics, items: U.clone(c.items), v: U.clone(c.v), w: { st: 'wait' }, s: { st: 'wait' }, prev: prev ? prev.auto : null };
       x.att = (x.att || []).concat([a]); if (x.att.length > 30) x.att = x.att.slice(0, 1).concat(x.att.slice(-29));
       c.ai = a.id;
+      if (isFin(e.L)) { LS[e.L.id] = e.L; a.fin = 1; a.pend = 1; a.pass = 0; a.auto = 0; a.pct = 0; a.sec = {}; a.topics = {}; }   // дүнг сервер өгнө (v1.3)
       // Алдсан асуултын хэллэгийг өнөөдрийн давтлагад (commitMistakes-тэй адил)
-      var keys = []; examItems(e.L).forEach(function (y) { if (!c.items[y.it.id] && y.it.rv) keys = keys.concat(y.it.rv.slice(0, 3)); });
+      var keys = []; if (!a.fin) examItems(e.L).forEach(function (y) { if (!c.items[y.it.id] && y.it.rv) keys = keys.concat(y.it.rv.slice(0, 3)); });
       a.srs = keys.length ? api.addMissSrs(keys) : 0;
-      if (sc.pass) {
+      if (a.fin) x.rv = null;   // эцсийн шалгалт: серверийн хариугаар (finApply)
+      else if (sc.pass) {
         if (!x.passed) x.passed = a.t;
         var p = P(); if (!p.done[e.main]) p.done[e.main] = a.t;
         x.rv = null;
@@ -321,9 +329,9 @@
         x.rv = { a: c.a, topics: plan.topics, steps: plan.steps, min: plan.min, done: plan.steps.length ? 0 : 1 };
       }
       api.markDay(4);
-      api.ev('exam_finish', { n: e.n, form: c.form, attempt: c.a, auto: sc.auto, pass: sc.pass, sec: secShort(sc.sec), up: c.up });
+      api.ev('exam_finish', { n: e.n, form: c.form, attempt: c.a, auto: a.fin ? null : sc.auto, pass: a.fin ? null : sc.pass, sec: a.fin ? null : secShort(sc.sec), up: c.up });
       api.save(); api.schedulePush(2000);
-      queue({ k: 'put:' + a.id, att: a.id, n: e.n, body: { put: { id: a.id, lid: a.lid, n: e.n, a: a.a, t0: a.t0, t: a.t, el: a.el, up: a.up, items: a.items } } });
+      queue({ k: 'put:' + a.id, att: a.id, n: e.n, body: { put: { id: a.id, lid: a.lid, n: e.n, a: a.a, t0: a.t0, t: a.t, el: a.el, up: a.up, items: a.items, v: a.fin ? a.v : undefined } } });
     }
     function attNo(x) { return Math.max(Number(x.k) || 0, (x.att || []).length); }
     function lastOf(x) { var a = x.att || []; return a.length ? a[a.length - 1] : null; }
@@ -398,6 +406,7 @@
         if (x.cur.lid !== id) return api.loadLesson(x.cur.lid).then(function (L2) { if (my !== api.navSeq()) return null; if (!L2) return api.offlineCard(el, x.cur.lid); return begin(el, L2, m, n, x, my); });
         return begin(el, L, m, n, x, my);
       }
+      var lp0 = lastOf(x); if (lp0 && lp0.fin && lp0.pend) { flush(); return resultView(el, m, x, lp0); }   // эцсийн шалгалтын дүн хүлээгдэж байна
       if (x.passed) return resultView(el, m, x, lastAtt(x));
       if ((x.att || []).length && x.rv && !x.rv.done && (x.rv.steps || []).length && rm) {
         return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Эхлээд сул сэдвээ давтаарай</h2><p>Өмнөх оролдлогод дараах сэдвүүдийг илүү анхаарах хэрэгтэй:</p>' +
@@ -466,7 +475,7 @@
       player.strict = false; player.onMiss = null;
       if (spd0 != null) { player.speed = spd0; spd0 = null; }
     }
-    var SEC_IN = 'Сонсох, унших, дүрэм ба шинэ үгийн хэсэгт', SEC_OF = 'Сонсох, унших, дүрэм ба шинэ үгийн хэсгийн';
+    var SEC_IN = 'Сонсох, унших, дүрэм ба үгийн сангийн хэсэгт', SEC_OF = 'Сонсох, унших, дүрэм ба үгийн сангийн хэсгийн';
     function topRight() {
       var e = ex(); if (!e || !e.cur) return '<span></span>';
       var ph = phase(e); if (!ph) return '<span></span>';
@@ -729,7 +738,7 @@
       });
       return h + '</ul>';
     }
-    function headLine(a) { return a.pass ? 'Баяр хүргэе! Та шалгалтад тэнцлээ.' : 'Энэ удаа тэнцэх оноонд хүрсэнгүй.'; }
+    function headLine(a, L) { if (a.pass && a.fin && L && finText(L).head) return finText(L).head; return a.pass ? 'Баяр хүргэе! Та шалгалтад тэнцлээ.' : 'Энэ удаа тэнцэх оноонд хүрсэнгүй.'; }
     function scoreLine(L, a) {
       var c = conf(L);
       return a.pass ? 'Та ' + a.n + ' асуултаас ' + a.auto + ' асуултад зөв хариуллаа (' + a.pct + '%). Тэнцэхэд ' + c.passCount + ' зөв хариулт хэрэгтэй байсан.'
@@ -758,14 +767,15 @@
       return out;
     }
     function resultHtml(L, m, x, a, finalView) {
-      if (!a) return '<div class="l2-card"><p>Шалгалтын дүн олдсонгүй.</p></div>';
+      if (!a) return isFin(L) && x && x.passed ? finNoAtt(L, m, x) : '<div class="l2-card"><p>Шалгалтын дүн олдсонгүй.</p></div>';
+      if (a.fin && a.pend) return finPend(a, finalView);
       var pass = !!a.pass, nx = m && m.exam && m.exam.unlocks ? api.meta(m.exam.unlocks) : null, rm = m && m.exam && m.exam.review ? api.meta(m.exam.review) : null;
       // Шалгалтын дүнгийн алхам: зөвхөн тэнцсэн эсэх, оноо. Дэлгэрэнгүйг «Шалгалтаа дуусгаад дүнгээ харах»-ын дараа (exam2_ux_mn Ч8)
-      if (!finalView) return '<div class="l2-card' + (pass ? ' l2-win' : '') + '" id="x2-res"><h3>' + headLine(a) + '</h3><p>' + esc(scoreLine(L, a)) + '</p>' +
+      if (!finalView) return '<div class="l2-card' + (pass ? ' l2-win' : '') + '" id="x2-res"><h3>' + esc(headLine(a, L)) + '</h3><p>' + esc(scoreLine(L, a)) + '</p>' +
         '<p class="l2-mute">Доорх «Шалгалтаа дуусгаад дүнгээ харах» товчийг дарж дэлгэрэнгүй дүнгээ хараарай.</p></div>';
       var h = '', unans = 0; examItems(L).forEach(function (y) { if (a.items[y.it.id] == null) unans++; });
       var more = a.prev != null && a.auto > a.prev ? '<p class="l2-good">Өмнөх оролдлогоос ' + (a.auto - a.prev) + ' асуултаар илүү зөв хариуллаа.</p>' : '';
-      h += '<div class="l2-card' + (pass ? ' l2-win' : '') + '" id="x2-res"><h2 class="l2-h" tabindex="-1">' + headLine(a) + '</h2>' +
+      h += '<div class="l2-card' + (pass ? ' l2-win' : '') + '" id="x2-res"><h2 class="l2-h" tabindex="-1">' + esc(headLine(a, L)) + '</h2>' +
         (pass ? '' : '<p>Нэг удаад тэнцэхгүй байх нь хэвийн. Сул сэдвээ давтаад дахин өгөөрэй. Дахин өгөх тоо хязгааргүй. Дараагийн удаа өөр асуулттай хувилбар гарна.</p>') +
         '<p><b>' + esc(scoreLine(L, a)) + '</b></p>' + more +
         (a.up ? '<p class="l2-mute">Хугацаа дууссан тул хариулж амжаагүй ' + unans + ' асуулт оноо аваагүй.</p>' : unans ? '<p class="l2-mute">Хариулаагүй ' + unans + ' асуулт оноо аваагүй.</p>' : '') +
@@ -773,12 +783,13 @@
         secRows(L, a);
       var tt = total(a);
       if (tt) {
-        h += '<p>Нийт дүн: <b>' + tt.t + ' / ' + tt.of + ' (' + Math.round(100 * tt.t / tt.of) + '%)</b>' + (pass && a.band ? ' · ' + esc(a.band) : '') + '</p>' +
+        h += '<p>Нийт дүн: <b>' + tt.t + ' / ' + tt.of + ' (' + Math.round(100 * tt.t / tt.of) + '%)</b>' + (pass && a.band && !a.fin ? ' · ' + esc(a.band) : '') + '</p>' +
           (tt.noSp ? '<p class="l2-mute">Нийт дүнг асуулт, бичих хэсгээс тооцлоо.</p>' : '');
       } else h += '<p class="l2-mute">Бичих, ярих хэсгийг хиймэл оюун үнэлсний дараа нийт дүн гарна. Энэ хоёр хэсэг тэнцэх эсэхэд нөлөөлөхгүй.</p>';
       var waitAi = (a.w && (a.w.st === 'q' || a.w.st === 'wait')) || (a.s && a.s.st === 'q') || (a.w && a.w.st === 'ok' && !tt);
       if (waitAi) h += '<button type="button" class="l2-wide" data-a="x-refresh" data-id="' + esc(a.id) + '">Хиймэл оюуны дүнг шалгах</button>';
       h += '</div>';
+      if (a.fin && pass) h += certHtml(L, a) + stageHtml(L);   // «Батламж авах», «Дунд шат — Удахгүй»
       if (a.w && a.w.st === 'ok' && a.w.fx) {
         var fx = a.w.fx;
         h += '<div class="l2-card"><h3>Бичих хэсэг: хиймэл оюуны санал</h3>' + (fx.praise ? '<p class="l2-good">' + esc(fx.praise) + '</p>' : '') +
@@ -795,10 +806,11 @@
       if (pass) {
         var rows = bySection(L, examItems(L), function (y) {
           var it = y.it, ok2 = a.items[it.id] === 1, mine = (a.v || {})[it.id];
-          var right = it.k === 'mcq' ? it.a : it.k === 'gap' ? (it.full || it.a.map(function (z) { return z[0]; }).join(' … ')) : it.k === 'type' ? it.a[0] : it.a;
+          var fa = a.fin ? (a.ans || {})[it.id] || { a: '', why: '' } : null;
+          var right = fa ? fa.a : it.k === 'mcq' ? it.a : it.k === 'gap' ? (it.full || it.a.map(function (z) { return z[0]; }).join(' … ')) : it.k === 'type' ? it.a[0] : it.a;
           return '<li><span class="' + (ok2 ? 'ok' : 'no') + '">' + (ok2 ? '✓' : '✗') + '</span> ' + stem(it) +
-            (ok2 ? '' : '<br><span class="l2-mute">Таны хариулт: </span><span lang="en">' + esc(mine == null ? '—' : mine) + '</span><br><span class="l2-mute">Зөв хариулт: </span><b lang="en">' + fmt(right) + '</b>') +
-            (it.why && !ok2 ? '<br>' + fmt(it.why) : '') + '</li>';
+            (ok2 ? '' : '<br><span class="l2-mute">Таны хариулт: </span><span lang="en">' + esc(mine == null ? '—' : mine) + '</span>' + (right ? '<br><span class="l2-mute">Зөв хариулт: </span><b lang="en">' + fmt(right) + '</b>' : '')) +
+            ((fa ? fa.why : it.why) && !ok2 ? '<br>' + fmt(fa ? fa.why : it.why) : '') + '</li>';
         });
         h += '<details class="l2-exmp"><summary>Асуулт тус бүрийн хариу</summary>' + rows + '</details>';
         if (nx) h += '<div class="l2-card"><p class="l2-good">' + (nx.unit ? nx.unit + '-р бүлэг нээгдлээ. ' : '') + 'Дараагийн ' + api.noun(nx) + ': ' + esc(nx.code) + ' «' + esc(nx.title) + '».</p>' +
@@ -872,6 +884,93 @@
       });
     }
 
+
+    /* ---------- Эцсийн шалгалт (exam.final, v1.3; review/final_batlamj_log.md) ----------
+       Утас дүн тооцохгүй (утсанд очих хуулбарт түлхүүр байхгүй): түүхий хариултыг (put.v) илгээж, серверийн (final.gs) дүн, тэнцсэн эсэх,
+       батламжийн дугаарыг хүлээнэ (a.pend). Тэнцсэн бол «Батламж авах»: нэрээ нэг удаа баталгаажуулна → batlamj.html. Зэрэглэл харуулахгүй,
+       дараагийн хичээл нээгдэхгүй, «Дунд шат — Удахгүй» (үнэгүй, үнэ бичихгүй). */
+    function isFin(L) { return !!(L && L.exam && L.exam.final); }
+    var LS = {}, CUI = {}, CGOT = {}, PSEUDO = {};
+    function nOf(a) { return Number(String((a && a.lid) || '').replace(/^d(\d+).*$/, '$1')) || 6; }
+    function attFor(id) { return findAtt(id) || PSEUDO[id] || null; }
+    function withL(lid, fn) { if (LS[lid]) return fn(LS[lid]); return api.loadLesson(lid).then(function (L) { if (L) { LS[lid] = L; fn(L); } }, function () {}); }
+    function finApply(a, j, n) {
+      var first = !!a.pend; delete a.pend;
+      a.auto = Number(j.auto) || 0; a.n = Number(j.n) || a.n || 30; a.pct = Math.round(100 * a.auto / a.n); a.pass = j.pass ? 1 : 0;
+      if (j.items && typeof j.items === 'object') a.items = j.items;
+      a.sec = j.sec || {}; a.topics = j.topics || {}; a.ans = j.ans || null;
+      var x = xs(n || nOf(a));
+      if (j.cert) { a.cert = j.cert; x.cert = j.cert; }
+      if (!first) return;
+      api.ev('exam_final_srv', { n: n, form: a.form, attempt: a.a, auto: a.auto, pass: a.pass });
+      if (Array.isArray(j.rv) && j.rv.length) a.srs = api.addMissSrs(j.rv.slice(0, 30).map(String));
+      var m0 = api.meta(a.lid) || {}, main = m0.hidden && m0.main ? m0.main : a.lid;
+      if (a.pass) { if (!x.passed) x.passed = a.t || Date.now(); var p = P(); if (!p.done[main]) p.done[main] = a.t || Date.now(); x.rv = null; }
+      else withL(a.lid, function (L) {
+        if (x.passed || lastOf(x) !== a) return;
+        var plan = reviewPlan(L, weakTopics(L, a.topics || {}));
+        x.rv = { a: a.a, topics: plan.topics, steps: plan.steps, min: plan.min, done: plan.steps.length ? 0 : 1 }; api.save(); redrawRes();
+      });
+      api.save(); api.schedulePush(1000);
+    }
+    function finPend(a, finalView) {
+      return '<div class="l2-card" id="x2-res">' + (finalView ? '<h2 class="l2-h" tabindex="-1">Дүнг шалгаж байна</h2>' : '<h3>Дүнг шалгаж байна</h3>') +
+        '<p>Таны хариултыг шалгаж байна. Интернэтэд холбогдсон үед дүн тань хэдхэн секундэд гарна.</p><p class="l2-mute">Таны хариултууд энэ утсан дээр хадгалагдсан.</p>' +
+        (a.srv && SRV_NOTE[a.srv] ? '<p class="l2-note">' + SRV_NOTE[a.srv] + '</p>' : '') +
+        '<button type="button" class="l2-wide" data-a="x-fcheck">Дүнгээ шалгах</button>' +
+        (finalView ? '' : '<p class="l2-mute">Доорх «Шалгалтаа дуусгаад дүнгээ харах» товчийг дарж дүнгээ хараарай.</p>') + '</div>';
+    }
+    // exam.resultText.pass: эхний хэсэг («Баяр хүргэе! … тэнцлээ.») гарчиг, үлдсэн нь батламжийн карт; «Дараагийн шат: …» тусдаа картад
+    function finText(L) {
+      var t = String(((L.exam || {}).resultText || {}).pass || ''), m = /^(.*?тэнцлээ\.)\s*/.exec(t);
+      return { head: m ? m[1] : '', body: (m ? t.slice(m[0].length) : t).replace(/\s*Дараагийн шат:[^.]*\.?\s*$/, '') };
+    }
+    function nameOk(s) {
+      s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+      return s.length >= 2 && s.length <= 60 && /^[A-Za-zЀ-ӿ][A-Za-zЀ-ӿ .'\-]*$/.test(s) && (s.match(/[A-Za-zЀ-ӿ]/g) || []).length >= 2 ? s : '';
+    }
+    function gName() { try { var me = JSON.parse(global.localStorage.getItem('ztt:me') || 'null'); return me && me.name ? String(me.name).slice(0, 60) : ''; } catch (e) { return ''; } }
+    var C_NET = 'Интернэт холболтоо шалгаад дахин оролдоорой.', C_NAME = 'Нэрээ кирилл эсвэл латин үсгээр, 2–60 тэмдэгтэд багтаан бичээрэй. Тоо, тусгай тэмдэг бичихгүй.';
+    function certHtml(L, a) {
+      var CT = ((L.exam || {}).final || {}).certificate || {}, c = a.cert || xs(nOf(a)).cert || null, u = CUI[a.id] || (CUI[a.id] = {});
+      var id = esc(a.id), h = '<div class="l2-card x2-cert" id="x2-cert"><h3>' + esc(CT.title || 'Батламж') + '</h3>';
+      if (c && !a.cert) a.cert = c;
+      if (!c) {
+        if (!CGOT[a.id]) { CGOT[a.id] = 1; setTimeout(function () { certGet(a); }, 0); }
+        return h + '<p class="l2-mute">' + esc(u.err || 'Батламжийн мэдээллийг ачаалж байна…') + '</p>' + (u.err ? '<button type="button" class="l2-wide" data-a="x-cget" data-id="' + id + '">Дахин оролдох</button>' : '') + '</div>';
+      }
+      if (c.named) return h + '<p>Батламж таны нэр дээр бэлэн боллоо: <b>' + esc(c.name) + '</b></p><p class="l2-mute">Батламжийн дугаар: <span lang="en">' + esc(c.id) + '</span></p>' +
+        '<a class="l2-primary l2-wide x2-link" href="batlamj.html?id=' + encodeURIComponent(c.id) + '">Батламжаа харах</a>' +
+        '<p class="l2-mute">Батламжаа хэвлэж эсвэл зураг болгон татаж авна. Бичих, ярих хэсгийн оноо хиймэл оюун үнэлсний дараа батламж дээр нэмэгдэнэ.</p></div>';
+      var err = u.err ? '<p class="l2-fb l2-bad" role="alert">' + esc(u.err) + '</p>' : '';
+      if (!u.open) return h + '<p>' + esc(finText(L).body || 'Батламж таны нэр дээр бэлэн болно.') + '</p><button type="button" class="l2-primary l2-wide" data-a="x-cert" data-id="' + id + '">Батламж авах</button></div>';
+      if (!u.sure) return h + '<p>Батламж дээр бичигдэх нэрээ кирилл эсвэл латин үсгээр зөв бичээрэй. Нэрийг нэг л удаа баталгаажуулна.</p>' +
+        '<p><label for="x2-cname"><b>Батламж дээрх нэр</b></label><br><input class="l2-in l2-wide" id="x2-cname" maxlength="60" autocomplete="name" value="' + esc(u.name != null ? u.name : gName()) + '"></p>' + err +
+        '<button type="button" class="l2-primary l2-wide" data-a="x-cname" data-id="' + id + '">Үргэлжлүүлэх</button></div>';
+      return h + '<p>Батламж дээр <b>' + esc(u.name) + '</b> гэж бичигдэнэ. Баталгаажуулсны дараа нэрээ өөрөө өөрчлөх боломжгүй. Зөв үү?</p>' + err +
+        '<button type="button" class="l2-primary l2-wide" data-a="x-cok" data-id="' + id + '"' + (u.busy ? ' disabled' : '') + '>' + (u.busy ? 'Хадгалж байна…' : 'Тийм, баталгаажуулах') + '</button>' +
+        '<button type="button" class="l2-wide" data-a="x-cedit" data-id="' + id + '"' + (u.busy ? ' disabled' : '') + '>Нэрээ засах</button></div>';
+    }
+    function certGet(a) {
+      return Promise.resolve(api.call('final', { get: 1 })).then(function (j) {
+        var u = CUI[a.id] || (CUI[a.id] = {});
+        if (j && j.ok && j.cert) { a.cert = j.cert; xs(nOf(a)).cert = j.cert; u.err = ''; api.save(); }
+        else u.err = j && j.ok ? 'Батламжийн мэдээлэл хараахан бэлэн болоогүй байна. Хэсэг хугацааны дараа дахин оролдоорой.' : C_NET;
+        redrawRes();
+      });
+    }
+    function stageHtml(L) {
+      var nx = ((L.exam || {}).final || {}).next; if (!nx || !nx.title) return '';
+      return '<div class="l2-card x2-stage"><h3>Дараагийн шат</h3><p><b>' + esc(nx.title) + '</b> — ' + esc(nx.status || 'Удахгүй') + '</p></div>';
+    }
+    // Энэ төхөөрөмжид оролдлого алга (өөр утсаар тэнцсэн): батламж серверээс
+    function finNoAtt(L, m, x) {
+      var k = 'srv' + (m && m.id || ''), a = PSEUDO[k] || (PSEUDO[k] = { id: k, lid: m && m.id || '', fin: 1, pass: 1 });
+      return '<div class="l2-card l2-win" id="x2-res"><h2 class="l2-h" tabindex="-1">' + esc(finText(L).head || 'Баяр хүргэе! Та шалгалтад тэнцлээ.') + '</h2>' +
+        '<p class="l2-mute">Шалгалтын дэлгэрэнгүй дүн энэ төхөөрөмжид хадгалагдаагүй байна.</p></div>' + certHtml(L, a) + stageHtml(L);
+    }
+    function cuiFocus(sel) { setTimeout(function () { var f = doc.querySelector(sel); if (f && f.focus) f.focus(); }, 0); }
+
     /* ---------- Давтлагын хичээлийн төгсгөл ---------- */
     function endView() {
       var r = R(); if (!r || !r.rvw) return false;
@@ -914,6 +1013,28 @@
         var q = doc.getElementById('x2-ask'); if (q && q.parentNode) q.parentNode.removeChild(q);
         var nb = api.root().querySelector('[data-a="next"]'); if (nb) nb.click();
       },
+      'x-fcheck': function () { return flush().then(redrawRes); },
+      'x-cert': function (b) { var a = attFor(b.getAttribute('data-id')); if (!a) return; (CUI[a.id] = CUI[a.id] || {}).open = 1; redrawRes(); cuiFocus('#x2-cname'); },
+      'x-cname': function (b) {
+        var a = attFor(b.getAttribute('data-id')), inp = doc.getElementById('x2-cname'); if (!a || !inp) return;
+        var u = CUI[a.id] || (CUI[a.id] = {}); u.name = String(inp.value || '').replace(/\s+/g, ' ').trim();
+        if (!nameOk(u.name)) { u.err = C_NAME; redrawRes(); return cuiFocus('#x2-cname'); }
+        u.err = ''; u.sure = 1; redrawRes(); cuiFocus('[data-a="x-cok"]');
+      },
+      'x-cedit': function (b) { var u = CUI[b.getAttribute('data-id')]; if (!u || u.busy) return; u.sure = 0; u.err = ''; redrawRes(); cuiFocus('#x2-cname'); },
+      'x-cok': function (b) {
+        var a = attFor(b.getAttribute('data-id')), u = a && CUI[a.id]; if (!a || !u || u.busy || !a.cert || !nameOk(u.name)) return;
+        u.busy = 1; u.err = ''; redrawRes();
+        return Promise.resolve(api.call('final', { name: { id: a.cert.id, name: u.name } })).then(function (j) {
+          u.busy = 0;
+          if (j && j.cert) { a.cert = j.cert; xs(nOf(a)).cert = j.cert; }
+          if (j && j.ok) api.ev('final_named', { n: nOf(a) });
+          else if (j && j.error === 'name') { u.sure = 0; u.err = j.message || C_NAME; }
+          else if (!(j && j.error === 'named')) u.err = j && j.error && j.error !== 'net' ? 'Нэрийг хадгалж чадсангүй. Дараа дахин оролдоорой.' : C_NET;
+          api.save(); redrawRes(); cuiFocus(a.cert && a.cert.named ? '#x2-cert a' : u.sure ? '[data-a="x-cok"]' : '#x2-cname');
+        });
+      },
+      'x-cget': function (b) { var a = attFor(b.getAttribute('data-id')); if (!a) return; (CUI[a.id] = CUI[a.id] || {}).err = ''; redrawRes(); return certGet(a); },
       'x-refresh': function (b) { return refreshAi(b.getAttribute('data-id')); },
       'x-last': function (b) { var x = xs(b.getAttribute('data-n')), a = lastAtt(x), m = api.meta(a ? a.lid : '') || {}; var main = m.hidden && m.main ? api.meta(m.main) : m; return resultView(api.root(), main, x, a); }
     };
@@ -923,9 +1044,9 @@
       item: item, fbText: fbText, note: note, canPlay: canPlay, decorate: decorate, spStore: spStore, aiText: aiText, spDone: spDone,
       result: result, endView: endView, act: act, flush: flush,
       _t: { total: total, takeSrv: takeSrv, score: score, weakTopics: weakTopics, reviewPlan: reviewPlan, formFor: formFor, examItems: examItems, speakTurn: speakTurn, turnKind: turnKind,
-        conf: conf, fmtLeft: fmtLeft, flush: flush, queue: queue, resultHtml: resultHtml, rulesCard: rulesCard, readLeft: readLeft, stem: stem }
+        conf: conf, fmtLeft: fmtLeft, flush: flush, queue: queue, resultHtml: resultHtml, rulesCard: rulesCard, readLeft: readLeft, stem: stem, finApply: finApply, nameOk: nameOk, finText: finText, certHtml: certHtml, isFin: isFin }
     };
   }
 
-  global.ZTTExam2 = { attach: attach, version: '1.2' };
+  global.ZTTExam2 = { attach: attach, version: '1.3' };
 })(window);

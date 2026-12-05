@@ -31,17 +31,17 @@
 
   var MSG = {
     queued: 'Таны бичлэгийг хүлээн авлаа. Хиймэл оюун одоо завгүй байна. 1 цагийн дотор шалгана. Хариу энэ хичээлийн хуудсанд гарна. Энэ хооронд дараагийн хичээлээ үргэлжлүүлж болно.',
-    failed: 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийгээд илгээж болно. Эсвэл жишээг сонсоод өөрөө харьцуулж шалгана уу.',
-    net: 'Интернэт холболтоо шалгаад дахин илгээнэ үү.',
-    server: 'Сервер түр ажиллахгүй байна. Түр хүлээгээд дахин илгээнэ үү.',
-    auth: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрсний дараа бичлэгээ дахин илгээнэ үү.',
-    norec: 'Илгээх бичлэг байхгүй байна. Эхлээд бичлэг хийнэ үү.',
-    big: 'Бичлэг хэт урт байна. Арай богино ярьж дахин бичлэг хийнэ үү.',
-    read: 'Бичлэгийг уншиж чадсангүй. Дахин бичлэг хийнэ үү.',
-    sendFail: 'Илгээж чадсангүй. Дахин илгээнэ үү.',
-    wait: 'Хиймэл оюун таны бичлэгийг шалгаж байна. 30 секунд орчим хүлээнэ үү.',
-    slow: 'Шалгах ажил удаж байна. Хуудсаа хаалгүй түр хүлээнэ үү.',
-    playFail: 'Дуу тоглуулж чадсангүй. Утасныхаа дууг чангалаад дахин дарна уу.',
+    failed: 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийгээд илгээж болно. Эсвэл жишээг сонсоод өөрөө харьцуулж шалгаарай.',
+    net: 'Интернэт холболтоо шалгаад дахин илгээгээрэй.',
+    server: 'Сервер түр ажиллахгүй байна. Түр хүлээгээд дахин илгээгээрэй.',
+    auth: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрсний дараа бичлэгээ дахин илгээгээрэй.',
+    norec: 'Илгээх бичлэг байхгүй байна. Эхлээд бичлэг хийгээрэй.',
+    big: 'Бичлэг хэт урт байна. Арай богино ярьж дахин бичлэг хийгээрэй.',
+    read: 'Бичлэгийг уншиж чадсангүй. Дахин бичлэг хийгээрэй.',
+    sendFail: 'Илгээж чадсангүй. Дахин илгээгээрэй.',
+    wait: 'Хиймэл оюун таны бичлэгийг шалгаж байна. 30 секунд орчим хүлээгээрэй.',
+    slow: 'Шалгах ажил удаж байна. Хуудсаа хаалгүй түр хүлээгээрэй.',
+    playFail: 'Дуу тоглуулж чадсангүй. Утасныхаа дууг чангалаад дахин дараарай.',
     playing: 'Тоглуулж байна… (дарвал зогсоно)'
   };
 
@@ -151,33 +151,33 @@
   // { msg, steps[] } — steps-ийг дугаартай жагсаалтаар харуулна
   function micErr(err, E) {
     var n = (err && (err.name || err.code)) || String(err || '');
-    if (n === 'insecure') return { msg: 'Энэ холбоосоор бичлэг хийх боломжгүй. Цахим хуудсыг «https://» гэж эхэлсэн хаягаар нээнэ үү.', steps: [] };
+    if (n === 'insecure') return { msg: 'Энэ холбоосоор бичлэг хийх боломжгүй. Цахим хуудсыг «https://» гэж эхэлсэн хаягаар нээгээрэй.', steps: [] };
     if (n === 'nomr' || n === 'nogum') {
-      if (E.inApp) return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome-оор' : E.ios ? 'Safari-аар' : 'Chrome эсвэл Safari-аар') + ' нээнэ үү.', steps: [] };
-      if (E.ios) return { msg: 'Таны iPhone-ы програм хангамж хуучин тул бичлэг хийх боломжгүй. Settings → General → Software Update хэсгээс шинэчилж болно. Одоохондоо микрофонгүйгээр дасгалаа үргэлжлүүлнэ үү.', steps: [] };
-      return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome-оор' : 'Chrome эсвэл Safari-аар') + ' нээнэ үү.', steps: [] };
+      if (E.inApp) return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : E.ios ? 'Safari хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
+      if (E.ios) return { msg: 'Таны iPhone утасны програм хангамж хуучин тул бичлэг хийх боломжгүй. Settings → General → Software Update хэсгээс шинэчилж болно. Одоохондоо микрофонгүйгээр дасгалаа үргэлжлүүлээрэй.', steps: [] };
+      return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
     }
     if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') {
       var no = 'Микрофоны зөвшөөрөл өгөөгүй байна.';
       if (E.ios && E.chromeIos) return { msg: no, steps: [
-        'Утасныхаа Settings → Apps → Chrome хэсэгт орж «Microphone»-ыг асаана уу. iOS 17 болон түүнээс хуучин бол Settings → Chrome гэж байна.',
+        'Утасныхаа Settings → Apps → Chrome хэсэгт орж «Microphone» гэснийг асаагаарай. iOS 17 болон түүнээс хуучин бол Settings → Chrome гэж байна.',
         RELOAD] };
       if (E.ios) return { msg: no, steps: [
-        'Хуудсаа дахин ачаалаад (хаягийн мөрний ↻ тэмдэг), асуухад «Allow»-г дарна уу.',
-        'Дахин асуухгүй бол: Settings → Apps → Safari → Microphone хэсэгт орж «Allow»-г сонгоно уу. Хуучин iPhone дээр Settings → Safari → Microphone гэж байна.']
-        .concat(E.standalone ? ['Нүүр дэлгэцээс нээсэн бол Safari-аар нээж оролдоно уу.'] : []) };
+        'Хуудсаа дахин ачаалаад (хаягийн мөрний ↻ тэмдэг), асуухад «Allow» товчийг дараарай.',
+        'Дахин асуухгүй бол: Settings → Apps → Safari → Microphone хэсэгт орж «Allow» гэснийг сонгоорой. Хуучин iPhone дээр Settings → Safari → Microphone гэж байна.']
+        .concat(E.standalone ? ['Нүүр дэлгэцээс нээсэн бол Safari хөтчөөр нээж үзээрэй.'] : []) };
       if (E.android) return { msg: no, steps: [
-        'Хаягийн мөрний зүүн талын жижиг тэмдгийг дарна уу.',
-        'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон)-ыг асаана уу.',
+        'Хаягийн мөрний зүүн талын жижиг тэмдгийг дараарай.',
+        'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон) гэснийг асаагаарай.',
         RELOAD,
-        'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app»-ыг сонгоно уу.'] };
-      return { msg: no + ' Хаягийн мөрний зүүн талын тэмдгийг дарж микрофоныг зөвшөөрөөд дахин оролдоно уу.', steps: [] };
+        'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app» гэснийг сонгоорой.'] };
+      return { msg: no + ' Хаягийн мөрний зүүн талын тэмдгийг дарж микрофоныг зөвшөөрөөд дахин оролдоорой.', steps: [] };
     }
     if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError')
-      return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоно уу.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоно уу.', steps: [] };
+      return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоорой.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоорой.', steps: [] };
     if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError')
-      return { msg: 'Микрофоныг өөр апп ашиглаж байна. Утсаар ярьж байгаа бол дуусгаад, дуу бичдэг бусад аппаа хаагаад дахин оролдоно уу.', steps: [] };
-    return { msg: 'Бичлэг хийж чадсангүй. Дахин оролдоно уу.', steps: [] };
+      return { msg: 'Микрофоныг өөр хэрэглүүр ашиглаж байна. Утсаар ярьж байгаа бол дуусгаад, дуу бичдэг бусад хэрэглүүрээ хаагаад дахин оролдоорой.', steps: [] };
+    return { msg: 'Бичлэг хийж чадсангүй. Дахин оролдоорой.', steps: [] };
   }
   function micErrMsg(err, E) { var m = micErr(err, E || env()); return [m.msg].concat(m.steps).join(' '); }
 
@@ -239,9 +239,9 @@
   function copyAndTell(O, url) {
     copyText(url).then(function (ok) {
       var p = O.box && O.box.querySelector('#ztr-cp'); if (!p) return;
-      if (ok) { p.className = 'ztr-ins ztr-ok'; p.textContent = 'Холбоос хуулагдлаа. Одоо Safari эсвэл Chrome-оо нээгээд хаягийн мөрийг удаан дарна уу. Гарч ирсэн «Paste and Go» эсвэл «Paste» (Буулгах)-ыг сонгоно уу.'; return; }
+      if (ok) { p.className = 'ztr-ins ztr-ok'; p.textContent = 'Холбоос хуулагдлаа. Одоо Safari эсвэл Chrome хөтчөө нээгээд хаягийн мөрийг удаан дараарай. Гарч ирсэн «Paste and Go» эсвэл «Paste» (Буулгах) гэснийг сонгоорой.'; return; }
       p.className = 'ztr-ins';
-      p.innerHTML = 'Доорх холбоосыг удаан дараад «Copy» (Хуулах)-ыг сонгоно уу:<textarea class="ztr-url" rows="2" spellcheck="false" autocapitalize="off">' + esc(url) + '</textarea>';
+      p.innerHTML = 'Доорх холбоосыг удаан дараад «Copy» (Хуулах) гэснийг сонгоорой:<textarea class="ztr-url" rows="2" spellcheck="false" autocapitalize="off">' + esc(url) + '</textarea>';
       var ta = p.querySelector('textarea');
       if (ta) ta.addEventListener('focus', function () { try { ta.select(); ta.setSelectionRange(0, url.length); } catch (e) {} });
     });
@@ -250,17 +250,17 @@
   /* ---------------- Апп доторх хөтчийн анхааруулга ---------------- */
   function inAppHtml(E, url) {
     var base = url.split('#')[0];
-    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр апп дотроос нээсэн байна.';
-    var title = E.ios ? 'Энэ хуудсыг Safari-аар нээнэ үү' : E.android ? 'Энэ хуудсыг Chrome-оор нээнэ үү' : 'Энэ хуудсыг Safari эсвэл Chrome-оор нээнэ үү';
+    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр хэрэглүүр дотроос нээсэн байна.';
+    var title = E.ios ? 'Энэ хуудсыг Safari хөтчөөр нээгээрэй' : E.android ? 'Энэ хуудсыг Chrome хөтчөөр нээгээрэй' : 'Энэ хуудсыг Safari эсвэл Chrome хөтчөөр нээгээрэй';
     var direct = '';
     if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
-      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome-оор шууд нээх</a>';
-    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" href="x-safari-' + esc(url) + '">Safari-аар шууд нээх</a>';
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome хөтчөөр шууд нээх</a>';
+    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" href="x-safari-' + esc(url) + '">Safari хөтчөөр шууд нээх</a>';
     return '<h2 id="ztr-h">' + title + '</h2>' +
       '<p class="ztr-ins">' + where + ' Энд микрофон болон нэвтрэх товч ажиллахгүй байж магадгүй.</p>' +
       direct + (direct ? '<p class="ztr-ins">Товч ажиллахгүй бол:</p>' : '') +
-      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дарна уу.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоно уу. Facebook монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоно уу.</li></ol>') +
-      (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна уу.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоно уу.</li></ol>') +
+      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дараарай.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоорой. Facebook монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоорой.</li></ol>') +
+      (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дараарай.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоорой.</li></ol>') +
       '<button type="button" data-z="copy"' + (direct ? '' : ' class="ztr-pri" data-focus') + '>Холбоосыг хуулах</button>' +
       '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
       '<button type="button" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
@@ -363,8 +363,8 @@
     function viewIntro() {
       O.full(false);
       show('intro', head() + modelBox() + (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
-        '<p class="ztr-ins">Бэлэн болмогц «Бичлэг хийх»-ийг дарна уу. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
-        ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + '-ийг дарна уу.</p>' +
+        '<p class="ztr-ins">Бэлэн болмогц «Бичлэг хийх» товчийг дараарай. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
+        ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + ' товчийг дараарай.</p>' +
         '<button type="button" class="ztr-rec" data-z="start" data-focus>Бичлэг хийх</button>' +
         '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn);
     }
@@ -372,19 +372,19 @@
       // Android-ийн зөвшөөрлийн цонх доороос гарч ирдэг тул зааврыг хамгийн дээр байрлуулна
       O.full(false);
       show('asking', '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Микрофон ашиглах зөвшөөрөл хүсэж байна.</b></p>' +
-        '<p class="ztr-ins">Дэлгэц дээр гарч ирсэн цонхонд ' + allowWord + '-ийг дарна уу.</p>' + head(true) +
+        '<p class="ztr-ins">Дэлгэц дээр гарч ирсэн цонхонд ' + allowWord + ' товчийг дараарай.</p>' + head(true) +
         '<div id="ztr-stuck" aria-live="polite"></div>' + closeBtn);
     }
     function showStuck() {
       var el = O.box && O.box.querySelector('#ztr-stuck'); if (!el) return;
       emit('mic_stuck', { ios: E.ios, android: E.android, inApp: E.inAppName });
-      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл микрофонгүйгээр үргэлжлүүлнэ үү.</div>' +
+      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл микрофонгүйгээр үргэлжлүүлээрэй.</div>' +
         '<button type="button" class="ztr-pri" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
         '<button type="button" data-z="start">Дахин оролдох</button>';
     }
     function viewRec() {
       show('rec', head(!!modelText) + modelBox() +
-        '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Бичлэг хийж байна.</b> Англиар чанга, тод ярина уу.</p>' +
+        '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Бичлэг хийж байна.</b> Англиар чанга, тод яриарай.</p>' +
         '<div class="ztr-time" id="ztr-t" aria-live="off">0:00 / ' + mmss(maxSec) + '</div><div class="ztr-bar"><i id="ztr-b"></i></div>' +
         '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.' + (autoStop ? '<span id="ztr-as" hidden> Ярьж дуусмагц бичлэг өөрөө зогсоно.</span>' : '') + '</p>' +
         '<p class="ztr-ins" id="ztr-w" aria-live="polite"></p>' +
@@ -402,15 +402,15 @@
       var listen = short ? '' : '<button type="button" data-z="play">Өөрийнхөө бичлэгийг сонсох</button>' +
         (hasModel ? '<button type="button" data-z="compare">Жишээтэй харьцуулж сонсох</button>' : '');
       var hint = '';
-      if (!short && E.ios && !iosHintShown) { iosHintShown = true; hint = '<p class="ztr-mute">Дуу сул сонсогдвол утасныхаа дууг чангална уу.</p>'; }
+      if (!short && E.ios && !iosHintShown) { iosHintShown = true; hint = '<p class="ztr-mute">Дуу сул сонсогдвол утасныхаа дууг чангалаарай.</p>'; }
       var html = head(true) + modelBox();
       if (short) {
-        html += '<div class="ztr-warn" role="alert">Бичлэг хэт богино байна. «Дахин бичлэг хийх»-ийг дараад ярьж эхэлнэ үү.</div>' +
+        html += '<div class="ztr-warn" role="alert">Бичлэг хэт богино байна. «Дахин бичлэг хийх» товчийг дараад ярьж эхлээрэй.</div>' +
           again(true) + '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn;
       } else {
-        html += '<p class="ztr-ins ztr-ok"><b>Бичлэг бэлэн боллоо</b> (' + mmss(S.dur) + '). Бичлэгээ сонсож шалгаад «' + esc(doneLabel) + '»-ийг дарна уу.</p>' +
-          (quiet ? '<div class="ztr-warn" role="alert">Таны дуу бараг сонсогдсонгүй. Утасны доод хэсэгт байдаг микрофоныг хуруугаараа таглаагүй эсэхээ шалгана уу. Дараа нь утсаа ойртуулж, чанга ярьж дахин бичлэг хийнэ үү.' +
-            (E.android ? '<br>Утасны дээд цэсний «Microphone access» унтарсан бол асаана уу.' : '') + '</div>' : '') +
+        html += '<p class="ztr-ins ztr-ok"><b>Бичлэг бэлэн боллоо</b> (' + mmss(S.dur) + '). Бичлэгээ сонсож шалгаад «' + esc(doneLabel) + '» товчийг дараарай.</p>' +
+          (quiet ? '<div class="ztr-warn" role="alert">Таны дуу бараг сонсогдсонгүй. Утасны доод хэсэгт байдаг микрофоныг хуруугаараа таглаагүй эсэхээ шалгаарай. Дараа нь утсаа ойртуулж, чанга ярьж дахин бичлэг хийгээрэй.' +
+            (E.android ? '<br>Утасны дээд цэсний «Microphone access» унтарсан бол асаагаарай.' : '') + '</div>' : '') +
           (S.text ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньлаа:</p><p lang="en">«' + esc(S.text) + '»</p>' : '') +
           '<p class="ztr-ins ztr-bad" id="ztr-pm" aria-live="polite"></p>' +
           (quiet ? again(true) + listen + '<button type="button" data-z="done">' + esc(doneLabel) + '</button>'
@@ -436,7 +436,7 @@
     function viewSelf() {
       O.full(false);
       show('self', '<h2 id="ztr-h">Микрофонгүйгээр дасгал хийх</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
-        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлнэ үү. Дараа нь «Би чангаар хэлсэн»-ийг дарна уу.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн»-ийг дарна уу.') + '</p>' +
+        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлээрэй. Дараа нь «Би чангаар хэлсэн» товчийг дараарай.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн» товчийг дараарай.') + '</p>' +
         (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
         '<button type="button" class="ztr-pri" data-z="said" data-focus>Би чангаар хэлсэн</button>' +
         (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
@@ -612,7 +612,7 @@
         try {
           stream.getAudioTracks().forEach(function (t) {
             t.onended = function () { if (my === gen && recording()) stop(); };
-            t.onmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = 'Микрофон түр тасарлаа. Зогсоогоод дахин бичлэг хийнэ үү.'; };
+            t.onmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = 'Микрофон түр тасарлаа. Зогсоогоод дахин бичлэг хийгээрэй.'; };
             t.onunmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = ''; };
           });
         } catch (e) {}
@@ -773,7 +773,7 @@
         ok({ ok: true, queued: false, mock: true, result: { score: 78, fluency: 70, heard: (rec && rec.transcript) || 'Hello, I am Bold. I am teacher.',
           pronunciation_notes: ['«teacher» үгийн «ch» авиаг «ч» гэж тод хэлээрэй.'],
           grammar_advice: ['«I am teacher» биш «I am a teacher» гэж хэлнэ. Мэргэжлийн өмнө «a» тавьдаг.'],
-          feedback_mn: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцууллаа. Мэргэжлээ хэлэхдээ «a»-г бүү мартаарай.' } });
+          feedback_mn: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцууллаа. Мэргэжлээ хэлэхдээ a гэдэг үгийг бүү мартаарай.' } });
       }, 600);
     });
   }

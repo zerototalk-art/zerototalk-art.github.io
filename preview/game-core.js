@@ -246,7 +246,7 @@
   /* ---------- Өгүүлбэр угсрах ---------- */
   function sentTiles(s, rnd) {
     rnd = rnd || Math.random;
-    var all = s.t.concat([s.d]), t;
+    var all = s.t.concat([s.d], s.d2 ? [s.d2] : []), t;   // game_modes v1
     for (var k = 0; k < 6; k++) { t = shuffle(all, rnd); if (t.slice(0, s.t.length).join(' ') !== s.t.join(' ')) break; }
     return t.map(function (w, j) { return { w: w, id: j }; });
   }
@@ -378,7 +378,7 @@
   function secs(ds) { var s = Math.round(ds) / 10; return String(s).replace('.', ','); }   // 23,4 (аравтын таслал §12.1-8)
   function scoreText(k, s) { return k === 'match' ? secs(s) + ' секунд' : s + ' оноо'; }
   function shareText(k, s) {
-    if (!s) return 'Би Zero to Talk-ийн англи хэлний тоглоомыг тоглолоо. Та ч бас тоглоод үзээрэй!';
+    if (!s) return 'Би Zero to Talk сургалтын англи хэлний тоглоомыг тоглолоо. Та ч бас тоглоод үзээрэй!';
     var t = k === 'race' ? 'Би 1 минутын уралдаанд ' + s + ' оноо авлаа!'
       : k === 'match' ? 'Би англи, монгол үгийн 15 хосыг ' + secs(s) + ' секундэд оллоо!'
       : k === 'spell' ? 'Би англи үг угсрах тоглоомд ' + s + ' оноо авлаа!'
