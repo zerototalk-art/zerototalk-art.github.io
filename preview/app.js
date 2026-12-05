@@ -627,7 +627,7 @@ app.addEventListener('click', async e => {
 
 /* ---------- Төлбөр ---------- */
 async function buyView() {
-  notice(''); V = null; $('#sub').textContent = 'Анхан түвшин';
+  notice(''); V = null; $('#sub').textContent = 'Анхан шат';
   // Төлбөрийн хэсэг нээгдэх хүртэл (config.js L2_PAY_LIVE) шинэ захиалга авахгүй. Эрхээ сунгах, хүлээгдэж буй захиалга хэвээр (engine_hooks §22)
   if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдэхэд нь танд мэдэгдэх бол цахим шуудангийн хаягаа үлдээгээрэй.</p><a class="btn primary wide" href="place.html?lvl=1">Төлбөр нээгдэхэд надад мэдэгдэх</a><a class="btn wide" href="lesson2.html#u0_0">Туршилтын хичээл үзэх</a><a class="btn wide" href="place.html">Түвшингээ мэдэх</a></div>'; return; }
   if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд Google-ээр нэвтэрнэ үү.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
@@ -636,14 +636,14 @@ async function buyView() {
   const r = await api('order');
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   const p = r.pay;
-  app.innerHTML = `<div class="card"><h1>Анхан түвшин: ${money(p.amount)}</h1><p>Анхан түвшний бүх хичээл багтана. Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</p><p class="note" id="buy-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></div>
+  app.innerHTML = `<div class="card"><h1>Анхан шат: ${money(p.amount)}</h1><p>Анхан шатны бүх хичээл багтана. Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</p><p class="note" id="buy-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></div>
   <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
     <div><span>Хүлээн авагч</span><b>${esc(p.accountName)}</b></div>
     <div><span>Дүн</span><b>${money(p.amount)}</b></div></div>
     <h2>Гүйлгээний утга</h2><p>Гүйлгээний утгад <b>зөвхөн энэ кодыг</b> бичнэ үү:</p><div class="row"><span class="code">${esc(r.code)}</span><button type="button" data-copy="${esc(r.code)}">Хуулах</button></div>
-    <div class="note" style="margin-top:12px">Төлбөр баталгаажмагц эрх нээгдэж, танд имэйл очно. Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div>
+    <div class="note" style="margin-top:12px">Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц Анхан шатны бүх хичээл 6 сарын хугацаатай нээгдэж, танд цахим шуудангаар мэдэгдэнэ. Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div><p class="note" id="buy-gift" style="margin-top:12px">Анхан шатны сургалт авсан бол «Сорил дадлага» хэсгийн Анхан шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Сорил бүр дүрэм, үгийн сан, унших, сонсох, бичих, ярих хэсэгтэй. «Сорил дадлага» нээгдмэгц хийж болно. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй.</p>
     <p class="mute" id="wait">Төлбөр хүлээж байна…</p></div>`;
   pollTimer = setInterval(async () => {
     const m = await api('me'); setMe(m);

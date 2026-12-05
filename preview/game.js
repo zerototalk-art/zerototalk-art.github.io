@@ -499,7 +499,7 @@
     if (CH) hero = chalCard();
     else if (DQ != null && C.noToDay(DQ) < d && C.noToDay(DQ) >= C.LAUNCH) hero = pastDayCard();
     if (hero) app.appendChild(hero);
-    var h1 = h('h1', 'gm-h1', 'Англи хэлний тоглоом'); app.appendChild(h1);
+    var h1 = h('h1', 'gm-h1', 'Тоглоом'); app.appendChild(h1);
     if (first && !hero) { hero = firstHero(); app.appendChild(hero); }
     var gt = gate(); if (gt) app.appendChild(gt);
     app.appendChild(h('p', 'gm-lead', 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно. Англи үгийг сонсохын тулд утас, компьютерийнхоо дууг асаагаарай.'));
@@ -602,6 +602,7 @@
   function speakPool() { return (DATA.sentences || []).filter(C.speakable).concat(phrases()); }
   function start(kind, o) {
     o = o || {};
+    if (window.ZTTMember && !ZTTMember.gate('game:' + kind, function () { start(kind, o); })) return;   // Гишүүнчлэл: өдөрт 3 (membership_patch.py)
     quit(); unlock();
     try { if (inGame()) history.replaceState({ gm: 1 }, ''); else history.pushState({ gm: 1 }, ''); } catch (e) {}
     var ch = o.ch || null, seed = ch ? ch.seed : C.newSeed(), W = DATA.words, S = DATA.sentences || [];

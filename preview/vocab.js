@@ -1,0 +1,592 @@
+/* Zero to Talk — «Үгийн сан» (vocab.js v1; review/vocab_patch.py, 2026-12-05). learn.html-ийн «Суралцах булан»-д.
+   Өгөгдөл: vocab.json (content2/edu/vocab_sets.py-аас; бүх монгол бичвэр copy-д). ES5 (iOS 14), гадны сан ашиглахгүй.
+   Горим (таних → санах → хэрэглэх, CONTENT_RULES §0.17): 1 Цээжлэх (сонсох → дарж утга, хэллэг, жишээ), 2 Таних (англи → утга, утга → англи;
+   буруу хариултууд нь төстэй үг, суралцагчийн алддаг бичлэг), 3 Бичих (монгол утгаас англиар бичих эсвэл хэлэх), 4 Өгүүлбэр (жишээний хоосон
+   зайг бичиж нөхөх → бүтэн өгүүлбэрийг хэлэх → өөрийн өгүүлбэр). 5 Өнөөдөр давтах үгс (Leitner 5 хайрцаг: 1, 3, 7, 16, 35 хоног;
+   1–2-р хайрцагт таних, 3-аас дээш бичих). Ахиц энэ хөтчид (localStorage 'ztt:vocab', try/catch).
+   Нийтлэг ахиц: localStorage 'ztt_progress' {words, streak, last, vocab:{…}} — бусад талбарыг (items г.м.) хөндөхгүй.
+   Гишүүнчлэл: сэдэв нээх = window.ZTT_LIMIT.use('vocab:<id>', retry) (байхгүй бол ZTTMember.gate, тэр ч байхгүй бол үргэлж нээнэ).
+   Өнөөдөр давтах үгс хэзээ ч хязгаарлагдахгүй. Дуу, яриа таних: learn.html-ийн window.ZTTLearn (vocab_patch.py нэмдэг). */
+(function (g) {
+  'use strict';
+  var doc = g.document, KEY = 'ztt:vocab', PKEY = 'ztt_progress';
+  var D = null, C = {}, SETS = [], SET = {}, WORD = {}, ALL = [], GAPS = [1, 3, 7, 16, 35], GOAL = 10, NEW_DAYS = 14;
+  var root = null, st = null, storeOk = true;
+
+  /* ---------- Туслах ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function fmt(s, o) { return String(s || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
+  function now() { return typeof g.ZTT_VOCAB_NOW === 'function' ? g.ZTT_VOCAB_NOW() : Date.now(); }   // туршилтад цаг солих
+  function today() { return Math.floor((now() + 8 * 36e5) / 864e5); }   // Улаанбаатарын цагаар өдрийн дугаар
+  function iso(day) { return new Date(day * 864e5).toISOString().slice(0, 10); }
+  function dayOf(s) { var t = Date.parse(String(s) + 'T00:00:00Z'); return isNaN(t) ? -1 : Math.floor(t / 864e5); }
+  function key(en) { return String(en).toLowerCase(); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function lsGet(k) { try { var v = g.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { g.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function announce(t) { var L = g.ZTTLearn; if (L && L.announce) L.announce(t); }
+
+  /* ---------- Хязгаар (гишүүнчлэл): нэг газар ---------- */
+  if (!g.ZTT_LIMIT || typeof g.ZTT_LIMIT.use !== 'function') {
+    g.ZTT_LIMIT = { vocabShim: true, use: function (k, retry) {
+      var M = g.ZTTMember; return M && typeof M.gate === 'function' ? M.gate(k, retry) !== false : true;
+    } };
+  }
+  function limitUse(k, retry) { try { return g.ZTT_LIMIT.use(k, retry) !== false; } catch (e) { return true; } }
+
+  /* ---------- Төлөв ---------- */
+  function load() {
+    var s = lsGet(KEY);
+    if (!s || s.v !== 1 || typeof s.w !== 'object' || !s.w) s = { v: 1, w: {}, day: null, streak: { last: -9, n: 0 }, sets: {} };
+    if (!s.streak) s.streak = { last: -9, n: 0 };
+    if (!s.sets) s.sets = {};
+    if (!s.day || s.day.d !== today()) s.day = { d: today(), n: 0, k: {} };
+    return s;
+  }
+  function save() {
+    storeOk = lsSet(KEY, st);
+    var p = lsGet(PKEY); if (!p || typeof p !== 'object' || p instanceof Array) p = {};
+    var n = Object.keys(st.w).length, sk = streakNow();
+    p.words = n; p.streak = sk; if (st.streak.last > 0) p.last = iso(st.streak.last);
+    p.vocab = { words: n, due: dueKeys().length, today: st.day.n, goal: GOAL, streak: sk, last: st.streak.last > 0 ? iso(st.streak.last) : null };
+    lsSet(PKEY, p);
+  }
+  function streakNow() { var d = today(); return st.streak.last === d || st.streak.last === d - 1 ? st.streak.n : 0; }
+  // Нэг үгийг өнөөдөр давтсан гэж тоолно (өдрийн тоо, дараалсан өдөр)
+  function touch(k) {
+    var d = today();
+    if (st.day.d !== d) st.day = { d: d, n: 0, k: {} };
+    if (!st.day.k[k]) { st.day.k[k] = 1; st.day.n++; }
+    if (st.streak.last !== d) { st.streak.n = st.streak.last === d - 1 ? st.streak.n + 1 : 1; st.streak.last = d; }
+  }
+  // Шинэ үг: 1-р хайрцаг, маргааш давтана. true = шинээр нэмэгдсэн
+  function addWord(k, sid) { if (st.w[k]) return false; st.w[k] = { b: 1, due: today() + 1, s: sid, f: today() }; return true; }
+  function grade(k, ok) {
+    var x = st.w[k]; if (!x) return;
+    x.b = ok ? Math.min(5, (x.b || 1) + 1) : 1;
+    x.due = today() + (ok ? GAPS[x.b - 1] : 1);
+    x.r = (x.r || 0) + (ok ? 1 : 0); x.m = (x.m || 0) + (ok ? 0 : 1);
+  }
+  function miss(k, sid) { addWord(k, sid); var x = st.w[k]; x.b = 1; x.due = today() + 1; }
+  function dueKeys() {
+    var d = today();
+    return Object.keys(st.w).filter(function (k) { return WORD[k] && st.w[k].due <= d; })
+      .sort(function (a, b) { return st.w[a].due - st.w[b].due || st.w[a].b - st.w[b].b; }).slice(0, 20);
+  }
+  function nextDue() { var m = null; Object.keys(st.w).forEach(function (k) { if (WORD[k] && (m === null || st.w[k].due < m)) m = st.w[k].due; }); return m; }
+  function started(sid) { return SET[sid].words.filter(function (w) { return st.w[key(w.en)]; }).length; }
+
+  /* ---------- Дуу, яриа таних ---------- */
+  function play(aid, text, slow, end) {
+    var L = g.ZTTLearn;
+    if (L && L.play) { L.play(aid || null, text, !!slow, end); return; }
+    try { var u = new g.SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = slow ? 0.65 : 0.85; u.onend = end || null; g.speechSynthesis.cancel(); g.speechSynthesis.speak(u); } catch (e) { if (end) end(); }
+  }
+  function stopAudio() { var L = g.ZTTLearn; try { if (L && L.stopAll) L.stopAll(); else if (g.speechSynthesis) g.speechSynthesis.cancel(); } catch (e) {} }
+  function srOk() { var L = g.ZTTLearn; return !!(L && L.hear && L.srOk && L.srOk()); }
+  function best(targets, alts) {
+    var L = g.ZTTLearn, b = null;
+    alts.forEach(function (h) { targets.forEach(function (t, i) { var c = L.compare(t, h); if (!b || c.r > b.r) { b = c; b.h = h; if (i > 0) b.miss = []; } }); });
+    return b;
+  }
+  function hlEx(ex, en) {
+    var re = new RegExp('\\b' + en.split(/\s+/).map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*'; }).join('\\s+'), 'i');
+    var m = re.exec(ex);
+    return m ? esc(ex.slice(0, m.index)) + '<b class="vc-hl">' + esc(m[0]) + '</b>' + esc(ex.slice(m.index + m[0].length)) : esc(ex);
+  }
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    slow: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 16c0-5 4-8 8-8s7 3 7 6c0 2-1 2-2 2H4z"/><path d="M19 14h2M7 16v2M15 16v2"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  function listenBtns(aid, text, label) {
+    return '<button type="button" data-v="play" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(C.listen + ': ' + text) + '">' + IC.play + esc(label || C.listen) + '</button>' +
+      '<button type="button" data-v="slow" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(C.slow + ': ' + text) + '">' + IC.slow + esc(C.slow) + '</button>';
+  }
+
+  /* ---------- Нүүр хэсэг (learn.html #vocab) ---------- */
+  var showAll = false;
+  function isNew(s) { var d = dayOf(s.date); return d >= 0 && today() - d < NEW_DAYS && !st.sets[s.id]; }
+  function home() {
+    if (!root || !D) return;
+    var m = SETS.reduce(function (a, s) { return a + s.words.length; }, 0), due = dueKeys().length, sk = streakNow(), learned = Object.keys(st.w).length;
+    var dn = st.day.d === today() ? st.day.n : 0, nd = nextDue();
+    var msg = due ? fmt(C.today_n, { n: due }) : learned ? C.today_0 + (nd ? ' ' + fmt(C.today_next, { d: dayLabel(nd) }) : '') : C.today_new;
+    var h = '<h2 id="vc-h" class="vc-h">' + esc(C.h) + '</h2>' +
+      '<p class="vc-uria">' + esc(fmt(C.uria, { days: Math.ceil(m / GOAL), m: m })) + '</p>' +
+      '<p class="vc-val">' + esc(fmt(C.value, { s: SETS.length, m: m })) + (C.value2 ? '<br>' + esc(C.value2) : '') + '</p>' +
+      '<div class="vc-today"><div class="vc-tt"><b>' + esc(C.today_h) + '</b><span data-vc="due">' + esc(msg) + '</span></div>' +
+      '<button type="button" class="vc-pri" data-v="review"' + (due ? '' : ' disabled') + '>' + esc(C.today_btn) + (due ? ' · ' + due : '') + '</button>' +
+      '<div class="vc-meter" role="img" aria-label="' + esc(fmt(C.goal, { n: Math.min(dn, GOAL), g: GOAL })) + '"><span style="width:' + Math.min(100, dn * 100 / GOAL) + '%"></span></div>' +
+      '<p class="vc-stat"><span data-vc="goal">' + esc(dn >= GOAL ? C.goal_ok : fmt(C.goal, { n: dn, g: GOAL })) + '</span>' +
+      (sk ? '<span data-vc="streak">' + esc(fmt(C.streak, { n: sk })) + '</span>' : '') +
+      (learned ? '<span data-vc="learned">' + esc(fmt(C.learned, { n: learned })) + '</span>' : '') + '</p>' +
+      (g.ZTTMember && !(g.ZTTMember.isMember && g.ZTTMember.isMember()) && C.member_note ? '<p class="vc-mb">' + esc(C.member_note) + ' <a href="member.html?back=' + encodeURIComponent('learn.html#vocab') + '">' + esc(C.member_link) + '</a></p>' : '') +
+      (storeOk ? '' : '<p class="vc-mb">' + esc(C.no_store) + '</p>') + '</div>';
+    D.stages.forEach(function (sg) {
+      var list = SETS.filter(function (s) { return s.stage === sg.id; });
+      if (!list.length) { h += '<h3 class="vc-st">' + esc(sg.mn) + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
+      h += '<h3 class="vc-st">' + esc(sg.mn) + ' <small>' + esc(sg.cefr + ' · ' + C.stage_note) + '</small></h3><div class="vc-grid">';
+      list.forEach(function (s, i) {
+        var a = started(s.id), n = s.words.length;
+        h += '<button type="button" class="vc-set"' + (!showAll && i >= 4 ? ' hidden' : '') + ' data-v="open" data-id="' + esc(s.id) + '">' +
+          '<span class="vc-sn">' + esc(s.title) + (isNew(s) ? ' <span class="vc-new">' + esc(C.new_badge) + '</span>' : '') + '</span>' +
+          '<span class="vc-sm">' + esc(fmt(C.words_n, { n: n })) + ' · ' + esc(fmt(C.progress, { a: a, n: n })) + '</span>' +
+          '<span class="vc-bar"><span style="width:' + (a * 100 / n) + '%"></span></span></button>';
+      });
+      h += '</div>' + (list.length > 4 ? '<button type="button" class="vc-more" data-v="more" aria-expanded="' + showAll + '">' + esc(showAll ? C.less : fmt(C.more, { n: list.length })) + '</button>' : '');
+    });
+    root.innerHTML = h;
+  }
+  function dayLabel(d) { var k = d - today(); return k <= 0 ? C.days[0] : k === 1 ? C.days[1] : fmt(C.in_days, { n: k }); }
+
+  /* ---------- Цонх (бүтэн дэлгэц утсанд) ---------- */
+  var ov = null, lastFocus = null, cur = null;   // cur: { set, mode, ... }
+  function openBox(title, sub, tabs) {
+    closeBox(true);
+    lastFocus = doc.activeElement;
+    ov = doc.createElement('div'); ov.id = 'vc-ov'; ov.className = 'vc-ov';
+    ov.innerHTML = '<div class="vc-box" role="dialog" aria-modal="true" aria-labelledby="vc-t"><div class="vc-top">' +
+      '<button type="button" class="vc-x" data-v="close" aria-label="' + esc(C.close) + '">' + IC.x + '</button>' +
+      '<h2 id="vc-t" tabindex="-1">' + esc(title) + '</h2><span class="vc-sub">' + esc(sub || '') + '</span></div>' +
+      (tabs ? '<div class="vc-tabs" role="tablist">' + C.modes.map(function (m, i) { return '<button type="button" role="tab" data-v="mode" data-m="' + i + '" aria-selected="false">' + esc(m) + '</button>'; }).join('') + '</div>' : '') +
+      '<p class="vc-hint" data-vc="hint"></p><div class="vc-body" data-vc="body"></div></div>';
+    doc.body.appendChild(ov); doc.documentElement.classList.add('vc-lock');
+    doc.addEventListener('keydown', onKey, true);
+    try { ov.querySelector('#vc-t').focus(); } catch (e) {}
+  }
+  function closeBox(quiet) {
+    stopAudio(); srStop();
+    if (!ov) return;
+    ov.parentNode.removeChild(ov); ov = null; cur = null; doc.documentElement.classList.remove('vc-lock');
+    doc.removeEventListener('keydown', onKey, true);
+    if (!quiet) {
+      try { if (/^#vocab-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#vocab'); } catch (e) {}
+      home();
+      var f = root && root.querySelector('#vc-h'); if (f) { f.setAttribute('tabindex', '-1'); try { f.focus(); } catch (e) {} }
+    }
+  }
+  function onKey(e) {
+    if (!ov) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeBox(); return; }
+    if (e.key === 'Tab') {
+      var f = ov.querySelectorAll('button:not([disabled]):not([hidden]),a[href]'); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && doc.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && doc.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  }
+  function body(h) { var b = ov.querySelector('[data-vc="body"]'); b.innerHTML = h; return b; }
+  function hint(t) { ov.querySelector('[data-vc="hint"]').textContent = t || ''; }
+  function focusFirst(sel) { var b = ov && ov.querySelector(sel); if (b) try { b.focus(); } catch (e) {} }
+
+  /* ---------- Сэдэв нээх ---------- */
+  function openSet(sid, mode) {
+    var s = SET[sid]; if (!s) return;
+    if (!limitUse('vocab:' + sid, function () { openSet(sid, mode); })) return;   // гишүүнчлэл: өдөрт 3 зүйлийн нэг
+    if (!st.sets[sid]) { st.sets[sid] = today(); save(); }
+    try { history.replaceState(null, '', location.pathname + location.search + '#vocab-' + sid); } catch (e) {}
+    openBox(s.title, fmt(C.words_n, { n: s.words.length }) + (s.codes.length ? ' · ' + fmt(C.lesson_from, { codes: s.codes.join(', ') }) : ''), true);
+    cur = { set: s };
+    setMode(mode || 0);
+  }
+  function setMode(m) {
+    stopAudio(); srStop();
+    cur.mode = m;
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-v="mode"]'), function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-m') === m)); });
+    hint(C.mode_hint[m]);
+    if (m === 0) cardsStart(); else if (m === 1) quizStart(); else if (m === 2) typeStart(); else gapStart();
+  }
+
+  /* 1. Цээжлэх: үг → (дарж) утга, хэллэг, жишээ */
+  function cardsStart() { cur.q = cur.set.words.slice(); cur.i = 0; cur.know = 0; cur.newN = 0; cur.again = {}; cardShow(); }
+  function cardShow() {
+    var w = cur.q[cur.i];
+    if (!w) return cardsDone();
+    cur.flip = false;
+    body('<div class="vc-card"><button type="button" class="vc-face" data-v="flip" aria-pressed="false" aria-describedby="vc-tap">' +
+      '<span class="vc-en" lang="en">' + esc(w.en) + '</span><span class="vc-back" hidden><span class="vc-mn">' + esc(w.mn) + '</span>' +
+      '<span class="vc-col"><small>' + esc(C.col) + '</small> <b lang="en">' + esc(w.col) + '</b> — ' + esc(w.cmn) + '</span>' +
+      '<span class="vc-ex" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-exmn">' + esc(w.exmn) + '</span></span>' +
+      '<span class="vc-tap" id="vc-tap">' + esc(C.flip) + '</span></button>' +
+      '<div class="vc-acts">' + listenBtns(w.aid, w.say || w.en) + '</div>' +
+      '<div class="vc-acts vc-acts2" hidden>' + oneBtn(w.caid, w.col, C.col) + oneBtn(w.xaid, w.ex, C.example) + '</div>' +
+      '<div class="vc-yn" hidden><button type="button" data-v="dunno">' + esc(C.dunno) + '</button><button type="button" class="vc-pri" data-v="know">' + esc(C.know) + '</button></div>' +
+      '<p class="vc-prog">' + esc(fmt(C.card_n, { i: Math.min(cur.i + 1, cur.q.length), n: cur.q.length })) + '</p></div>');
+    play(w.aid, w.say || w.en);
+    focusFirst('.vc-face');
+  }
+  function oneBtn(aid, text, label) {
+    return '<button type="button" data-v="play" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(label + ': ' + text) + '">' + IC.play + esc(label) + '</button>';
+  }
+  function cardFlip() {
+    var w = cur.q[cur.i], f = ov.querySelector('.vc-face'); if (!w || !f) return;
+    cur.flip = !cur.flip;
+    f.setAttribute('aria-pressed', String(cur.flip)); f.classList.toggle('on', cur.flip);
+    f.querySelector('.vc-back').hidden = !cur.flip; f.querySelector('.vc-en').classList.toggle('sm', cur.flip);
+    ov.querySelector('.vc-acts2').hidden = false; ov.querySelector('.vc-yn').hidden = false;
+    if (cur.flip) {
+      var k = key(w.en); if (addWord(k, cur.set.id)) cur.newN++;
+      touch(k); save();
+      play(w.xaid, w.ex);
+      announce(w.mn + '. ' + w.cmn + '. ' + w.exmn);
+    }
+  }
+  function cardNext(know) {
+    var w = cur.q[cur.i];
+    if (!cur.flip) { cardFlip(); return; }
+    if (know && !cur.again[w.en]) cur.know++;
+    if (!know && !cur.again[w.en]) { cur.again[w.en] = 1; cur.q.push(w); }
+    cur.i++; cardShow();
+  }
+  function resHtml(big, lines, next, extra) {
+    return '<div class="vc-res"><p class="vc-big">' + esc(big) + '</p>' + lines + '<div class="vc-row">' +
+      (next != null ? '<button type="button" class="vc-pri" data-v="mode" data-m="' + next + '">' + esc([C.to_quiz, C.to_quiz, C.to_type, C.to_gap][next]) + '</button>' : '') +
+      (extra || '') + '<button type="button"' + (next == null ? ' class="vc-pri"' : '') + ' data-v="close">' + esc(C.back_sets) + '</button></div>' + lessonLink() + '</div>';
+  }
+  function cardsDone() {
+    stopAudio();
+    var n = cur.set.words.length, line = fmt(C.cards_done, { k: cur.newN, a: cur.know, n: n });
+    body(resHtml(C.cards_done_h, '<p>' + esc(line) + '</p>', 1));
+    announce(C.cards_done_h + ' ' + line);
+    focusFirst('.vc-res .vc-pri');
+  }
+  function lessonLink() { var s = cur.set; return s && s.lesson ? '<p class="vc-note"><a href="lesson2.html#' + esc(s.lesson) + '">' + esc(C.lesson_link) + ' (' + esc(s.codes[0] || '') + ')</a></p>' : ''; }
+
+  /* 2. Таних: буруу хариултууд итгэмээр (CONTENT_RULES §0.17в) */
+  function lev(a, b) {
+    a = a.toLowerCase(); b = b.toLowerCase(); if (a === b) return 0;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var c = [i]; for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); p = c; }
+    return p[b.length];
+  }
+  function sim(a, b) { return 1 - lev(a, b) / Math.max(a.length, b.length, 1); }
+  // Хамгийн төстэй жинхэнэ үгс: англи бичлэгээрээ төстэй + нэг сэдвийнх
+  function near(w, n, field) {
+    var seen = {}; seen[w[field]] = 1;
+    var av = (D && D.avoid && D.avoid[key(w.en)]) || [];
+    return ALL.filter(function (x) { return x.en !== w.en && av.indexOf(key(x.en)) < 0; })
+      .map(function (x) { return { x: x, s: sim(w.en, x.en) + (x.sid === w.sid ? 0.3 : 0) + Math.random() * 0.05 }; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .filter(function (o) { if (seen[o.x[field]]) return false; seen[o.x[field]] = 1; return true; })
+      .slice(0, n).map(function (o) { return o.x[field]; });
+  }
+  function options(w, dir) {
+    var right = dir ? w.en : w.mn, out = [right], seen = {}; seen[right.toLowerCase()] = 1;
+    var add = function (v) { if (out.length < 4 && v && !seen[v.toLowerCase()]) { seen[v.toLowerCase()] = 1; out.push(v); } };
+    if (dir) { shuffle(w.conf || []).slice(0, 2).forEach(add); near(w, 4, 'en').forEach(add); }
+    else near(w, 5, 'mn').forEach(add);
+    return shuffle(out);
+  }
+  function quizStart() {
+    var ws = shuffle(cur.set.words).slice(0, Math.min(10, cur.set.words.length));
+    cur.qz = ws.map(function (w, i) { return { w: w, dir: i % 2 }; }); cur.i = 0; cur.ok = 0; cur.miss = [];
+    quizShow();
+  }
+  function qHtml(item) {
+    var w = item.w, opts = options(w, item.dir);
+    item.ans = opts.indexOf(item.dir ? w.en : w.mn);
+    return '<div class="vc-q" data-dir="' + item.dir + '">' +
+      (item.dir ? '<p class="vc-qq">' + esc(C.q_mn) + '</p><p class="vc-prompt">' + esc(w.mn) + '</p>'
+        : '<p class="vc-qq">' + esc(C.q_en) + '</p><p class="vc-prompt" lang="en">' + esc(w.en) + '</p><div class="vc-acts">' + listenBtns(w.aid, w.say || w.en) + '</div>') +
+      '<div class="vc-opts" role="group">' + opts.map(function (o, j) {
+        return '<button type="button" data-v="opt" data-j="' + j + '"' + (item.dir ? ' lang="en"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<p class="vc-fb" aria-live="polite"></p><div class="vc-row" hidden><button type="button" class="vc-pri" data-v="qnext">' + esc(C.next) + '</button></div></div>';
+  }
+  function quizShow() {
+    var item = cur.qz[cur.i]; if (!item) return quizDone();
+    body(qHtml(item) + '<p class="vc-prog">' + esc(fmt(C.card_n, { i: cur.i + 1, n: cur.qz.length })) + '</p>');
+    if (!item.dir) play(item.w.aid, item.w.say || item.w.en);
+    focusFirst('.vc-opts button');
+  }
+  function exLine(w) { return '<span class="vc-fbex"><span lang="en">' + hlEx(w.ex, w.en) + '</span> — ' + esc(w.exmn) + '</span>'; }
+  function answer(btn, item) {
+    var q = btn.closest('.vc-q'); if (q.getAttribute('data-done')) return null;
+    q.setAttribute('data-done', '1');
+    var j = +btn.getAttribute('data-j'), ok = j === item.ans, bs = q.querySelectorAll('[data-v="opt"]'), fb = q.querySelector('.vc-fb');
+    Array.prototype.forEach.call(bs, function (b, i) { b.disabled = true; if (i === item.ans) b.classList.add('right'); });
+    if (!ok) btn.classList.add('wrong');
+    var msg = ok ? C.right : fmt(C.wrong, { a: item.dir ? item.w.en : item.w.mn });
+    fb.className = 'vc-fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = esc(msg) + exLine(item.w);
+    announce(msg); play(item.w.aid, item.w.say || item.w.en);
+    var nx = q.querySelector('.vc-row'); nx.hidden = false; try { nx.querySelector('button').focus(); } catch (e) {}
+    return ok;
+  }
+  function quizAnswer(btn) {
+    var item = cur.qz[cur.i], ok = answer(btn, item); if (ok === null) return;
+    var k = key(item.w.en);
+    if (ok) { cur.ok++; addWord(k, cur.set.id); } else { cur.miss.push(item.w); miss(k, cur.set.id); }
+    touch(k); save();
+  }
+  function missList(list) { return '<ul class="vc-miss">' + list.map(function (w) { return '<li><b lang="en">' + esc(w.en) + '</b> — ' + esc(w.mn) + '</li>'; }).join('') + '</ul>'; }
+  function quizDone() {
+    stopAudio();
+    var n = cur.qz.length, big = fmt(C.quiz_done_h, { a: cur.ok, n: n });
+    body(resHtml(big, cur.miss.length ? '<p>' + esc(C.quiz_done_miss) + '</p>' + missList(cur.miss) : '<p>' + esc(C.quiz_done_ok) + '</p>', 2,
+      '<button type="button" data-v="mode" data-m="1">' + esc(C.again) + '</button>'));
+    announce(big); focusFirst('.vc-res .vc-pri');
+  }
+
+  /* 3. Бичих (санах): монгол утга → англиар бичих (эсвэл хэлэх) */
+  var srBusy = false;
+  function srStop() { var L = g.ZTTLearn; if (srBusy && L && L.srStop) { try { L.srStop(); } catch (e) {} } srBusy = false; }
+  function typed(val, list) {
+    var U = g.ZTTL2_UTIL;
+    if (U && U.typedOk) return U.typedOk(val, list);
+    var v = String(val || '').toLowerCase().replace(/[.!?]+$/, '').trim();
+    return list.some(function (a) { return a.toLowerCase() === v; });
+  }
+  function typeBox(id, ph) {
+    return '<div class="vc-type"><label class="sr" for="' + id + '">' + esc(ph) + '</label><input id="' + id + '" type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + esc(ph) + '">' +
+      '<button type="button" class="vc-pri" data-v="tcheck">' + esc(C.check) + '</button></div>';
+  }
+  function typeStart() { cur.q = shuffle(cur.set.words); cur.i = 0; cur.ok = 0; cur.miss = []; typeShow(); }
+  function typeShow() {
+    var w = cur.q[cur.i]; if (!w) return typeDone();
+    cur.tries = 0; cur.solved = false;
+    var sr = srOk();
+    body('<div class="vc-q vc-tq"><p class="vc-qq">' + esc(C.q_mn) + '</p><p class="vc-prompt">' + esc(w.mn) + '</p><p class="vc-exmn">' + esc(C.col) + ': ' + esc(w.cmn) + '</p>' +
+      typeBox('vc-in', C.type_ph) +
+      (sr ? '<div class="vc-acts"><button type="button" class="vc-mic" data-v="say" data-t="w">' + IC.mic + esc(C.say_btn) + '</button></div>' : '') +
+      '<p class="vc-fb" aria-live="polite"></p><div class="vc-row" hidden><button type="button" class="vc-pri" data-v="tnext">' + esc(C.next) + '</button></div>' +
+      '<p class="vc-prog">' + esc(fmt(C.card_n, { i: cur.i + 1, n: cur.q.length })) + '</p></div>');
+    focusFirst('#vc-in');
+  }
+  function typeResult(ok, shown) {
+    var w = cur.q[cur.i], k = key(w.en), fb = ov.querySelector('.vc-fb');
+    cur.solved = true;
+    if (ok && cur.tries <= 1) { cur.ok++; addWord(k, cur.set.id); } else { cur.miss.push(w); miss(k, cur.set.id); }
+    touch(k); save();
+    if (shown) { fb.className = 'vc-fb bad'; fb.innerHTML = esc(fmt(C.type_show, { a: w.en })) + exLine(w); }
+    else fb.innerHTML += exLine(w);
+    var inp = ov.querySelector('#vc-in'); if (inp) inp.disabled = true;
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-v="tcheck"],[data-v="say"]'), function (b) { b.disabled = true; });
+    play(w.aid, w.say || w.en);
+    var nx = ov.querySelector('.vc-tq > .vc-row'); nx.hidden = false; try { nx.querySelector('button').focus(); } catch (e) {}
+  }
+  function typeCheck() {
+    if (cur.solved) return;
+    var w = cur.q[cur.i], inp = ov.querySelector('#vc-in'), fb = ov.querySelector('.vc-fb');
+    var r = typed(inp.value, [w.en].concat(w.alt || []));
+    if (r === 'cyr' || !String(inp.value).trim()) { fb.className = 'vc-fb info'; fb.textContent = r === 'cyr' ? C.type_cyr : C.type_empty; announce(fb.textContent); return; }
+    cur.tries++;
+    if (r === true || r === 'apos') { fb.className = 'vc-fb ok'; fb.textContent = r === true ? C.type_ok : fmt(C.type_apos, { a: w.en }); announce(fb.textContent); return typeResult(true); }
+    if (r === 'typo') { fb.className = 'vc-fb mid'; fb.textContent = fmt(C.type_typo, { a: w.en }); announce(fb.textContent); cur.tries = Math.max(cur.tries, 2); return typeResult(false); }
+    if (cur.tries >= 2) { announce(fmt(C.type_show, { a: w.en })); return typeResult(false, true); }
+    fb.className = 'vc-fb bad'; fb.textContent = C.type_bad; announce(C.type_bad);
+    try { inp.select(); } catch (e) {}
+  }
+  function typeDone() {
+    stopAudio();
+    var n = cur.q.length, big = fmt(C.type_done_h, { a: cur.ok, n: n });
+    body(resHtml(big, cur.miss.length ? '<p>' + esc(C.quiz_done_miss) + '</p>' + missList(cur.miss) : '<p>' + esc(C.quiz_done_ok) + '</p>', 3));
+    announce(big); focusFirst('.vc-res .vc-pri');
+  }
+
+  /* Яриа таних (learn.html-ийн hear/compare) — «Бичих»-д үгээ хэлэх, «Өгүүлбэр»-т бүтэн өгүүлбэр, өөрийн өгүүлбэр */
+  function sayCheck(btn) {
+    var L = g.ZTTLearn, w = cur.q[cur.i], what = btn.getAttribute('data-t');
+    var out = ov.querySelector(what === 'w' ? '.vc-fb' : what === 'x' ? '.vc-fb2' : '.vc-fb3');
+    if (srBusy) { srStop(); btn.classList.remove('on'); return; }
+    stopAudio(); srBusy = true; btn.classList.add('on'); out.className = out.className.split(' ')[0] + ' info'; out.textContent = C.say_listen;
+    L.hear(function (alts) {
+      srBusy = false; btn.classList.remove('on');
+      var base = out.className.split(' ')[0];
+      if (what === 'o') return ownResult(alts[0], out);
+      var b = best(what === 'x' ? [w.ex] : [w.en].concat(w.alt || []), alts), r = b.r, cls, msg;
+      if (r >= 0.9) { cls = 'ok'; msg = C.say_ok; } else if (r >= 0.6) { cls = 'mid'; msg = fmt(C.say_mid, { w: b.miss.slice(0, 3).join(', ') }); } else { cls = 'bad'; msg = C.say_bad; }
+      var hp = String(C.say_heard || '{h}').split('{h}');
+      out.className = base + ' ' + cls;
+      out.innerHTML = esc(msg) + '<br><span class="vc-heard">' + esc(hp[0]) + '<span lang="en">' + esc(b.h) + '</span>' + esc(hp[1] || '') + '</span>';
+      announce(msg);
+      if (what === 'w' && !cur.solved) { cur.tries++; if (r >= 0.9) typeResult(true); else if (cur.tries >= 2) typeResult(false, true); }
+      if (what === 'x') { touch(key(w.en)); save(); }
+    }, function (why) {
+      srBusy = false; btn.classList.remove('on'); out.className = out.className.split(' ')[0] + ' info';
+      out.textContent = (L.SRMSG && L.SRMSG[why]) || ''; announce(out.textContent);
+    });
+  }
+
+  /* 4. Өгүүлбэр: хоосон зай нөхөх → бүтэн өгүүлбэр хэлэх → өөрийн өгүүлбэр */
+  function gapOf(w) {
+    var re = new RegExp('\\b' + w.en.split(/\s+/).map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*'; }).join('\\s+'), 'i');
+    var m = re.exec(w.ex); return m ? { a: m[0], pre: w.ex.slice(0, m.index), post: w.ex.slice(m.index + m[0].length) } : null;
+  }
+  function gapStart() { cur.q = shuffle(cur.set.words).slice(0, Math.min(8, cur.set.words.length)); cur.i = 0; cur.ok = 0; cur.own = 0; cur.miss = []; gapShow(); }
+  function gapShow() {
+    var w = cur.q[cur.i]; if (!w) return gapDone();
+    var gp = gapOf(w); cur.tries = 0; cur.solved = false; cur.gap = gp; cur.ownDone = false;
+    var sr = srOk(), blank = gp.a.replace(/\S/g, '_').replace(/_+/g, function (m) { return m.length > 2 ? m : '__'; });
+    body('<div class="vc-q vc-tq vc-gq"><p class="vc-qq">' + esc(C.gap_task) + '</p>' +
+      '<p class="vc-gap" lang="en">' + esc(gp.pre) + '<span class="vc-blank" aria-label="' + esc(C.type_ph) + '">' + esc(gp.a.charAt(0) + blank.slice(1)) + '</span>' + esc(gp.post) + '</p>' +
+      '<p class="vc-exmn">' + esc(w.exmn) + '</p>' + typeBox('vc-in', C.type_ph) +
+      '<p class="vc-fb" aria-live="polite"></p>' +
+      '<div class="vc-after" hidden><div class="vc-acts">' + oneBtn(w.xaid, w.ex, C.listen) +
+      (sr ? '<button type="button" class="vc-mic" data-v="say" data-t="x">' + IC.mic + esc(C.gap_say) + '</button>' : '') + '</div><p class="vc-fb2" aria-live="polite"></p>' +
+      '<div class="vc-own"><p class="vc-qq">' + esc(fmt(C.own_task, { w: w.en })) + '</p><p class="vc-exmn" lang="en">' + esc(fmt(C.own_cue, { c: w.col })) + '</p>' +
+      '<div class="vc-type"><label class="sr" for="vc-own">' + esc(C.own_ph) + '</label><input id="vc-own" type="text" lang="en" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="' + esc(C.own_ph) + '">' +
+      '<button type="button" data-v="owncheck">' + esc(C.check) + '</button></div>' +
+      (sr ? '<div class="vc-acts"><button type="button" class="vc-mic" data-v="say" data-t="o">' + IC.mic + esc(C.say_btn) + '</button></div>' : '') +
+      '<p class="vc-fb3" aria-live="polite"></p></div>' +
+      '<div class="vc-row"><button type="button" class="vc-pri" data-v="gnext">' + esc(C.next) + '</button></div></div>' +
+      '<p class="vc-prog">' + esc(fmt(C.card_n, { i: cur.i + 1, n: cur.q.length })) + '</p></div>');
+    focusFirst('#vc-in');
+  }
+  function gapResult(ok, shown) {
+    var w = cur.q[cur.i], k = key(w.en), fb = ov.querySelector('.vc-fb');
+    cur.solved = true;
+    if (ok && cur.tries <= 1) cur.ok++; else { cur.miss.push(w); miss(k, cur.set.id); }
+    addWord(k, cur.set.id); touch(k); save();
+    if (shown) { fb.className = 'vc-fb bad'; fb.textContent = fmt(C.type_show, { a: cur.gap.a }); }
+    ov.querySelector('.vc-blank').textContent = cur.gap.a; ov.querySelector('.vc-blank').classList.add('on');
+    ov.querySelector('#vc-in').disabled = true; ov.querySelector('[data-v="tcheck"]').disabled = true;
+    ov.querySelector('.vc-after').hidden = false;
+    play(w.xaid, w.ex);
+  }
+  function gapCheck() {
+    if (cur.solved) return;
+    var w = cur.q[cur.i], inp = ov.querySelector('#vc-in'), fb = ov.querySelector('.vc-fb');
+    var r = typed(inp.value, [cur.gap.a]);
+    if (r === 'cyr' || !String(inp.value).trim()) { fb.className = 'vc-fb info'; fb.textContent = r === 'cyr' ? C.type_cyr : C.type_empty; announce(fb.textContent); return; }
+    cur.tries++;
+    if (r === true || r === 'apos') { fb.className = 'vc-fb ok'; fb.textContent = r === true ? C.type_ok : fmt(C.type_apos, { a: cur.gap.a }); announce(fb.textContent); return gapResult(true); }
+    if (r === 'typo' || (cur.gap.a.toLowerCase() !== w.en.toLowerCase() && typed(inp.value, [w.en]) === true)) {
+      fb.className = 'vc-fb mid'; fb.textContent = fmt(C.type_typo, { a: cur.gap.a }); announce(fb.textContent); cur.tries = 2; return gapResult(false);
+    }
+    if (cur.tries >= 2) { announce(fmt(C.type_show, { a: cur.gap.a })); return gapResult(false, true); }
+    fb.className = 'vc-fb bad'; fb.textContent = C.type_bad; announce(C.type_bad);
+    try { inp.select(); } catch (e) {}
+  }
+  // Өөрийн өгүүлбэр: үг нь (аль ч хэлбэрээр) орсон, 3-аас олон үгтэй байвал болно
+  function ownResult(text, out) {
+    var w = cur.q[cur.i], t = String(text || ''), toks = t.split(/\s+/).filter(Boolean);
+    var re = new RegExp('\\b' + w.en.split(/\s+/).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, Math.max(3, x.length - 2)) + '\\w*'; }).join('\\s+'), 'i');
+    var ok = re.test(t) && toks.length >= 3 && !/[А-Яа-яЁёӨөҮү]/.test(t);
+    out.className = 'vc-fb3 ' + (ok ? 'ok' : 'bad');
+    out.innerHTML = esc(fmt(ok ? C.own_ok : C.own_no, { w: w.en })) + (t ? '<br><span class="vc-heard" lang="en">«' + esc(t) + '»</span>' : '');
+    announce(out.textContent);
+    if (ok && !cur.ownDone) { cur.ownDone = true; cur.own++; }
+  }
+  function gapDone() {
+    stopAudio();
+    var n = cur.q.length, big = fmt(C.gap_done_h, { a: cur.ok, n: n });
+    body(resHtml(big, '<p>' + esc(fmt(C.gap_done, { k: cur.own })) + '</p>' + (cur.miss.length ? '<p>' + esc(C.quiz_done_miss) + '</p>' + missList(cur.miss) : ''), null,
+      '<button type="button" data-v="mode" data-m="3">' + esc(C.again) + '</button>'));
+    announce(big); focusFirst('.vc-res .vc-pri');
+  }
+
+  /* 5. Өнөөдөр давтах үгс (гишүүнчлэлээр хязгаарлахгүй): 1–2-р хайрцагт таних, 3-аас дээш бичих */
+  function reviewStart() {
+    var ks = dueKeys(); if (!ks.length) { home(); return; }
+    try { history.replaceState(null, '', location.pathname + location.search + '#vocab-review'); } catch (e) {}
+    openBox(C.review_h, fmt(C.words_n, { n: ks.length }), false);
+    hint(C.box_help);
+    cur = { review: 1, q: ks.map(function (k) { var b = st.w[k].b; return { w: WORD[k], k: k, dir: b >= 2 ? 1 : 0, typ: b >= 3, b: b }; }), i: 0, ok: 0, n: ks.length, up: 0, down: 0 };
+    reviewShow();
+  }
+  function reviewShow() {
+    var item = cur.q[cur.i]; if (!item) return reviewDone();
+    cur.solved = false; cur.tries = 0;
+    var head = '<p class="vc-boxn">' + esc(fmt(C.box, { b: item.b })) + '</p>', prog = '<p class="vc-prog">' + esc(fmt(C.card_n, { i: Math.min(cur.i + 1, cur.n), n: cur.n })) + '</p>';
+    if (item.typ) {
+      body(head + '<div class="vc-q vc-tq"><p class="vc-qq">' + esc(C.q_mn) + '</p><p class="vc-prompt">' + esc(item.w.mn) + '</p><p class="vc-exmn">' + esc(C.col) + ': ' + esc(item.w.cmn) + '</p>' +
+        typeBox('vc-in', C.type_ph) + '<p class="vc-fb" aria-live="polite"></p><div class="vc-row" hidden><button type="button" class="vc-pri" data-v="qnext">' + esc(C.next) + '</button></div></div>' + prog);
+      focusFirst('#vc-in'); return;
+    }
+    body(head + qHtml(item) + prog);
+    if (!item.dir) play(item.w.aid, item.w.say || item.w.en);
+    focusFirst('.vc-opts button');
+  }
+  function reviewGrade(item, ok) {
+    if (item.again) return;   // нэг үгийг нэг өдөр нэг л удаа хайрцагт шилжүүлнэ
+    grade(item.k, ok); touch(item.k);
+    if (ok) { cur.ok++; cur.up++; } else { cur.down++; cur.q.push({ w: item.w, k: item.k, dir: 0, b: 1, again: 1 }); }
+    save();
+  }
+  function reviewAnswer(btn) { var item = cur.q[cur.i], ok = answer(btn, item); if (ok !== null) reviewGrade(item, ok); }
+  function reviewType() {
+    if (cur.solved) return;
+    var item = cur.q[cur.i], w = item.w, inp = ov.querySelector('#vc-in'), fb = ov.querySelector('.vc-fb');
+    var r = typed(inp.value, [w.en].concat(w.alt || []));
+    if (r === 'cyr' || !String(inp.value).trim()) { fb.className = 'vc-fb info'; fb.textContent = r === 'cyr' ? C.type_cyr : C.type_empty; return; }
+    cur.tries++;
+    var ok = r === true || r === 'apos';
+    if (!ok && cur.tries < 2 && r !== 'typo') { fb.className = 'vc-fb bad'; fb.textContent = C.type_bad; announce(C.type_bad); try { inp.select(); } catch (e) {} return; }
+    cur.solved = true;
+    fb.className = 'vc-fb ' + (ok ? 'ok' : r === 'typo' ? 'mid' : 'bad');
+    fb.innerHTML = esc(ok ? C.type_ok : r === 'typo' ? fmt(C.type_typo, { a: w.en }) : fmt(C.type_show, { a: w.en })) + exLine(w);
+    announce(fb.textContent);
+    reviewGrade(item, ok && cur.tries === 1);
+    inp.disabled = true; ov.querySelector('[data-v="tcheck"]').disabled = true;
+    play(w.aid, w.say || w.en);
+    var nx = ov.querySelector('.vc-tq > .vc-row'); nx.hidden = false; try { nx.querySelector('button').focus(); } catch (e) {}
+  }
+  function reviewDone() {
+    stopAudio();
+    var big = fmt(C.review_done_h, { a: cur.ok, n: cur.n });
+    body(resHtml(big, (cur.up ? '<p>' + esc(C.review_up) + '</p>' : '') + (cur.down ? '<p>' + esc(C.review_down) + '</p>' : ''), null));
+    announce(big); focusFirst('.vc-res .vc-pri');
+  }
+
+  /* ---------- Товч ---------- */
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-v]') : null;
+    if (!b || !root || (!root.contains(b) && !(ov && ov.contains(b)))) return;
+    var v = b.getAttribute('data-v');
+    if (v === 'open') return openSet(b.getAttribute('data-id'), 0);
+    if (v === 'review') return reviewStart();
+    if (v === 'more') { showAll = !showAll; home(); var m = root.querySelector('.vc-more'); if (m) m.focus(); return; }
+    if (v === 'close') return closeBox();
+    if (v === 'play' || v === 'slow') return play(b.getAttribute('data-aid') || null, b.getAttribute('data-t'), v === 'slow');
+    if (!cur) return;
+    if (v === 'mode') return setMode(+b.getAttribute('data-m'));
+    if (v === 'flip') return cardFlip();
+    if (v === 'know' || v === 'dunno') return cardNext(v === 'know');
+    if (v === 'opt') return cur.review ? reviewAnswer(b) : quizAnswer(b);
+    if (v === 'qnext') { cur.i++; return cur.review ? reviewShow() : quizShow(); }
+    if (v === 'tcheck') return cur.review ? reviewType() : cur.mode === 3 ? gapCheck() : typeCheck();
+    if (v === 'tnext') { srStop(); cur.i++; return typeShow(); }
+    if (v === 'gnext') { srStop(); if (!cur.solved) { cur.tries = 2; gapResult(false, true); return; } cur.i++; return gapShow(); }
+    if (v === 'say') return sayCheck(b);
+    if (v === 'owncheck') return ownResult(ov.querySelector('#vc-own').value, ov.querySelector('.vc-fb3'));
+  });
+
+  doc.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !ov || !e.target.matches || !e.target.matches('.vc-ov input')) return;
+    e.preventDefault();
+    var b = e.target.id === 'vc-own' ? ov.querySelector('[data-v="owncheck"]') : ov.querySelector('[data-v="tcheck"]');
+    if (b && !b.disabled) b.click();
+    else { var n = ov.querySelector('.vc-row:not([hidden]) .vc-pri'); if (n) n.click(); }
+  });
+
+  /* ---------- Ачаалах ---------- */
+  function start(d) {
+    D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
+    SETS = d.sets || []; SET = {}; WORD = {}; ALL = [];
+    SETS.forEach(function (s) { SET[s.id] = s; s.words.forEach(function (w) { w.sid = s.id; WORD[key(w.en)] = w; ALL.push(w); }); });
+    st = load(); save();
+    home();
+    var h = location.hash;
+    if (/^#vocab-review$/.test(h)) reviewStart();
+    else if (/^#vocab-/.test(h) && SET[h.slice(7)]) openSet(h.slice(7), 0);
+    else if (h === '#vocab') try { root.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+  function init() {
+    root = doc.getElementById('vocab'); if (!root) return;
+    st = load();
+    var c = lsGet('ztt:vocab:data');
+    fetch('vocab.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      lsSet('ztt:vocab:data', d); start(d);
+    }, function () { if (c) start(c); else root.innerHTML = '<p class="vc-note">' + esc((c && c.copy && c.copy.offline) || 'Интернэт холболтоо шалгаад хуудсаа дахин ачаалаарай.') + '</p>'; });
+    g.addEventListener('hashchange', function () {
+      if (!D) return;
+      var h = location.hash;
+      if (h === '#vocab-review' && !ov) reviewStart();
+      else if (/^#vocab-/.test(h) && SET[h.slice(7)] && !(cur && cur.set && cur.set.id === h.slice(7))) openSet(h.slice(7), 0);
+    });
+  }
+  // Туршилтад (e2e): дотоод төлөв
+  g.ZTTVocab = { state: function () { return st; }, due: function () { return dueKeys(); }, today: today, home: function () { home(); },
+    _grade: function (k, ok) { grade(k, ok); save(); } };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})(window);

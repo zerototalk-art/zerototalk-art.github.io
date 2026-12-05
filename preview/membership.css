@@ -1,0 +1,39 @@
+/* Zero to Talk — Гишүүнчлэл (membership.css v1, review/membership_patch.py). lesson2.css-ийн өнгөтэй ижил; товч ≥48px, бичвэр ≥16px. */
+.mb-ov{position:fixed;inset:0;z-index:60;background:rgba(11,18,36,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;overflow-y:auto}
+@media (min-width:640px){.mb-ov{align-items:center}}
+.mb-box{background:var(--card,#fff);color:var(--ink,#14213D);border-radius:24px;max-width:480px;width:100%;padding:22px 20px 16px;box-shadow:0 18px 48px rgba(11,18,36,.3);
+  font:16px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.mb-h{font-size:22px;line-height:1.25;margin:0 0 10px;outline:none}
+.mb-box p{margin:0 0 10px}
+.mb-pitch{font-weight:800;font-size:18px;color:var(--blue-ink,#1D4ED8)}
+.mb-course{background:var(--soft,#E8EFFF);border-radius:12px;padding:10px 12px;font-weight:600}
+.mb-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;margin:8px 0 0;padding:10px 14px;border-radius:14px;
+  border:1px solid var(--ctl,#7A86A1);background:var(--card,#fff);color:var(--ink,#14213D);font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.mb-btn.mb-pri{background:var(--blue,#2563EB);border-color:var(--blue,#2563EB);color:#fff}
+.mb-btn.mb-x{border-color:transparent;background:none;color:var(--mute,#4A5570)}
+.mb-btn:focus-visible,.mb-copy:focus-visible{outline:3px solid var(--focus,#C2410C);outline-offset:2px}
+.mb-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:55;max-width:calc(100% - 32px);
+  background:#14213D;color:#fff;border-radius:999px;padding:10px 16px;font:600 15px/1.35 Montserrat,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.mb-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.mb-toast{transition:none}}
+/* member.html */
+.mb-main{max-width:720px;margin:0 auto;padding:8px 16px 64px}
+.mb-card{margin:0 0 14px}
+.mb-price{font-size:30px;font-weight:800;margin:4px 0 8px}
+.mb-price small{font-size:17px;font-weight:600;color:var(--mute,#4A5570)}
+.mb-ul{padding-left:20px;margin:0 0 10px}.mb-ul li{margin:0 0 6px}
+.mb-kv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#D5DDEE)}
+.mb-kvr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mb-code{font-size:22px;letter-spacing:1px}
+.mb-copy{min-height:44px;min-width:48px;border-radius:12px;border:1px solid var(--ctl,#7A86A1);background:var(--card,#fff);color:var(--ink,#14213D);font:inherit;font-size:15px;font-weight:700;padding:6px 12px;cursor:pointer}
+.mb-gsi{min-height:48px;margin-top:8px}
+/* ахиц, шинэ зүйл, шууд дүн (learn.html; CONTENT_RULES §2д) */
+.mb-prog,.mb-new{background:var(--card,#fff);border:1px solid var(--line,#D5DDEE);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.mb-prog-h{font-size:18px;margin:0 0 8px}
+.mb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.mb-chip{background:var(--soft,#E8EFFF);color:var(--blue-ink,#1D4ED8);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.mb-prog-s{margin:0;color:var(--mute,#4A5570);font-size:15px}
+.mb-new-ul{margin:0;padding-left:20px}.mb-new-ul li{margin:0 0 6px}.mb-new-ul a{color:var(--blue-ink,#1D4ED8);font-weight:600}
+.badge.mb-newb{background:#B8321A;color:#fff}
+.mb-res{font-weight:800;font-size:18px;margin:12px 0;color:var(--ok,#0F7A4F)}
+.mb-mine{font-weight:700}

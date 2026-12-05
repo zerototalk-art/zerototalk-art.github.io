@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Суралцах булан — Zero to Talk</title>
-<meta name="description" content="Англи хэлний үнэгүй сан: дүрэм, дуудлага, яриа, үг, сорил. Бүгд монгол тайлбартай, дуутай. Сонсож, давтаж хэлээд, хариугаа шууд шалгаарай.">
+<meta name="description" content="Англи хэлний сан: дүрэм, дуудлага, яриа, үг, сорил. Бүгд монгол тайлбартай, дуутай. Сонсож, давтаж хэлээд, хариугаа шууд шалгаарай.">
 <meta name="theme-color" content="#2563EB">
 <meta property="og:title" content="Суралцах булан — Zero to Talk">
-<meta property="og:description" content="Монгол тайлбартай, дуутай англи хэлний үнэгүй сан. Сонсож, давтаж хэлээд, өөрийгөө сориорой.">
+<meta property="og:description" content="Монгол тайлбартай, дуутай англи хэлний сан. Сонсож, давтаж хэлээд, өөрийгөө сориорой.">
 <meta property="og:image" content="https://zerototalk-art.github.io/icons/learn-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -141,6 +141,8 @@ button:disabled{opacity:.6;cursor:default}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
 <link rel="stylesheet" href="ztt-ds.css?v=1">
+<link rel="stylesheet" href="membership.css?v=1">
+<link rel="stylesheet" href="vocab.css?v=1">
 </head>
 <body class="ds pg-learn">
 <a class="skip" href="#lib">Агуулга руу шилжих</a><span id="top"></span>
@@ -158,9 +160,10 @@ button:disabled{opacity:.6;cursor:default}
   <section class="hero" aria-labelledby="h1">
     <div class="ring" aria-hidden="true"></div>
     <h1 id="h1">Суралцах булан</h1>
-    <p>Монгол тайлбартай, дуутай англи хэлний үнэгүй сан. Сонсоод, давтаж хэлээд, өөрийгөө сориорой.</p>
+    <p>Монгол тайлбартай, дуутай англи хэлний сан. Сонсоод, давтаж хэлээд, өөрийгөө сориорой. Өдөрт 3 зүйл үнэгүй, гишүүдэд хязгааргүй.</p>
     <div class="stats" id="stats" aria-live="polite"></div>
   </section>
+  <section class="vc" id="vocab" aria-labelledby="vc-h"><p class="vc-note">Ачаалж байна…</p></section>
   <div class="tools" role="search">
     <div class="search"><label class="sr" for="q">Хайх</label><input id="q" type="search" placeholder="Хайх: жишээ нь «he, she», кафе, тоо" autocomplete="off"></div>
     <div class="chips" id="cats" role="group" aria-label="Төрөл"></div>
@@ -174,6 +177,8 @@ button:disabled{opacity:.6;cursor:default}
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="src.js"></script>
 <script src="lesson2.js"></script>
+<script src="config.js"></script>
+<script src="membership.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -260,6 +265,7 @@ button:disabled{opacity:.6;cursor:default}
     }, function (why) { btn.classList.remove('on'); out.className = 'fbk info'; out.textContent = SRMSG[why]; announce(SRMSG[why]); });
   }
 
+  window.ZTTLearn = { play: play, stopAll: stopAll, hear: hear, srStop: srStop, compare: compare, srOk: srOk, SRMSG: SRMSG, announce: announce };   // «Үгийн сан» (vocab_patch.py)
   /* ---------- HTML хэсгүүд ---------- */
   var IC = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
@@ -464,6 +470,7 @@ button:disabled{opacity:.6;cursor:default}
   }
   function openItem(id, scroll) {
     var el = document.getElementById(id); if (!el || !byId[id]) return;
+    if (window.ZTTMember && !ZTTMember.gate('learn:' + id, function () { openItem(id, scroll); })) return;   // Гишүүнчлэл: өдөрт 3 (membership_patch.py)
     var bd = el.querySelector('.bd'), tg = el.querySelector('.tg');
     if (!bd.innerHTML) bd.innerHTML = bodyHtml(byId[id]);
     bd.hidden = false; tg.setAttribute('aria-expanded', 'true'); el.classList.add('open');
@@ -575,6 +582,7 @@ button:disabled{opacity:.6;cursor:default}
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
+<script src="vocab.js?v=1"></script>
 <script src="edit.js?v=1" defer></script>
 </body>
 </html>
