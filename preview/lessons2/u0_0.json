@@ -327,6 +327,23 @@
    "title": "Дүрэм",
    "min": 1,
    "auto": "next",
+   "watch": [
+    {
+     "bad": "How much is these socks?",
+     "good": "How much are these socks?",
+     "note": "Олон зүйлд **are** гэнэ."
+    },
+    {
+     "bad": "How much are this mugs?",
+     "good": "How much are these mugs?",
+     "note": "Ойрын олон зүйлд **this** биш **these** гэнэ."
+    },
+    {
+     "bad": "How much are those postcard?",
+     "good": "How much are those postcards?",
+     "note": "**these**, **those** гэсний ард нэр үгэнд **-s** залгана."
+    }
+   ],
    "method": "Дүрмийг хичээлийн эхэнд тайлбарлана (CONTENT_RULES §0.18). Бичвэрээр биш, суралцагч өөрөө дарж, тоглож нээнэ: нэг богино өгүүлбэр, үйлдэл, шууд дуу ба хөдөлгөөн, дараа нь нэг мөр дүгнэлт. Дэлгүүрийн нөхцөл, шинэ үг нь дараагийн алхамд дүрмийг хэрэглээнд нь харуулна.",
    "instr": "Дараах тоглоомыг тоглож, англиар хэрхэн хэлдгийг анхаарч судлаарай.",
    "games": [

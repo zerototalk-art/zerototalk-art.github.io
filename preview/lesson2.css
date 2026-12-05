@@ -391,7 +391,8 @@
 .l2 .t7-chips button{font-size:20px}
 .l2 .l2-cansay{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
 .l2 .l2-cansay p{margin:0}.l2 .l2-cansay .en{font-weight:700;font-size:17px}.l2 .l2-cansay .mn{color:var(--mute);font-size:15px}
-.l2 .l2-next .t7-cta{position:-webkit-sticky;position:sticky;bottom:8px;z-index:4;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+/* not sticky: a floating CTA covered the next card's heading on phones (review/final_integration_log.md §1) */
+.l2 .l2-next .t7-cta{position:static}
 @keyframes t7pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes t7demo{0%,100%{transform:none}50%{transform:translateY(-18px)}}
 @media (prefers-reduced-motion:reduce){.l2 .t7-art.on .t7-hand,.l2 .t7-art.on .t7-shelf,.l2 .t7-it.demo{animation:none}.l2 .t7-cell{transition:none}}
@@ -613,4 +614,25 @@
 @media (min-width:720px){.l2 .v3-strip{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:359px){.l2 .v3-strip{grid-template-columns:1fr}.l2 .v3-bins .l2-opt.v3-bin{padding:6px 2px}}
 @media (prefers-reduced-motion:reduce){.l2 .gp *,.l2 .v3-psum,.l2 .v3-chat *,.l2 .v3-fx *,.l2 .v3-bins *,.l2 .v3-strip *,.l2 .v3-tl *,.l2 .v3-dchat *,.l2 .v3-scene *,.l2 .v3-pgrid *,.l2 .v3-gbar i,.l2 .v3-tlev *{animation:none!important;transition:none!important}}
+/* lesson pictures (content2/img, review/images_log.md, 2026-12-06): a scene with placed spots keeps the picture's 16:10 shape, so every
+   spot stays on its person at any width; a scene without spots shows the picture above the buttons (as find already does). */
+.l2 .v3-scene:not(.grid){aspect-ratio:16/10;min-height:0}
+.l2 .v3-scene:not(.grid) .v3-sbg .v3-pic img{object-fit:contain}
+.l2 .v3-scene.grid:not(.v3-find) .v3-sbg{position:static;display:block;margin:0 0 8px}
+.l2 .v3-scene.grid:not(.v3-find) .v3-sbg .v3-pic{aspect-ratio:16/10;height:auto;border-radius:12px}
+.l2 .v3-find.grid .v3-sbg .v3-pic{aspect-ratio:16/10}
 /* engine_v3_patch.py end */
+/* watch_box_patch.py: «Анхаар» хайрцаг (review/watch_box_block.css; lesson2.css-ийн өнгөний тэмдэгт, цайвар/бараан горим) */
+.l2 .wb{background:var(--warn);border-left:4px solid var(--coral);border-radius:10px;padding:10px 14px 4px;margin:14px 0}
+.l2 .wb-h{font-size:18px;margin:0 0 6px}
+.l2 .wb-l{list-style:none;margin:0;padding:0}
+.l2 .wb-i{margin:0 0 8px;line-height:1.45}
+.l2 .wb-row{display:block}
+.l2 .wb-bad,.l2 .wb-good{display:block}   /* ✗ буруу, ✓ зөв: тус бүр өөрийн мөрөнд */
+.l2 .wb-bad{color:var(--bad)}
+.l2 .wb-bad s{text-decoration-thickness:2px}
+.l2 .wb-arr{display:none}
+.l2 .wb-good{color:var(--ok)}
+.l2 .wb-good .l2-tts{color:var(--ok)}
+.l2 .wb-note{display:block;color:var(--mute);font-size:16px}
+/* watch_box_patch.py end */

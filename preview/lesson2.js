@@ -2553,6 +2553,7 @@
       return ready.then(ensureIndex).then(function () { return INDEX ? loadLesson(id) : null; }).then(function (L) {
         if (my !== navSeq) return null;
         if (!L) return offlineCard(el, id + '/end');
+        if (L.kind === 'try') { R = { kind: 'lesson', lid: id, L: L, steps: L.steps || [], i: 0, st: {}, items: {}, sw: {}, seqs: {}, pl: [], AM: {}, t7direct: 1 }; endView(); otEndFix(); return null; }   /* final_integration §2: #u0_0/end = the normal showcase end screen */
         R = { kind: 'final', lid: id, L: L, st: {}, items: {}, sw: {}, seqs: {}, pl: [], AM: {} };
         el.innerHTML = '<div id="l2-final"></div>';
         return finalInto(doc.getElementById('l2-final')).then(function () { focusHead(); });
@@ -4476,7 +4477,7 @@
       newView(); my = navSeq;
       R.kind = 'end'; R.pl = [];
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }
-      t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });
+      if (!R.t7direct) t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });   /* final_integration §2: no tl_done for a direct #…/end open */
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Баяр хүргэе!') + '</h2></div>';
       if (nx.href) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
         '<a class="l2-primary l2-wide l2-btna t7-cta" href="' + esc(nx.href) + '" data-a="trycta">' + esc(nx.btn || 'Түвшингээ мэдэх') + '</a>' +
@@ -5337,7 +5338,9 @@
         var pk = key + '.' + j, sum = v3PartScored(p), gm = p.game || p.play;
         (R.v3parts = R.v3parts || {})[pk] = p;
         return '<div class="l2-part">' + (gm && (gm.motto || gm.gain) ? '<p class="gp-cta"><b>🎮 ' + fmt(gm.motto || 'Тоглож байгаад суралцъя') + '</b>' + (gm.gain ? '<span>' + fmt(gm.gain) + '</span>' : '') + '</p>' : '') +
-          (p.instr ? '<p class="l2-pinstr">' + fmt(p.instr) + '</p>' : '') + itemsHtml(p.items, pk) +
+          (p.instr ? '<p class="l2-pinstr">' + fmt(p.instr) + '</p>' : '') +
+          (p.img && p.style !== 'find' && img(p.img, true) ? '<figure class="l2-fig">' + img(p.img, true) + '</figure>' : '') +   // хэсгийн зураг (review/images_log.md); find өөрөө зурна
+          itemsHtml(p.items, pk) +
           (sum ? '<p class="v3-psum" id="v3ps-' + esc(pk) + '" data-pk="' + esc(pk) + '">' + esc(v3PartSum(pk)) + '</p>' : '') + '</div>';
       }).join('');
     };
@@ -5602,6 +5605,46 @@
       return v3T7Primary(s);
     };
     function maxTries() { return R && (R.kind === 'test' || R.exam) ? 1 : 2; }   // 7 хоногийн шалгалтад нэг удаа хариулна
+    /* =============== watch box: «Анхаар» — дүрмийн алхам бүрийн 2–3 түгээмэл алдаа (review/watch_box_patch.py) ===============
+       Эх: review/watch_box_block.js, review/watch_box_block.css. Лог: review/watch_box_log.md. 2026-12-06.
+       Өгөгдөл: алхмын `watch: [{bad, good, note?}]` — сургалтын А/Б хичээлийн `grammar` алхам, туршилтын 7А (u0_0) `play` «Дүрэм» алхам.
+       Зөвхөн уншина (оноо, асуулт байхгүй). grammar: «Шалгах асуулт»-ын өмнө (слайдтай бол l2-rest дотор), play: тоглоомын доор.
+       Зөв хэлбэрийг дарж сонсоно (хөтчийн дуу, data-a="tts"); буруу хэлбэрийг уншуулахгүй. Шалгалт (R.exam) → харуулахгүй. */
+    function wbOn(s) { return !!(s && s.watch && s.watch.length && R && !R.exam); }
+    function wbSay(t) { return String(t || '').replace(/([.?!])?\s*\/\s*/g, function (m, p) { return (p || '.') + ' '; }).replace(/([.?!])?\s*[—→]\s*/g, function (m, p) { return p ? p + ' ' : ', '; }); }
+    function wbHtml(s) {
+      if (!wbOn(s)) return '';
+      var id = esc(s.id);
+      return '<aside class="wb" id="wb-' + id + '" aria-labelledby="wb-h-' + id + '"><h3 class="wb-h" id="wb-h-' + id + '"><span aria-hidden="true">⚠️ </span>Анхаар</h3><ul class="wb-l">' +
+        s.watch.map(function (w) {
+          return '<li class="wb-i"><span class="wb-row"><span class="wb-bad"><span aria-hidden="true">✗ </span><span class="l2-sr">Буруу: </span><s lang="en">' + esc(w.bad) + '</s></span>' +
+            '<span class="wb-arr" aria-hidden="true"> → </span><span class="wb-good"><span class="l2-sr">Зөв: </span>' +
+            ttsBtn(wbSay(w.good), '<span aria-hidden="true">✓ </span><b>' + esc(w.good) + '</b>') + '</span></span>' + (w.note ? '<span class="wb-note">' + fmt(w.note) + '</span>' : '') + '</li>';
+        }).join('') + '</ul></aside>';
+    }
+    var wbOldGrammar = STEP.grammar, wbOldPlay = STEP.play;
+    STEP.grammar = function (s) {
+      var h = wbOldGrammar(s), box = wbHtml(s); if (!box) return h;
+      var k = h.lastIndexOf('<h3>Шалгах асуулт</h3>');
+      if (k >= 0) return h.slice(0, k) + box + h.slice(k);
+      if (h.indexOf('id="l2rest-') >= 0 && /<\/div>$/.test(h)) return h.slice(0, -6) + box + '</div>';   // слайдын дараа нээгдэх хэсгийн төгсгөлд
+      return h + box;
+    };
+    if (wbOldPlay) STEP.play = function (s) { return wbOldPlay(s) + wbHtml(s); };
+    // play алхам дуусч өөрөө шилжихийн өмнө: хайрцгийг харагдуулж, унших хугацаа нэмнэ (grammar-т хайрцаг асуултын өмнө тул хэрэггүй)
+    if (typeof otDelay === 'function' && typeof otAdvance === 'function') {
+      var wbOldDelay = otDelay, wbOldAdv = otAdvance;
+      otDelay = function (s) {
+        var d = wbOldDelay(s); if (!wbOn(s) || s.type !== 'play') return d;
+        var n = 0; s.watch.forEach(function (w) { n += String(w.bad).length + String(w.good).length + plain(w.note || '').length; });
+        return d + Math.round(Math.min(8000, 25 * n) * (typeof otPace === 'function' ? otPace() : 1));
+      };
+      otAdvance = function (s) {
+        if (wbOn(s) && s.type === 'play') { var bx = doc.getElementById('wb-' + s.id); if (bx) { try { bx.scrollIntoView({ block: 'nearest', behavior: OTRM ? 'auto' : 'smooth' }); } catch (e) {} } }
+        return wbOldAdv(s);
+      };
+    }
+    /* =============== watch box end =============== */
     function cssId(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, function (c) { return '\\' + c; }); }
     function refreshSw(k, focusSel) {
       var el = doc.getElementById('l2i-' + k); if (!el) return redrawBody(focusSel);
