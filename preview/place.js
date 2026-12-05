@@ -519,6 +519,25 @@
       el('p', { class: 'l2-mute', text: 'Таны дүнг эхний хэсгийн ' + st.n1 + ' асуултаар тооцлоо. Анхан түвшин танд тохирох нь тодорхой байсан тул хоёр дахь хэсгийг алгаслаа.' }),
       el('button', { type: 'button', class: 'l2-link', text: 'Нарийвчилсан дүн авах (' + n2() + ' асуулт, 6 минут орчим)', on: { click: function () { st.res = null; st.stage = 2; st.j = 0; save(); question(); } } })
     ]));
+    // «Сорил дадлага» (soril_patches p1): Анхан түвшин = A1–A2. Үнэ, хугацаа, хиймэл оюуны хязгаарыг худалдан авахаас өмнө хэлнэ.
+    (function (b) {
+      if (b !== 'A1' && b !== 'A2') return;
+      var rb = kids[kids.length - 1];
+      if (rb && rb.querySelectorAll) Array.prototype.slice.call(rb.querySelectorAll('h2, p')).forEach(function (x) {
+        if (/«Сорил дадлага».*(удахгүй нээгдэнэ|хараахан нээгдээгүй|бэлтгэж байна)/.test(x.textContent) || /^Бүтэн сорил бүр /.test(x.textContent)) x.parentNode.removeChild(x);
+      });
+      var inapp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent || '');
+      var c = el('div', { class: 'l2-card', id: 'pl-soril' });
+      c.appendChild(el('h2', { text: 'Бүтэн сорилоор дадлага хийх: Анхан түвшний «Сорил дадлага» (A1–A2)' }));
+      c.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих, ярих гэсэн 5 хэсэгтэй, 50 минут орчим үргэлжилнэ. Алдсан асуулт бүрийн доор зөв хариулт, «Яагаад?» гэсэн монгол тайлбар гарна.' }));
+      c.appendChild(el('p', { html: '<b>19 900₮ · 2 сар.</b> Энэ хугацаанд хүссэн тоогоороо бүтэн сорил өгнө. Одоогоор 28 бүтэн сорил бэлэн байна. Нэг бүтэн сорил танд дахин шинээр гарахгүй.' }));
+      c.appendChild(el('p', { class: 'l2-mute', text: 'Бичих, ярих хэсгийг хиймэл оюун сард 30 хүртэл удаа шалгана. Энэ нь 10 орчим бүтэн сорилд хүрнэ. Үүнээс хойш та хариултаа жишиг хариулттай өөрөө харьцуулна. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.' }));
+      c.appendChild(el('p', { class: 'l2-mute', text: 'Анхан түвшний сургалт авсан бол энэ түвшний эхний 4 бүтэн сорилыг үнэгүй хийнэ.' }));   // эзэн 2026-12-05 (gift4_log.md)
+      c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#sample?lvl=A2', text: 'Эхлээд 10 жишээ асуулт үнэгүй хийх', on: { click: function () { stat('pt_buy_click', { to: 'soril_sample' }); } } }));
+      if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Худалдан авахын тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
+      else c.appendChild(el('a', { class: 'pl-btn', href: 'soril.html#buy?lvl=A2', text: '«Сорил дадлага» авах · 19 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      kids.push(c);
+    })(r.band);
     kids.push(st.report ? report() : gate());
     kids.push(el('div', { class: 'l2-row' }, [
       el('button', { type: 'button', text: r.band === 'pre' && !r.between ? 'Би англи хэлээ эхнээс нь сурч эхэллээ: хуваалцах' : 'Үр дүнгээ хуваалцах', on: { click: share } }),
@@ -530,7 +549,7 @@
   }
 
   function gate() {
-    var r = st.res, soril = !(r.band === 'pre' || r.band === 'A1');
+    var r = st.res, soril = r.band === 'B1' || r.band === 'B2';   // A1–A2: «Сорил дадлага» нээлттэй тул сургалтын мэдээ
     var box = el('form', { class: 'l2-card', novalidate: true });
     box.appendChild(el('h2', { text: 'Хаягаа үлдээгээд бүрэн тайлангаа яг одоо энд нээгээрэй' }));
     box.appendChild(el('p', { text: 'Тайланд чадвар бүрийн дүн, танд хамгийн хэрэгтэй 3 зүйл, алдсан асуулт бүрийн монгол тайлбар орно. Хаягаа үлдээмэгц тайлан энэ хуудсанд шууд нээгдэнэ.' }));
@@ -579,7 +598,7 @@
   }
 
   function report() {
-    var r = st.res, box = el('div', { class: 'l2-card', id: 'pl-report' }), soril = !(r.band === 'pre' || r.band === 'A1');
+    var r = st.res, box = el('div', { class: 'l2-card', id: 'pl-report' }), soril = r.band === 'B1' || r.band === 'B2';
     box.appendChild(el('h2', { text: 'Таны бүрэн тайлан' }));
     if (PREVIEW) box.appendChild(el('p', { class: 'l2-mute', text: 'Туршилтын горим: хаягийг хадгалаагүй.' }));
     else if (st.mail) box.appendChild(el('p', { class: 'l2-mute', text: soril ? 'Таны хаягийг хүлээн авлаа. «Сорил дадлага» нээгдэхэд бид танд мэдэгдэнэ.' : 'Таны хаягийг хүлээн авлаа. Сургалтын шинэ мэдээг бид танд илгээнэ.' }));

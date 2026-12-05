@@ -41,7 +41,7 @@
     "stress": "mug",
     "approx": "маг",
     "say": "mug",
-    "aid": "u0_0.new.80"
+    "aid": "u0_0.new.65"
    },
    {
     "en": "postcard",
@@ -49,7 +49,7 @@
     "stress": "**post**card",
     "approx": "ПОУСТ-каад",
     "say": "postcard",
-    "aid": "u0_0.new.81"
+    "aid": "u0_0.new.66"
    },
    {
     "en": "socks",
@@ -57,7 +57,7 @@
     "stress": "socks",
     "approx": "сокс",
     "say": "socks",
-    "aid": "u0_0.new.82"
+    "aid": "u0_0.new.67"
    },
    {
     "en": "fan",
@@ -65,7 +65,7 @@
     "stress": "fan",
     "approx": "фэн",
     "say": "fan",
-    "aid": "u0_0.new.83"
+    "aid": "u0_0.new.68"
    },
    {
     "en": "umbrella",
@@ -73,7 +73,7 @@
     "stress": "um**brel**la",
     "approx": "ам-БРЭ-лэ",
     "say": "umbrella",
-    "aid": "u0_0.new.84"
+    "aid": "u0_0.new.69"
    },
    {
     "en": "expensive",
@@ -81,7 +81,7 @@
     "stress": "ex**pen**sive",
     "approx": "ик-СПЭН-сив",
     "say": "expensive",
-    "aid": "u0_0.new.85"
+    "aid": "u0_0.new.70"
    }
   ],
   "phrases": [
@@ -92,7 +92,7 @@
      "How much is this?",
      "It's ten thousand won."
     ],
-    "aid": "u0_0.new.75"
+    "aid": "u0_0.new.60"
    },
    {
     "en": "How much are these? — They're 6,000 won.",
@@ -101,7 +101,7 @@
      "How much are these?",
      "They're six thousand won."
     ],
-    "aid": "u0_0.new.76"
+    "aid": "u0_0.new.61"
    },
    {
     "en": "How much is that umbrella? / How much are those postcards?",
@@ -110,19 +110,19 @@
      "How much is that umbrella?",
      "How much are those postcards?"
     ],
-    "aid": "u0_0.new.77"
+    "aid": "u0_0.new.62"
    },
    {
     "en": "That's expensive!",
     "mn": "Үнэтэй юм!",
     "say": "That's expensive!",
-    "aid": "u0_0.new.78"
+    "aid": "u0_0.new.63"
    },
    {
     "en": "These socks and that umbrella, please.",
     "mn": "Эдгээр оймс, тэр шүхрийг авъя.",
     "say": "These socks and that umbrella, please.",
-    "aid": "u0_0.new.79"
+    "aid": "u0_0.new.64"
    }
   ],
   "grammar": [
@@ -487,190 +487,214 @@
   },
   {
    "id": "s4",
-   "type": "slides",
+   "type": "play",
    "skill": "grammar",
-   "title": "Яагаад ингэж хэлдэг вэ?",
+   "title": "Дүрэм",
    "min": 1,
    "auto": "next",
-   "method": "Суралцагчийн дөнгөж олж мэдсэн зүйлийг хүснэгт болгож, яагаад ингэж хэлдгийг эзэн монголоор тайлбарлана (урт бичвэр биш).",
-   "instr": "Тайлбарыг сонсоорой. Багш яагаад ингэж хэлдгийг монголоор тайлбарлана.",
-   "lines": [
+   "method": "Дүрмийг бичвэрээр биш, суралцагч өөрөө дарж, тоглож нээнэ: нэг богино өгүүлбэр, үйлдэл, шууд дуу ба хөдөлгөөн, дараа нь нэг мөр дүгнэлт.",
+   "instr": "Дүрмийг дөрвөн богино тоглоомоор өөрөө олж мэдээрэй.",
+   "games": [
     {
-     "k": "title",
-     "text": "this, that, these, those",
-     "sub": "энэ, тэр, эдгээр, тэдгээр",
-     "sec": 1.5
-    },
-    {
-     "k": "grid",
-     "title": "Ойр, хол · нэг, олон",
-     "cap": "Англиар ойр, хол, нэг, олон бүрт өөр үг",
+     "kind": "toggle",
+     "kick": "1 · Ойр, хол · Нэг, олон",
+     "lead": "Ойр, хол, нэг, олон зүйлийг|англи хэлэнд дараах байдлаар|хэлдэг.",
+     "task": "👇 Аягыг ойртуулж, холдуулж, тоог нь өөрчлөөд үзээрэй. 4 үгийг бүгдийг нь олоорой!",
+     "near": "ойр",
+     "far": "хол",
+     "me": "🙋‍♀️",
+     "icon": "☕",
+     "btn": {
+      "near": "👈 Ойр",
+      "far": "Хол 👉",
+      "one": "1 ширхэг",
+      "many": "Олон"
+     },
+     "who": "You",
      "cells": [
-      [
-       "this",
-       "энэ"
-      ],
-      [
-       "that",
-       "тэр"
-      ],
-      [
-       "these",
-       "эдгээр"
-      ],
-      [
-       "those",
-       "тэдгээр"
-      ]
-     ],
-     "fromShop": "s3",
-     "nar": "Монголд ч ойр, холыг «энэ», «тэр» гэж ялгадаг. Гэхдээ олныг ч «энэ оймс» гэдэг. Англиар олон бол these, those гэнэ.",
-     "ex": [
       {
-       "en": "this mug",
-       "who": "Tuul",
+       "w": "this",
+       "near": true,
+       "many": false,
+       "cap": "нэг · ойр",
+       "aid": "u0_0.s3.03",
        "say": "this mug",
-       "aid": "u0_0.s4.15"
+       "who": "You",
+       "clipText": "this mug"
       },
       {
-       "en": "that fan",
-       "who": "Tuul",
-       "say": "that fan",
-       "aid": "u0_0.s4.16"
+       "w": "that",
+       "near": false,
+       "many": false,
+       "cap": "нэг · хол",
+       "aid": "u0_0.s3.04",
+       "say": "that mug",
+       "who": "You",
+       "clipText": "that mug"
       },
       {
-       "en": "these socks",
-       "who": "Tuul",
-       "say": "these socks",
-       "aid": "u0_0.s4.17"
+       "w": "these",
+       "near": true,
+       "many": true,
+       "cap": "олон · ойр",
+       "aid": "u0_0.s3.05",
+       "say": "these mugs",
+       "who": "You",
+       "clipText": "these mugs"
       },
       {
-       "en": "those postcards",
-       "who": "Tuul",
-       "say": "those postcards",
-       "aid": "u0_0.s4.18"
+       "w": "those",
+       "near": false,
+       "many": true,
+       "cap": "олон · хол",
+       "aid": "u0_0.s3.06",
+       "say": "those mugs",
+       "who": "You",
+       "clipText": "those mugs"
       }
      ],
-     "narAid": "u0_0.s4.n01"
+     "done": "🎉 Ойр: **this** → **these**. Хол: **that** → **those**."
     },
     {
-     "k": "explain",
-     "title": "How much is this? · How much are these?",
-     "cap": "Нэг бол **is**, олон бол **are** гэнэ",
-     "arrows": true,
-     "nar": "Монголоор «Энэ хэд вэ?», «Эдгээр хэд вэ?» хоёр ижил тул англиар How much is these гэж алддаг. Олон бол are гэнэ.",
-     "ex": [
+     "kind": "choose",
+     "kick": "2 · Үнэ асуух",
+     "lead": "Нэг болон олон зүйлийн үнийг|англи хэлэнд дараах байдлаар|асуудаг.",
+     "task": "👇 Зургийг хараад зөв үгийг сонгоорой.",
+     "frame": "How much {gap} {dem}?",
+     "opts": [
+      "is",
+      "are"
+     ],
+     "who": "N",
+     "rounds": [
       {
-       "en": "How much is this? — It's 10,000 won.",
-       "who": "Tuul",
+       "pic": "☂️",
+       "dem": "this",
+       "a": "is",
+       "aid": "u0_0.new.60",
        "say": [
         "How much is this?",
-        "It's 10,000 won."
+        "It's ten thousand won."
        ],
-       "aid": "u0_0.s4.19"
+       "who": "N",
+       "clipText": "How much is this?"
       },
       {
-       "en": "How much are these? — They're 6,000 won.",
-       "wrong": "How much is these?",
-       "who": "Tuul",
+       "pic": "🧦🧦🧦",
+       "dem": "these",
+       "a": "are",
+       "aid": "u0_0.new.61",
        "say": [
         "How much are these?",
-        "They're 6,000 won."
+        "They're six thousand won."
        ],
-       "aid": "u0_0.s4.20"
+       "who": "N",
+       "clipText": "How much are these?"
+      },
+      {
+       "pic": "☕☕",
+       "dem": "these",
+       "a": "are",
+       "aid": "u0_0.new.61",
+       "say": [
+        "How much are these?",
+        "They're six thousand won."
+       ],
+       "who": "N",
+       "clipText": "How much are these?"
+      },
+      {
+       "pic": "🪭",
+       "dem": "this",
+       "a": "is",
+       "aid": "u0_0.new.60",
+       "say": [
+        "How much is this?",
+        "It's ten thousand won."
+       ],
+       "who": "N",
+       "clipText": "How much is this?"
       }
      ],
-     "narAid": "u0_0.s4.n02"
+     "ok": {
+      "is": "✅ Нэг байгаа тул **is**",
+      "are": "✅ Олон байгаа тул **are**"
+     },
+     "hint": {
+      "is": "🙂 Зургийг харна уу: **нэг** байна",
+      "are": "🙂 Зургийг харна уу: **олон** байна"
+     },
+     "done": "🎉 Нэг бол **is**, олон бол **are**."
     },
     {
-     "k": "explain",
-     "title": "these mugs",
-     "cap": "Олон бол нэр үгэнд **-s** залгана",
-     "nar": "Монголоор «эдгээр аяга» гэдэг тул англиар these mug гэж алддаг. Олон бол үгийн төгсгөлд s залгана.",
-     "ex": [
+     "kind": "plural",
+     "kick": "3 · Олон тоо",
+     "lead": "Олон зүйлийн нэрийг|англи хэлэнд дараах байдлаар|хэлдэг.",
+     "task": "👇 Ногоон **s** товчийг дарж үгийг засаарай.",
+     "dem": "these",
+     "add": "s",
+     "who": "You",
+     "rounds": [
       {
-       "en": "these mugs",
-       "wrong": "these mug",
-       "who": "Tuul",
+       "pic": "☕☕☕",
+       "noun": "mug",
+       "aid": "u0_0.s3.05",
        "say": "these mugs",
-       "aid": "u0_0.s4.21"
+       "who": "You",
+       "clipText": "these mugs"
       },
       {
-       "en": "this mug",
-       "wrong": "this mugs",
-       "who": "Tuul",
-       "say": "this mug",
-       "aid": "u0_0.s4.22"
-      },
-      {
-       "en": "these socks",
-       "who": "Tuul",
+       "pic": "🧦🧦🧦",
+       "noun": "sock",
+       "aid": "u0_0.s3.07",
        "say": "these socks",
-       "aid": "u0_0.s4.23"
+       "who": "You",
+       "clipText": "these socks"
+      },
+      {
+       "pic": "✉️✉️✉️",
+       "noun": "postcard",
+       "aid": "u0_0.s3.11",
+       "say": "these postcards",
+       "who": "You",
+       "clipText": "these postcards"
       }
      ],
-     "narAid": "u0_0.s4.n03"
+     "done": "🎉 Олон бол нэр үгэнд **s** залгана: **mugs, socks, postcards**."
     },
     {
-     "k": "explain",
-     "title": "this · these",
-     "cap": "**this** богино, **these** урт",
-     "nar": "this гэдэг үгийн эгшиг богино, these гэдгийнх урт. Монголд ч «ул», «уул» гэж эгшгийн урт утгыг ялгадаг шиг.",
-     "ex": [
+     "kind": "length",
+     "kick": "4 · Дуудлага",
+     "lead": "|this, these|хоёрыг|англи хэлэнд дараах байдлаар|ялгаж дууддаг.",
+     "task": "👇 Үг бүр дээр дарж сонсоод уртыг нь хараарай.",
+     "who": "N",
+     "bars": [
       {
-       "en": "this",
-       "who": "Tuul",
+       "w": "this",
+       "len": 30,
+       "aid": "u0_0.s5.16",
        "say": "this",
-       "aid": "u0_0.s4.24"
+       "who": "N",
+       "clipText": "this"
       },
       {
-       "en": "these",
-       "who": "Tuul",
+       "w": "these",
+       "len": 78,
+       "aid": "u0_0.s5.15",
        "say": "these",
-       "aid": "u0_0.s4.25"
-      },
-      {
-       "en": "this mug, these mugs",
-       "who": "Tuul",
-       "say": "this mug, these mugs",
-       "aid": "u0_0.s4.26"
+       "who": "N",
+       "clipText": "these"
       }
      ],
-     "narAid": "u0_0.s4.n04"
-    },
-    {
-     "k": "errors",
-     "title": "Монгол суралцагчийн гурван түгээмэл алдаа",
-     "sec": 2,
-     "rows": [
-      {
-       "wrong": "This are my mug.",
-       "right": "This is my mug.",
-       "who": "Tuul",
-       "say": "This is my mug.",
-       "aid": "u0_0.s4.27"
-      },
-      {
-       "wrong": "These is cheap.",
-       "right": "These are cheap.",
-       "who": "Tuul",
-       "say": "These are cheap.",
-       "aid": "u0_0.s4.28"
-      },
-      {
-       "wrong": "this books",
-       "right": "these books",
-       "who": "Tuul",
-       "say": "these books",
-       "aid": "u0_0.s4.29"
-      }
-     ]
-    },
-    {
-     "k": "you",
-     "mn": "Одоо сонсоод ялгаж үзье!",
-     "model": "this · these · that · those",
-     "sec": 2
+     "quizTask": "🎧 Одоо сонсоод аль нь болохыг олоорой:",
+     "quiz": [
+      "these",
+      "this",
+      "these"
+     ],
+     "again": "🎧 Дахин…",
+     "wrong": "🙂 Дахин сонсоорой: урт уу, богино уу?",
+     "done": "🎉 **these** гэдэг үгийн эгшиг урт: урт бол олон, богино бол нэг."
     }
    ]
   },
@@ -700,7 +724,7 @@
        "a": "these",
        "why": "**these** гэдэг үгийн эгшиг урт.",
        "skill": "pronunciation",
-       "aid": "u0_0.s5.30"
+       "aid": "u0_0.s5.15"
       },
       {
        "k": "mcq",
@@ -713,7 +737,7 @@
        "a": "this",
        "why": "**this** гэдэг үгийн эгшиг богино.",
        "skill": "pronunciation",
-       "aid": "u0_0.s5.31"
+       "aid": "u0_0.s5.16"
       },
       {
        "k": "mcq",
@@ -726,7 +750,7 @@
        "a": "this",
        "why": "**this** гэдэг үгийн эгшиг богино.",
        "skill": "pronunciation",
-       "aid": "u0_0.s5.32"
+       "aid": "u0_0.s5.17"
       },
       {
        "k": "mcq",
@@ -739,7 +763,7 @@
        "a": "these",
        "why": "**these** гэдэг үгийн эгшиг урт.",
        "skill": "pronunciation",
-       "aid": "u0_0.s5.33"
+       "aid": "u0_0.s5.18"
       },
       {
        "k": "mcq",
@@ -752,7 +776,7 @@
        "a": "these",
        "why": "**these** гэдэг үгийн эгшиг урт.",
        "skill": "pronunciation",
-       "aid": "u0_0.s5.34"
+       "aid": "u0_0.s5.19"
       }
      ]
     }
@@ -786,13 +810,13 @@
        "en": "this mug",
        "say": "this mug",
        "who": "Tuul",
-       "aid": "u0_0.s6.35"
+       "aid": "u0_0.s6.20"
       },
       "far": {
        "en": "that mug",
        "say": "that mug",
        "who": "Tuul",
-       "aid": "u0_0.s6.36"
+       "aid": "u0_0.s6.21"
       }
      }
     },
@@ -808,13 +832,13 @@
        "en": "these mugs",
        "say": "these mugs",
        "who": "Tuul",
-       "aid": "u0_0.s6.37"
+       "aid": "u0_0.s6.22"
       },
       "far": {
        "en": "those mugs",
        "say": "those mugs",
        "who": "Tuul",
-       "aid": "u0_0.s6.38"
+       "aid": "u0_0.s6.23"
       }
      }
     },
@@ -830,13 +854,13 @@
        "en": "this mug",
        "say": "this mug",
        "who": "Tuul",
-       "aid": "u0_0.s6.39"
+       "aid": "u0_0.s6.24"
       },
       "far": {
        "en": "that mug",
        "say": "that mug",
        "who": "Tuul",
-       "aid": "u0_0.s6.40"
+       "aid": "u0_0.s6.25"
       }
      }
     },
@@ -852,13 +876,13 @@
        "en": "these mugs",
        "say": "these mugs",
        "who": "Tuul",
-       "aid": "u0_0.s6.41"
+       "aid": "u0_0.s6.26"
       },
       "far": {
        "en": "those mugs",
        "say": "those mugs",
        "who": "Tuul",
-       "aid": "u0_0.s6.42"
+       "aid": "u0_0.s6.27"
       }
      }
     }
@@ -868,31 +892,31 @@
      "say": "those mugs",
      "target": "mugs_far",
      "why": "Хол, олон зүйлийг **those** гэнэ.",
-     "aid": "u0_0.s6.43"
+     "aid": "u0_0.s6.28"
     },
     {
      "say": "this mug",
      "target": "mug_near",
      "why": "Ойр, нэг зүйлийг **this** гэнэ.",
-     "aid": "u0_0.s6.44"
+     "aid": "u0_0.s6.29"
     },
     {
      "say": "that mug",
      "target": "mug_far",
      "why": "Хол, нэг зүйлийг **that** гэнэ.",
-     "aid": "u0_0.s6.45"
+     "aid": "u0_0.s6.30"
     },
     {
      "say": "these mugs",
      "target": "mugs_near",
      "why": "Ойр, олон зүйлийг **these** гэнэ.",
-     "aid": "u0_0.s6.46"
+     "aid": "u0_0.s6.31"
     },
     {
      "say": "that mug",
      "target": "mug_far",
      "why": "Хол, нэг зүйлийг **that** гэнэ.",
-     "aid": "u0_0.s6.47"
+     "aid": "u0_0.s6.32"
     }
    ]
   },
@@ -920,7 +944,7 @@
      "many": true,
      "say": "These are five thousand won.",
      "why": "**these** олон тул **are** гэнэ.",
-     "aid": "u0_0.s7.48"
+     "aid": "u0_0.s7.33"
     },
     {
      "text": "This postcards are 2,000 won.",
@@ -936,7 +960,7 @@
      "many": true,
      "say": "These postcards are two thousand won.",
      "why": "Ил захидлууд ойр, олон тул **these** гэнэ.",
-     "aid": "u0_0.s7.49"
+     "aid": "u0_0.s7.34"
     },
     {
      "text": "Those umbrella is 12,000 won.",
@@ -952,7 +976,7 @@
      "many": false,
      "say": "That umbrella is twelve thousand won.",
      "why": "Шүхэр нэг, хол байгаа тул **that** гэнэ.",
-     "aid": "u0_0.s7.50"
+     "aid": "u0_0.s7.35"
     }
    ]
   },
@@ -989,20 +1013,20 @@
        "en": "this fan",
        "say": "this fan",
        "who": "Tuul",
-       "aid": "u0_0.s8.51"
+       "aid": "u0_0.s8.36"
       },
       "far": {
        "en": "that fan",
        "say": "that fan",
        "who": "Tuul",
-       "aid": "u0_0.s8.52"
+       "aid": "u0_0.s8.37"
       }
      },
      "ask": {
       "en": "How much is that fan?",
       "say": "How much is that fan?",
       "who": "Tuul",
-      "aid": "u0_0.s8.53"
+      "aid": "u0_0.s8.38"
      }
     },
     {
@@ -1026,20 +1050,20 @@
        "en": "these socks",
        "say": "these socks",
        "who": "Tuul",
-       "aid": "u0_0.s8.54"
+       "aid": "u0_0.s8.39"
       },
       "far": {
        "en": "those socks",
        "say": "those socks",
        "who": "Tuul",
-       "aid": "u0_0.s8.55"
+       "aid": "u0_0.s8.40"
       }
      },
      "ask": {
       "en": "How much are these socks?",
       "say": "How much are these socks?",
       "who": "Tuul",
-      "aid": "u0_0.s8.56"
+      "aid": "u0_0.s8.41"
      }
     },
     {
@@ -1063,20 +1087,20 @@
        "en": "these postcards",
        "say": "these postcards",
        "who": "Tuul",
-       "aid": "u0_0.s8.57"
+       "aid": "u0_0.s8.42"
       },
       "far": {
        "en": "those postcards",
        "say": "those postcards",
        "who": "Tuul",
-       "aid": "u0_0.s8.58"
+       "aid": "u0_0.s8.43"
       }
      },
      "ask": {
       "en": "How much are those postcards?",
       "say": "How much are those postcards?",
       "who": "Tuul",
-      "aid": "u0_0.s8.59"
+      "aid": "u0_0.s8.44"
      }
     }
    ],
@@ -1095,13 +1119,13 @@
       "en": "this",
       "say": "this",
       "who": "Tuul",
-      "aid": "u0_0.s8.60"
+      "aid": "u0_0.s8.45"
      },
      {
       "en": "these",
       "say": "these",
       "who": "Tuul",
-      "aid": "u0_0.s8.61"
+      "aid": "u0_0.s8.46"
      }
     ]
    }
@@ -1140,7 +1164,7 @@
        "a": "6 000 вон",
        "why": "**six thousand** = 6 000.",
        "skill": "listening",
-       "aid": "u0_0.s9.62"
+       "aid": "u0_0.s9.47"
       },
       {
        "skill": "grammar",
@@ -1157,7 +1181,7 @@
        ],
        "a": "Оймс",
        "why": "**They're** — олон: оймс. Нэг дэвүүрийг **It's** гэнэ.",
-       "aid": "u0_0.s9.63"
+       "aid": "u0_0.s9.48"
       }
      ]
     }
@@ -1184,7 +1208,7 @@
      "en": "Hi! Can I help you?",
      "mn": "Сайн байна уу! Юугаар туслах вэ?",
      "say": "Hi! Can I help you?",
-     "aid": "u0_0.s10.64"
+     "aid": "u0_0.s10.49"
     },
     {
      "who": "You",
@@ -1204,14 +1228,14 @@
      ],
      "aiTask": "Student asks the price of socks in their hand. Target: How much are these (socks)? Accept 'How much are these?' without the noun. 'How much is this?' = understandable: accept, give one Mongolian tip about these/are. You see a speech-to-text transcript: do not judge pronunciation; if the transcript is grammatical, do not invent a this/these error.",
      "say": "How much are these socks?",
-     "aid": "u0_0.s10.65"
+     "aid": "u0_0.s10.50"
     },
     {
      "who": "Seller",
      "en": "They're six thousand won.",
      "mn": "6 000 вон.",
      "say": "They're six thousand won.",
-     "aid": "u0_0.s10.66"
+     "aid": "u0_0.s10.51"
     },
     {
      "who": "You",
@@ -1219,7 +1243,7 @@
      "en": "And how much is that umbrella?",
      "mn": "Цаана өлгөөтэй шүхрийн үнийг асуугаарай.",
      "say": "And how much is that umbrella?",
-     "aid": "u0_0.s10.67"
+     "aid": "u0_0.s10.52"
     },
     {
      "who": "Seller",
@@ -1227,7 +1251,7 @@
      "mn": "Тэр шүхэр үү? 15 000 вон.",
      "rate": "fast",
      "say": "That umbrella? It's fifteen thousand won.",
-     "aid": "u0_0.s10.68"
+     "aid": "u0_0.s10.53"
     },
     {
      "who": "You",
@@ -1236,7 +1260,7 @@
      "en": "Sorry? Again, please.",
      "mn": "Худалдагч хурдан ярилаа. Дахин хэлж өгөхийг хүсээрэй.",
      "say": "Sorry? Again, please.",
-     "aid": "u0_0.s10.69"
+     "aid": "u0_0.s10.54"
     },
     {
      "who": "Seller",
@@ -1244,7 +1268,7 @@
      "mn": "15 000 вон.",
      "rate": "slow",
      "say": "It's fifteen thousand won.",
-     "aid": "u0_0.s10.70"
+     "aid": "u0_0.s10.55"
     },
     {
      "who": "You",
@@ -1253,14 +1277,14 @@
      "en": "That's expensive!",
      "mn": "Үнэтэй байна гэж хэлээрэй.",
      "say": "That's expensive!",
-     "aid": "u0_0.s10.71"
+     "aid": "u0_0.s10.56"
     },
     {
      "who": "Seller",
      "en": "OK. Twelve thousand won.",
      "mn": "За. 12 000 вон.",
      "say": "OK. Twelve thousand won.",
-     "aid": "u0_0.s10.72"
+     "aid": "u0_0.s10.57"
     },
     {
      "who": "You",
@@ -1281,14 +1305,14 @@
      ],
      "aiTask": "Student buys both items: the socks in their hand and the umbrella far away. Accept 'I'll take…', 'Can I have…', 'These socks and that umbrella, please.' Give one Mongolian tip if they say 'this socks' or 'those umbrella'. You see a speech-to-text transcript: do not judge pronunciation; if the transcript is grammatical, do not invent a this/these error.",
      "say": "OK. These socks and that umbrella, please.",
-     "aid": "u0_0.s10.73"
+     "aid": "u0_0.s10.58"
     },
     {
      "who": "Seller",
      "en": "That's eighteen thousand won. Thank you!",
      "mn": "Нийт 18 000 вон. Баярлалаа!",
      "say": "That's eighteen thousand won. Thank you!",
-     "aid": "u0_0.s10.74"
+     "aid": "u0_0.s10.59"
     }
    ],
    "passes": [
@@ -1466,342 +1490,231 @@
    "slow": true
   },
   {
-   "id": "u0_0.s4.15",
-   "voice": "Tuul",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.16",
-   "voice": "Tuul",
-   "say": "that fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.17",
-   "voice": "Tuul",
-   "say": "these socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.18",
-   "voice": "Tuul",
-   "say": "those postcards",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.19",
-   "voice": "Tuul",
-   "say": [
-    "How much is this?",
-    "It's 10,000 won."
-   ],
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.20",
-   "voice": "Tuul",
-   "say": [
-    "How much are these?",
-    "They're 6,000 won."
-   ],
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.21",
-   "voice": "Tuul",
-   "say": "these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.22",
-   "voice": "Tuul",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.23",
-   "voice": "Tuul",
-   "say": "these socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.24",
-   "voice": "Tuul",
-   "say": "this",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.25",
-   "voice": "Tuul",
-   "say": "these",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.26",
-   "voice": "Tuul",
-   "say": "this mug, these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.27",
-   "voice": "Tuul",
-   "say": "This is my mug.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.28",
-   "voice": "Tuul",
-   "say": "These are cheap.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s4.29",
-   "voice": "Tuul",
-   "say": "these books",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s5.30",
+   "id": "u0_0.s5.15",
    "voice": "N",
    "say": "these",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s5.31",
+   "id": "u0_0.s5.16",
    "voice": "N",
    "say": "this",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s5.32",
+   "id": "u0_0.s5.17",
    "voice": "N",
    "say": "this",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s5.33",
+   "id": "u0_0.s5.18",
    "voice": "N",
    "say": "these",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s5.34",
+   "id": "u0_0.s5.19",
    "voice": "N",
    "say": "these",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.35",
+   "id": "u0_0.s6.20",
    "voice": "Tuul",
    "say": "this mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.36",
+   "id": "u0_0.s6.21",
    "voice": "Tuul",
    "say": "that mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.37",
+   "id": "u0_0.s6.22",
    "voice": "Tuul",
    "say": "these mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.38",
+   "id": "u0_0.s6.23",
    "voice": "Tuul",
    "say": "those mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.39",
+   "id": "u0_0.s6.24",
    "voice": "Tuul",
    "say": "this mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.40",
+   "id": "u0_0.s6.25",
    "voice": "Tuul",
    "say": "that mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.41",
+   "id": "u0_0.s6.26",
    "voice": "Tuul",
    "say": "these mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.42",
+   "id": "u0_0.s6.27",
    "voice": "Tuul",
    "say": "those mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.43",
+   "id": "u0_0.s6.28",
    "voice": "Tuul",
    "say": "those mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.44",
+   "id": "u0_0.s6.29",
    "voice": "Tuul",
    "say": "this mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.45",
+   "id": "u0_0.s6.30",
    "voice": "Tuul",
    "say": "that mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.46",
+   "id": "u0_0.s6.31",
    "voice": "Tuul",
    "say": "these mugs",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s6.47",
+   "id": "u0_0.s6.32",
    "voice": "Tuul",
    "say": "that mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s7.48",
+   "id": "u0_0.s7.33",
    "voice": "N",
    "say": "These are five thousand won.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s7.49",
+   "id": "u0_0.s7.34",
    "voice": "N",
    "say": "These postcards are two thousand won.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s7.50",
+   "id": "u0_0.s7.35",
    "voice": "N",
    "say": "That umbrella is twelve thousand won.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.51",
+   "id": "u0_0.s8.36",
    "voice": "Tuul",
    "say": "this fan",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.52",
+   "id": "u0_0.s8.37",
    "voice": "Tuul",
    "say": "that fan",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.53",
+   "id": "u0_0.s8.38",
    "voice": "Tuul",
    "say": "How much is that fan?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.54",
+   "id": "u0_0.s8.39",
    "voice": "Tuul",
    "say": "these socks",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.55",
+   "id": "u0_0.s8.40",
    "voice": "Tuul",
    "say": "those socks",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.56",
+   "id": "u0_0.s8.41",
    "voice": "Tuul",
    "say": "How much are these socks?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.57",
+   "id": "u0_0.s8.42",
    "voice": "Tuul",
    "say": "these postcards",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.58",
+   "id": "u0_0.s8.43",
    "voice": "Tuul",
    "say": "those postcards",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.59",
+   "id": "u0_0.s8.44",
    "voice": "Tuul",
    "say": "How much are those postcards?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.60",
+   "id": "u0_0.s8.45",
    "voice": "Tuul",
    "say": "this",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s8.61",
+   "id": "u0_0.s8.46",
    "voice": "Tuul",
    "say": "these",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s9.62",
+   "id": "u0_0.s9.47",
    "voice": "N",
    "say": [
     "How much are these socks?",
@@ -1816,7 +1729,7 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.s9.63",
+   "id": "u0_0.s9.48",
    "voice": "N",
    "say": "They're eight thousand won.",
    "rate": "normal",
@@ -1827,84 +1740,84 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.s10.64",
+   "id": "u0_0.s10.49",
    "voice": "Seller",
    "say": "Hi! Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.65",
+   "id": "u0_0.s10.50",
    "voice": "You",
    "say": "How much are these socks?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.66",
+   "id": "u0_0.s10.51",
    "voice": "Seller",
    "say": "They're six thousand won.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.67",
+   "id": "u0_0.s10.52",
    "voice": "You",
    "say": "And how much is that umbrella?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.68",
+   "id": "u0_0.s10.53",
    "voice": "Seller",
    "say": "That umbrella? It's fifteen thousand won.",
    "rate": "fast",
    "slow": true
   },
   {
-   "id": "u0_0.s10.69",
+   "id": "u0_0.s10.54",
    "voice": "You",
    "say": "Sorry? Again, please.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.70",
+   "id": "u0_0.s10.55",
    "voice": "Seller",
    "say": "It's fifteen thousand won.",
    "rate": "slow",
    "slow": true
   },
   {
-   "id": "u0_0.s10.71",
+   "id": "u0_0.s10.56",
    "voice": "You",
    "say": "That's expensive!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.72",
+   "id": "u0_0.s10.57",
    "voice": "Seller",
    "say": "OK. Twelve thousand won.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.73",
+   "id": "u0_0.s10.58",
    "voice": "You",
    "say": "OK. These socks and that umbrella, please.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.74",
+   "id": "u0_0.s10.59",
    "voice": "Seller",
    "say": "That's eighteen thousand won. Thank you!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.75",
+   "id": "u0_0.new.60",
    "voice": "N",
    "say": [
     "How much is this?",
@@ -1914,7 +1827,7 @@
    "slow": true
   },
   {
-   "id": "u0_0.new.76",
+   "id": "u0_0.new.61",
    "voice": "N",
    "say": [
     "How much are these?",
@@ -1924,7 +1837,7 @@
    "slow": true
   },
   {
-   "id": "u0_0.new.77",
+   "id": "u0_0.new.62",
    "voice": "N",
    "say": [
     "How much is that umbrella?",
@@ -1934,56 +1847,56 @@
    "slow": true
   },
   {
-   "id": "u0_0.new.78",
+   "id": "u0_0.new.63",
    "voice": "N",
    "say": "That's expensive!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.79",
+   "id": "u0_0.new.64",
    "voice": "N",
    "say": "These socks and that umbrella, please.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.80",
+   "id": "u0_0.new.65",
    "voice": "N",
    "say": "mug",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.81",
+   "id": "u0_0.new.66",
    "voice": "N",
    "say": "postcard",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.82",
+   "id": "u0_0.new.67",
    "voice": "N",
    "say": "socks",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.83",
+   "id": "u0_0.new.68",
    "voice": "N",
    "say": "fan",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.84",
+   "id": "u0_0.new.69",
    "voice": "N",
    "say": "umbrella",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.85",
+   "id": "u0_0.new.70",
    "voice": "N",
    "say": "expensive",
    "rate": "normal",

@@ -2,7 +2,8 @@
    Цэвэр логик: game-core.js (GMCore). Энд: DOM, дуу, хадгалалт, урсгал.
    v1-ээс хадгалсан: дууг нээх (iOS unlock), дуугүй/дотоод хөтөч илрүүлэх, хуваалцах урсгал, цагийн хамгаалалт (G === g && !g.over),
    ижил утгын бүлэг (distract), aria-live нэг бүс, ✓/✗ тэмдэг, lang="en".
-   v2.1 (review/game2_fixes_log.md): анхны зочинд «▶ Тоглох», туршлагын оноо, «Шат», ярих 3 түвшин (A/B/C), урилга. */
+   v2.1 (review/game2_fixes_log.md): анхны зочинд «▶ Тоглох», туршлагын оноо, «Шат», ярих 3 түвшин (A/B/C), урилга.
+   game_cta v1 (review/game_cta_patch.py, 2026-12-05): тоглоом бүрийн уриа, «юу хийж, юу авах» мөр, дүнгийн дараах алхам. */
 (function () {
   'use strict';
   var C = window.GMCore;
@@ -335,12 +336,29 @@
     ['sent', '🧱', 'Өгүүлбэр угсрах', 'Монгол өгүүлбэрийн утгаар англи өгүүлбэр угсраарай.'],
     ['speak', '🎤', 'Хэлээд үз', 'Англи өгүүлбэр, бэлэн хэллэгийг чангаар хэлээрэй.'],
     ['listen', '🎧', 'Сонсоод таних', 'Англи үгийг сонсоод аль үг болохыг сонгоорой.'],
-    ['quiz', '🧠', 'Сорил', 'Хичээлүүдийн 10 асуултад хариулаад тайлбарыг нь хараарай.']
+    ['quiz', '🧠', 'Сорил', 'Хичээлүүдээс авсан асуултад хариулаад зөв хариултыг нь хараарай.']
   ];
   var RULES = {
     race: '1 минутад аль болох олон англи үгийн монгол утгыг сонгоорой. Дараалан 3 удаа зөв хариулбал хариулт бүрт 2 дахин, 6 удаа зөв хариулбал 3 дахин их оноо авна. Буруу хариулт бүрт цаг тань 3 секундээр багасна.',
     match: 'Англи үгийг монгол утгатай нь хослуулаарай. Нийт 3 тойрог байна. Тойрог бүрт өмнөхөөсөө бага хугацаа өгнө. Буруу хос бүрт хугацаа тань 2 секундээр нэмэгдэнэ.'
   };
+  /* game_cta v1 (CONTENT_RULES §2в): [уриа, «юу хийж, юу авах» мөр]. Зөвхөн кодонд байгаа боломжийг амлана:
+     тоо нь start()-ын тоотой ижил (8 үг, 6 өгүүлбэр, 5 хэллэг, C.ROUNDS), «алдсан үг түрүүлж гарна» = ltPick (алдсан үг тэр өдөртөө
+     давтах хугацаа нь болно), «найздаа илгээж уралдана» = shareBlock + ?ch= (C.MODE_NAME-д байгаа тоглоом). */
+  var TRY_VAL = '11 минут · бүртгүүлэхгүй, үнэгүй · дэлгүүрт англиар үнэ асууж сурна';
+  var CTA = {
+    race: ['Тоглонгоо өөрийгөө сорьё', function () { return '1 минутад англи үгийн утгыг олно · оноогоо найздаа илгээж уралдана'; }],
+    match: ['Найзтайгаа хамт өөрийгөө сориорой', function () { return C.MATCH_ROUNDS * C.MATCH_PAIRS + ' хос үг, хэллэгийг ' + C.MATCH_ROUNDS + ' тойрогт хослуулна · хугацаагаа найздаа илгээж уралдана'; }],
+    spell: ['Тоглож байгаад суралцъя', function () { return '8 англи үгийг үсгээр нь угсарна · алдсан үгээ дараа нь давтана'; }],
+    sent: ['Өгүүлбэр угсарч сурцгаая', function () { return '6 англи өгүүлбэр угсарна · алдвал яагаад гэдгийг тайлбарлана'; }],
+    speak: ['Чангаар хэлж дадцгаая', function () { return '5 англи өгүүлбэрийг чангаар хэлнэ · дахин хэлэх өгүүлбэрээ төгсгөлд нь харна'; }],
+    listen: ['Сонсголоо сорьё', function () { return C.ROUNDS + ' англи үгийг сонсоод зөвийг нь сонгоно · оноогоо найздаа илгээж уралдана'; }],
+    quiz: ['Мэдлэгээ шалгаад суралцъя', function () { return C.ROUNDS + ' асуулт · алдсан асуултынхаа зөв хариултыг харна · оноогоо найздаа илгээж уралдана'; }],
+    daily: ['Өдөр бүр өөрийгөө сорьё', function () { return '5 асуулт · бүх хүнд ижил · өдөрт нэг удаа оролдоно' + (pre() ? '' : ' · дүнгээ найздаа илгээнэ'); }],
+    review: ['Мартахаасаа өмнө давтъя', function (n) { return 'Давтах хугацаа нь болсон ' + n + ' үг, өгүүлбэр · одоо давтвал удаан хугацаанд мартахгүй'; }]
+  };
+  function ctaVal(k, n) { return CTA[k] ? CTA[k][1](n) : ''; }
+  var CH_NOUN = { race: 'үгсээр', match: 'үгсээр', spell: 'үгсээр', listen: 'үгсээр', sent: 'өгүүлбэрүүдээр', quiz: 'асуултуудаар' };
   // Шат ахих тусам нээгдэх хувилбар (design S7)
   var UNLOCK = { match: [3, 'Шат 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Шат 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
   function lv() { return C.level(num(sget('xp', 0))).lv; }
@@ -410,10 +428,11 @@
     var t = h('h2', '', 'Өдрийн 5 · №' + no); t.id = 'gm-d5h'; box.appendChild(t);
     if (done) {
       var gr = h('p', 'gm-grid', C.grid(r.res)); gr.setAttribute('aria-label', d5Aria(r.res)); box.appendChild(gr);
+      box.appendChild(h('p', 'gm-cta', 'Маргааш дахин өөрийгөө сорьё'));
       box.appendChild(h('p', '', 'Та өнөөдрийн 5 асуултад хариулж дууслаа. Маргааш шинэ 5 асуулт гарна.'));
       if (!pre()) box.appendChild(btn('gm-btn', 'Дүнгээ хуваалцах', function () { shareDaily(no, r.res); }));
     } else {
-      box.appendChild(h('p', '', 'Өдөр бүр шинэ 5 асуулт гарна. Асуулт нь бүх хүнд адилхан. Та нэг л удаа оролдоно.'));
+      box.appendChild(h('p', 'gm-cta', CTA.daily[0])); box.appendChild(h('p', 'gm-val', ctaVal('daily')));   // game_cta
       var started = r && r.res.length;
       box.appendChild(btn('gm-btn', started ? 'Үргэлжлүүлэх (' + r.res.length + '/5)' : 'Эхлэх', function () { start('daily'); }));
     }
@@ -427,7 +446,8 @@
     t.appendChild(ic); t.appendChild(document.createTextNode(m[2])); b.appendChild(t);
     var off = '';
     if (k === 'listen' && !SOUND) off = 'Энэ тоглоомыг тоглохын тулд хуудсаа Chrome эсвэл Safari хөтчөөр нээгээрэй.';
-    b.appendChild(h('span', '', off || m[3]));
+    if (off || !CTA[k]) b.appendChild(h('span', '', off || m[3]));
+    else { b.appendChild(h('span', 'gm-cta', CTA[k][0])); b.appendChild(h('span', 'gm-val', ctaVal(k))); }   // game_cta
     var best = sget('best:' + k, null);
     if (typeof best === 'number' && isFinite(best) && !off) b.appendChild(h('span', 'gm-best', 'Таны дээд амжилт: ' + C.scoreText(k, best)));
     var u = UNLOCK[k];
@@ -435,9 +455,15 @@
     if (off) b.setAttribute('aria-disabled', 'true'); else b.onclick = function () { start(k); };
     return b;
   }
-  function chalCard() {
-    var ch = h('section', 'gm-chal gm-hero'); var p = h('p', 'gm-hero-t', C.chalText(CH)); ch.appendChild(p);
-    ch.appendChild(btn('gm-btn coral', 'Одоо тоглох', function () { start(CH.k, { ch: CH }); }));
+  function chalCard() {                                // game_cta: «Найз тань N оноо авсан. Давж чадах уу?» + юу хийх
+    var ch = h('section', 'gm-chal gm-hero'), who = CH.n || 'Найз тань', k = CH.k;
+    var p = h('p', 'gm-hero-t', k === 'match'
+      ? who + ' ' + C.MATCH_ROUNDS * C.MATCH_PAIRS + ' хос үг, хэллэгийг ' + C.secs(CH.s) + ' секундэд олсон. Түүнээс хурдан олж чадах уу?'
+      : who + ' «' + C.MODE_NAME[k] + '» тоглоомд ' + CH.s + ' оноо авсан. Давж чадах уу?');
+    ch.appendChild(p);
+    var same = CH.i && !(k === 'quiz' && !SOUND) && !(k === 'listen' && !SOUND);
+    ch.appendChild(h('p', 'gm-val', (same ? 'Та яг ижил ' + CH_NOUN[k] + ' тоглоно · ' : '«' + C.MODE_NAME[k] + '» · ') + 'дуусахад та хоёрын дүн зэрэгцэж харагдана'));
+    ch.appendChild(btn('gm-btn coral', 'Одоо тоглож давах', function () { start(CH.k, { ch: CH }); }));
     return ch;
   }
   function pastDayCard() {
@@ -484,7 +510,7 @@
     var due = dueCount();
     if (due >= 5) {
       var rv = btn('gm-card gm-review'), rt = h('b', '', '🔁 Давтах');
-      rv.appendChild(rt); rv.appendChild(h('span', '', 'Давтах хугацаа нь болсон үг, өгүүлбэр: ' + due + '. Одоо давтвал удаан хугацаанд мартахгүй.'));
+      rv.appendChild(rt); rv.appendChild(h('span', 'gm-cta', CTA.review[0])); rv.appendChild(h('span', 'gm-val', ctaVal('review', due)));
       rv.onclick = function () { start('review'); }; app.appendChild(rv);
     }
     if (!first) {                                      // цээжилсэн үг (box ≥3), design S8
@@ -543,13 +569,14 @@
     if (meta && lessonOpen(best, P)) return { href: 'lesson2.html#' + best, lesson: meta, words: words[best].length ? words[best] : null };
     var f = null;
     for (i = 0; i < ls.length; i++) if (lessonOpen(ls[i].id, P) && !(P.done && P.done[ls[i].id])) { f = ls[i]; break; }
-    if (!f) return { href: 'lesson2.html#u0_0', lesson: null, words: null, trial: true };   // нээлттэй хичээлгүй бол туршилтын хичээл
+    if (!f) return { href: 'lesson2.html?src=game#u0_0', lesson: null, words: null, trial: true };   // game_cta: эх сурвалж «game»   // нээлттэй хичээлгүй бол туршилтын хичээл
     return { href: 'lesson2.html#' + f.id, lesson: f, words: null };
   }
   function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : c.lesson.code + ' хичээлийг үзэх'; }
-  function ctaText(c) {
-    if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + c.lesson.code + ' ' + c.lesson.title + '» хичээлд заадаг. Энэ хичээлээ давтаарай.';
-    return 'Тоглоомын үгсийг Zero to Talk сургалтын хичээлүүдэд заадаг. 10 минутын туршилтын хичээлийг үнэгүй үзэж болно.';
+  function ctaText(c) {                                // game_cta: хичээлийн товчны доорх нэг мөр
+    if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + c.lesson.code + ' ' + c.lesson.title + '» хичээлд заадаг.';
+    if (c.trial || !c.lesson) return TRY_VAL;
+    return '«' + c.lesson.code + ' ' + c.lesson.title + '» бол таны дараагийн хичээл.';
   }
   // 3 дахь өдрөө тоглосон суралцагчид түвшин тогтоох сорил санал болгоно
   function invite(where) {
@@ -560,11 +587,6 @@
     var go = h('a', 'gm-btn', 'Түвшин тогтоох сорил өгөх (4–12 минут)'); go.href = 'place.html';
     go.onclick = function () { sset('placeGo', 1); stat('game_cta', { form: G ? G.kind : 'home', to: 'place_d3' }); };
     box.appendChild(go);
-    if (where === 'end') {
-      var c = lessonCta(G), L = h('a', 'gm-btn sec', ctaLabel(c)); L.href = c.href;
-      L.onclick = function () { stat('game_cta', { form: G ? G.kind : '', to: 'lesson' }); };
-      box.appendChild(L);
-    }
     if (where === 'home') box.appendChild(btn('gm-link', 'Дараа өгье', function () { sset('inv', today()); if (box.parentNode) box.parentNode.removeChild(box); say('Санал 7 хоногийн дараа дахин гарна.'); }));
     return box;
   }
@@ -636,12 +658,21 @@
       var sp = speakPool();
       pickIdx(sp, function (x) { return x.id ? sKey(x) : wKey(x); }, 5, rnd).forEach(function (s) { tasks.push({ t: 'speak', s: s }); });
     } else if (kind === 'listen') {
-      var simOnly = lv() >= UNLOCK.listen[0];
-      pickIdx(W.filter(function (w) { return w.en.length <= 24; }), wKey, C.ROUNDS, rnd).forEach(function (w) {
-        tasks.push({ t: 'listen', w: w, opts: C.listenOpts(w, 4, W, rnd, simOnly), optsMn: C.distract(w, 'mn', 4, W, rnd), auto: true });
+      var simOnly = lv() >= UNLOCK.listen[0], lp = W.filter(function (w) { return w.en.length <= 24; });
+      items = ch ? fromIdx(W, ch.i) : null;                // game_cta: найзын урилгаар яг ижил үгс
+      if (items && !(items.length === C.ROUNDS && items.every(function (w) { return lp.indexOf(w) >= 0; }))) items = null;
+      if (!items) items = ch ? C.shuffle(lp, rnd).slice(0, C.ROUNDS) : pickIdx(lp, wKey, C.ROUNDS, rnd);
+      G.idx = C.encIdx(idxOf(W, items));
+      items.forEach(function (w, i) {
+        var ro = C.rng(seed + ':ls:' + i);
+        tasks.push({ t: 'listen', w: w, opts: C.listenOpts(w, 4, W, ro, simOnly), optsMn: C.distract(w, 'mn', 4, W, ro), auto: true });
       });
     } else if (kind === 'quiz') {
-      C.pickQuiz(DATA.quiz, C.ROUNDS, SOUND, rnd).forEach(function (q) { tasks.push({ t: 'quiz', q: q }); });
+      var QZ = DATA.quiz, qs = ch ? fromIdx(QZ, ch.i) : null;   // game_cta: найзын урилгаар яг ижил асуулт (дуугүй бол сонсох асуултгүй)
+      if (qs && !(qs.length && qs.length <= C.ROUNDS && qs.every(function (q) { return SOUND || !C.needsAudio(q); }))) qs = null;
+      if (!qs) qs = C.pickQuiz(QZ, C.ROUNDS, SOUND, rnd);
+      G.idx = C.encIdx(idxOf(QZ, qs));
+      qs.forEach(function (q) { tasks.push({ t: 'quiz', q: q }); });
     } else if (kind === 'review') {
       var m = ltMap(), d = today(), due = [];
       W.forEach(function (w) { if (C.ltIsDue(m[wKey(w)], d)) due.push({ k: wKey(w), w: w, e: m[wKey(w)] }); });
@@ -657,7 +688,19 @@
     }
     G.tasks = tasks;
     if (!tasks.length) return home();
+    if (CTA[kind] && kind !== 'review' && !o.again) return ready();   // game_cta: эхлэх дэлгэц (дахин тоглоход алгасна)
     nextTask();
+  }
+  // game_cta: цаггүй тоглоомын эхлэх дэлгэц — уриа, «юу хийж, юу авах», нэг мөр дүрэм, найзын оноо, «Эхлэх»
+  function ready() {
+    var g = G, k = g.kind, m = MODES.filter(function (x) { return x[0] === k; })[0];
+    fresh(); header(TITLE[k], '');
+    var t = h('h1', 'gm-q gm-cta-h', CTA[k][0]); app.appendChild(t);
+    app.appendChild(h('p', 'gm-val', ctaVal(k)));
+    if (m) app.appendChild(h('p', 'gm-rules', m[3]));
+    if (g.ch) app.appendChild(h('p', 'gm-sub', 'Найзын тань амжилт: ' + C.scoreText(k, g.ch.s) + '. Үүнийг давж үзээрэй.'));
+    app.appendChild(btn('gm-btn coral', 'Эхлэх', function () { if (G !== g || g.over) return; nextTask(); }));
+    focusEl(t);
   }
 
   /* ---------- Даалгаврын дараалал (Өдрийн 5, угсрах, хэлэх, сонсох, сорил, давтах) ---------- */
@@ -1102,7 +1145,9 @@
     if (sget('seen:' + k, 0)) return countdown(3, then);
     fresh();
     header(k === 'race' ? '1 минутын уралдаан' : 'Хос олох уралдаан', '');
-    var t = h('h1', 'gm-q', 'Дүрэм'); app.appendChild(t);
+    var t = h('h1', 'gm-q gm-cta-h', CTA[k][0]); app.appendChild(t);   // game_cta
+    app.appendChild(h('p', 'gm-val', ctaVal(k)));
+    app.appendChild(h('h2', 'gm-rules-h', 'Дүрэм'));
     app.appendChild(h('p', 'gm-rules', RULES[k]));
     if (g.ch) app.appendChild(h('p', 'gm-sub', 'Найзын тань амжилт: ' + C.scoreText(k, g.ch.s) + '. Үүнийг давж үзээрэй.'));
     app.appendChild(btn('gm-btn coral', 'Эхлэх', function () { if (G !== g || g.over) return; sset('seen:' + k, 1); countdown(3, then); }));
@@ -1291,7 +1336,7 @@
     app.appendChild(brandLink());
     var sc, lower = C.lowerBetter(k), best = sget('best:' + k, null), up = false, first = false;
     if (typeof best !== 'number' || !isFinite(best)) best = null;   // эвдэрсэн хадгалалт (game2_fe N2)
-    var hasBest = k === 'race' || k === 'spell' || k === 'sent' || (k === 'match' && g.done);
+    var hasBest = k === 'race' || k === 'spell' || k === 'sent' || k === 'listen' || k === 'quiz' || (k === 'match' && g.done);
     if (hasBest) { first = best == null; up = C.isBest(g.score, best, lower); if ((first && g.score > 0) || up) sset('best:' + k, g.score); }
     if (k === 'daily') {
       var no = C.dayNo(g.day);
@@ -1340,37 +1385,46 @@
       stripParams();
     }
     if (k === 'daily' && g.practice) { DQ = null; stripParams(); }
-    // Үйлдэл: дахин тоглох нь гол товч (design S3)
-    if (k !== 'daily') app.appendChild(btn('gm-btn', 'Дахин тоглох', function () { start(k); }));
-    else if (!g.practice) {
-      if (!pre()) app.appendChild(btn('gm-btn coral', 'Дүнгээ хуваалцах', function () { shareDaily(no, g.res); }));
-      var cd = h('p', 'gm-sub gm-count-dn'); cd.setAttribute('role', 'timer'); app.appendChild(cd);
+    // game_cta: дүнгийн дараах уриа ба гурван алхам — дахин тоглох (гол товч, design S3) · найзаа урих · туршилтын хичээл
+    var canCh = !!(C.MODE_NAME[k] && g.score > 0), cta = lessonCta(g);
+    var nx = h('section', 'gm-next'), nh = h('h2', 'gm-next-h', k === 'daily' ? 'Маргааш дахин өөрийгөө сорьё' : canCh ? 'Найзтайгаа хамт өөрийгөө сориорой' : 'Дахин тоглоод өөрийгөө сорьё');
+    nh.id = 'gm-next-h'; nx.setAttribute('aria-labelledby', 'gm-next-h'); nx.appendChild(nh); app.appendChild(nx);
+    var val = function (t) { if (t) nx.appendChild(t.indexOf('**') >= 0 ? md('p', 'gm-val', t) : h('p', 'gm-val', t)); };
+    if (k !== 'daily') {
+      nx.appendChild(btn('gm-btn', 'Дахин тоглох', function () { start(k, { again: 1 }); }));
+      val(k === 'speak' ? (g.again.length ? 'Доорх өгүүлбэрүүдийг дахин чангаар хэлж үзээрэй.' : 'Дахин тоглоод хэлэх дадлаа бататгаарай.')
+        : k === 'quiz' ? 'Дахин тоглоход өөр асуултууд гарч болно.'
+        : g.miss.length ? 'Алдсан ' + (k === 'sent' ? 'өгүүлбэр' : k === 'review' ? 'зүйл' : 'үг') + ' тань дараагийн тоглолтод түрүүлж гарна.'
+        : hasBest && !first && !up ? 'Дээд амжилтаа ахиулаарай.' : '');
+    } else if (!g.practice) {
+      if (!pre()) { nx.appendChild(btn('gm-btn coral', 'Дүнгээ хуваалцах', function () { shareDaily(no, g.res); })); val('Асуулт нь бүх хүнд ижил тул найз тань хариулаад дүнгээ тантай харьцуулна.'); }
+      var cd = h('p', 'gm-sub gm-count-dn'); cd.setAttribute('role', 'timer'); nx.appendChild(cd);
       var upd = function () { cd.textContent = 'Шинэ асуулт гарах хүртэл: ' + C.hms(C.msToNext(nowMs())); };
       upd(); homeTimer = setInterval(upd, 1000);
     }
-    if (C.MODE_NAME[k] && g.score > 0) shareBlock(g);
+    if (canCh) { shareBlock(g); nx.appendChild(shareBox); }
+    var LL = h('a', 'gm-btn sec', ctaLabel(cta)); LL.href = cta.href; LL.onclick = function () { stat('game_cta', { form: k, to: 'lesson' }); };
+    nx.appendChild(LL); val(ctaText(cta));
     var r5 = d5Rec(today());
     if (k !== 'daily' && !(r5 && r5.res.length >= 5)) app.appendChild(btn('gm-btn sec', '«Өдрийн 5» асуулт таныг хүлээж байна →', function () { start('daily'); }));
     // Сургалт руу (v1: сайн оноотой бол түвшин тогтоох сорил түрүүлнэ). Анхны тоглоомд зөвхөн нэг холбоос (design S3)
     var ratio = g.tasks && g.tasks.length ? g.ok / g.tasks.length : 0;
     var strong = k === 'race' ? g.ok >= 20 : k === 'match' ? g.done && g.score <= 450 : ratio >= 0.8;
-    var inv = aw.days >= 3 ? invite('end') : null, cta = lessonCta(g);
-    var Ll = function (cls) { var L = h('a', cls, ctaLabel(cta)); L.href = cta.href; L.onclick = function () { stat('game_cta', { form: k, to: 'lesson' }); }; return L; };
+    var inv = aw.days >= 3 ? invite('end') : null;       // game_cta: хичээлийн холбоос «gm-next» дотор; энд зөвхөн түвшин тогтоох сорил
     if (inv) app.appendChild(inv);
-    else if (num(sget('games', 0)) <= 1 && !strong) { var qp = h('p', 'gm-quiet'); qp.appendChild(Ll('gm-qlink')); app.appendChild(qp); }
-    else {
+    else if (!(num(sget('games', 0)) <= 1 && !strong)) {   // анхны тоглоомд нэг л холбоос (design S3)
       var fc = h('div', 'gm-funnel');
       fc.appendChild(h('p', 'gm-q', 'Та англиар ярьж сурмаар байна уу?'));
-      fc.appendChild(md('p', 'gm-note', strong ? 'Та сайн мэдэж байна. Түвшин тогтоох сорил өгөөд өөрт тохирох хичээлээс эхлээрэй.' : ctaText(cta)));
+      fc.appendChild(h('p', 'gm-note', strong ? 'Та сайн мэдэж байна. Түвшин тогтоох сорил өгөөд өөрт тохирох хичээлээс эхлээрэй.' : 'Түвшин тогтоох сорил өгөөд өөрт тохирох хичээлээс эхлээрэй.'));
       var P2 = h('a', 'gm-btn sec', 'Түвшин тогтоох сорил өгөх (4–12 минут)'); P2.href = 'place.html';
       P2.onclick = function () { sset('placeGo', 1); stat('game_cta', { form: k, to: 'place' }); };
-      if (strong) { fc.appendChild(P2); fc.appendChild(Ll('gm-btn sec')); } else { fc.appendChild(Ll('gm-btn sec')); fc.appendChild(P2); }
+      fc.appendChild(P2);
       app.appendChild(fc);
     }
     app.appendChild(btn('gm-btn sec', 'Өөр тоглоом сонгох', leave));
     if (g.miss.length) {
       if (k === 'race') app.appendChild(h('p', 'gm-sub gm-pos', g.ok ? 'Та ' + g.ok + ' үг зөв таньлаа. Доорх үгсийг давтаад дахин оролдоорой.' : 'Доорх үгсийг давтаад дахин оролдоорой.'));
-      missList(k === 'quiz' ? 'Эдгээр асуултын зөв хариултыг давтаарай:' : 'Эдгээрийг давтаарай:', g.miss, 'Эдгээр нь дараагийн тоглоомуудад түрүүлж гарна.');
+      missList(k === 'quiz' ? 'Эдгээр асуултын зөв хариултыг давтаарай:' : 'Эдгээрийг давтаарай:', g.miss, k === 'quiz' ? '' : 'Эдгээр нь дараагийн тоглоомуудад түрүүлж гарна.');   // game_cta: сорилын асуулт давтлагын санд ордоггүй
     }
     if (g.again && g.again.length) missList('Дахин хэлж үзэх:', g.again, '');
     lbSubmit(g); mascot(up ? 'proud' : 'happy');
@@ -1439,6 +1493,7 @@
       if (!sheet.parentNode) { shareBox.insertBefore(sheet, b1.nextSibling); try { inp.focus(); } catch (e) {} say('Нэрээ бичээд «Илгээх» товчийг дараарай.'); }
     });
     shareBox.appendChild(b1);
+    shareBox.appendChild(h('p', 'gm-val', 'Найз тань яг ижил ' + (CH_NOUN[g.kind] || 'үгсээр') + ' тоглож, таны ' + (g.kind === 'match' ? 'хугацааг' : 'оноог') + ' давахыг оролдоно.'));   // game_cta
     var canFiles = !!(N.share && N.canShare && window.File);
     var row = h('p', 'gm-other'); row.appendChild(document.createTextNode('Бусад арга: '));
     row.appendChild(btn('gm-link', canFiles ? 'Зургаар хуваалцах' : 'Зургийг хадгалах', function () {

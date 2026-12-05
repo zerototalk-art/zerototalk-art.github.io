@@ -64,5 +64,23 @@
     };
   }
 
+  // funnel_patch.py (2026-12-03): «хуудас нээсэн» (pv) — таб бүрт нэг удаа, нэрээ нууцалсан (хуудасны нэр + src).
+  // Сервер: funnel.gs funnelPv_ (place.gs placeStat). Дээрх fetch-ийн боолт src-ийг нэмнэ. Урьдчилан харах (?preview=1), https биш үед илгээхгүй.
+  (function visit() {
+    try {
+      var api = (g.ZTT_CONFIG || {}).API_URL, ss = g.sessionStorage, loc = g.location || {};
+      if (!api || !ss || typeof g.fetch !== 'function') return;
+      if (/[?&]preview=1/.test(loc.search || '') || loc.protocol !== 'https:') return;
+      if (ss.getItem('ztt:pv')) return;
+      ss.setItem('ztt:pv', '1');
+      var page = String((loc.pathname || '').split('/').pop() || 'index.html').slice(0, 40);
+      var h = /^#(u\d{1,2}_\d{1,2})$/.exec(loc.hash || '');
+      if (h) page += '#' + h[1];
+      g.setTimeout(function () {
+        try { g.fetch(api, { method: 'POST', body: JSON.stringify({ action: 'placeStat', ev: 'pv', page: page }), keepalive: true })['catch'](function () {}); } catch (e) {}
+      }, 800);
+    } catch (e) { /* хувийн горим г.м.: тоолохгүй */ }
+  })();
+
   g.ZTT_SRC = { get: get, info: info };
 })(window);

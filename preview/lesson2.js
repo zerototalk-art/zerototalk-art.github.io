@@ -4421,16 +4421,18 @@
       }
       if (s.type === 'slides') { var go0 = function () { t7Run(s); }; if (!otGestured()) otUnblock(go0); else go0(); return true; }
       if (s.type === 'fixit') { otFocusSel('[data-a="t7-word"]'); return true; }
+      if (s.type === 'play') return plStart(s);   // play_step_patch.py
       return false;
     }
     function t7Complete(s) {
       if (s.type === 'shop') return t7ShopDone(s);
       if (s.type === 'slides') return !!S(s.id).vdone;
       if (s.type === 'fixit') return S(s.id).f >= s.items.length;
+      if (s.type === 'play') return plDone(s);   // play_step_patch.py: дөрвөн хэсэг бүгд
       if (s.type === 'record' && S(s.id).t7skip) return true;
       return null;
     }
-    function t7Primary(s) { if (s.type === 'shop' || s.type === 'slides' || s.type === 'fixit') return t7Complete(s) || (s.type === 'shop' && !!S(s.id).valve); return null; }
+    function t7Primary(s) { if (s.type === 'shop' || s.type === 'slides' || s.type === 'fixit' || s.type === 'play') return t7Complete(s) || (s.type === 'shop' && !!S(s.id).valve); return null; }
     function t7Next() { return false; }
     // Туршилтын хичээл: буруу хариултын дараа удаан дахин сонссоны дараа 4 секунд тоолоод өөрөө үргэлжилнэ (дурын товч зогсооно)
     function t7Bad(btn) {
@@ -4505,6 +4507,339 @@
     };
     function t7TryId() { var l = (INDEX && INDEX.lessons) || []; for (var i = 0; i < l.length; i++) if (l[i].kind === 'try') return l[i].id; return ''; }
 
+    /* =============== play: 4 хэсэгтэй дүрмийн тоглоом (review/play_step_patch.py; загвар anim/7A_interactive.html) ===============
+       Эзэн 2026-12-05 баталсан. Алхмын `games` (data_try.py): toggle (ойр/хол × нэг/олон), choose (is/are), plural (-s), length (this/these).
+       Англи дуу бүр хичээлийн бэлэн бичлэг (`aid`, build_try.py оноосон) хөдөлгүүрийн player-аар тоглоно; mp3 байхгүй үед л хөтчийн дуу.
+       Монгол бичвэрийг дуугаар уншуулахгүй. Хэсэг дуусахад дүгнэлтийн карт → «Дараагийн хэсэг» (⏩ асаалттай бол тоолоод өөрөө);
+       дөрвүүлээ дуусмагц л алхам дууссан (§26: «Дараах» цэнхэр болж, өөрөө шилжинэ). Эх: review/play_block.js. */
+    function plSt(s) {
+      var st0 = S(s.id);
+      if (!st0.pl) st0.pl = { p: 0, top: 0, fin: [0, 0, 0, 0], seen: {}, a: null, b: null, c: null, d: null };
+      var x = st0.pl;
+      if (!x.a) x.a = { near: 1, many: 0, found: { 'this': 1 } };
+      if (!x.b) x.b = { r: 0, pick: '', ok: 0, miss: 0 };
+      if (!x.c) x.c = { r: 0, ok: 0 };
+      if (!x.d) x.d = { heard: {}, quiz: 0, r: 0, ok: 0, miss: 0, pick: '' };
+      return x;
+    }
+    function plGame(s, k) { return (s.games || [])[k] || {}; }
+    function plDone(s) { var x = plSt(s); return x.fin.length >= 4 && x.fin.every(function (v) { return !!v; }); }
+    function plLive(s, my) { return my === OTT && R && R.steps && R.steps[R.i] === s; }
+    function plClip(o, end) { if (o) player.play(pobj({ aid: o.aid, say: o.say, en: o.clipText || '' }, o.who), end); }
+    // Богино дохио (зөв: хоёр өнгө, буруу: нэг нам): WebAudio, файлгүй. Яриаг таслахгүй.
+    var PLAC = null;
+    function plTick(ok) {
+      try {
+        var C = global.AudioContext || global.webkitAudioContext; if (!C) return;
+        var c = PLAC || (PLAC = new C()); if (c.state === 'suspended' && c.resume) c.resume();
+        var t = c.currentTime, tone = function (f, t0, d, v, type) {
+          var o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
+          g.gain.setValueAtTime(v, t + t0); g.gain.exponentialRampToValueAtTime(0.001, t + t0 + d);
+          o.connect(g); g.connect(c.destination); o.start(t + t0); o.stop(t + t0 + d + 0.05);
+        };
+        if (ok) { tone(880, 0, 0.25, 0.08, 'sine'); tone(1320, 0.09, 0.26, 0.06, 'sine'); } else tone(220, 0, 0.2, 0.06, 'triangle');
+      } catch (e) {}
+    }
+    function plConfetti(el) {
+      if (OTRM || !el || !el.getBoundingClientRect) return;
+      var r = el.getBoundingClientRect();
+      ['🎉', '⭐', '✨', '🎊'].forEach(function (e, i) {
+        var sp = doc.createElement('span'); sp.className = 'pl-cf'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = e;
+        sp.style.left = Math.round(r.left + r.width / 2 - 40 + i * 24) + 'px'; sp.style.top = Math.round(r.top) + 'px';
+        doc.body.appendChild(sp); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1100);
+      });
+    }
+    function plLead(t, anim) {   // «|»-ээр хуваасан; сондгой хэсэг шараар
+      var out = [], n = 0;
+      String(t || '').split('|').forEach(function (c, i) {
+        c.split(' ').filter(Boolean).forEach(function (w) { out.push('<span class="pl-w' + (i % 2 ? ' k' : '') + (anim ? '' : ' in') + '" data-n="' + (n++) + '">' + esc(w) + '</span>'); });
+      });
+      return out.join(' ');
+    }
+    function plTop(s, x) {
+      return '<ol class="pl-top" aria-label="Хэсгүүд">' + (s.games || []).map(function (g, k) {
+        var cls = (x.fin[k] ? ' done' : '') + (x.p === k ? ' now' : ''), can = k <= x.top && x.p !== k;
+        var lab = (k + 1) + '-р хэсэг' + (x.fin[k] ? ', дууссан' : x.p === k ? ', одоо' : '');
+        return '<li class="pl-seg' + cls + '">' + (can ? '<button type="button" data-a="pl-go" data-k="' + k + '" aria-label="' + esc(lab + '. Дахин тоглох') + '"><i><b></b></i></button>'
+          : '<span role="img" aria-label="' + esc(lab) + '"><i><b></b></i></span>') + '</li>';
+      }).join('') + '</ol>';
+    }
+    function plOver(s, x, k) {   // тухайн хэсгийн тойрог дууссан (дахин тоглож байхад карт эхнээсээ харагдахгүй)
+      var g = plGame(s, k);
+      if (g.kind === 'toggle') return !!x.fin[k];
+      if (g.kind === 'choose') return x.b.r >= (g.rounds || []).length;
+      if (g.kind === 'plural') return x.c.r >= (g.rounds || []).length;
+      return x.d.r >= (g.quiz || []).length;
+    }
+    function plDoneCard(s, x, k) {
+      var g = plGame(s, k); if (!x.fin[k] || !plOver(s, x, k)) return '';
+      return '<div class="pl-done" id="pl-done-' + esc(s.id) + '"><p>' + fmt(g.done) + '</p>' +
+        (k < (s.games || []).length - 1 ? '<button type="button" class="l2-primary pl-nextp" data-a="pl-next">' + plNextLab(x) + '</button>' : '') + '</div>';
+    }
+    function plNextLab(x) { return 'Дараагийн хэсэг' + (x.cd ? ' (' + x.cd + ')' : '') + ' <span aria-hidden="true">›</span>'; }
+
+    /* ---------- хэсэг бүрийн HTML (төлвөөс; дахин зурахад ижил) ---------- */
+    function plWord(g, a) { var c = null; (g.cells || []).forEach(function (x) { if (!!x.near === !!a.near && !!x.many === !!a.many) c = x; }); return c || {}; }
+    var PL_HTML = {
+      toggle: function (s, g, x) {
+        var a = x.a, c = plWord(g, a), b = g.btn || {};
+        return '<div class="pl-field" aria-hidden="true"><span class="pl-lab l">' + esc(g.near) + '</span><span class="pl-lab r">' + esc(g.far) + '</span>' +
+          '<span class="pl-me">' + esc(g.me || '🙋') + '</span><div class="pl-items ' + (a.near ? 'near' : 'far') + (a.many ? ' many' : '') + '" id="pl-items-' + esc(s.id) + '">' + plCups(g, a) + '</div></div>' +
+          '<button type="button" class="pl-word ' + (a.near ? 'near' : 'far') + '" id="pl-word-' + esc(s.id) + '" data-a="pl-hear" aria-label="' + esc(c.say || c.w) + ' — сонсох">' +
+            '<span lang="en" class="pl-wd">' + esc(c.w) + '</span><small lang="en" class="pl-ph">' + esc(c.say || '') + '</small></button>' +
+          '<div class="pl-ctl" role="group" aria-label="Ойр, хол"><button type="button" data-a="pl-pos" data-v="1" aria-pressed="' + !!a.near + '">' + esc(b.near) + '</button>' +
+          '<button type="button" data-a="pl-pos" data-v="0" aria-pressed="' + !a.near + '">' + esc(b.far) + '</button></div>' +
+          '<div class="pl-ctl" role="group" aria-label="Нэг, олон"><button type="button" data-a="pl-num" data-v="0" aria-pressed="' + !a.many + '">' + esc(b.one) + '</button>' +
+          '<button type="button" data-a="pl-num" data-v="1" aria-pressed="' + !!a.many + '">' + esc(b.many) + '</button></div>' +
+          '<ul class="pl-grid" aria-label="Олсон үгс">' + (g.cells || []).map(function (cc) {
+            var got = !!a.found[cc.w];
+            return '<li class="' + (got ? 'got' : '') + '" id="pl-g-' + esc(s.id) + '-' + esc(cc.w) + '"><b lang="en">' + esc(cc.w) + '</b><small>' + esc(cc.cap) + '</small>' +
+              '<span class="l2-sr">' + (got ? 'олдсон' : 'олдоогүй') + '</span></li>';
+          }).join('') + '</ul>';
+      },
+      choose: function (s, g, x) {
+        var b = x.b, n = (g.rounds || []).length, r = g.rounds[Math.min(b.r, n - 1)] || {}, fin = b.r >= n;
+        var gap = b.ok ? r.a : b.pick;
+        var sent = esc(g.frame || 'How much {gap} {dem}?').replace('{gap}', '<span class="pl-gap' + (b.ok ? ' ok' : b.pick ? ' no' : '') + '">' + (gap ? esc(gap) : '<span class="l2-sr">хоосон зай</span>') + '</span>').replace('{dem}', esc(r.dem));
+        return '<p class="pl-n">' + Math.min(b.r + 1, n) + ' / ' + n + '</p>' +
+          '<div class="pl-pic" role="img" aria-label="Зураг: ' + (r.a === 'are' ? 'олон зүйл' : 'нэг зүйл') + '">' + esc(r.pic) + '</div>' +
+          '<p class="pl-sent" lang="en">' + sent + '</p>' +
+          '<div class="pl-choices" role="group" aria-label="Сонголт">' + (g.opts || []).map(function (o) {
+            return '<button type="button" data-a="pl-b" data-v="' + esc(o) + '" lang="en"' + (fin || b.ok ? ' disabled' : '') + '>' + esc(o) + '</button>';
+          }).join('') + '</div>' +
+          '<p class="pl-fb" id="pl-fb-' + esc(s.id) + '">' + (b.ok ? fmt(g.ok[r.a]) : b.pick ? fmt(g.hint[r.a]) : '') + '</p>';
+      },
+      plural: function (s, g, x) {
+        var c = x.c, n = (g.rounds || []).length, r = g.rounds[Math.min(c.r, n - 1)] || {}, fin = c.r >= n, used = c.ok || fin;
+        return '<p class="pl-n">' + Math.min(c.r + 1, n) + ' / ' + n + '</p>' +
+          '<div class="pl-pic" role="img" aria-label="Зураг: олон зүйл">' + esc(r.pic) + '</div>' +
+          '<p class="pl-big" lang="en">' + esc(g.dem) + ' <span id="pl-w3-' + esc(s.id) + '">' + esc(r.noun) + (c.ok ? '<span class="pl-s">' + esc(g.add) + '</span>' : '') + '</span></p>' +
+          '<button type="button" class="pl-schip' + (used ? ' used' : '') + '" data-a="pl-s" aria-label="' + esc(g.add) + ' үсэг нэмэх"' + (used ? ' disabled aria-hidden="true" tabindex="-1"' : '') + '>' + esc(g.add) + '</button>' +
+          '<p class="pl-fb">' + (c.ok ? '✅ <b lang="en">' + esc(g.dem + ' ' + r.noun + g.add) + '</b>' : '') + '</p>';
+      },
+      length: function (s, g, x) {
+        var d = x.d, q = g.quiz || [], fin = d.r >= q.length, cur = q[Math.min(d.r, q.length - 1)];
+        var h = '<div class="pl-len">' + (g.bars || []).map(function (bb, j) {
+          return '<div class="pl-lr"><button type="button" data-a="pl-bar" data-j="' + j + '" aria-label="' + esc(bb.w) + ' — сонсох"><span lang="en">' + esc(bb.w) + '</span></button>' +
+            '<span class="pl-bar" id="pl-bar-' + esc(s.id) + '-' + j + '" style="width:' + (d.heard[bb.w] ? bb.len : 0) + '%"></span></div>';
+        }).join('') + '</div>';
+        if (d.quiz) {
+          h += '<p class="pl-task">' + fmt(g.quizTask) + '</p>' +
+            '<div class="pl-choices" role="group" aria-label="Сонголт">' + (g.bars || []).map(function (bb) {
+              var glow = !fin && !d.ok && d.miss >= 2 && bb.w === cur;
+              return '<button type="button" data-a="pl-q" data-v="' + esc(bb.w) + '" lang="en"' + (glow ? ' class="pl-glow"' : '') + (fin || d.ok ? ' disabled' : '') + '>' + esc(bb.w) + '</button>';
+            }).join('') + '</div>' +
+            (fin ? '' : '<p class="pl-again"><button type="button" class="l2-link" data-a="pl-replay"><span aria-hidden="true">🔊</span> Дахин сонсох</button></p>') +
+            '<p class="pl-fb" id="pl-fb-' + esc(s.id) + '">' + (d.ok ? '✅ <b lang="en">' + esc(cur) + '</b>' : d.pick ? fmt(g.wrong) : '') + '</p>';
+        }
+        return h;
+      }
+    };
+    function plCups(g, a) { var e = esc(g.icon || '☕'), n = a.many ? 3 : 1, h = ''; for (var i = 0; i < n; i++) h += '<span>' + e + '</span>'; return h; }
+    function plScene(s, x, anim) {
+      var k = x.p, g = plGame(s, k), fn = PL_HTML[g.kind];
+      return '<section class="pl-sc" data-kind="' + esc(g.kind) + '" aria-labelledby="pl-kick-' + esc(s.id) + '">' +
+        '<h3 class="pl-kick" id="pl-kick-' + esc(s.id) + '">' + esc(g.kick) + '</h3>' +
+        '<p class="pl-say">' + plLead(g.lead, anim) + '</p>' +
+        '<p class="pl-task">' + fmt(g.task) + '</p>' +
+        (fn ? fn(s, g, x) : '') + plDoneCard(s, x, k) + '</section>';
+    }
+    STEP.play = function (s) {
+      var x = plSt(s), anim = !x.seen[x.p] && !OTRM;
+      return '<div class="pl" id="pl-' + esc(s.id) + '">' + plTop(s, x) + '<div class="pl-stage" id="pl-st-' + esc(s.id) + '">' + plScene(s, x, anim) + '</div></div>';
+    };
+    // Хэсгийг дахин зурна (зөвхөн тайз); focusSel — фокусыг буцаана
+    function plDraw(s, focusSel, anim) {
+      var x = plSt(s), st = doc.getElementById('pl-st-' + s.id), top = root && root.querySelector('#pl-' + s.id + ' .pl-top');
+      if (!st) return redrawBody(focusSel);
+      st.innerHTML = plScene(s, x, !!anim && !OTRM);
+      if (top) { var t = doc.createElement('div'); t.innerHTML = plTop(s, x); top.parentNode.replaceChild(t.firstChild, top); }
+      if (anim) plReveal(s);
+      if (focusSel) { var f = st.querySelector(focusSel); if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }
+    }
+    function plReveal(s) {   // удиртгал үгээр үгээр гарна (нэг удаа)
+      var x = plSt(s); x.seen[x.p] = 1;
+      var ws = doc.querySelectorAll('#pl-st-' + s.id + ' .pl-w');
+      Array.prototype.forEach.call(ws, function (w, k) { if (OTRM) w.classList.add('in'); else setTimeout(function () { w.classList.add('in'); }, 150 + k * 170); });
+    }
+    function plCur() { var s = R && R.steps && R.steps[R.i]; return s && s.type === 'play' ? s : null; }
+    function plStopCd(x) { x.cdTok = (x.cdTok || 0) + 1; if (x.cd) { x.cd = 0; var b = doc.querySelector('.pl-nextp'); if (b) b.innerHTML = plNextLab(x); } }
+    // Хэсэг дууслаа: дүгнэлт, дохио, (сүүлийнх биш бол) «Дараагийн хэсэг» ба ⏩ асаалттай бол тоолоод өөрөө
+    function plFinish(s, k) {
+      var x = plSt(s), g = plGame(s, k), my = OTT; if (x.fin[k] && x.p !== k) return;
+      var first = !x.fin[k]; x.fin[k] = 1; x.top = Math.max(x.top, Math.min(k + 1, 3)); save();
+      plDraw(s, null); plTick(true);
+      var card = doc.getElementById('pl-done-' + s.id); if (card) { plConfetti(card); try { card.scrollIntoView({ block: 'nearest', behavior: OTRM ? 'auto' : 'smooth' }); } catch (e) {} }
+      announce(plain(g.done) + (k < 3 ? ' Дараагийн хэсэг.' : ''));
+      if (k >= (s.games || []).length - 1) {   // бүх хэсэг: алхам дууслаа → §26 «Дараах» / өөрөө шилжих
+        if (first) R.otLastWhy = plain(g.done);
+        otNav(); otLater(function () { if (plLive(s, my)) otCheck(); }, 400, true);
+        return;
+      }
+      var nb = doc.querySelector('.pl-nextp'); if (nb && otKbd) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
+      if (!otAuto()) return;
+      var sec = Math.max(3, Math.ceil(plain(g.done).length * 0.045) + 2) * (OTRM ? 2 : 1) * (otKbd ? 2 : 1), tok = (x.cdTok = (x.cdTok || 0) + 1);
+      x.cd = sec;
+      var tick = function () {
+        if (!plLive(s, my) || x.cdTok !== tok || x.p !== k) return;
+        var b = doc.querySelector('.pl-nextp');
+        if (x.cd <= 0) { x.cd = 0; return plGo(s, k + 1, true); }
+        if (b) b.innerHTML = plNextLab(x);
+        x.cd--; otLater(tick, 1000, true);
+      };
+      otLater(tick, 300, true);
+    }
+    // k-р хэсэг рүү (дахин тоглох бол тухайн хэсгийн тойргийг шинээр эхлүүлнэ; дууссан тэмдэг хэвээр)
+    function plGo(s, k, auto) {
+      var x = plSt(s); if (k < 0 || k >= (s.games || []).length) return;
+      plStopCd(x); player.stop();
+      x.p = k; x.top = Math.max(x.top, k);
+      if (x.fin[k]) { var g = plGame(s, k); if (g.kind === 'choose') x.b = null; if (g.kind === 'plural') x.c = null; if (g.kind === 'length') x.d = null; plSt(s); }
+      var anim = !x.seen[k]; save();
+      plDraw(s, null, anim);
+      var st = doc.getElementById('pl-st-' + s.id), g2 = plGame(s, k);
+      if (st) { try { st.scrollIntoView({ block: 'start', behavior: OTRM ? 'auto' : 'smooth' }); } catch (e) {} var f = st.querySelector('button:not([disabled]):not([hidden])'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }
+      announce(plain(g2.kick) + '. ' + plain(String(g2.lead || '').replace(/\|/g, ' ')) + ' ' + plain(g2.task).replace(/^👇\s*/, ''));
+      otNav();
+    }
+    function plStat(s, key, ok, skill) {   // эхний хариултыг алхмын статистикт (shop find-тэй ижил)
+      var a0 = attOf(R.lid), si = A.SK.indexOf(skill);
+      if (!a0.it[key] && si >= 0 && si < 4) { a0.it[key] = ok ? [1, si, s.id] : [0, si, s.id, []]; save(); }
+    }
+    function plShake(b) { if (!b || OTRM) return; b.classList.remove('pl-shake'); void b.offsetWidth; b.classList.add('pl-shake'); setTimeout(function () { b.classList.remove('pl-shake'); }, 450); }
+
+    /* ---------- 1. ойр/хол × нэг/олон ---------- */
+    function plToggle(s, near, many) {
+      var x = plSt(s), a = x.a, g = plGame(s, 0); plStopCd(x); a.modeled = 1;
+      if (near != null) a.near = near ? 1 : 0;
+      if (many != null) a.many = many ? 1 : 0;
+      var c = plWord(g, a), it = doc.getElementById('pl-items-' + s.id), w = doc.getElementById('pl-word-' + s.id);
+      if (it) { it.className = 'pl-items ' + (a.near ? 'near' : 'far') + (a.many ? ' many' : ''); it.innerHTML = plCups(g, a); }
+      if (w) {
+        w.innerHTML = '<span lang="en" class="pl-wd">' + esc(c.w) + '</span><small lang="en" class="pl-ph">' + esc(c.say || '') + '</small>';
+        w.className = 'pl-word ' + (a.near ? 'near' : 'far'); w.setAttribute('aria-label', (c.say || c.w) + ' — сонсох');
+        if (!OTRM && w.animate) { try { w.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 350 }); } catch (e) {} }
+      }
+      Array.prototype.forEach.call(doc.querySelectorAll('#pl-st-' + s.id + ' [data-a="pl-pos"]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === '1') === !!a.near)); });
+      Array.prototype.forEach.call(doc.querySelectorAll('#pl-st-' + s.id + ' [data-a="pl-num"]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === '1') === !!a.many)); });
+      plClip(c);
+      announce(plain(c.say || c.w) + ' — ' + plain(c.cap || ''));
+      if (!a.found[c.w]) {
+        a.found[c.w] = 1; save();
+        var cell = doc.getElementById('pl-g-' + s.id + '-' + c.w);
+        if (cell) { cell.className = 'got'; var sr = cell.querySelector('.l2-sr'); if (sr) sr.textContent = 'олдсон'; }
+        if (Object.keys(a.found).length > 1) plTick(true);
+      }
+      if (Object.keys(a.found).length >= 4 && !x.fin[0] && !a.pend) { a.pend = 1; var my = OTT; otLater(function () { a.pend = 0; if (plLive(s, my) && x.p === 0) plFinish(s, 0); }, 500, false); }
+    }
+    ACT['pl-pos'] = function (b) { var s = plCur(); if (s) plToggle(s, b.getAttribute('data-v') === '1', null); };
+    ACT['pl-num'] = function (b) { var s = plCur(); if (s) plToggle(s, null, b.getAttribute('data-v') === '1'); };
+    ACT['pl-hear'] = function () { var s = plCur(); if (!s) return; var x = plSt(s); plClip(plWord(plGame(s, 0), x.a)); };
+
+    /* ---------- 2. is / are ---------- */
+    ACT['pl-b'] = function (b) {
+      var s = plCur(); if (!s) return;
+      var x = plSt(s), g = plGame(s, 1), st = x.b, r = (g.rounds || [])[st.r], v = b.getAttribute('data-v'), my = OTT; if (!r || st.ok) return;
+      plStopCd(x);
+      var ok = v === r.a; plStat(s, s.id + '.pl.b' + st.r, ok && !st.miss, 'grammar'); plTick(ok);
+      if (ok) {
+        st.ok = 1; st.pick = v; plDraw(s, null); announce(plain(g.ok[r.a]));
+        plClip(r);
+        otLater(function () {
+          if (!plLive(s, my) || x.p !== 1) return;
+          st.r++;
+          if (st.r < g.rounds.length) { st.ok = 0; st.pick = ''; st.miss = 0; plDraw(s, '[data-a="pl-b"]'); } else plFinish(s, 1);   // сүүлийн хариулт харагдсаар
+        }, 1500, true);
+      } else {
+        st.pick = v; st.miss++; plDraw(s, '[data-a="pl-b"][data-v="' + v + '"]');
+        plShake(doc.querySelector('#pl-st-' + s.id + ' [data-a="pl-b"][data-v="' + v + '"]')); announce(plain(g.hint[r.a]));
+      }
+    };
+
+    /* ---------- 3. -s ---------- */
+    ACT['pl-s'] = function () {
+      var s = plCur(); if (!s) return;
+      var x = plSt(s), g = plGame(s, 2), st = x.c, r = (g.rounds || [])[st.r], my = OTT; if (!r || st.ok) return;
+      plStopCd(x); st.ok = 1; plDraw(s, null); plTick(true); plClip(r);
+      announce(g.dem + ' ' + r.noun + g.add);
+      otLater(function () {
+        if (!plLive(s, my) || x.p !== 2) return;
+        st.r++;
+        if (st.r < g.rounds.length) { st.ok = 0; plDraw(s, '[data-a="pl-s"]'); } else plFinish(s, 2);
+      }, 1400, true);
+    };
+
+    /* ---------- 4. this / these: урт, богино ---------- */
+    function plBar(s, j) {
+      var g = plGame(s, 3), bb = (g.bars || [])[j], el = doc.getElementById('pl-bar-' + s.id + '-' + j); if (!bb || !el) return;
+      if (OTRM) { el.style.width = bb.len + '%'; return; }
+      el.style.transition = 'none'; el.style.width = '0';
+      void el.offsetWidth; el.style.transition = ''; el.style.width = bb.len + '%';
+    }
+    function plQuizPlay(s, slowMs) {
+      var x = plSt(s), g = plGame(s, 3), w = (g.quiz || [])[x.d.r], my = OTT, bb = null;
+      (g.bars || []).forEach(function (b) { if (b.w === w) bb = b; });
+      if (bb) otLater(function () { if (plLive(s, my) && x.p === 3) plClip(bb); }, slowMs || 300, true);
+    }
+    ACT['pl-bar'] = function (b) {
+      var s = plCur(); if (!s) return;
+      var x = plSt(s), g = plGame(s, 3), d = x.d, j = Number(b.getAttribute('data-j')), bb = (g.bars || [])[j], my = OTT; if (!bb) return;
+      plStopCd(x); d.heard[bb.w] = 1; save();
+      plClip(bb); plBar(s, j);
+      if (!d.quiz && (g.bars || []).every(function (q) { return d.heard[q.w]; })) {
+        d.quiz = -1;
+        otLater(function () {
+          if (!plLive(s, my) || x.p !== 3) return;
+          d.quiz = 1; save(); plDraw(s, '[data-a="pl-q"]'); announce(plain(g.quizTask)); plQuizPlay(s, 200);
+        }, 1300, true);
+      }
+    };
+    ACT['pl-replay'] = function () { var s = plCur(); if (s) { plStopCd(plSt(s)); plQuizPlay(s, 0); } };
+    ACT['pl-q'] = function (b) {
+      var s = plCur(); if (!s) return;
+      var x = plSt(s), g = plGame(s, 3), d = x.d, q = g.quiz || [], w = q[d.r], v = b.getAttribute('data-v'), my = OTT; if (!w || d.ok) return;
+      plStopCd(x);
+      var ok = v === w; plStat(s, s.id + '.pl.d' + d.r, ok && !d.miss, 'pronunciation'); plTick(ok);
+      if (ok) {
+        d.ok = 1; d.pick = v; save(); plDraw(s, null); announce(w);
+        otLater(function () {
+          if (!plLive(s, my) || x.p !== 3) return;
+          d.r++; save();
+          if (d.r < q.length) { d.ok = 0; d.pick = ''; d.miss = 0; plDraw(s, '[data-a="pl-q"]'); var fb = doc.getElementById('pl-fb-' + s.id); if (fb) fb.innerHTML = fmt(g.again); plQuizPlay(s, 300); }
+          else plFinish(s, 3);
+        }, 1100, true);
+      } else {
+        d.pick = v; d.miss++; save(); plDraw(s, '[data-a="pl-q"][data-v="' + v + '"]');
+        plShake(doc.querySelector('#pl-st-' + s.id + ' [data-a="pl-q"][data-v="' + v + '"]')); announce(plain(g.wrong));
+        plQuizPlay(s, 600);
+      }
+    };
+    ACT['pl-next'] = function () { var s = plCur(); if (s) plGo(s, plSt(s).p + 1); };
+    ACT['pl-go'] = function (b) { var s = plCur(); if (s) plGo(s, Number(b.getAttribute('data-k')) || 0); };
+    // §26 дэгээ (try7a_block.js-ийн t7Start / t7Complete / t7Primary-аас дуудна)
+    // Алхам руу буцаж ирэхэд: тасарсан шилжилт (зөв хариулсан ч дараагийн тойрог руу шилжээгүй), хуучин тоолуурыг засна (гацахгүй)
+    function plFix(s) {
+      var x = plSt(s), g, n;
+      x.cd = 0; x.cdTok = (x.cdTok || 0) + 1; x.a.pend = 0;
+      if (Object.keys(x.a.found).length >= 4) x.fin[0] = 1;
+      g = plGame(s, 1); n = (g.rounds || []).length;
+      if (x.b.ok && x.b.r < n - 1) { x.b.r++; x.b.ok = 0; x.b.pick = ''; x.b.miss = 0; } else if (x.b.ok && x.b.r === n - 1) { x.b.r = n; x.fin[1] = 1; }
+      g = plGame(s, 2); n = (g.rounds || []).length;
+      if (x.c.ok && x.c.r < n - 1) { x.c.r++; x.c.ok = 0; } else if (x.c.ok && x.c.r === n - 1) { x.c.r = n; x.fin[2] = 1; }
+      g = plGame(s, 3); n = (g.quiz || []).length;
+      if (x.d.quiz === -1) x.d.quiz = 1;
+      if (x.d.ok && x.d.r < n - 1) { x.d.r++; x.d.ok = 0; x.d.pick = ''; x.d.miss = 0; } else if (x.d.ok && x.d.r === n - 1) { x.d.r = n; x.fin[3] = 1; }
+      x.fin.forEach(function (v, k) { if (v) x.top = Math.max(x.top, Math.min(k + 1, 3)); });
+    }
+    function plStart(s) {
+      plFix(s);
+      var x = plSt(s), my = OTT;
+      if (doc.getElementById('pl-st-' + s.id)) plDraw(s, null, !x.seen[x.p]);
+      if (t7Try() && !S(s.id).vseen) { S(s.id).vseen = 1; t7Stat('tl_video', { route: s.id }); }   // хуучин slides-ийн «дүрэм үзсэн» үзэгдэл хэвээр
+      // 1-р хэсэгт орж ирэхэд эхний хэлбэрийг (this mug) нэг удаа сонсгоно: хүснэгтэд «олдсон» гэж тэмдэглэсэн үгийг сонсоогүй үлдээхгүй
+      if (x.p === 0 && !x.a.modeled && otGestured()) otLater(function () { if (plLive(s, my) && x.p === 0 && !x.a.modeled) { x.a.modeled = 1; plClip(plWord(plGame(s, 0), x.a)); } }, OTRM ? 600 : 1500, true);
+      return true;
+    }
     function maxTries() { return R && (R.kind === 'test' || R.exam) ? 1 : 2; }   // 7 хоногийн шалгалтад нэг удаа хариулна
     function cssId(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, function (c) { return '\\' + c; }); }
     function refreshSw(k, focusSel) {

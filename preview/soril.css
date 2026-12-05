@@ -1,0 +1,56 @@
+/* «Сорил дадлага» (soril.html) — lesson2.css-ийн нэмэлт. Утас түрүүлж, 680px багана. iOS 14: flex gap, :has() хэрэглээгүй. */
+html,body{margin:0;background:#F4F7FE}
+@media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+.wrap2{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.hdr{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;padding:6px 0}
+.hdr a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:#1D4ED8;font:800 19px Montserrat,system-ui,sans-serif}
+.hdr a svg{margin-right:10px}
+.hdr .sr-tag{font:600 15px Montserrat,system-ui,sans-serif;color:#4A5570}
+@media (prefers-color-scheme:dark){.hdr a{color:#9DBBFF}.hdr .sr-tag{color:#B4BED6}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;color:#14213D;padding:8px;z-index:9}
+.l2 a.sr-btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:14px;min-height:48px;padding:12px 16px;margin:8px 0;border:1px solid var(--ctl);color:var(--blue-ink);background:var(--card)}
+.l2 a.sr-btn.l2-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.l2 .sr-price{font-size:20px;font-weight:800;margin:6px 0 10px}
+.l2 .sr-ul{margin:0 0 12px;padding-left:22px}.l2 .sr-ul li{margin:0 0 6px}
+.l2 .sr-kv{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.l2 .sr-kv span{color:var(--mute);margin-right:12px}.l2 .sr-kv b{text-align:right}
+.l2 .sr-code{font:800 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;background:var(--soft);border-radius:10px;padding:8px 12px;margin:0 8px 8px 0}
+.l2 .sr-parts .sr-part{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin:0 0 10px}
+.l2 .sr-part .sr-st{font-weight:600;color:var(--mute);margin-left:10px;white-space:nowrap}
+.l2 .sr-part.done{border-color:var(--ok)}.l2 .sr-part.done .sr-st{color:var(--ok)}
+.l2 .sr-timer{position:sticky;top:0;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.l2 .sr-timer.over{background:var(--warn);border-color:var(--mic);color:var(--coral-ink)}
+.l2 .sr-item{border-top:1px solid var(--line);padding:14px 0 6px}
+.l2 .sr-item:first-of-type{border-top:0}
+.l2 .sr-num{font-weight:700;color:var(--mute);margin-right:6px}
+.l2 .sr-q{font-size:18px;font-weight:600;margin:4px 0 10px}
+.l2 .sr-opt{display:block;width:100%;text-align:left;margin:0 0 8px;font-weight:500;font-size:17px}
+.l2 .sr-opt.sel{background:var(--soft);border-color:var(--blue);border-width:2px}
+.l2 .sr-opt.ok{background:var(--okbg);border-color:var(--ok)}.l2 .sr-opt.no{background:var(--badbg);border-color:var(--bad)}
+.l2 .sr-built{min-height:52px;border:2px dashed var(--ctl);border-radius:14px;padding:6px;margin:0 0 8px}
+.l2 .sr-built button,.l2 .sr-pool button{margin:4px;font-size:17px;font-weight:500;min-height:44px;padding:8px 12px}
+.l2 input.sr-in,.l2 textarea.sr-in{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--ctl);border-radius:12px;background:var(--card);color:var(--ink)}
+.l2 textarea.sr-in{min-height:200px;line-height:1.5}
+.l2 .sr-text{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0 12px;font-size:17px;line-height:1.6}
+.l2 .sr-blank{display:inline-block;min-width:48px;border-bottom:2px solid var(--ink);margin:0 2px}
+.l2 .sr-wc{color:var(--mute);font-weight:600;margin:6px 0}.l2 .sr-wc.warn{color:var(--coral-ink)}
+.l2 .sr-big{font-size:40px;font-weight:800;line-height:1.1;margin:6px 0}
+.l2 .sr-band{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-weight:600}
+.l2 .sr-band b.good{color:var(--ok)}.l2 .sr-band b.low{color:var(--bad)}
+.l2 .sr-kvr{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}.l2 .sr-kvr .sr-copy{margin:0 0 0 8px;min-height:40px;padding:6px 12px;font-size:15px}
+.l2 .sr-timer .sr-cnt{color:var(--mute);font-weight:600}
+.l2 .sr-hint{font-size:14px;margin:0 0 6px}
+.l2 .sr-rev{border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin:0 0 10px}
+.l2 .sr-rev summary{border:0;background:none;padding:8px 0;font-weight:600;min-height:44px;display:block}
+.l2 .sr-rev[open] summary{margin-bottom:6px}
+.l2 .sr-why{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0}
+.l2 .sr-tr{color:var(--mute);font-style:italic}
+.l2 s{color:var(--bad)}
+.l2 .sr-fb li{margin:0 0 8px}
+.l2 .sr-hist{display:block;width:100%;text-align:left;margin:0 0 10px}
+.l2 .sr-hist small{display:block;font-weight:500;color:var(--mute)}
+.l2 .sr-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;background:var(--soft);margin-left:6px}
+.l2 select.sr-in{font:inherit;font-size:17px;min-height:48px;border:1px solid var(--ctl);border-radius:12px;background:var(--card);color:var(--ink);padding:8px;width:100%}
+@media (min-width:700px){.l2 .sr-opt{display:inline-block;width:auto;min-width:46%;margin-right:8px}}
+@media (prefers-reduced-motion:reduce){.l2 *{transition:none!important}}
+@media print{.hdr,.l2 button{display:none}}
