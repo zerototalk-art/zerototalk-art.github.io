@@ -1,4 +1,11 @@
-/* Zero to Talk — Гишүүнчлэл (membership.js v1, review/membership_patch.py, эзэн 2026-12-05).
+/* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
+function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
+function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
+function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
+function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
+/* Zero to Talk — «Миний эрх», өдрийн хязгаар (membership.js v2, review/membership_patch.py; эзэн 2026-12-05, 2026-12-06: тусдаа
+   гишүүнчлэл байхгүй, «гишүүн» = насан туршийн эрхтэй хүн; review/offer_v2_log.md).
    learn.html, game.html: гишүүн биш хүн өдөрт 3 зүйл (сэдэв, тоглоом, дасгал) үнэгүй нээнэ. Нэг өдөр нэг зүйлийг дахин нээвэл
    тоологдохгүй. Тоо нь энэ хөтөчид (localStorage) хадгалагдана: v1-д зөвшөөрсөн (эзний шийдвэр). Гишүүн эсэхийг серверээс
    (action 'member', op 'me', Google нэвтрэлтийн токен ztt:token) шалгаад 12 цаг санана. Нууц түлхүүр энд байхгүй.
@@ -6,7 +13,7 @@
    member.html: гишүүнчлэлийн хуудас (нэвтрэх, төлөв, захиалга, дансны мэдээлэл серверээс). ES5 (iOS 14). */
 (function (g) {
   'use strict';
-  var COPY = {"alwaysFree": "Туршилтын хичээл, түвшин тогтоох сорил үргэлж үнэгүй.", "checking": "Гишүүнчлэлийг тань шалгаж байна…", "close": "Хаах", "course": "Сургалт авсан бол гишүүнчлэл насан туршдаа үнэгүй.", "excludes": "Сургалт, «Сорил дадлага» гишүүнчлэлд орохгүй. Тэдгээр нь тусдаа төлбөртэй.", "free": 3, "freeDay": "Гишүүн биш бол өдөрт 3 зүйлийг үнэгүй үзнэ.", "heroLimit": "Өдөрт 3 зүйл үнэгүй, гишүүдэд хязгааргүй.", "includes": "«Суралцах булан» хэсгийн бүх сэдэв (дүрэм, дуудлага, яриа, шинэ үг, «Үгийн сан»), бүх тоглоом, дасгалыг хязгааргүй үзнэ. Долоо хоног бүр нэмэгдэх шинэ оролцоотой зүйл ч багтана. Сэдэв, тоглоомын ахиц тань бүртгэлд хадгалагдаж, аль ч төхөөрөмжөөс үргэлжилнэ.", "join": "Гишүүнчлэлд нэгдэх", "left0": "Энэ бол өнөөдрийн сүүлийн үнэгүй зүйл.", "leftN": "Өнөөдөр үнэгүй үзэх {n} зүйл үлдлээ.", "limitH": "Өнөөдрийн үнэгүй 3 зүйлээ үзэж дууслаа", "limitP": "Гишүүн биш бол өдөрт 3 зүйлийг үнэгүй үзнэ. Маргааш дахин 3 зүйл нээгдэнэ.", "login": "Гишүүн бол нэвтрэх", "mine": "Та өнөөдөр {n} зүйл үзлээ. Гишүүн болбол хязгааргүй үргэлжлүүлнэ.", "mineW": "Та өнөөдөр {n} зүйл үзэж, {w} үгээр дасгал хийлээ. Гишүүн болбол хязгааргүй үргэлжлүүлнэ.", "newBadge": "Шинэ", "newH": "Энэ долоо хоногт нэмэгдсэн", "newMore": "Мөн {n} шинэ сэдэв бий.", "pitch": "Гишүүнчлэлд нэгдээрэй — жилд 12 900₮, бүх сурах зүйл хязгааргүй", "price": "12 900₮", "progEmpty": "Сэдэв нээгээд сонсож, давтаж, асуултад хариулаарай. Таны ахиц энд харагдана.", "progH": "Таны ахиц", "progItems": "Үзсэн зүйл: {n}", "progLines": "Дасгал хийсэн өгүүлбэр: {n}", "progLocal": "Ахиц энэ хөтөчид хадгалагдана. Гишүүн болбол бүртгэлдээ хадгалж, аль ч төхөөрөмжөөс үргэлжлүүлнэ.", "progRight": "Зөв хариулт: {n}", "progStreak": "Дараалсан өдөр: {n}", "progSync": "Сэдэв, тоглоомын ахиц тань бүртгэлд хадгалагдана.", "progWords": "Дасгал хийсэн үг: {n}", "resLines": "Та {r}/{n} өгүүлбэрээр дасгал хийлээ", "resQuiz": "Дүн: {r}/{n} зөв", "resWords": "Та {r}/{n} үгээр дасгал хийлээ", "soonBtn": "Удахгүй нээгдэнэ", "soonH": "Гишүүнчлэл удахгүй нээгдэнэ", "soonLogin": "Сургалт авсан бол гишүүнчлэл тань насан туршдаа үнэгүй. Шалгахын тулд Google бүртгэлээрээ нэвтэрээрэй.", "soonP": "Одоогоор «Суралцах булан» хэсгийн бүх сэдэв, тоглоом, дасгалыг хэн бүхэн хязгааргүй, үнэгүй үзнэ. Нээгдэхэд манай Facebook хуудсанд зарлана.", "term": "Гишүүнчлэл төлбөр баталгаажсан өдрөөс хойш 1 жил хүчинтэй.", "try": "Үнэгүй туршилтын хичээл"};
+  var COPY = {"alwaysFree": "Туршилтын хичээл, түвшин тогтоох сорил үргэлж үнэгүй.", "checking": "Эрхийг тань шалгаж байна…", "close": "Хаах", "course": "Эрх авсан бол «Суралцах булан», тоглоом, толь бичиг ч насан туршдаа хязгааргүй.", "free": 3, "freeDay": "Эрхгүй бол өдөрт 3 зүйлийг үнэгүй үзнэ.", "freeDaySoon": "Төлбөрийн хэсэг нээгдсэний дараа эрхгүй бол өдөрт 3 зүйлийг үнэгүй үзнэ.", "giftH": "Бэлгийн код", "giftNew": "Ашиглаагүй", "giftNone": "Одоогоор бэлгийн код алга. 3 найзын төлбөр баталгаажснаас 7 хоногийн дараа энд гарна.", "giftP": "Бэлгийн кодыг хүссэн хүндээ өгнө. Тэр хүн «Миний хуудас» хэсэгт кодоо бичээд насан туршийн эрх авна.", "giftUsed": "Ашигласан", "heroLimit": "Өдөрт 3 зүйл үнэгүй, эрхтэй бол хязгааргүй.", "includes": "Эрхтэй бол бүх хичээлийг дарааллаар нь үзэж, «Суралцах булан» хэсгийн бүх сэдэв, бүх тоглоом, дасгал, «Үгийн сан», толь бичгийг хязгааргүй ашиглана. Ахиц тань бүртгэлд хадгалагдаж, аль ч төхөөрөмжөөс үргэлжилнэ.", "invCopied": "Хуулагдлаа", "invCopy": "Холбоос хуулах", "invCount": "Таны холбоосоор эрх авсан найз: {n}/{need}", "invH": "Найзаа урих", "invHold": "{h} найзын төлбөр баталгаажаад 7 хоног болоогүй тул хараахан тоологдоогүй. Дараагийн найз тоологдох огноо: {d}.", "invNext": "Дахин {k} найз авбал танд 1 эрх бэлэглэнэ.", "invP": "Энэ холбоосыг найздаа илгээгээрэй. Холбоосоор орж эрх авсан найз тань 39 900₮ биш, 36 900₮ төлнө.", "invRules": ["Эрх авсан хүн бүрт «Миний хуудас» хэсэгт өөрийн урилгын холбоос гарна.", "Таны холбоосоор орж эрх авсан найз тань 39 900₮ биш, 36 900₮ төлнө.", "Таны холбоосоор 3 найз эрх авбал танд 1 насан туршийн эрх бэлэглэнэ. Бэлгийн кодыг хүссэн хүндээ өгнө.", "Найз бүр төлбөр нь баталгаажснаас 7 хоногийн дараа тоологдоно. Тэгээд бэлгийн код «Миний хуудас» хэсэгт гарч, цахим шуудангаар очно.", "Найзын тоо өөрөө тоологдоно. Мөнгө олгохгүй."], "invShare": "Хуваалцах", "invShareText": "Би англи хэлийг Zero to Talk цахим сургалтаар сурч байна. Энэ холбоосоор орвол эрх 39 900₮ биш, 36 900₮.", "invTotal": "Нийт {all} найз эрх авсан. Тоологдсон: {ready}. Бэлгийн код: {gifts}.", "join": "Эрх авах — 39 900₮", "joinRef": "Эрх авах — 36 900₮", "left0": "Энэ бол өнөөдрийн сүүлийн үнэгүй зүйл.", "leftN": "Өнөөдөр үнэгүй үзэх {n} зүйл үлдлээ.", "lifeH": "Танд насан туршийн эрх бий", "lifeP": "Бүх хичээл, хэсэг танд нээлттэй. Суурь, Дунд, Ахисан шат нэмэгдэхэд ч нэмэлт төлбөргүй нээгдэнэ.", "limitH": "Өнөөдрийн үнэгүй 3 зүйлээ үзэж дууслаа", "limitP": "Эрхгүй бол өдөрт 3 зүйлийг үнэгүй үзнэ. Маргааш дахин 3 зүйл нээгдэнэ.", "login": "Эрхтэй бол нэвтрэх", "mine": "Та өнөөдөр {n} зүйл үзлээ. Эрх авбал хязгааргүй үргэлжлүүлнэ.", "mineW": "Та өнөөдөр {n} зүйл үзэж, {w} үгээр дасгал хийлээ. Эрх авбал хязгааргүй үргэлжлүүлнэ.", "need": 3, "newBadge": "Шинэ", "newH": "Энэ долоо хоногт нэмэгдсэн", "newMore": "Мөн {n} шинэ сэдэв бий.", "noLifeH": "Танд одоогоор эрх алга", "path": [["1", "Шатаа сонгох", "place.html", "Түвшин тогтоох сорилоор аль шатнаас эхлэхээ мэдэнэ."], ["2", "Хичээл үзэх", "lesson2.html", "Хичээлээ дарааллаар нь үзнэ."], ["3", "Сорил өгөх", "soril.html", "«Сорил дадлага»-аар өөрийгөө шалгана."], ["4", "Ахицаа харах", "#mb-hist", "Дуусгасан хичээл, гэрийн даалгавраа харна."], ["5", "Тоглох", "game.html", "Тоглоом, «Ярилцах дасгал»-аар бататгана."], ["6", "Найзаа урих", "#mb-invite", "Найз тань 3 000₮ хямд авна. 3 найз авбал танд 1 эрх бэлэглэнэ."]], "pathH": "Таны зам", "payClosed": "Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа ингэж төлнө:", "pitch": "Эрх авбал бүх хичээл, сорил, тоглоом, толь бичиг насан туршдаа нээлттэй.", "price": "39 900₮", "progEmpty": "Сэдэв нээгээд сонсож, давтаж, асуултад хариулаарай. Таны ахиц энд харагдана.", "progH": "Таны ахиц", "progItems": "Үзсэн зүйл: {n}", "progLines": "Дасгал хийсэн өгүүлбэр: {n}", "progLocal": "Ахиц энэ хөтөчид хадгалагдана. Эрх авбал бүртгэлдээ хадгалж, аль ч төхөөрөмжөөс үргэлжлүүлнэ.", "progRight": "Зөв хариулт: {n}", "progStreak": "Дараалсан өдөр: {n}", "progSync": "Сэдэв, тоглоомын ахиц тань бүртгэлд хадгалагдана.", "progWords": "Дасгал хийсэн үг: {n}", "redeemBtn": "Ашиглах", "redeemH": "Бэлгийн код байна уу?", "redeemOk": "Баяр хүргэе! Насан туршийн эрх тань нээгдлээ.", "redeemP": "Кодоо бичээд «Ашиглах» товчийг дараарай. Насан туршийн эрх тань шууд нээгдэнэ.", "refOn": "Найзын урилгаар орсон тул эрх тань 36 900₮.", "resLines": "Та {r}/{n} өгүүлбэрээр дасгал хийлээ", "resQuiz": "Дүн: {r}/{n} зөв", "resWords": "Та {r}/{n} үгээр дасгал хийлээ", "soonBtn": "Удахгүй нээгдэнэ", "soonH": "Төлбөрийн хэсэг удахгүй нээгдэнэ", "soonLogin": "Эрхээ шалгах, найзаа урих, бэлгийн код ашиглахын тулд Google бүртгэлээрээ нэвтэрээрэй.", "soonP": "Одоогоор «Суралцах булан» хэсгийн бүх сэдэв, тоглоом, дасгалыг хэн бүхэн хязгааргүй, үнэгүй үзнэ. Төлбөрийн хэсэг нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.", "term": "Эрх насан туршдаа хүчинтэй. Нэг удаа төлнө.", "try": "Үнэгүй туршилтын хичээл"};
   var C = g.ZTT_CONFIG || {}, doc = g.document;
   var KDAY = 'ztt:mbday', KMB = 'ztt:mb', TTL = 12 * 36e5;
   // Хязгаар зөвхөн төлбөр нээгдсэний дараа (эзэн 2026-12-05): config.js L2_PAY_LIVE === true (серверийн PAY_OPEN = 1-тэй хамт асаана)
@@ -105,17 +112,15 @@
     var f = box.querySelector('h2'); if (f) { f.setAttribute('tabindex', '-1'); try { f.focus(); } catch (e) {} }
     return box;
   }
-  function limitScreen() {
+  function limitScreen() {   // ГАНЦ товч «Эрх авах — 39 900₮» (эзэн 2026-12-06) + хаах
     shell([
       el('h2', { id: 'mb-h', class: 'mb-h', text: COPY.limitH }),
       el('p', { text: COPY.limitP }),
       mine() ? el('p', { class: 'mb-mine', text: mine() }) : null,
       el('p', { class: 'mb-pitch', text: COPY.pitch }),
-      el('p', { class: 'mb-course', text: COPY.course }),
-      el('a', { class: 'mb-btn mb-pri', href: backHref(), 'data-a': 'mb-join', text: COPY.join }),
-      token() ? null : el('a', { class: 'mb-btn', href: backHref(), 'data-a': 'mb-login', text: COPY.login }),
-      el('a', { class: 'mb-btn', href: 'lesson2.html#u0_0', text: COPY['try'] }),
-      el('button', { type: 'button', class: 'mb-btn mb-x', text: COPY.close, on: { click: close } })
+      refCode() ? el('p', { class: 'mb-course', text: COPY.refOn }) : null,
+      el('a', { class: 'mb-btn mb-pri', href: 'app.html#buy', 'data-a': 'mb-join', text: COPY.join }),
+      el('button', { type: 'button', class: 'mb-x2', 'aria-label': COPY.close, text: '×', on: { click: close } })
     ]);
   }
   function checking() { shell([el('h2', { id: 'mb-h', class: 'mb-h', text: COPY.checking })]); }
@@ -180,83 +185,159 @@
       g.google.accounts.id.renderButton(slot, { theme: 'outline', size: 'large', text: 'signin_with', locale: 'mn' });
     })();
   }
+  /* «Миний эрх / Найзаа урих» (эзэн 2026-12-06): насан туршийн эрх, урилгын холбоос, x/3, бэлгийн код, бэлгийн код ашиглах.
+     Сервер: action 'offer' (offer.gs) op 'me' | 'redeem'. Худалдан авалт өөрөө app.html#buy (Code.gs order_, урилгын код ztt:ref). */
+  function offerApi(op, data) {
+    if (!C.API_URL) return Promise.resolve({ ok: false, error: 'noapi', message: 'Тохиргоо дутуу байна. Бидэнд мэдэгдээрэй.' });
+    var body = { action: 'offer', op: op, token: token() };
+    Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.text(); }).then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (e) { return { ok: false, error: 'busy', message: 'Түр ачаалалтай байна. Хэсэг хүлээгээд дахин оролдоорой.' }; }
+      if (j && j.error === 'auth') { lsDel('ztt:token'); lsDel('ztt:me'); lsDel(KMB); }
+      return j || { ok: false, error: 'server' };
+    }, function () { return { ok: false, error: 'net', message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+  }
+  function refCode() { var r = lsGet('ztt:ref'); return r && /^Z[A-HJ-NP-Z2-9]{7}$/.test(r.c) && Date.now() - Number(r.t) < 60 * 864e5 ? r.c : null; }
+  function copyBtn(label, value, node) {
+    return el('button', { type: 'button', class: 'mb-copy', text: label, on: { click: function (e) {
+      var b = e.currentTarget, no = function () { try { var rg = doc.createRange(); rg.selectNodeContents(node); var s = g.getSelection(); s.removeAllRanges(); s.addRange(rg); } catch (x) {} b.textContent = 'Хуулж чадсангүй. Гараар хуулаарай.'; };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { b.textContent = COPY.invCopied; }, no); else no(); } catch (x) { no(); }
+    } } });
+  }
   function page(root) {
-    var back = safeBack();
     function put(kids) { if (poll) { clearInterval(poll); poll = null; } root.innerHTML = ''; kids.forEach(function (k) { if (k) root.appendChild(k); }); }
     function card(kids, cls) { return el('div', { class: 'l2-card mb-card' + (cls ? ' ' + cls : '') }, kids); }
     function go(text, href, pri) { return el('a', { class: 'mb-btn' + (pri ? ' mb-pri' : ''), href: href, text: text }); }
-    function cont() { return go('Үргэлжлүүлэх', back, true); }
     function fail(r) { put([card([el('p', { text: (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.' }), el('button', { type: 'button', class: 'mb-btn mb-pri', text: 'Дахин оролдох', on: { click: start } })])]); }
-    // Хязгаар, төлбөр нээгдэхээс өмнө (ACTIVE биш): «удахгүй» мөр, нэгдэх товч идэвхгүй (indep_qa M5)
-    [].forEach.call(doc.querySelectorAll('[data-mb-live]'), function (x) { x.hidden = !ACTIVE; });
-    [].forEach.call(doc.querySelectorAll('[data-mb-soon]'), function (x) { x.hidden = ACTIVE; });
-    function soonJoin() { return el('button', { type: 'button', class: 'mb-btn', 'data-a': 'mb-order', disabled: 'disabled', 'aria-disabled': 'true', text: COPY.join + ' · ' + COPY.soonBtn }); }
+    function buyBtn() {
+      var lab = refCode() && COPY.joinRef ? COPY.joinRef : COPY.join;   // урилгаар орсон найзад 36 900₮ (эцсийн шалгалт C-D3)
+      return ACTIVE ? el('a', { class: 'mb-btn mb-pri', href: 'app.html#buy', 'data-a': 'mb-order', text: lab })
+        : el('button', { type: 'button', class: 'mb-btn', 'data-a': 'mb-order', disabled: 'disabled', 'aria-disabled': 'true', text: lab + ' · ' + COPY.soonBtn });
+    }
+    // **англи хэллэг** → <b>: эхлээд бүгдийг escape хийнэ, дараа нь л тод (эцсийн шалгалт C-D2; talk.js rich()-тэй ижил)
+    function boldSpan(cls, s) {
+      var sp = el('span', { class: cls });
+      sp.innerHTML = String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\*\*([^*]{1,80})\*\*/g, '<b>$1</b>');
+      return sp;
+    }
+    function redeemCard() {
+      var inp = el('input', { type: 'text', id: 'mb-gift-in', class: 'mb-in', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '24', 'aria-describedby': 'mb-gift-p', placeholder: 'GIFT-XXXX-XXXX-XXXX' });
+      var msg = el('p', { class: 'mb-msg', role: 'status', 'aria-live': 'polite' });
+      var btn = el('button', { type: 'button', class: 'mb-btn', 'data-a': 'mb-redeem', text: COPY.redeemBtn, on: { click: function () {
+        var v = String(inp.value || '').trim(); if (!v) { inp.focus(); return; }
+        btn.disabled = true; msg.textContent = COPY.checking;
+        offerApi('redeem', { code: v }).then(function (r) {
+          btn.disabled = false;
+          if (r && r.ok) { lsDel(KMB); lsDel('ztt:me'); msg.textContent = COPY.redeemOk; setTimeout(start, 1200); return; }
+          if (r && r.error === 'auth') return start();
+          msg.textContent = (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.';
+        });
+      } } });
+      return card([el('h2', { text: COPY.redeemH }), el('p', { id: 'mb-gift-p', class: 'l2-mute', text: COPY.redeemP }),
+        el('label', { 'for': 'mb-gift-in', class: 'mb-lbl', text: COPY.giftH }), inp, btn, msg], 'l2-soft mb-redeem');
+    }
+    function pathCard() {
+      return card([el('h2', { text: COPY.pathH }), el('ol', { class: 'mb-path' }, COPY.path.map(function (x) {
+        return el('li', {}, [el('a', { href: x[2] }, [el('b', { text: x[1] }), el('span', { text: x[3] })])]);
+      }))]);
+    }
+    function inviteCard(r) {
+      var link = 'https://' + (C.SITE || 'zerototalk-art.github.io') + '/?ref=' + encodeURIComponent(r.invite.code);
+      var lk = el('b', { class: 'mb-code mb-link', 'data-mb': 'invite', text: link });
+      var n = Math.max(0, Number(r.count) || 0), need = Number(r.need) || COPY.need, cn = Math.max(0, Number(r.ready != null ? r.ready : r.count) || 0), rem = need - (cn % need);
+      var kids = [el('h2', { id: 'mb-invite', text: COPY.invH }), el('p', { text: COPY.invP }), el('div', { class: 'mb-kv' }, [lk]),
+        el('div', { class: 'mb-row' }, [copyBtn(COPY.invCopy, link, lk), navigator.share ? el('button', { type: 'button', class: 'mb-copy', text: COPY.invShare, on: { click: function () {
+          try { navigator.share({ title: 'Zero to Talk', text: COPY.invShareText, url: link }).catch(function () {}); } catch (e) {}
+        } } }) : null]),
+        el('p', { class: 'mb-count', 'data-mb': 'count', text: COPY.invCount.replace('{n}', String(cn % need)).replace('{need}', String(need)) }),
+        el('div', { class: 'mb-bar', role: 'img', 'aria-label': COPY.invCount.replace('{n}', String(cn % need)).replace('{need}', String(need)) }, [el('span', { style: 'width:' + Math.round((cn % need) * 100 / need) + '%' })]),
+        el('p', { class: 'l2-mute', text: COPY.invNext.replace('{k}', String(rem)) })];
+      // нийт найз, тоологдсон, хүлээгдэж буй (7 хоног) — review C-L5, B-M4
+      var ready = Math.max(0, Number(r.ready) || 0), held = Math.max(0, n - ready), gifts0 = (r.gifts || []).length;
+      if (n) kids.push(el('p', { class: 'l2-mute', 'data-mb': 'total', text: COPY.invTotal.replace('{all}', String(n)).replace('{ready}', String(ready)).replace('{gifts}', String(gifts0)) }));
+      if (held) kids.push(el('p', { class: 'l2-mute', 'data-mb': 'hold', text: COPY.invHold.replace('{h}', String(held)).replace(' Дараагийн найз тоологдох огноо: {d}.', r.nextDate ? ' Дараагийн найз тоологдох огноо: ' + r.nextDate + '.' : '') }));
+      kids.push(el('h3', { text: COPY.giftH }));
+      var gifts = r.gifts || [];
+      if (!gifts.length) kids.push(el('p', { class: 'l2-mute', text: COPY.giftNone }));
+      else {
+        kids.push(el('p', { class: 'l2-mute', text: COPY.giftP }));
+        kids.push(el('ul', { class: 'mb-gifts' }, gifts.map(function (x) {
+          var c = el('b', { class: 'mb-code', text: x.code });
+          return el('li', {}, [c, el('span', { class: 'mb-st', text: x.used ? COPY.giftUsed : COPY.giftNew }), x.used ? null : copyBtn(COPY.invCopy.replace('Холбоос', 'Код'), x.code, c)]);
+        })));
+      }
+      kids.push(el('ul', { class: 'mb-rules' }, COPY.invRules.map(function (x) { return el('li', { text: x }); })));
+      return card(kids, 'mb-inv');
+    }
+    // «Миний хуудас» (эзэн 2026-12-06): нэг газар — эрх, түвшин, ахиц, түүх, батламж, урилга
+    var LIX = null;   // lessons2/index.json: хичээлийн код, гарчиг
+    function lname(id) { var m = LIX && LIX[id]; return m ? (m.code && m.code !== '★' ? ztC4Lab(m) + ' · ' : '') + m.title : id; }
+    function bar(pct, label) { return el('div', { class: 'mb-bar', role: 'img', 'aria-label': label }, [el('span', { style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' })]); }
+    function day(t) { var d = new Date(Number(t) + 8 * 36e5); return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10).replace(/-/g, '.'); }
+    var LVN = { A1: 'Анхан шат (A1)', A2: 'Суурь шат (A2)', B1: 'Дунд шат (B1)', B2: 'Ахисан шат (B2)' };   // core4: CONTENT_RULES §5
+    function levelCard(r) {
+      var lv = r.level || (lsGet('ztt:level') || ''); if (lv === 'A2' && !r.level) lv = 'A1';   // core4: хуучин хөтчийн «A2» = Анхан
+      return card([el('h2', { text: 'Таны шат' }), el('p', { class: 'mb-count', 'data-mb': 'level', text: LVN[lv] || 'Тогтоогоогүй' }),
+        el('p', { class: 'l2-mute', text: 'Шатаа түвшин тогтоох сорилоор тогтооно. Дахин өгвөл шат тань шинэчлэгдэж болно.' }), go(lv ? 'Түвшин тогтоох сорил дахин өгөх' : 'Түвшин тогтоох сорил өгөх', 'place.html', !lv)]);
+    }
+    function historyCards(r) {
+      var out = [], total = (LIX && LIX._n) || 56, n = (r.lessons || []).length, hwk = Object.keys(r.hw || {});
+      var hc = [el('h2', { id: 'mb-hist', text: 'Ахиц' }), el('p', { class: 'mb-count', text: 'Үзсэн хичээл: ' + n + ' / ' + total }), bar(n * 100 / total, 'Үзсэн хичээл ' + n + ' / ' + total)];
+      if (n) hc.push(el('details', { class: 'mb-det' }, [el('summary', { text: 'Үзсэн хичээлүүд (' + n + ')' }), el('ul', { class: 'mb-hist' }, r.lessons.slice().reverse().map(function (x) {
+        return el('li', {}, [el('a', { href: 'lesson2.html#' + x.id, text: lname(x.id) }), el('span', { class: 'mb-st', text: day(x.t) })]);
+      }))]));
+      if (hwk.length) hc.push(el('details', { class: 'mb-det' }, [el('summary', { text: 'Гэрийн даалгавар (' + hwk.length + ')' }), el('ul', { class: 'mb-hist' }, hwk.map(function (id) {
+        var h = r.hw[id] || {}; return el('li', {}, [el('span', { text: lname(id) }), el('span', { class: 'mb-st', text: h.status === 'checked' && h.score != null ? 'Оноо: ' + h.score : 'Шалгаж байна' })]);
+      }))]));
+      out.push(card(hc));
+      var so = r.soril || [];
+      var sc = [el('h2', { text: 'Сорил' })];
+      if (!so.length) sc.push(el('p', { class: 'l2-mute', text: 'Одоогоор бүтэн сорил өгөөгүй байна.' }));
+      else sc.push(el('ul', { class: 'mb-hist mb-chart' }, so.slice(-12).map(function (x) {
+        return el('li', {}, [el('span', { text: (x.date || '') + ' · ' + x.v.replace(/^a2\.v0?/, '') + '-р сорил' + (x.n > 1 ? ' (дахин)' : '') }), bar(x.ov, x.ov + '%'), el('b', { text: x.ov + '%' })]);
+      })));
+      sc.push(go('«Сорил дадлага» руу', 'soril.html' + (r.level ? '#?lvl=' + r.level : '')));
+      out.push(card(sc));
+      var tk = r.talk || [];
+      out.push(card([el('h2', { text: 'Ярилцах дасгал' }), tk.length ? el('ul', { class: 'mb-hist' }, tk.slice(0, 10).map(function (x) {
+        return el('li', {}, [el('span', { text: x.date + ' · ' + x.turns + ' ээлж' + (x.fixes ? ' · засвар ' + x.fixes : '') }), x.good ? boldSpan('l2-mute', x.good) : null]);
+      })) : el('p', { class: 'l2-mute', text: 'Одоогоор ярилцаагүй байна.' }), go('Ярилцаж эхлэх', 'talk.html')]));
+      var vs = lsGet('ztt:vocab'), words = vs && vs.w ? Object.keys(vs.w).length : 0;
+      out.push(card([el('h2', { text: 'Үгийн сан' }), el('p', { class: 'mb-count', text: 'Цээжилж буй үг: ' + words }), go('«Үгийн сан», толь бичиг', 'learn.html#vocab')]));
+      var ce = r.certs || [];
+      out.push(card([el('h2', { text: 'Батламж' }), ce.length ? el('ul', { class: 'mb-hist' }, ce.map(function (x) { return el('li', {}, [el('a', { href: 'check.html?id=' + encodeURIComponent(x.id), text: x.id }), el('span', { class: 'mb-st', text: x.date })]); }))
+        : el('p', { class: 'l2-mute', text: 'Анхан шатыг дүүргээд эцсийн шалгалтад тэнцвэл батламж энд гарна.' })]));
+      return out;
+    }
     function start() {
       if (!token()) {
-        if (!ACTIVE) {
-          var sb = card([el('h2', { text: COPY.soonH }), el('p', { text: COPY.soonP }), soonJoin()]);
-          var lb = card([el('p', { class: 'l2-mute', text: COPY.soonLogin })], 'l2-soft');
-          put([sb, lb, card([go('Буцах', back)], 'l2-soft')]);
-          signIn(lb, start);
-          return;
-        }
-        var box = card([el('h2', { text: 'Нэгдэх эсвэл гишүүнчлэлээ шалгахын тулд Google бүртгэлээрээ нэвтэрээрэй' }),
-          el('p', { class: 'l2-mute', text: 'Гишүүнчлэл Google бүртгэлд тань холбогдох тул аль ч төхөөрөмжөөс нэвтэрч ашиглана.' })]);
-        put([box, card([el('p', { text: COPY.freeDay + ' ' + COPY.alwaysFree }), go('Буцах', back)], 'l2-soft')]);
-        signIn(box, start);
+        var lb = card([el('h2', { text: COPY.soonLogin })]);
+        put([lb, card([el('p', { text: (ACTIVE ? COPY.freeDay : COPY.freeDaySoon) + ' ' + COPY.alwaysFree }), refCode() ? el('p', { class: 'mb-course', text: COPY.refOn }) : null, ACTIVE ? buyBtn() : el('p', { class: 'l2-note', text: COPY.soonP })], 'l2-soft')]);
+        signIn(lb, start);
         return;
       }
       put([el('p', { class: 'l2-mute', text: COPY.checking })]);
-      api('me').then(function (r) {
+      var ixp = LIX ? Promise.resolve() : fetch('lessons2/index.json').then(function (x) { return x.json(); }).then(function (ix) {
+        LIX = { _n: (ix.order || []).length || 56 }; (ix.lessons || []).forEach(function (m) { if (m && m.id) LIX[m.id] = m; });
+      }, function () { LIX = { _n: 56 }; });
+      Promise.all([offerApi('profile'), ixp]).then(function (a) {
+        var r = a[0];
         if (!r.ok) { if (r.error === 'auth') return start(); return fail(r); }
-        remember(r);
-        if (r.member) {
-          var txt = r.lifetime ? 'Сургалт авсан тул гишүүнчлэл тань насан туршдаа үнэгүй.' : r.until ? 'Гишүүнчлэл тань ' + r.until + ' хүртэл хүчинтэй.' : '';
-          return put([card([el('h2', { 'data-mb': 'member', text: 'Та гишүүн' }), el('p', { text: txt }), el('p', { text: COPY.includes }), cont()]),
-            r.lifetime || r.source === 'admin' ? null : card([el('p', { text: 'Хугацаа дуусахаас өмнө сунгаж болно. Сунгасан жил одоогийн хугацааны араас нэмэгдэнэ.' }),
-              el('button', { type: 'button', class: 'mb-btn', text: 'Гишүүнчлэлээ сунгах — ' + money(r.price || 12900), on: { click: order } })], 'l2-soft')]);
+        var acc;
+        if (r.life) {
+          remember({ ok: true, member: true, lifetime: true, source: 'course' });
+          acc = card([el('h2', { 'data-mb': 'member', text: COPY.lifeH }), el('p', { text: COPY.lifeP })]);
+          // эрхтэй хүнд худалдааны карт хэрэггүй: өөрийн мэдээлэл эхэнд (review C-M4)
+          var sale = doc.getElementById('mb-sale'); if (sale) sale.hidden = true;
+        } else {
+          var kids = [el('h2', { text: COPY.noLifeH })];
+          if (r.pendingOrder) kids.push(el('p', {}, [el('a', { href: 'app.html#buy', text: 'Таны захиалга ' + r.pendingOrder + ' төлбөр хүлээж байна. Төлбөрийн мэдээллээ харах' })]));
+          if (refCode()) kids.push(el('p', { class: 'mb-course', text: COPY.refOn }));
+          if (!ACTIVE || r.payOpen === false) kids.push(el('p', { text: COPY.soonP }));
+          kids.push(buyBtn());
+          acc = card(kids);
         }
-        if (r.pendingOrder) return order();
-        if (!ACTIVE || r.payOpen === false) return put([card([el('h2', { text: COPY.soonH }), el('p', { class: 'mb-course', text: COPY.course }), el('p', { text: COPY.soonP }), soonJoin()]),
-          card([go('Буцах', back)], 'l2-soft')]);
-        put([card([el('h2', { text: COPY.pitch }), el('p', { class: 'mb-course', text: COPY.course }),
-          el('button', { type: 'button', class: 'mb-btn mb-pri', 'data-a': 'mb-order', text: COPY.join + ' — ' + money(r.price || 12900), on: { click: order } })]),
-          card([el('p', { text: COPY.freeDay }), go('Буцах', back)], 'l2-soft')]);
-      });
-    }
-    function order() {
-      put([el('p', { class: 'l2-mute', text: 'Ачаалж байна…' })]);
-      api('order').then(function (r) {
-        if (!r.ok) {
-          if (r.error === 'auth') return start();
-          return put([card([el('h2', { text: r.error === 'closed' ? 'Төлбөрийн хэсэг удахгүй нээгдэнэ' : r.error === 'already' ? 'Та гишүүн' : 'Захиалга үүсгэж чадсангүй' }),
-            el('p', { text: r.message || 'Дахин оролдоорой.' }), r.error === 'already' ? cont() : go('Буцах', back)])]);
-        }
-        var p = r.pay || {};
-        var copy = function (v, node) {
-          return el('button', { type: 'button', class: 'mb-copy', text: 'Хуулах', on: { click: function (e) {
-            var b = e.currentTarget, no = function () { try { var rg = doc.createRange(); rg.selectNodeContents(node); var s = g.getSelection(); s.removeAllRanges(); s.addRange(rg); } catch (x) {} b.textContent = 'Хуулж чадсангүй. Гараар хуулаарай.'; };
-            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function () { b.textContent = 'Хуулагдлаа'; }, no); else no(); } catch (x) { no(); }
-          } } });
-        };
-        var kv = function (k, v, c) { var b = el('b', { text: v }); return el('div', { class: 'mb-kv' }, [el('span', { text: k }), el('span', { class: 'mb-kvr' }, [b, c ? copy(v, b) : null])]); };
-        var codeEl = el('b', { class: 'mb-code', 'data-mb': 'code', text: r.code });
-        put([
-          card([el('h2', { text: 'Гишүүнчлэл · 1 жил · ' + money(p.amount || 12900) }), el('p', { text: COPY.includes }),
-            el('p', { class: 'l2-note', text: 'Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд өдөр бүрийн үнэгүй 3 зүйлээ үзэж байгаад шийдээрэй.' })]),
-          card([el('h2', { text: 'Шилжүүлэх данс' }), kv('Банк', p.bank || ''), kv('Данс', p.account || '', true), kv('Хүлээн авагч', p.accountName || ''), kv('Дүн', String(p.amount || ''), true),
-            el('h3', { text: 'Гүйлгээний утга' }), el('p', { text: 'Гүйлгээний утгад зөвхөн энэ кодыг бичээрэй:' }),
-            el('div', { class: 'mb-kv' }, [codeEl, copy(r.code, codeEl)]),
-            el('p', { class: 'l2-note', text: 'Бид төлбөрийг 24 цагийн дотор шалгаж, гишүүнчлэлийг нээнэ. Нээгдмэгц танд цахим шуудангаар мэдэгдэнэ.' + (p.phone ? ' Асуулт байвал: ' + p.phone : '') }),
-            el('p', { class: 'l2-mute', id: 'mb-wait', text: 'Төлбөр хүлээж байна… Энэ хуудас өөрөө шинэчлэгдэнэ.' })]),
-          card([go('Буцах', back)], 'l2-soft')
-        ]);
-        var n = 0, until0 = null;
-        api('me').then(function (m) { if (m && m.ok) until0 = m.until || ''; });
-        poll = setInterval(function () {
-          if (++n > 120) { clearInterval(poll); poll = null; var w = doc.getElementById('mb-wait'); if (w) w.textContent = 'Хуудас өөрөө шинэчлэгдэхээ больсон. Гишүүнчлэл нээгдэхэд бид цахим шуудангаар мэдэгдэнэ.'; return; }
-          api('me').then(function (m) { if (m && m.ok && m.member && !m.pendingOrder && (until0 === null || m.until !== until0)) { remember(m); start(); } });
-        }, 30000);
+        put([acc, levelCard(r)].concat(historyCards(r)).concat([r.life && r.invite ? inviteCard(r) : redeemCard()]));
       });
     }
     start();
@@ -328,11 +409,13 @@
     out.textContent = txt;
   }
   function learnInit() {
+    if (doc.getElementById('mb-prog')) panel();   // member.html («Миний хуудас»): энэ төхөөрөмжийн ахиц
     var lib = doc.getElementById('lib'); if (!lib) return;
     var hero = doc.querySelector('.hero');
     var hp = hero && hero.querySelector('p');
     if (ACTIVE && hp && hp.textContent.indexOf(COPY.heroLimit) < 0) hp.textContent += ' ' + COPY.heroLimit;
-    var box = el('section', { id: 'mb-prog', class: 'mb-prog', 'aria-live': 'polite' }), nw = el('section', { id: 'mb-new', class: 'mb-new', hidden: 'hidden' });
+    // 2026-12-06 (эзэн: давхардал хасах): ахицын самбар зөвхөн «Миний хуудас» хэсэгт (member.html #mb-prog); энд нэг холбоос
+    var box = el('p', { class: 'mb-prog mb-prog-link' }, [el('a', { href: 'member.html#mb-prog', text: 'Ахиц, түүхээ «Миний хуудас» хэсгээс хараарай' })]), nw = el('section', { id: 'mb-new', class: 'mb-new', hidden: 'hidden' });
     if (hero && hero.parentNode) { hero.parentNode.insertBefore(nw, hero.nextSibling); hero.parentNode.insertBefore(box, hero.nextSibling); }
     panel();
     fetch('learn.json').then(function (r) { return r.json(); }).then(function (D) {
@@ -375,7 +458,7 @@
 
   // «Үгийн сан» (vocab.js) болон дараа нэмэгдэх хэсгүүдийн нэг хязгаар: use(key, retry) → false бол хаалттай (review/vocab_log.md)
   if (!g.ZTT_LIMIT || g.ZTT_LIMIT.vocabShim) g.ZTT_LIMIT = { use: function (k, retry) { return gate(String(k), retry); } };   // тест эсвэл өөр хэрэгжүүлэлт байвал хөндөхгүй
-  g.ZTTMember = { active: ACTIVE, gate: gate, isMember: isMember, refresh: refresh, used: used, page: page, close: close, did: did, sync: sync, prog: prog, _today: today };
+  g.ZTTMember = { signIn: signIn, token: token, offerApi: offerApi, active: ACTIVE, gate: gate, isMember: isMember, refresh: refresh, used: used, page: page, close: close, did: did, sync: sync, prog: prog, _today: today };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', learnInit); else learnInit();
   // хуудас нээгдэхэд: токентой бөгөөд санасан хариу хуучирсан бол чимээгүй шалгана (гишүүн хязгаарт хүрэхгүй)
   if (token() && !cached() && !doc.getElementById('mb-page')) { try { refresh(); } catch (e) {} }

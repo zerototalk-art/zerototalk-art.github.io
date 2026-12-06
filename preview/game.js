@@ -1,3 +1,9 @@
+/* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
+function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
+function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
+function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
+function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
 /* Zero to Talk — Тоглоомын төв v2 (game.html). Гадны сан, CDN ашиглахгүй.
    Цэвэр логик: game-core.js (GMCore). Энд: DOM, дуу, хадгалалт, урсгал.
    v1-ээс хадгалсан: дууг нээх (iOS unlock), дуугүй/дотоод хөтөч илрүүлэх, хуваалцах урсгал, цагийн хамгаалалт (G === g && !g.over),
@@ -347,7 +353,7 @@
   /* game_cta v1 (CONTENT_RULES §2в): [уриа, «юу хийж, юу авах» мөр]. Зөвхөн кодонд байгаа боломжийг амлана:
      тоо нь start()-ын тоотой ижил (8 үг, 6 өгүүлбэр, 5 хэллэг, C.ROUNDS), «алдсан үг түрүүлж гарна» = ltPick (алдсан үг тэр өдөртөө
      давтах хугацаа нь болно), «найздаа илгээж уралдана» = shareBlock + ?ch= (C.MODE_NAME-д байгаа тоглоом). */
-  var TRY_VAL = '11 минут · бүртгүүлэхгүй, үнэгүй · дэлгүүрт англиар үнэ асууж сурна';
+  var TRY_VAL = '23 минут · бүртгүүлэхгүй, үнэгүй · дэлгүүрт англиар үнэ асууж сурна';
   var CTA = {
     race: ['Тоглонгоо өөрийгөө сорьё', function () { return '1 минутад англи үгийн утгыг олно · оноогоо найздаа илгээж уралдана'; }],
     match: ['Найзтайгаа хамт өөрийгөө сориорой', function () { return C.MATCH_ROUNDS * C.MATCH_PAIRS + ' хос үг, хэллэгийг ' + C.MATCH_ROUNDS + ' тойрогт хослуулна · хугацаагаа найздаа илгээж уралдана'; }],
@@ -366,6 +372,7 @@
   // Шат ахих тусам нээгдэх хувилбар (design S7)
   var UNLOCK = { match: [3, 'Зэрэг 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Зэрэг 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
   function lv() { return C.level(num(sget('xp', 0))).lv; }
+  function appMn() { var a = appName(); return ({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[a] || a; }   // дэлгэцэнд монголоор (stat-д латинаар)
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
   function chromeLink() {
     var c = h('a', 'gm-btn', 'Chrome хөтчөөр нээх'), url = 'https://' + location.host + location.pathname + location.search;
@@ -378,7 +385,7 @@
     if (!INAPP && SOUND) return null;
     var box = h('div', 'gm-gate'); box.setAttribute('role', 'note');
     box.appendChild(h('p', '', INAPP
-      ? '🔇 ' + appName() + ' дотор англи үгийн дуудлага сонсогдохгүй, микрофон ажиллахгүй байж магадгүй.'
+      ? '🔇 ' + appMn() + ' дотор англи үгийн дуудлага сонсогдохгүй, микрофон ажиллахгүй байж магадгүй.'
       : '🔇 Энэ хөтөч англи үгийг дуудаж чадахгүй байна. Тоглоомыг Chrome эсвэл Safari хөтчөөр нээгээрэй.'));
     if (AND && INAPP) box.appendChild(chromeLink());
     var det = h('details', 'gm-det'), sum = h('summary', '', 'Дэлгэрэнгүй');
@@ -506,7 +513,7 @@
     var h1 = h('h1', 'gm-h1', 'Тоглоом'); app.appendChild(h1);
     if (first && !hero) { hero = firstHero(); app.appendChild(hero); }
     var gt = gate(); if (gt) app.appendChild(gt);
-    app.appendChild(h('p', 'gm-lead', 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно. Англи үгийг сонсохын тулд утас, компьютерийнхээ дууг асаагаарай.'));
+    app.appendChild(h('p', 'gm-lead', ((window.ZTT_CONFIG || {}).L2_PAY_LIVE === true ? 'Эрхгүй ч бүртгүүлэхгүйгээр өдөрт 3 удаа үнэгүй тоглоно.' : 'Та бүртгүүлэхгүйгээр үнэгүй тоглож болно.') + ' Англи үгийг сонсохын тулд утас, компьютерийнхээ дууг асаагаарай.'));   // эцсийн шалгалт A N-L8
     var lc = lastChCard(); if (lc) app.appendChild(lc);
     if (!first) statsPanel().forEach(function (e) { app.appendChild(e); });   // анхны зочинд тэгтэй самбар харуулахгүй
     var inv = invite('home'); if (inv) app.appendChild(inv);
@@ -576,11 +583,11 @@
     if (!f) return { href: 'lesson2.html?src=game#u0_0', lesson: null, words: null, trial: true };   // game_cta: эх сурвалж «game»   // нээлттэй хичээлгүй бол туршилтын хичээл
     return { href: 'lesson2.html#' + f.id, lesson: f, words: null };
   }
-  function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : c.lesson.code + ' хичээлийг үзэх'; }
+  function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : ztC4Ref(c.lesson) + ' хичээлийг үзэх'; }
   function ctaText(c) {                                // game_cta: хичээлийн товчны доорх нэг мөр
-    if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + c.lesson.code + ' ' + c.lesson.title + '» хичээлд заадаг.';
+    if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + ztC4Lab(c.lesson) + ' · ' + c.lesson.title + '» хичээлд заадаг.';
     if (c.trial || !c.lesson) return TRY_VAL;
-    return '«' + c.lesson.code + ' ' + c.lesson.title + '» бол таны дараагийн хичээл.';
+    return '«' + ztC4Lab(c.lesson) + ' · ' + c.lesson.title + '» бол таны дараагийн хичээл.';
   }
   // 3 дахь өдрөө тоглосон суралцагчид түвшин тогтоох сорил санал болгоно
   function invite(where) {
@@ -606,7 +613,7 @@
   function speakPool() { return (DATA.sentences || []).filter(C.speakable).concat(phrases()); }
   function start(kind, o) {
     o = o || {};
-    if (window.ZTTMember && !ZTTMember.gate('game:' + kind, function () { start(kind, o); })) return;   // Гишүүнчлэл: өдөрт 3 (membership_patch.py)
+    if (window.ZTTMember && !ZTTMember.gate('game:' + kind, function () { start(kind, o); })) return;   // өдөрт 3 үнэгүй зүйл (membership_patch.py)
     quit(); unlock();
     try { if (inGame()) history.replaceState({ gm: 1 }, ''); else history.pushState({ gm: 1 }, ''); } catch (e) {}
     var ch = o.ch || null, seed = ch ? ch.seed : C.newSeed(), W = DATA.words, S = DATA.sentences || [];
@@ -1491,9 +1498,9 @@
     var sv = C.streakView(sget('streak', null), today()), text = C.dailyShare(no, res, sv.s);
     stat('game_share', { form: 'daily', how: 'grid' });
     if (navigator.share) {
-      try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger дотор буулгаарай.'); }); return; } catch (e) {}
+      try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.'); }); return; } catch (e) {}
     }
-    copy(text, 'Дүнг хууллаа. Facebook эсвэл Messenger дотор буулгаарай.');
+    copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.');
   }
   function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx); }
   function card(g) {
@@ -1512,7 +1519,7 @@
   }
   // Нэг гол товч «Найзаа уралдаанд урих»; нэрээ эхний удаа л асууна. Бусад арга нь жижиг холбоос (design S3)
   function shareBlock(g) {
-    var N = navigator, text = C.shareText(g.kind, g.score), LINK_OK = 'Урилгын холбоосыг хууллаа. Messenger ашиглан найздаа илгээгээрэй.';
+    var N = navigator, text = C.shareText(g.kind, g.score), LINK_OK = 'Урилгын холбоосыг хууллаа. Мессенжер ашиглан найздаа илгээгээрэй.';
     g.blob = null; g.canvas = null;
     try { g.canvas = card(g); if (g.canvas.toBlob) g.canvas.toBlob(function (b) { g.blob = b; }, 'image/png'); } catch (e) { g.canvas = null; }
     shareBox = h('div', 'gm-share'); app.appendChild(shareBox);
@@ -1549,7 +1556,7 @@
     }));
     row.appendChild(btn('gm-link', 'Холбоосыг хуулах', function () { stat('game_share', { form: g.kind, how: 'copy' }); if (inp.value) sset('nick', C.cleanName(inp.value)); copy(text + ' ' + chLink(g), 'Холбоосыг хууллаа. Найздаа зурвасаар илгээгээрэй.'); }));
     shareBox.appendChild(row);
-    if (INAPP) shareBox.appendChild(h('p', 'gm-note', 'Энэ хуудас ' + appName() + ' дотор нээгдсэн байна. «Холбоосыг хуулах» товчийг дараад холбоосыг найздаа зурвасаар илгээгээрэй.'));
+    if (INAPP) shareBox.appendChild(h('p', 'gm-note', 'Энэ хуудас ' + appMn() + ' дотор нээгдсэн байна. «Холбоосыг хуулах» товчийг дараад холбоосыг найздаа зурвасаар илгээгээрэй.'));
   }
   function showImage(g) {
     if (document.getElementById('gm-shot') || !g.canvas) return;

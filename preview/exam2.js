@@ -1,3 +1,9 @@
+/* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
+function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
+function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
+function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
+function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
 /* Zero to Talk — давтлагын хичээл (Д) ба шалгалт (Ш) — exam2.js v1.2 (engine_hooks §21, review/d1_engine_needs.md, review/exam2_fixes_log.md).
  * v1.2 (review/d2_engine_needs.md, review/d2_fixes_log.md): ярианы алхмын readSeconds (асуулт унших хугацаа, Ш2 40 секунд), бичсэн үнийн асуултын нэр
  *   (topic cafe), журмын нийт минутыг 5-аар дээш бүхэлтгэнэ (Ш2: 22 → 25; Ш1 20 хэвээр).
@@ -411,7 +417,7 @@
       if ((x.att || []).length && x.rv && !x.rv.done && (x.rv.steps || []).length && rm) {
         return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Эхлээд сул сэдвээ давтаарай</h2><p>Өмнөх оролдлогод дараах сэдвүүдийг илүү анхаарах хэрэгтэй:</p>' +
           '<ul class="x2-tlist">' + x.rv.topics.map(function (t) { return '<li>' + esc(topicName(L, t)) + '</li>'; }).join('') + '</ul>' +
-          '<p>' + esc(rm.code) + ' хичээлийн эдгээр сэдвийн алхмыг ' + x.rv.min + ' минут орчим давтаад шалгалтаа дахин өгөөрэй. Дахин өгөх тоо хязгааргүй.</p>' +
+          '<p>' + esc(ztC4Ref(rm)) + ' хичээлийн эдгээр сэдвийн алхмыг ' + x.rv.min + ' минут орчим давтаад шалгалтаа дахин өгөөрэй. Дахин өгөх тоо хязгааргүй.</p>' +
           '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(rm.id) + '">Сул сэдвээ давтах</button>' +
           '<button type="button" class="l2-wide" data-a="x-last" data-n="' + n + '">Өмнөх дүнгээ харах</button><button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>');
       }
@@ -426,7 +432,7 @@
       var rm = m.exam && m.exam.review ? api.meta(m.exam.review) : null;
       x.soon = Date.now(); api.save();
       return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Шалгалт удахгүй нээгдэнэ</h2><p>Бид шалгалтын бичлэгийг бэлтгэж байна. Бэлэн болмогц та энэ шалгалтыг өгч болно. Таны ахиц хадгалагдсан.</p>' +
-        (rm ? '<p>Тэр хооронд ' + esc(rm.code) + ' хичээлээ давтаж, өдрийн давтлагаа хийгээрэй.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(rm.id) + '">' + esc(rm.code) + ' хичээлийг давтах</button>' +
+        (rm ? '<p>Тэр хооронд ' + esc(ztC4Ref(rm)) + ' хичээлээ давтаж, өдрийн давтлагаа хийгээрэй.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(rm.id) + '">' + esc(ztC4Ref(rm)) + ' хичээлийг давтах</button>' +
           '<button type="button" class="l2-wide" data-a="review">Өдрийн давтлага</button>' : '<p>Тэр хооронд өдрийн давтлагаа хийгээрэй.</p><button type="button" class="l2-primary l2-wide" data-a="review">Өдрийн давтлага</button>') +
         '<button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>');
     }
@@ -813,8 +819,8 @@
             ((fa ? fa.why : it.why) && !ok2 ? '<br>' + fmt(fa ? fa.why : it.why) : '') + '</li>';
         });
         h += '<details class="l2-exmp"><summary>Асуулт тус бүрийн хариу</summary>' + rows + '</details>';
-        if (nx) h += '<div class="l2-card"><p class="l2-good">' + (nx.unit ? nx.unit + '-р бүлэг нээгдлээ. ' : '') + 'Дараагийн ' + api.noun(nx) + ': ' + esc(nx.code) + ' «' + esc(nx.title) + '».</p>' +
-          '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc(nx.code + ' ' + nx.title) + '</button></div>';
+        if (nx) h += '<div class="l2-card"><p class="l2-good">' + (nx.unit ? 'Бүлэг ' + nx.unit + (nx.unitName ? ': ' + nx.unitName : '') + ' нээгдлээ. ' : '') + 'Дараагийн ' + api.noun(nx) + ': ' + esc(ztC4Lab(nx)) + ' «' + esc(nx.title) + '».</p>' +
+          '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc((nx.kind === 'exam' ? '' : 'Дараагийн хичээл: ') + ztC4Lab(nx) + ' · ' + nx.title) + '</button></div>';
       } else {
         // Тэнцээгүй: алдсан асуултын зөвхөн асуултыг (зөв хариулт, тайлбаргүй), хэсгээр нь (NEW-M3a, exam2_ux_mn Ч9)
         var miss = examItems(L).filter(function (y) { return a.items[y.it.id] !== 1; });
@@ -823,7 +829,7 @@
       }
       var srsLine = a.srs ? '<p>Алдсан асуултын ' + a.srs + ' хэллэгийг өнөөдрийн давтлагад нэмлээ.</p>' : '';
       if (!pass && rm && x.rv && !x.rv.done && (x.rv.steps || []).length) {
-        h += '<div class="l2-card l2-next"><h3>Дараа нь</h3><p>' + esc(rm.code) + ' хичээлээс сул сэдвийнхээ ' + x.rv.steps.length + ' алхмыг ' + x.rv.min + ' минут орчим давтаарай. Дараа нь шалгалтаа дахин өгөөрэй.</p>' + srsLine +
+        h += '<div class="l2-card l2-next"><h3>Дараа нь</h3><p>' + esc(ztC4Ref(rm)) + ' хичээлээс сул сэдвийнхээ ' + x.rv.steps.length + ' алхмыг ' + x.rv.min + ' минут орчим давтаарай. Дараа нь шалгалтаа дахин өгөөрэй.</p>' + srsLine +
           '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(rm.id) + '">Сул сэдвээ давтах</button></div>';
       } else {
         if (srsLine) h += '<div class="l2-card l2-next">' + srsLine + '</div>';
@@ -843,7 +849,7 @@
         if (my !== api.navSeq()) return;
         resCtx = { el: el, m: m, x: x, a: a, L: L2 };
         api.setR({ kind: 'examres', lid: m.id, st: {}, items: {}, sw: {}, seqs: {}, pl: [] });
-        el.innerHTML = '<div class="l2-top"><button type="button" class="l2-x" data-a="home" aria-label="' + T.exit + '">✕ ' + T.exit + '</button><div class="l2-tt"><b>' + esc(m.code) + '</b><span class="l2-ttl"> ' + esc(m.title) + '</span></div><span></span></div>' +
+        el.innerHTML = '<div class="l2-top"><button type="button" class="l2-x" data-a="home" aria-label="' + T.exit + '">✕ ' + T.exit + '</button><div class="l2-tt"><b>' + esc(ztC4Lab(m)) + '</b><span class="l2-ttl"> ' + esc(m.title) + '</span></div><span></span></div>' +
           '<div id="x2-resbox">' + resultHtml(L2, m, x, a, true) + '</div><button type="button" class="l2-wide" data-a="home">' + T.home + '</button>';
         api.focusHead();
         if (fresh) flush().then(function () { redrawRes(); });

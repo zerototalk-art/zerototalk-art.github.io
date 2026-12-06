@@ -141,21 +141,23 @@ button:disabled{opacity:.6;cursor:default}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
 <link rel="stylesheet" href="ztt-ds.css?v=1">
-<link rel="stylesheet" href="membership.css?v=1">
+<link rel="stylesheet" href="membership.css?v=3">
 <link rel="stylesheet" href="vocab.css?v=1">
 <link rel="stylesheet" href="winplan.css?v=1">
+<link rel="stylesheet" href="dict.css?v=1">
+<style>.lr-talk{margin:0 0 14px}.lr-talk-a{display:block;padding:12px 14px;border-radius:14px;background:#E8EFFF;color:#1D4ED8;font-weight:700;text-decoration:none;min-height:48px;box-sizing:border-box}</style>
 </head>
 <body class="ds pg-learn">
 <a class="skip" href="#lib">Агуулга руу шилжих</a><span id="top"></span>
-<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html">Хичээл</a><a href="game.html">Тоглоом</a><a href="learn.html" aria-current="page">Суралцах булан</a><a href="place.html">Түвшин тогтоох сорил</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
+<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html">Хичээл</a><a href="game.html">Тоглоом</a><a href="learn.html" aria-current="page">Суралцах булан</a><a href="place.html">Түвшин тогтоох сорил</a><a href="talk.html">Ярилцах дасгал</a><a href="member.html">Миний хуудас</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
 <div class="wrap">
   <div class="hdr ds-phone">
     <a class="home" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a>
     <a class="lnk" href="#top" id="allTopics">Бүх сэдэв</a>
     <a class="lnk pri" href="lesson2.html#u0_0">Үнэгүй туршилтын хичээл</a>
   </div>
-  <p class="ds-inapp" id="ds-inapp" role="note" hidden>Та <span class="ds-inapp-n">Facebook</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
-<script>(function(){try{var u=navigator.userAgent||"",a=/Instagram/i.test(u)?"Instagram":/FBAN\/Messenger|MessengerForiOS|MessengerLite|Orca-Android|FB_IAB\/MESSENGER/i.test(u)?"Messenger":/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(u)?"Facebook":"";if(!a)return;var p=document.getElementById("ds-inapp");p.querySelector(".ds-inapp-n").textContent=a;p.hidden=false;}catch(e){}})();</script>
+  <p class="ds-inapp" id="ds-inapp" role="note" hidden>Та <span class="ds-inapp-n">Фэйсбүүк</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
+<script>(function(){try{var u=navigator.userAgent||"",a=/Instagram/i.test(u)?"Инстаграм":/FBAN\/Messenger|MessengerForiOS|MessengerLite|Orca-Android|FB_IAB\/MESSENGER/i.test(u)?"Мессенжер":/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(u)?"Фэйсбүүк":"";if(!a)return;var p=document.getElementById("ds-inapp");p.querySelector(".ds-inapp-n").textContent=a;p.hidden=false;}catch(e){}})();</script>
   <div class="lr-grid">
   <aside class="lr-side">
   <section class="hero" aria-labelledby="h1">
@@ -165,6 +167,8 @@ button:disabled{opacity:.6;cursor:default}
     <div class="stats" id="stats" aria-live="polite"></div>
   </section>
   <section class="vc" id="vocab" aria-labelledby="vc-h"><p class="vc-note">Ачаалж байна…</p></section>
+  <section class="dc" id="dict" aria-labelledby="dc-h"><p class="dc-p">Ачаалж байна…</p></section>
+  <p class="lr-talk"><a class="lr-talk-a" href="talk.html">Ярилцах дасгал: хиймэл оюунтай англиар ярилцах →</a></p>
   <div class="tools" role="search">
     <div class="search"><label class="sr" for="q">Хайх</label><input id="q" type="search" placeholder="Хайх: жишээ нь «he, she», кафе, тоо" autocomplete="off"></div>
     <div class="chips" id="cats" role="group" aria-label="Төрөл"></div>
@@ -173,13 +177,13 @@ button:disabled{opacity:.6;cursor:default}
   </aside>
   <main id="lib" tabindex="-1"><p class="empty">Ачаалж байна…</p></main>
   </div>
-  <p class="foot">Манай Facebook хуудсанд нийтэлсэн бүх зүйл энд байна.<br><a href="lesson2.html#u0_0">Үнэгүй туршилтын хичээл</a> · <a href="place.html">Түвшин тогтоох сорил</a></p>
+  <p class="foot">Манай Фэйсбүүк хуудсанд нийтэлсэн бүх зүйл энд байна.<br><a href="lesson2.html#u0_0">Үнэгүй туршилтын хичээл</a> · <a href="place.html">Түвшин тогтоох сорил</a></p>
 </div>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="src.js"></script>
 <script src="lesson2.js"></script>
 <script src="config.js"></script>
-<script src="membership.js?v=1"></script>
+<script src="membership.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -389,7 +393,7 @@ button:disabled{opacity:.6;cursor:default}
       return h + '<h4>Бэлэн хэллэг</h4>' + b.phrases.map(function (p) { return line(p, '', null); }).join('');
     },
     edu_reel: function (b, it) {
-      var h = '<p class="note">Энэ бол манай Facebook хуудсанд нийтэлсэн богино бичлэгийн бичвэр. Мөр бүрийг сонсоод давтаарай.</p>';
+      var h = '<p class="note">Энэ бол манай Фэйсбүүк хуудсанд нийтэлсэн богино бичлэгийн бичвэр. Мөр бүрийг сонсоод давтаарай.</p>';
       if (b.type === 'dialogue') {
         h += b.lines.map(function (l) { return line(l.en, l.mn, l.aid, voiceLabel(l.who)); }).join('');
         h += '<h4>Таны ээлж: ' + esc(b.your_turn.mn) + '</h4>' + line(b.your_turn.model, b.your_turn.model_mn || '', b.your_turn.aid);
@@ -416,7 +420,7 @@ button:disabled{opacity:.6;cursor:default}
   function itemHtml(it) {
     var cat = D.catMap[it.cat];
     var meta = '<span class="badge">' + esc(cat.mn) + '</span><span class="badge lvl">' + esc(D.levels[it.level] || it.level) + '</span>' +
-      (it.fb_date && it.fb_date <= TODAY ? '<span class="badge fb">Facebook: ' + dateMn(it.fb_date) + '</span>' : '') + (seen[it.id] ? '<span class="badge seen">Үзсэн</span>' : '');
+      (it.fb_date && it.fb_date <= TODAY ? '<span class="badge fb">Фэйсбүүк: ' + dateMn(it.fb_date) + '</span>' : '') + (seen[it.id] ? '<span class="badge seen">Үзсэн</span>' : '');
     return '<article class="it" id="' + esc(it.id) + '" data-id="' + esc(it.id) + '"><h3><button type="button" class="tg" aria-expanded="false" aria-controls="bd-' + esc(it.id) + '" data-a="toggle">' +
       '<span style="flex:1"><span class="t">' + esc(it.title) + '</span><span class="m">' + meta + '</span></span>' + IC.chev + '</button></h3><div class="bd" id="bd-' + esc(it.id) + '" hidden></div></article>';
   }
@@ -429,7 +433,7 @@ button:disabled{opacity:.6;cursor:default}
     h += (lc !== L.code ? '<p class="note">Энэ сэдвийг Zero to Talk сургалтын ' + esc(L.code) + ' «' + esc(L.title) + '» хичээлд дэлгэрэнгүй үзнэ. Эхлээд үнэгүй туршилтын хичээлийг үзээрэй.</p>' : '') +
       '<div class="lnk2"><a class="pri" href="' + href + '">' + esc(lc) + ' «' + esc(lt) + '» хичээл' + (free ? ' (үнэгүй)' : '') + '</a>' +
       cards.map(function (c, i) { return '<a href="' + esc(c) + '" download>Зургийг хадгалах' + (cards.length > 1 ? ' (' + (i + 1) + '/' + cards.length + ')' : '') + '</a>'; }).join('') + '</div>';
-    if (it.answer && it.kind !== 'edu_quiz' && it.kind !== 'edu_read') h += '<details style="margin-top:12px"><summary>Facebook дахь хариулт</summary><p style="white-space:pre-line">' + esc(it.answer) + '</p></details>';
+    if (it.answer && it.kind !== 'edu_quiz' && it.kind !== 'edu_read') h += '<details style="margin-top:12px"><summary>Фэйсбүүк дэх хариулт</summary><p style="white-space:pre-line">' + esc(it.answer) + '</p></details>';
     var nx = nextOf(it.id);
     h += '<div class="endnav"><a href="place.html">Түвшнээ шалгах</a>' + (nx ? '<a href="#' + esc(nx.id) + '" data-next="' + esc(nx.id) + '" aria-label="Дараагийн сэдэв: ' + esc(nx.title) + '">Дараагийн сэдэв →</a>' : '') + '</div>';
     return h;
@@ -471,7 +475,7 @@ button:disabled{opacity:.6;cursor:default}
   }
   function openItem(id, scroll) {
     var el = document.getElementById(id); if (!el || !byId[id]) return;
-    if (window.ZTTMember && !ZTTMember.gate('learn:' + id, function () { openItem(id, scroll); })) return;   // Гишүүнчлэл: өдөрт 3 (membership_patch.py)
+    if (window.ZTTMember && !ZTTMember.gate('learn:' + id, function () { openItem(id, scroll); })) return;   // өдөрт 3 үнэгүй зүйл (membership_patch.py)
     var bd = el.querySelector('.bd'), tg = el.querySelector('.tg');
     if (!bd.innerHTML) bd.innerHTML = bodyHtml(byId[id]);
     bd.hidden = false; tg.setAttribute('aria-expanded', 'true'); el.classList.add('open');
@@ -584,7 +588,10 @@ button:disabled{opacity:.6;cursor:default}
 })();
 </script>
 <script src="vocab.js?v=1"></script>
-<script src="iab.js?v=1" defer></script>
+<script src="iab.js?v=2" defer></script>
+<script src="dict.js?v=1"></script>
+<script src="ref.js?v=1"></script>
+<script src="menu.js?v=2" defer></script>
 <script src="edit.js?v=1" defer></script>
 </body>
 </html>

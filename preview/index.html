@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zero to Talk — Англиар ярьж эхэлцгээе</title>
-<meta name="description" content="Англи хэлний цахим сургалт, монгол тайлбартай. Хичээл бүрт та англиар ярьж, бичлэг хийнэ. Туршилтын хичээл, түвшин тогтоох сорил үнэгүй. Анхан шатны үнэ 29 900₮, эрх нь 6 сарын турш хүчинтэй.">
+<meta name="description" content="Англи хэлний цахим сургалт, монгол тайлбартай. Хичээл бүрт та англиар ярьж, бичлэг хийнэ. Туршилтын хичээл, түвшин тогтоох сорил үнэгүй. Насан туршийн эрх 39 900₮, нэг удаа төлнө.">
 <meta name="theme-color" content="#2563EB">
 <meta property="og:site_name" content="Zero to Talk">
 <meta property="og:locale" content="mn_MN">
 <meta property="og:title" content="Zero to Talk — Англиар ярьж эхэлцгээе">
-<meta property="og:description" content="11 минутад англиар үнэ асууж, наймаалцаж сураарай. Монгол тайлбартай, утсаараа үзнэ. Туршилтын хичээл үнэгүй.">
+<meta property="og:description" content="23 минутад англиар үнэ асууж, наймаалцаж сураарай. Монгол тайлбартай, утсаараа үзнэ. Туршилтын хичээл үнэгүй.">
 <meta property="og:image" content="https://zerototalk-art.github.io/icons/home-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,13 +23,18 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Zero to Talk — Анхан шат","description":"Монгол тайлбартай англи хэлний сургалт. Англи хэлийг тэгээс нь сурна.","inLanguage":"mn","url":"https://zerototalk-art.github.io/","provider":{"@type":"Organization","name":"Zero to Talk","url":"https://zerototalk-art.github.io/"}}
+{"@context":"https://schema.org","@type":"Course","name":"Zero to Talk — Анхан шат (A1)","description":"Монгол тайлбартай англи хэлний сургалт. Англи хэлийг тэгээс нь сурна.","inLanguage":"mn","url":"https://zerototalk-art.github.io/","provider":{"@type":"Organization","name":"Zero to Talk","url":"https://zerototalk-art.github.io/"}}
 </script>
 <script>
-  // Хуучин хувилбарын холбоос (index.html#buy, #lesson-3, #me …) хуучин апп руу очно (engine_hooks §22)
+  // Хуучин хувилбарын холбоос (index.html#buy, #lesson-3, #me …): offer_v2_fix
   (function () {
     var h = location.hash;
-    if (/^#(buy|me|courses|course-|lesson-|hw-|exam-|cert|review|help|placement)/.test(h)) location.replace('app.html' + location.search + h);
+    // offer_v2_fix (эзэн 2026-12-06): хуучин апп давхардал тул зөвхөн #buy, #cert-… app.html-д; бусад нь шинэ газар руу
+    if (/^#(buy|cert)/.test(h)) location.replace('app.html' + location.search + h);
+    else if (/^#me\b/.test(h)) location.replace('member.html' + location.search);
+    else if (/^#placement/.test(h)) location.replace('place.html' + location.search);
+    else if (/^#(courses|course-|lesson-|hw-|exam-|review)/.test(h)) location.replace('lesson2.html' + location.search);
+    else if (/^#help/.test(h)) location.replace(location.pathname + location.search + '#faq');
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,10 +114,11 @@
 .l2 .lp-try span.gm-val-home{margin-top:6px;font-size:14px;font-weight:600;color:var(--mute,#4A5570)}
 </style>
 <link rel="stylesheet" href="winplan.css?v=1">
+<style id="offer-v2-css">.lp-value{list-style:none;padding:0;margin:0 0 12px}.lp-value li{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}.lp-vic{flex:0 0 26px;font-size:20px;line-height:1.3;text-align:center}.lp-vh{font-size:18px;margin:14px 0 8px}.lp-ref{background:#E7F6EE;border-radius:12px;padding:8px 12px;font-weight:700}</style>
 </head>
 <body class="ds pg-home">
 <a class="skip" href="#main">Агуулга руу шилжих</a>
-<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html">Хичээл</a><a href="game.html">Тоглоом</a><a href="learn.html">Суралцах булан</a><a href="place.html">Түвшин тогтоох сорил</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
+<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html">Хичээл</a><a href="game.html">Тоглоом</a><a href="learn.html">Суралцах булан</a><a href="place.html">Түвшин тогтоох сорил</a><a href="talk.html">Ярилцах дасгал</a><a href="member.html">Миний хуудас</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
 <div class="lp-wrap">
 <main id="main" class="l2" tabindex="-1">
   <header class="lp-hdr ds-phone">
@@ -125,12 +131,6 @@
     <a class="lp-btn l2-primary" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a>
   </div>
 
-  <div class="l2-card lp-back" id="lp-old" hidden>
-    <p><b>Өмнөх сургалт</b></p>
-    <p>Та Zero to Talk сургалтын өмнөх хувилбараар хичээллэж байсан бол хичээл, батламж, төлбөрийн мэдээллээ тэндээс хараарай.</p>
-    <a class="lp-btn l2-primary" href="app.html">Өмнөх сургалт руу очих</a>
-    <a class="lp-btn" href="lesson2.html" data-cta="lesson">Шинэ сургалтыг эхлэх</a>
-  </div>
 
   <section class="lp-hero" aria-labelledby="lp-h1">
     <div class="lp-hero-txt">
@@ -138,12 +138,12 @@
     <p class="lp-who">Англи хэл огт мэдэхгүй, эсвэл сургуульд үзээд мартсан бол эндээс эхлээрэй.</p>
     <p class="lp-lead">Англи хэлийг анхнаас нь, монгол тайлбартай сурна. Эхний хичээлээсээ л англиар ярьж, бичлэг хийнэ. Гэрийн даалгаврын бичлэгийг тань хиймэл оюун сонсоод алдааг монголоор тайлбарлана.</p>
     <div class="lp-ctas">
-    <a class="lp-btn l2-primary" href="lesson2.html#u0_0" data-cta="lesson" id="lp-cta">Үнэгүй туршилтын хичээл · 11 минут</a>
+    <a class="lp-btn l2-primary" href="lesson2.html#u0_0" data-cta="lesson" id="lp-cta">Үнэгүй туршилтын хичээл · 23 минут</a>
     <a class="lp-btn" href="place.html" data-cta="place">Түвшингээ мэдэх · 4–12 минут</a>
     </div>
-    <p class="lp-fb" id="lp-fb" role="note" hidden>Та <span id="lp-fbname">Facebook</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
-    <p class="lp-sub" data-ph="early">Эхлээд 11 минутын үнэгүй хичээлээр дэлгүүрт эд зүйлийг зааж, үнийг нь англиар асууж сураарай. Дараа нь түвшин тогтоох сорил өгч, өөртөө тохирох түвшингээ мэдээрэй. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
-    <p class="lp-sub" data-ph="launch" hidden>Эхлээд 11 минутын үнэгүй хичээлээр дэлгүүрт эд зүйлийг зааж, үнийг нь англиар асууж сураарай. Дараа нь түвшин тогтоох сорил өгч, өөртөө тохирох түвшингээ мэдээрэй. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
+    <p class="lp-fb" id="lp-fb" role="note" hidden>Та <span id="lp-fbname">Фэйсбүүк</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
+    <p class="lp-sub" data-ph="early">Эхлээд 23 минутын үнэгүй хичээлээр дэлгүүрт эд зүйлийг зааж, үнийг нь англиар асууж сураарай. Дараа нь түвшин тогтоох сорил өгч, өөртөө тохирох түвшингээ мэдээрэй. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
+    <p class="lp-sub" data-ph="launch" hidden>Эхлээд 23 минутын үнэгүй хичээлээр дэлгүүрт эд зүйлийг зааж, үнийг нь англиар асууж сураарай. Дараа нь түвшин тогтоох сорил өгч, өөртөө тохирох түвшингээ мэдээрэй. Хэрэглүүр суулгахгүй, утасныхаа хөтчөөр үзнэ.</p>
     </div>
     <div class="lp-ex ds-talk" role="group" aria-label="Туршилтын хичээлээс жишээ">
       <p class="tag">Туршилтын хичээлээс</p>
@@ -153,7 +153,7 @@
   </section>
 
   <h2 class="lp-h2">Үнэгүй туршаад үзээрэй</h2>
-  <p>Доорх дөрвөн зүйл бүгд үнэгүй.</p>
+  <p data-ph="early">Доорх дөрвөн зүйл бүгд үнэгүй.</p><p data-ph="launch" hidden>Туршилтын хичээл, түвшин тогтоох сорил үнэгүй. Тоглоом, «Суралцах булан»-аас эрхгүй ч өдөрт 3 зүйлийг үнэгүй үзнэ.</p>
   <div class="lp-grid ds-products">
     <a class="lp-try" href="lesson2.html#u0_0" data-cta="lesson" data-kind="lesson">
       <span class="ds-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V16h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M10.5 7.8v4.4l3.6-2.2z" class="f"/></svg></span>
@@ -172,7 +172,7 @@
       <span class="ds-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11" r=".9" class="f"/><circle cx="17.8" cy="13" r=".9" class="f"/></svg></span>
       <b>Тоглоом, сорил</b>
       <span class="gm-cta-home">Найзтайгаа хамт өөрийгөө сориорой</span>
-      <span>1 минутын уралдаан, хос олох, үг угсрах зэрэг 9 тоглоом, өдөр бүр шинэ «Өдрийн 5». Бүртгүүлэхгүйгээр тоглоно.</span>
+      <span>1 минутын уралдаан, хос олох, үг угсрах зэрэг 9 тоглоом, өдөр бүр шинэ «Өдрийн 5». <i data-ph="early" style="font-style:normal">Бүртгүүлэхгүйгээр тоглоно.</i><i data-ph="launch" hidden style="font-style:normal">Эрхгүй ч бүртгүүлэхгүйгээр өдөрт 3 удаа үнэгүй тоглоно.</i></span>
       <span class="gm-val-home">Алдсан үгээ дараа нь давтана · оноогоо найздаа илгээж уралдана</span>
       <span class="go">Тоглож үзэх →</span>
     </a>
@@ -187,15 +187,14 @@
   <section class="wp-home" aria-labelledby="wp-home-h"><!-- winplan v1 -->
   <h2 class="lp-h2" id="wp-home-h">Замаа хараад, өөрийгөө сориорой</h2>
   <div class="lp-grid">
-    <a class="lp-try" href="path.html" data-cta="path">
-      <b>Сургалтын зам</b>
-      <span>Анхан шатны бүлэг, хичээл бүрийг дарж үзээд хичээл бүрийн дараа юу чаддаг болохоо харна.</span>
-      <span class="go">Замыг харах →</span>
+    <a class="lp-try" href="member.html#path" data-cta="path">
+      <b>Сургалтын зам, миний ахиц</b>
+      <span>«Миний хуудас» хэсэгт бүлэг, хичээл бүрийн зорилго, таны ахиц, сорилын дүн нэг дор харагдана.</span>
+      <span class="go">Харах →</span>
     </a>
-    <a class="lp-try" href="quick.html" data-cta="quick">
-      <b>1 минутын сорил</b>
-      <span class="gm-cta-home">Тоглонгоо өөрийгөө сорьё</span>
-      <span>5 асуулт · 1 минут · дүнгээ найздаа илгээнэ</span>
+    <a class="lp-try" href="place.html" data-cta="place">
+      <b>Түвшин тогтоох сорил</b>
+      <span>4–12 минут. Аль шатнаас эхлэхээ мэдэж, тэр шатныхаа сорилыг өгнө.</span>
       <span class="go">Сорил эхлэх →</span>
     </a>
   </div>
@@ -207,7 +206,7 @@
       <li><b>Юу хийхээ бодох шаардлагагүй.</b>Хичээлийн нүүр хуудас таны дараагийн алхмыг ганц товчоор заана. Нэг хичээл 20 минут орчим үргэлжилнэ.</li>
       <li><b>Хичээл бүрт суралцагчдын ихэвчлэн гаргадаг алдааг сануулж, тайлбарласан.</b></li>
       <li><b>Хичээл бүрт та англиар ярина.</b>Та дагаж хэлж, яриа сонсож, өөрөө ярьж бичлэг хийнэ. Хөтөч таны яриаг таньж бичвэр болгоно.</li>
-      <li><b>1А хичээлээс эхлэн хичээл бүр даалгавартай.</b>Даалгавраа хийх шаардлагатай. Та даалгавраа хийж илгээсэн тохиолдолд дараагийн хичээл нээгдэнэ. Таны хийсэн даалгаврыг хиймэл оюун шалгана. Бичлэгийг тань сонсоод алдааг засаж, монголоор тайлбарлана.<span data-ph="launch" hidden> Туршилтын хичээлээс бусад бүх хичээл төлбөртэй.</span></li>
+      <li><b>3-р хичээлээс эхлэн шинэ сэдвийн хичээл бүр даалгавартай.</b>Даалгавраа хийх шаардлагатай. Та даалгавраа хийж илгээсэн тохиолдолд дараагийн хичээл нээгдэнэ. Таны хийсэн даалгаврыг хиймэл оюун шалгана. Бичлэгийг тань сонсоод алдааг засаж, монголоор тайлбарлана.<span data-ph="launch" hidden> Туршилтын хичээлээс бусад бүх хичээл төлбөртэй.</span></li>
       <li><b>Та ахицаа өөрөө харна.</b>Хичээл бүрийн төгсгөлд «Өөрийн үнэлгээ» хийнэ. Бүлгийн төгсгөлд эхний ба сүүлийн бичлэгээ харьцуулж сонсоно.</li>
     </ol>
   </div>
@@ -218,79 +217,88 @@
     <p>Англи хэлний багш, боловсролын салбарт 25 жил ажилласан.</p>
   </div>
 
-  <h2 class="lp-h2" id="une">Үнэ</h2>
-  <p>Сар бүр төлөхгүй. Нэг удаа төлөөд эрхийн хугацаанд үзнэ.</p>
+  <h2 class="lp-h2" id="une">Үнэ</h2><!-- offer_v2 -->
+  <p>Нэг удаа төлнө. Сар бүр төлбөр татахгүй. Эрх насан туршдаа хүчинтэй.</p>
   <div class="lp-prices">
-  <div class="l2-card lp-price">
+  <div class="l2-card lp-price" id="lp-life">
     <p><span class="lp-badge" data-ph="early">Туршилтын хичээл үнэгүй</span><span class="lp-badge" data-ph="launch" hidden>Одоо суралцаж болно</span></p>
-    <h3>Анхан шат</h3>
-    <p class="amt">29&nbsp;900₮</p>
-    <p>Англи хэл огт мэдэхгүй, эсвэл сургуульд үзээд мартсан хүнд зориулсан. A1–A2 түвшинд тохирно.</p>
+    <h3>Zero to Talk — насан туршийн эрх</h3>
+    <p class="amt">39&nbsp;900₮ <small>нэг удаа</small></p>
+    <p class="lp-ref" data-ref-on hidden>Найзын урилгаар орсон тул танд 36 900₮.</p>
+    <p>Бүх шат, бүх хичээл, бүх хэсэг. Анхан шат (A1) одоо нээлттэй. Суурь, Дунд, Ахисан шат бэлэн болмогц нэмэгдэх бөгөөд нэмэлт төлбөргүй.</p>
+    <h4 class="lp-vh">Эрх авбал та юу авах вэ</h4>
+    <ul class="lp-value"><li><span class="lp-vic" aria-hidden="true">📚</span>Анхан шатны 56 хичээл: 300 гаруй шинэ үг, 200 гаруй бэлэн хэллэг.</li><li><span class="lp-vic" aria-hidden="true">✍️</span>900 гаруй дасгалын асуулт, 170 гаруй ярих даалгавар.</li><li><span class="lp-vic" aria-hidden="true">🎧</span>Гэрийн даалгаврын 143 ажлыг (95 ярих бичлэг, 48 бичвэр) хиймэл оюун шалгаж, алдааг тань монголоор тайлбарлана.</li><li><span class="lp-vic" aria-hidden="true">💬</span>«Ярилцах дасгал»: хиймэл оюунтай англиар ярилцаж, зөвлөгөө авна.</li><li><span class="lp-vic" aria-hidden="true">📝</span>«Сорил дадлага» (нээгдсэний дараа): өөрийн шатны бүтэн сорилуудыг дарааллаар нь өгч, нээсэн сорилоо хязгааргүй дахин өгнө.</li><li><span class="lp-vic" aria-hidden="true">📈</span>«Миний хуудас» дахь ахиц, тоглоом, «Үгийн сан», толь бичиг насан туршдаа нээлттэй.</li><li><span class="lp-vic" aria-hidden="true">🎓</span>Эцсийн шалгалтад тэнцвэл батламж авна.</li><li><span class="lp-vic" aria-hidden="true">⬆️</span>Суурь, Дунд, Ахисан шат нэмэгдэхэд нэмэлт төлбөргүй нээгдэнэ.</li><li><span class="lp-vic" aria-hidden="true">📱</span>Утасныхаа нүүр дэлгэцэнд суулгаж, хэрэглүүр шиг нээнэ.</li><li><span class="lp-vic" aria-hidden="true">🤝</span>Найзаа урина: найз тань 3 000₮ хямд авч, 3 найз авбал танд 1 эрх бэлэглэнэ.</li></ul>
     <ul class="lp-ticks">
-      <li>Анхан шат 56 хичээлтэй.</li>
-      <li>Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.</li>
-      <li>Төлбөрийг нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</li>
-      <li data-ph="early">Туршилтын хичээл, түвшин тогтоох сорил үнэгүй.</li>
-      <li data-ph="launch" hidden>Туршилтын хичээл, түвшин тогтоох сорил үнэгүй.</li>
       <li id="lp-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</li>
     </ul>
-    <details class="lp-paybox" id="lp-pay"><summary>Яаж төлөх вэ?</summary><p data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа ингэж төлнө:</p><ol><li>«Анхан шатыг авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.</li><li>Дэлгэцэнд таны захиалгын код гарна.</li><li>Хаан банкны дансанд 29 900₮ шилжүүлнэ. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.</li><li>Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.</li><li>Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц Анхан шатны бүх хичээл 6 сарын хугацаатай нээгдэж, танд цахим шуудангаар мэдэгдэнэ.</li></ol><p>Анхан шатны сургалт авсан бол «Сорил дадлага» хэсгийн Анхан шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Сорил бүр дүрэм, үгийн сан, унших, сонсох, бичих, ярих хэсэгтэй. «Сорил дадлага» нээгдмэгц хийж болно. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй.</p></details>
+    <details class="lp-paybox" id="lp-pay"><summary>Яаж төлөх вэ?</summary><p data-ph="early">Төлбөр удахгүй нээгдэнэ. Төлөх алхам, дансны мэдээлэл төлбөр нээгдмэгц энд гарна.</p><ol data-ph="launch" hidden><li>«Эрх авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.</li><li>Дэлгэцэнд таны захиалгын код, төлөх дүн гарна.</li><li>Хаан банкны дансанд 39 900₮ шилжүүлнэ. Найзын урилгаар орсон бол 36 900₮. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.</li><li>Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.</li><li>Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ.</li></ol><p>«Сорил дадлага» эрхэнд тань багтана: нээгдмэгц өөрийн шатны бүтэн сорилуудыг нэмэлт төлбөргүй, дарааллаар нь өгнө.</p></details>
     <p class="l2-note" id="lp-paynote" data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Одоохондоо туршилтын хичээлийг үзэж, түвшингээ мэдээрэй.</p>
     <a class="lp-btn l2-primary" href="lesson2.html#u0_0" data-cta="lesson">Туршилтын хичээлээс эхлэх</a>
-    <a class="lp-btn" href="app.html#buy" data-cta="buy" id="lp-buy" data-ph="launch" hidden>Анхан шатыг авах — 29&nbsp;900₮</a>
+    <a class="lp-btn" href="app.html#buy" data-cta="buy" id="lp-buy" data-ph="launch" hidden>Эрх авах — 39&nbsp;900₮</a>
   </div>
-  <div class="lp-grid lp-soons">
+  <div class="lp-grid lp-soons lp-levels">
+    <div class="l2-card lp-soon lp-open">
+      <h3>Анхан шат</h3>
+      <p class="amt">A1</p>
+      <p><b>Нээлттэй.</b> Англи хэлийг тэгээс нь эхэлнэ. 56 хичээл, «Сорил дадлага», эцсийн шалгалт ба батламжтай.</p>
+    </div>
+    <div class="l2-card lp-soon">
+      <h3>Суурь шат</h3>
+      <p class="amt lp-amt-soon">A2</p>
+      <p><b>Бэлэн болмогц нэмэгдэнэ.</b> Эрхэнд тань нэмэлт төлбөргүй багтана.</p>
+    </div>
     <div class="l2-card lp-soon">
       <h3>Дунд шат</h3>
-      <p class="amt lp-amt-soon">Удахгүй</p>
-      <p>B1 түвшинд тохирно. Нээгдэхэд манай Facebook хуудсанд зарлана.</p>
+      <p class="amt lp-amt-soon">B1</p>
+      <p><b>Бэлэн болмогц нэмэгдэнэ.</b> Эрхэнд тань нэмэлт төлбөргүй багтана.</p>
     </div>
     <div class="l2-card lp-soon">
       <h3>Ахисан шат</h3>
-      <p class="amt lp-amt-soon">Удахгүй</p>
-      <p>B2 түвшинд тохирно. Нээгдэхэд манай Facebook хуудсанд зарлана.</p>
+      <p class="amt lp-amt-soon">B2</p>
+      <p><b>Бэлэн болмогц нэмэгдэнэ.</b> Эрхэнд тань нэмэлт төлбөргүй багтана.</p>
     </div>
+  </div>
+  <div class="lp-grid lp-soons">
     <div class="l2-card lp-soon lp-soril">
       <p><span class="lp-badge">Удахгүй</span></p>
       <h3>Сорил дадлага</h3>
-      <p class="amt">19&nbsp;900₮</p>
-      <p>Хичээл үзэхгүйгээр өөрийн түвшний бүтэн сорилыг өгч дадлага хийнэ. Эрх нь 2 сарын турш хүчинтэй. Энэ хугацаанд 28 бүтэн сорилоор дүрэм, үгийн сан, унших, сонсох, бичих, ярих чадвараа бататгаж, дараагийн түвшинд бэлдэнэ. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй. Удахгүй нээгдэнэ.</p>
+      <p class="amt lp-amt-soon">Эрхэнд багтана</p>
+      <p>Өөрийн шатны бүтэн сорилыг дарааллаар нь өгнө: дүрэм ба үгийн сан, унших, сонсох, бичих. Дараагийнх нь өмнөхдөө 80% ба түүнээс дээш авсны дараа нээгдэнэ. Удахгүй нээгдэнэ.</p>
     </div>
     <div class="l2-card lp-price lp-member" id="lp-member">
-      <p><span class="lp-badge" data-ph="early">Удахгүй нээгдэнэ</span><span class="lp-badge" data-ph="launch" hidden>Шинэ</span></p>
-      <h3>Гишүүнчлэл</h3>
-      <p class="amt">12&nbsp;900₮ <small>жилд</small></p>
-      <p>Бүх сэдэв, тоглоом, дасгал хязгааргүй. Долоо хоног бүр шинэ оролцоотой зүйл нэмэгдэнэ. Сэдэв, тоглоомын ахиц тань бүртгэлд хадгалагдаж, аль ч төхөөрөмжөөс үргэлжилнэ. <span data-ph="launch" hidden>Гишүүн биш бол өдөрт 3 зүйл үнэгүй.</span><span data-ph="early">Нээгдсэний дараа гишүүн биш бол өдөрт 3 зүйл үнэгүй. Одоогоор бүгд хязгааргүй.</span></p>
-      <p><b>Сургалт авсан бол гишүүнчлэл насан туршдаа үнэгүй.</b></p>
-      <a class="lp-btn" href="member.html" data-cta="member">Дэлгэрэнгүй</a>
+      <p><span class="lp-badge">Найзаа урих</span></p>
+      <h3>Найзаа урих</h3>
+      <p class="amt"><small>Найз тань</small> 3&nbsp;000₮ <small>хямд авна</small></p>
+      <p>Таны холбоосоор орж эрх авсан найз тань 39 900₮ биш, 36 900₮ төлнө. Таны холбоосоор 3 найз эрх авбал танд 1 насан туршийн эрх бэлэглэнэ. Бэлгийн кодыг хүссэн хүндээ өгнө.</p>
+      <a class="lp-btn" href="member.html" data-cta="member">Миний хуудас</a>
     </div>
   </div>
   </div>
-  <p class="lp-sub">Түвшингээ мэдэхгүй бол <a href="place.html">түвшин тогтоох сорил</a> өгөөрэй. Дүн тань A1 хүрээгүй, A1 эсвэл A2 гарвал Анхан шат танд тохирно.</p>
+  <p class="lp-sub">Түвшингээ мэдэхгүй бол <a href="place.html">түвшин тогтоох сорил</a> өгөөрэй. Дүн тань A1 хүрээгүй эсвэл A1 гарвал Анхан шат танд тохирно. A2 гарвал Анхан шатыг давтлага болгон үзэж болно. Суурь шат (A2) бэлэн болмогц нэмэгдэнэ.</p>
 
-  <h2 class="lp-h2">Асуулт, хариулт</h2>
+  <h2 class="lp-h2" id="faq">Асуулт, хариулт</h2>
   <div class="lp-faqs">
   <details class="lp-faq"><summary>Англи хэл огт мэдэхгүй. Би сурч чадах уу?</summary><p>Тийм. Анхан шат англи үсэг, авианаас эхэлнэ. Бүх тайлбарыг монголоор бичсэн.</p></details>
-  <details class="lp-faq"><summary>Аль шатнаас эхлэх вэ?</summary><p>Анхан шат A1–A2, Дунд шат B1, Ахисан шат B2 түвшинд тохирно. «Сорил дадлага» ч мөн адил ингэж хуваагдана. Түвшин тогтоох сорилын дүн A1 хүрээгүй, A1 эсвэл A2 гарвал Анхан шатнаас эхлээрэй. Анхан шатны үнэ 29 900₮. Төлөх алхмыг «Яаж төлөх вэ?» хэсгээс хараарай.</p></details>
-  <details class="lp-faq"><summary>Юу хэрэгтэй вэ?</summary><p>Ухаалаг утас эсвэл компьютер, интернэт хэрэгтэй. Ярих дасгалд микрофон хэрэгтэй. 1А хичээлээс эхлэн гэрийн даалгавраа хадгалахын тулд Google бүртгэлээрээ (Gmail) нэвтэрнэ.</p></details>
-  <details class="lp-faq"><summary>Утсандаа хэрэглүүр суулгах шаардлагатай юу?</summary><p>Үгүй. Утасныхаа Chrome эсвэл Safari хөтчөөр нээнэ.</p></details>
-  <details class="lp-faq"><summary>Нүүр дэлгэцэндээ нэмж болох уу?</summary><p>Тийм. Chrome хөтөчид ⋮ цэсийг дараад «Нүүр дэлгэцэнд нэмэх» (Add to Home screen) гэснийг сонгоорой. Safari хөтөчид «Хуваалцах» товчийг дараад «Add to Home Screen» гэснийг сонгоорой.</p></details>
-  <details class="lp-faq"><summary>Facebook дотроос нээвэл ажиллах уу?</summary><p>Facebook болон Messenger доторх хөтөчид бичлэг хийх, Google бүртгэлээр нэвтрэх үйлдэл ажиллахгүй байж болно. Холбоосыг Chrome эсвэл Safari хөтчөөр нээгээрэй.</p></details>
+  <details class="lp-faq"><summary>Аль шатнаас эхлэх вэ?</summary><p>Анхан шат A1, Суурь шат A2, Дунд шат B1, Ахисан шат B2 түвшинд тохирно. «Сорил дадлага» ч мөн адил ингэж хуваагдана. Одоогоор Анхан шат нээлттэй, бусад шат бэлэн болмогц нэмэгдэнэ. Түвшин тогтоох сорилын дүн A1 хүрээгүй эсвэл A1 гарвал Анхан шатнаас эхлээрэй. A2 гарвал Анхан шатыг давтлага болгон үзэж болно. Нэг эрх бүх шатыг нээнэ: 39 900₮, нэг удаа. Төлөх алхмыг «Яаж төлөх вэ?» хэсгээс хараарай.</p></details>
+  <details class="lp-faq"><summary>Юу хэрэгтэй вэ?</summary><p>Ухаалаг утас эсвэл компьютер, интернэт хэрэгтэй. Ярих дасгалд микрофон хэрэгтэй. 3-р хичээлээс эхлэн гэрийн даалгавраа хадгалахын тулд Google бүртгэлээрээ (Gmail) нэвтэрнэ.</p></details>
+  <details class="lp-faq"><summary>Утсандаа хэрэглүүр суулгах шаардлагатай юу?</summary><p>Үгүй. Утасныхаа Chrome эсвэл Safari хөтчөөр нээнэ. Хүсвэл утасныхаа нүүр дэлгэцэнд суулгаж, хэрэглүүр шиг нээж болно.</p><button type="button" class="lp-btn" data-install hidden>Утсандаа суулгах</button></details>
+  <details class="lp-faq"><summary>Нүүр дэлгэцэндээ нэмж болох уу?</summary><p>Тийм. Chrome хөтөчид ⋮ цэсийг дараад «Нүүр дэлгэцэнд нэмэх» (Add to Home screen) гэснийг сонгоорой. Safari хөтөчид «Хуваалцах» товчийг дараад «Нүүр дэлгэцэнд нэмэх» (Add to Home Screen) гэснийг сонгоорой.</p></details>
+  <details class="lp-faq"><summary>Фэйсбүүк дотроос нээвэл ажиллах уу?</summary><p>Фэйсбүүк болон Мессенжер доторх хөтөчид бичлэг хийх, Google бүртгэлээр нэвтрэх үйлдэл ажиллахгүй байж болно. Холбоосыг Chrome эсвэл Safari хөтчөөр нээгээрэй.</p></details>
   <details class="lp-faq"><summary>Хөтөч миний яриаг үргэлж зөв таних уу?</summary><p>Үргэлж биш. Таны дуудлага, орчны чимээнээс хамаарч хөтөч зарим үгийг буруу таньж болно. Ийм үед дахин хэлж, эсвэл хариултаа бичиж болно.</p></details>
-  <details class="lp-faq" id="lp-faq-pay"><summary>Яаж төлөх вэ?</summary><p data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа ингэж төлнө:</p><ol><li>«Анхан шатыг авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.</li><li>Дэлгэцэнд таны захиалгын код гарна.</li><li>Хаан банкны дансанд 29 900₮ шилжүүлнэ. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.</li><li>Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.</li><li>Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц Анхан шатны бүх хичээл 6 сарын хугацаатай нээгдэж, танд цахим шуудангаар мэдэгдэнэ.</li></ol></details>
-  <details class="lp-faq" id="lp-faq-bonus"><summary>Ямар урамшуулал, бэлэгтэй вэ?</summary><ul><li>Анхан шатны сургалт авсан бол «Сорил дадлага» хэсгийн Анхан шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Сорил бүр дүрэм, үгийн сан, унших, сонсох, бичих, ярих хэсэгтэй. «Сорил дадлага» нээгдмэгц хийж болно. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй.</li><li>Туршилтын хичээл «Энэ хэд вэ?» үнэгүй. Төлөхөөсөө өмнө хичээл хэрхэн явагддагийг үзээрэй.</li><li>Түвшин тогтоох сорил үнэгүй. Дүнгээ хараад аль шатнаас эхлэхээ мэдээрэй.</li><li>Сургалт авсан бол гишүүнчлэл насан туршдаа үнэгүй: «Суралцах булан» хэсгийн бүх сэдэв, тоглоом, дасгалыг хязгааргүй үзнэ.</li><li data-ph="launch" hidden>«Суралцах булан» хэсгийн сэдэв, тоглоом, дасгалаас өдөрт 3 зүйлийг хэн ч үнэгүй үзнэ.</li><li data-ph="early">Одоогоор «Суралцах булан» хэсгийн бүх сэдэв, тоглоом, дасгал хэн бүхэнд хязгааргүй, үнэгүй.</li></ul></details>
-  <details class="lp-faq" id="lp-faq-member"><summary>Гишүүнчлэл гэж юу вэ?</summary><p data-ph="early">Гишүүнчлэл удахгүй нээгдэнэ. Одоогоор бүх зүйл хязгааргүй, үнэгүй. Нээгдсэний дараа ингэж ажиллана:</p><p>Гишүүнчлэл жилд 12 900₮. «Суралцах булан» хэсгийн бүх сэдэв (дүрэм, дуудлага, яриа, шинэ үг, «Үгийн сан»), бүх тоглоом, дасгалыг хязгааргүй үзнэ. Долоо хоног бүр нэмэгдэх шинэ оролцоотой зүйл ч багтана. Сэдэв, тоглоомын ахиц тань бүртгэлд хадгалагдаж, аль ч төхөөрөмжөөс үргэлжилнэ. Гишүүн биш бол өдөрт 3 зүйлийг үнэгүй үзнэ. Туршилтын хичээл, түвшин тогтоох сорил үргэлж үнэгүй. Сургалт, «Сорил дадлага» гишүүнчлэлд орохгүй. Тэдгээр нь тусдаа төлбөртэй. Сургалт авсан бол гишүүнчлэл насан туршдаа үнэгүй.</p></details>
+  <details class="lp-faq" id="lp-faq-pay"><summary>Яаж төлөх вэ?</summary><p data-ph="early">Төлбөр удахгүй нээгдэнэ. Төлөх алхам, дансны мэдээлэл төлбөр нээгдмэгц энд гарна.</p><ol data-ph="launch" hidden><li>«Эрх авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.</li><li>Дэлгэцэнд таны захиалгын код, төлөх дүн гарна.</li><li>Хаан банкны дансанд 39 900₮ шилжүүлнэ. Найзын урилгаар орсон бол 36 900₮. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.</li><li>Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.</li><li>Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ.</li></ol></details>
+  <details class="lp-faq" id="lp-faq-bonus"><summary>Ямар урамшуулал, бэлэгтэй вэ?</summary><ul><li>Найзаа урина: таны холбоосоор орсон найз 3 000₮ хямд авна. 3 найз авбал танд 1 эрх бэлэглэнэ.</li><li>Туршилтын хичээл «Энэ хэд вэ?» үнэгүй. Төлөхөөсөө өмнө хичээл хэрхэн явагддагийг үзээрэй.</li><li>Түвшин тогтоох сорил үнэгүй. Дүнгээ хараад аль шатнаас эхлэхээ мэдээрэй.</li><li>«Сорил дадлага» эрхэнд тань багтана: нээгдмэгц өөрийн шатны бүтэн сорилуудыг нэмэлт төлбөргүй, дарааллаар нь өгнө.</li><li data-ph="launch" hidden>Эрхгүй ч гэсэн «Суралцах булан» хэсгийн сэдэв, тоглоом, дасгал, толь бичгээс өдөрт 3 зүйлийг үнэгүй үзнэ.</li><li data-ph="early">Одоогоор «Суралцах булан» хэсгийн бүх сэдэв, тоглоом, дасгал хэн бүхэнд хязгааргүй, үнэгүй.</li></ul></details>
+  <details class="lp-faq" id="lp-faq-member"><summary>Насан туршийн эрх гэж юу вэ?</summary><p>Zero to Talk — насан туршийн эрх: 39 900₮, нэг удаа төлнө. Бүх шат (Анхан шат одоо, Суурь, Дунд, Ахисан шат нэмэгдэхэд нэмэлт төлбөргүй), бүх хичээл, «Сорил дадлага», ахицын хуудас, тоглоом, «Үгийн сан», толь бичиг, «Ярилцах дасгал», эцсийн шалгалт ба батламж танд насан туршдаа нээгдэнэ. <span data-ph="early">Төлбөрийн хэсэг нээгдсэний дараа эрхгүй бол өдөрт 3 зүйлийг үнэгүй үзнэ.</span><span data-ph="launch" hidden>Эрхгүй бол өдөрт 3 зүйлийг үнэгүй үзнэ.</span> Туршилтын хичээл, түвшин тогтоох сорил үргэлж үнэгүй.</p></details>
+  <details class="lp-faq" id="lp-faq-invite"><summary>Найзаа урихад юу авах вэ?</summary><p>Эрх авсан хүн бүрт «Миний хуудас» хэсэгт өөрийн урилгын холбоос гарна. Таны холбоосоор орж эрх авсан найз тань 39 900₮ биш, 36 900₮ төлнө. Таны холбоосоор 3 найз эрх авбал танд 1 насан туршийн эрх бэлэглэнэ. Бэлгийн кодыг хүссэн хүндээ өгнө. Найз бүр төлбөр нь баталгаажснаас 7 хоногийн дараа тоологдоно. Тэгээд бэлгийн код «Миний хуудас» хэсэгт гарч, цахим шуудангаар очно. Найзын тоо өөрөө тоологдоно. Мөнгө олгохгүй.</p></details>
   <details class="lp-faq" id="lp-faq-refund"><summary>Төлбөрөө буцааж авч болох уу?</summary><p>Үгүй. Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></details>
-  <details class="lp-faq"><summary>Эрх хэр удаан хүчинтэй вэ?</summary><p>Төлбөр баталгаажсан өдрөөс хойш 6 сар.</p></details>
+  <details class="lp-faq"><summary>Эрх хэр удаан хүчинтэй вэ?</summary><p>Насан туршдаа. Нэг удаа төлнө, дахин төлөхгүй. Суурь, Дунд, Ахисан шат нэмэгдэхэд ч нэмэлт төлбөргүй.</p></details>
   </div>
 
-  <a class="lp-btn l2-primary" href="lesson2.html#u0_0" data-cta="lesson" id="lp-cta2">Үнэгүй туршилтын хичээл · 11 минут</a>
+  <a class="lp-btn l2-primary" href="lesson2.html#u0_0" data-cta="lesson" id="lp-cta2">Үнэгүй туршилтын хичээл · 23 минут</a>
 
-  <footer class="lp-foot">
+  <footer class="lp-foot" id="contact">
     <p>Асуулт байвал: <a href="mailto:zerototalk@gmail.com">zerototalk@gmail.com</a></p>
-    <p><a href="https://www.facebook.com/zerototalk.mn" rel="noopener">Facebook хуудас</a></p>
+    <p><a href="https://www.facebook.com/zerototalk.mn" rel="noopener">Фэйсбүүк хуудас</a></p>
     <p><a href="privacy.html">Нууцлалын бодлого</a></p>
-    <p><a href="app.html">Өмнөх сургалт</a></p>
   </footer>
 </main>
 </div>
@@ -301,21 +309,19 @@
   var C = window.ZTT_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
   // Үе (engine_hooks §22): config.js-ийн L2_PAY_LIVE ганц дохио. false/байхгүй = эрт нээлт (0, 1-р бүлгийн 6 хичээл үнэгүй),
-  // true = нээлт (0.1, 0.2, 1А үнэгүй, төлбөр нээлттэй). HTML-д early хувилбар нээлттэй тул JS ажиллахгүй үед ч одоогийн үнэн харагдана.
+  // true = нээлт (0.1, 0.2, 3-р хичээл үнэгүй, төлбөр нээлттэй). HTML-д early хувилбар нээлттэй тул JS ажиллахгүй үед ч одоогийн үнэн харагдана.
   var phase = C.L2_PAY_LIVE === true ? 'launch' : 'early';
   var ph = document.querySelectorAll('[data-ph]');
   for (var i = 0; i < ph.length; i++) ph[i].hidden = ph[i].getAttribute('data-ph') !== phase;
   document.documentElement.setAttribute('data-phase', phase);
   // Facebook, Instagram, Messenger доторх хөтөч: бичлэг, Google нэвтрэлт ажиллахгүй байж болно (landing S4)
   var ua = navigator.userAgent || '';
-  var app = /Instagram/i.test(ua) ? 'Instagram' : /FBAN\/Messenger|MessengerForiOS|MessengerLite|Orca-Android|FB_IAB\/MESSENGER/i.test(ua) ? 'Messenger' : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua) ? 'Facebook' : '';
+  var app = /Instagram/i.test(ua) ? 'Инстаграм' : /FBAN\/Messenger|MessengerForiOS|MessengerLite|Orca-Android|FB_IAB\/MESSENGER/i.test(ua) ? 'Мессенжер' : /FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua) ? 'Фэйсбүүк' : '';
   if (app) { $('lp-fbname').textContent = app; $('lp-fb').hidden = false; }
-  // Өмнө нь хичээл үзсэн бол «Үргэлжлүүлэх»; зөвхөн хуучин сургалтын суралцагч бол «Өмнөх сургалт» (code S4)
+  // Өмнө нь хичээл үзсэн бол «Үргэлжлүүлэх» (code S4; хуучин аппын карт offer_v2_fix-ээр хасагдсан)
   try {
     var p = JSON.parse(localStorage.getItem('ztt:l2:prog') || 'null');
     if (p && ((p.done && Object.keys(p.done).length) || (p.pos && Object.keys(p.pos).length))) $('lp-back').hidden = false;
-    // ztt:me-г шинэ сургалт ч бичдэг тул зөвхөн хуучин аппын түлхүүрээр таньна
-    if ($('lp-back').hidden && (localStorage.getItem('ztt:started') || localStorage.getItem('ztt:local'))) $('lp-old').hidden = false;
   } catch (e) {}
   // Нийтлэгдсэн хичээлийн тоо (landing M3): lessons2/index.json-ийн order доторх uN_M хичээл
   try {
@@ -340,7 +346,10 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
-<script src="iab.js?v=1" defer></script>
+<script src="iab.js?v=2" defer></script>
+<script src="ref.js?v=1"></script>
+<script src="install.js?v=2"></script>
+<script src="menu.js?v=2" defer></script>
 <script src="edit.js?v=1" defer></script>
 </body>
 </html>

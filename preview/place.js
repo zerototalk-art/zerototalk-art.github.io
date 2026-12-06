@@ -219,6 +219,8 @@
     }
     var weak = ['ls', 'rd', 'gv'].filter(function (g) { return pct[g] !== null && pct[g] < 80; })
       .sort(function (a, b) { return pct[a] - pct[b]; });
+    try { global.localStorage.setItem('ztt:level', JSON.stringify(band === 'B2' ? 'B2' : band === 'B1' ? 'B1' : 'A1')); } catch (e) {}   // core4: Анхан шат = A1   // offer_v2: шат → «Сорил дадлага», «Миний хуудас»
+    try { var tk0 = JSON.parse(global.localStorage.getItem('ztt:token') || 'null'); if (API && tk0) fetch(API, { method: 'POST', body: JSON.stringify({ action: 'offer', op: 'level', token: tk0, band: between || band }) }).catch(function () {}); } catch (e) {}
     st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, nols: sk.ls[1] === 0, t1: Date.now(), quick: !!quick };
     if (st.forms.indexOf(st.form) < 0) st.forms.push(st.form);
     st.last = { band: band, t: Date.now(), form: st.form };
@@ -249,7 +251,7 @@
     var nos = !say.ok;
     if (!INAPP && !nos) return null;
     var box = el('div', { class: 'l2-note pl-gate', role: 'note' });
-    box.appendChild(el('p', { html: INAPP ? '<b>Та энэ хуудсыг ' + esc(appName()) + ' дотор нээсэн байна.</b> Сонсох асуулт дуугарахгүй байж магадгүй. Эхлэхээсээ өмнө баруун дээд буланд байгаа <b>⋯</b> товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'
+    box.appendChild(el('p', { html: INAPP ? '<b>Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[appName()] || appName()) + ' дотор нээсэн байна.</b> Сонсох асуулт дуугарахгүй байж магадгүй. Эхлэхээсээ өмнө баруун дээд буланд байгаа <b>⋯</b> товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'
       : '<b>Энэ хөтөч англи дуу тоглуулж чадахгүй байна.</b> Сорилоо Chrome эсвэл Safari хөтчөөр нээгээрэй.' }));
     var c = chromeLink(); if (c) box.appendChild(c);
     if (nos) box.appendChild(el('button', { type: 'button', class: 'l2-link', text: 'Сонсох асуултгүйгээр үргэлжлүүлэх', on: { click: function () { onStart(true); } } }));
@@ -388,7 +390,7 @@
 
   function bandWord(p) { return p === null ? 'дүнгүй' : p >= 80 ? 'Сайн' : p >= 50 ? 'Дунд' : 'Илүү анхаарах'; }
 
-  // try_place_patch.py: нэг шатлал (эзэн 20:40) — Анхан A1–A2, Дунд B1, Ахисан B2. Үнэ, бэлэн хичээлийн тоо, буцаалтгүй;
+  // try_place_patch.py: нэг шатлал (эзэн 2026-12-06 22:44, core4) — Анхан A1, Суурь A2, Дунд B1, Ахисан B2. Үнэ, бэлэн хичээлийн тоо, буцаалтгүй;
   // төлбөр нээгдээгүй бол жинхэнэ цахим шуудангийн маягт; Facebook доторх хөтөчид төлбөрийн товчгүй (Chrome хөтчөөр нээх).
   var NOTE_KEY = 'ztt:notify';
   function triedTry() { try { return !!((JSON.parse(global.localStorage.getItem('ztt:l2:prog') || '{}').done || {}).u0_0); } catch (e) { return false; } }
@@ -440,25 +442,26 @@
       });
     });
     wrap.appendChild(f);
-    wrap.appendChild(el('a', { class: 'pl-btn pl-sec', href: 'https://m.me/zerototalk.mn', rel: 'noopener', text: 'Facebook хуудсанд зурвас үлдээх', on: { click: function () { stat('pt_notify_click', { to: 'msg' }); } } }));
+    wrap.appendChild(el('a', { class: 'pl-btn pl-sec', href: 'https://m.me/zerototalk.mn', rel: 'noopener', text: 'Фэйсбүүк хуудсанд зурвас үлдээх', on: { click: function () { stat('pt_notify_click', { to: 'msg' }); } } }));
     return wrap;
   }
   function route(r) {
     var b = r.band, box = el('div', { class: 'l2-card l2-soft' });
     var live = (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true, tried = triedTry();
     var tryLink = function () {
-      return el('a', { class: 'pl-btn pl-sec', href: 'lesson2.html#u0_0', text: tried ? 'Туршилтын хичээлийг дахин үзэх' : 'Үнэгүй туршилтын хичээл үзэх · 11 минут', on: { click: function () { stat('pt_try_click'); } } });
+      return el('a', { class: 'pl-btn pl-sec', href: 'lesson2.html#u0_0', text: tried ? 'Туршилтын хичээлийг дахин үзэх' : 'Үнэгүй туршилтын хичээл үзэх · 23 минут', on: { click: function () { stat('pt_try_click'); } } });
     };
     if (b === 'pre' || b === 'A1' || b === 'A2') {
-      box.appendChild(el('h2', { text: 'Танд Анхан шатны сургалт тохирно' }));
+      box.appendChild(el('h2', { text: r.noTest ? 'Анхан шат (A1)' : b === 'A2' ? 'Та Анхан шатны ихэнх зүйлийг мэддэг байна' : 'Танд Анхан шатны сургалт тохирно' }));
+      if (!r.noTest && b === 'A2') box.appendChild(el('p', { class: 'l2-note', text: 'Таны дүн A2 түвшинд хүрсэн байна. Анхан шат (A1) танд давтлага болно: мэддэг зүйлээ бататгаж, ярих дадлага хийнэ. Суурь шат (A2) бэлэн болмогц нэмэгдэх бөгөөд эрхэнд тань нэмэлт төлбөргүй багтана. Хүсвэл Анхан шатыг одоо эхэлж болно.' }));   // C-M8: сорил өгөөгүй хүнд «тохирно» гэхгүй
       if (fromTry()) box.appendChild(el('p', { text: 'Сургалтын хичээл бүр туршилтын хичээлтэй адил явагдана. Та дүрмийг ойлгож, дадлага хийгээд, англиар ярьж бичлэг хийнэ.' }));
-      box.appendChild(el('p', { text: 'Анхан шат нь A1–A2 түвшинд тохирно. Та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж сурна. Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.' }));
-      box.appendChild(el('p', { class: 'pl-price', html: '<b>29 900₮</b> · нэг удаа төлнө · эрх 6 сарын турш хүчинтэй' }));
+      box.appendChild(el('p', { text: 'Анхан шат нь A1 түвшинд тохирно. Та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж сурна. Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.' }));
+      box.appendChild(el('p', { class: 'pl-price', html: '<b style="white-space:nowrap">39 900₮</b> · нэг удаа төлнө · насан туршийн эрх' }));
       // «Яаж төлөх вэ?» (эзэн 2026-12-05): нэг эх бичвэр content2/tools/pay_copy.py
       var pd = el('details', { class: 'pl-pay', id: 'pl-pay' }, [el('summary', { text: "Яаж төлөх вэ?" })]);
-      if (!live) pd.appendChild(el('p', { class: 'l2-mute', text: "Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа ингэж төлнө:" }));
-      pd.appendChild(el('ol', {}, ["«Анхан шатыг авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.", "Дэлгэцэнд таны захиалгын код гарна.", "Хаан банкны дансанд 29 900₮ шилжүүлнэ. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.", "Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.", "Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц Анхан шатны бүх хичээл 6 сарын хугацаатай нээгдэж, танд цахим шуудангаар мэдэгдэнэ."].map(function (t) { return el('li', { text: t }); })));
-      pd.appendChild(el('p', { text: "Анхан шатны сургалт авсан бол «Сорил дадлага» хэсгийн Анхан шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Сорил бүр дүрэм, үгийн сан, унших, сонсох, бичих, ярих хэсэгтэй. «Сорил дадлага» нээгдмэгц хийж болно. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй." }));
+      if (!live) pd.appendChild(el('p', { class: 'l2-mute', text: "Төлбөр удахгүй нээгдэнэ. Төлөх алхам, дансны мэдээлэл төлбөр нээгдмэгц энд гарна." }));   // дансны мэдээлэл зөвхөн төлбөр нээлттэй үед
+      if (live) pd.appendChild(el('ol', {}, ["«Эрх авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.", "Дэлгэцэнд таны захиалгын код, төлөх дүн гарна.", "Хаан банкны дансанд 39 900₮ шилжүүлнэ. Найзын урилгаар орсон бол 36 900₮. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээнямын Оюунтунгалаг.", "Гүйлгээний утгад зөвхөн захиалгын кодоо бичнэ.", "Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ."].map(function (t) { return el('li', { text: t }); })));
+      pd.appendChild(el('p', { text: "«Сорил дадлага» эрхэнд тань багтана: нээгдмэгц өөрийн шатны бүтэн сорилуудыг нэмэлт төлбөргүй, дарааллаар нь өгнө." }));
       box.appendChild(pd);
       // хичээлийн тоо бичихгүй (site_fix H2): Анхан шатны хичээлийн тоо нэг газар — нүүр хуудас, path.html «56 хичээл»
       var u7 = el('p', { class: 'l2-mute' }); u7.hidden = true; box.appendChild(u7);
@@ -471,18 +474,19 @@
         var c = chromeTo(r.noTest ? 'place.html?lvl=1&src=try' : 'place.html?r=' + encodeURIComponent(b) + '&src=try');
         box.appendChild(c || el('p', { text: 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.' }));
       } else if (live) {
-        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'app.html#buy', text: "Анхан шатыг авах · 29 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
+        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'app.html#buy', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
       } else {
         box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));
-        box.appendChild(notifyForm(b, 'Төлбөрийн хэсэг нээгдэхэд надад мэдэгдээрэй'));
+        // C-D13: тайлангийн маягт (gate) энэ хуудсанд байгаа бол хаягийг нэг л удаа асууна
+        box.appendChild(!r.noTest && st && st.res && !st.report ? el('p', { class: 'l2-mute', id: 'pl-once', text: 'Доорх «Тайлангаа нээх» хэсэгт цахим шуудангийн хаягаа үлдээвэл төлбөрийн хэсэг нээгдэхэд бид танд мэдэгдэнэ. Хаягаа нэг л удаа бичнэ.' }) : notifyForm(b, 'Төлбөрийн хэсэг нээгдэхэд надад мэдэгдээрэй'));
       }
-      box.appendChild(el('p', { class: 'l2-mute', text: 'Бүтэн сорилоор дадлага хийх бол Анхан шатны «Сорил дадлага» (A1–A2) бас танд тохирно. Энэ хэсэг удахгүй нээгдэнэ.' }));
+      box.appendChild(el('p', { class: 'l2-mute', text: 'Бүтэн сорилоор дадлага хийх «Сорил дадлага» (A1) эрхэнд тань нэмэлт төлбөргүй багтана. Энэ хэсэг удахгүй нээгдэнэ.' }));
       box.appendChild(tryLink());
     } else {
       var lvl = b === 'B1' ? 'Дунд' : 'Ахисан';
       box.appendChild(el('h2', { text: 'Танд ' + lvl + ' шат (' + b + ') тохирно' }));
       box.appendChild(el('p', { text: lvl + ' шатны сургалт, «Сорил дадлага» хараахан нээгдээгүй байна. Нээгдэхэд нь бид танд хамгийн түрүүнд мэдэгдэнэ.' }));
-      box.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм, үгийн сан, сонсох, унших, бичих, ярих хэсэгтэй. Алдаа бүрийн доор монгол тайлбар гарна. Таны бичсэн, ярьсныг хиймэл оюун шалгаж засна.' }));
+      box.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм, үгийн сан, сонсох, унших, бичих хэсэгтэй. Алдсан асуулт бүрт монгол зөвлөмж гарна. Таны бичсэнийг хиймэл оюун шалгаж засна.' }));
       box.appendChild(notifyForm(b, 'Нээгдэхэд надад мэдэгдээрэй'));
       box.appendChild(tryLink());
     }
@@ -524,7 +528,7 @@
       el('p', { class: 'l2-mute', text: 'Таны дүнг эхний хэсгийн ' + st.n1 + ' асуултаар тооцлоо. Анхан шат танд тохирох нь тодорхой байсан тул хоёр дахь хэсгийг алгаслаа.' }),
       el('button', { type: 'button', class: 'l2-link', text: 'Нарийвчилсан дүн авах (' + n2() + ' асуулт, 6 минут орчим)', on: { click: function () { st.res = null; st.stage = 2; st.j = 0; save(); question(); } } })
     ]));
-    // «Сорил дадлага» (soril_patches p1): Анхан шат = A1–A2. Үнэ, хугацаа, хиймэл оюуны хязгаарыг худалдан авахаас өмнө хэлнэ.
+    // «Сорил дадлага» (soril_patches p1): Анхан шат = A1 (core4). Үнэ, хугацаа, хиймэл оюуны хязгаарыг худалдан авахаас өмнө хэлнэ.
     // Үнэ, «авах» товч зөвхөн «Сорил дадлага» нээгдсэн үед: config.js SORIL_OPEN === true (байхгүй = хаалттай; review/site_fix_log.md H1).
     (function (b) {
       if (b !== 'A1' && b !== 'A2') return;
@@ -535,22 +539,22 @@
       });
       var inapp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent || '');
       var c = el('div', { class: 'l2-card', id: 'pl-soril' });
-      c.appendChild(el('h2', { text: 'Бүтэн сорилоор дадлага хийх: Анхан шатны «Сорил дадлага» (A1–A2)' }));
-      c.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих, ярих гэсэн 5 хэсэгтэй, 50 минут орчим үргэлжилнэ. Алдсан асуулт бүрийн доор зөв хариулт, «Яагаад?» гэсэн монгол тайлбар гарна.' }));
+      c.appendChild(el('h2', { text: 'Бүтэн сорилоор дадлага хийх: Анхан шатны «Сорил дадлага» (A1)' }));
+      c.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй, 45 минут орчим үргэлжилнэ. Алдсан асуулт бүрийн доор зөв хариулт, «Яагаад?» гэсэн монгол тайлбар гарна.' }));
       if (!open) {
-        c.appendChild(el('p', { class: 'l2-note', text: '«Сорил дадлага» удахгүй нээгдэнэ. Нээгдэхэд манай Facebook хуудсанд зарлана.' }));
+        c.appendChild(el('p', { class: 'l2-note', text: '«Сорил дадлага» удахгүй нээгдэнэ. Нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.' }));
         // сургалтын бэлэг: бүтэн мөр нь route()-ийн «Яаж төлөх вэ?» хэсэгт (pay_copy.GIFT); энд товч сануулга
-        c.appendChild(el('p', { class: 'l2-mute', text: 'Анхан шатны сургалт авсан бол «Сорил дадлага» нээгдмэгц эхний 4 бүтэн сорилыг үнэгүй хийнэ.' }));
+        c.appendChild(el('p', { class: 'l2-mute', text: '«Сорил дадлага» эрхэнд тань багтана: нээгдмэгц өөрийн шатны бүтэн сорилуудыг нэмэлт төлбөргүй, дарааллаар нь өгнө.' }));
         c.appendChild(el('a', { class: 'pl-btn pl-sec', href: 'soril.html#sample?lvl=A2', text: 'Эхлээд 10 жишээ асуулт үнэгүй хийх', on: { click: function () { stat('pt_buy_click', { to: 'soril_sample' }); } } }));
         kids.push(c);
         return;
       }
-      c.appendChild(el('p', { html: '<b>19 900₮ · 2 сар.</b> Энэ хугацаанд хүссэн тоогоороо бүтэн сорил өгнө. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' }));
-      c.appendChild(el('p', { class: 'l2-mute', text: 'Бичих, ярих хэсгийг хиймэл оюун сард 30 хүртэл удаа шалгана. Энэ нь 10 орчим бүтэн сорилд хүрэлцэнэ. Үүнээс хойш та хариултаа жишиг хариулттай өөрөө харьцуулна. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.' }));
+      c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Өөрийн шатны бүтэн сорилыг дарааллаар нь өгнө. Дараагийнх нь өмнөхдөө 80% ба түүнээс дээш авсны дараа нээгдэнэ.' }));
+      c.appendChild(el('p', { class: 'l2-mute', text: 'Бичих хэсгийг хиймэл оюун өдөрт 2 бүтэн сорилд шалгана. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.' }));
       // сургалтын бэлэг (эзэн 2026-12-05, gift4_log.md): мөрийг route()-ийн «Яаж төлөх вэ?» хэсэгт нэг эх бичвэрээр (pay_copy.GIFT) харуулна (try_place_patch.py)
       c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#sample?lvl=A2', text: 'Эхлээд 10 жишээ асуулт үнэгүй хийх', on: { click: function () { stat('pt_buy_click', { to: 'soril_sample' }); } } }));
       if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Худалдан авахын тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
-      else c.appendChild(el('a', { class: 'pl-btn', href: 'soril.html#buy?lvl=A2', text: '«Сорил дадлага» авах · 19 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      else c.appendChild(el('a', { class: 'pl-btn', href: 'app.html#buy', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
       kids.push(c);
     })(r.band);
     kids.push(st.report ? report() : gate());
@@ -564,7 +568,7 @@
   }
 
   function gate() {
-    var r = st.res, soril = r.band === 'B1' || r.band === 'B2';   // A1–A2: «Сорил дадлага» нээлттэй тул сургалтын мэдээ
+    var r = st.res, soril = r.band === 'B1' || r.band === 'B2';   // Анхан (A1; A2 дүнтэй хүн ч Анхан шатаар давтана): «Сорил дадлага» нээлттэй тул сургалтын мэдээ
     var box = el('form', { class: 'l2-card', novalidate: true });
     box.appendChild(el('h2', { text: 'Хаягаа үлдээгээд бүрэн тайлангаа яг одоо энд нээгээрэй' }));
     box.appendChild(el('p', { text: 'Тайланд чадвар бүрийн дүн, танд хамгийн хэрэгтэй 3 зүйл, алдсан асуулт бүрийн монгол тайлбар орно. Хаягаа үлдээмэгц тайлан энэ хуудсанд шууд нээгдэнэ.' }));
@@ -695,7 +699,7 @@
   function toast(t) { var p = el('p', { class: 'l2-note', role: 'status', text: t }); root.appendChild(p); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 6000); }
   function shareFallback(txt, url) {
     var s = txt + ' ' + url;
-    var done = function () { toast('Холбоосыг хууллаа. Facebook хуудсандаа буулгаж нийтлээрэй.'); };
+    var done = function () { toast('Холбоосыг хууллаа. Фэйсбүүк хуудсандаа буулгаж нийтлээрэй.'); };
     if (global.navigator.clipboard && global.isSecureContext) global.navigator.clipboard.writeText(s).then(done, function () { global.prompt('Хуулж аваарай:', s); });
     else global.prompt('Хуулж аваарай:', s);
     if (shareBlob && !doc.getElementById('pl-shareimg')) {

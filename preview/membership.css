@@ -37,3 +37,34 @@
 .badge.mb-newb{background:#B8321A;color:#fff}
 .mb-res{font-weight:800;font-size:18px;margin:12px 0;color:var(--ok,#0F7A4F)}
 .mb-mine{font-weight:700}
+/* «Миний эрх / Найзаа урих» (2026-12-06, review/offer_v2_log.md) */
+.mb-box{position:relative}
+.mb-x2{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;color:var(--mute,#4A5570);font:700 28px/1 system-ui,sans-serif;cursor:pointer;border-radius:12px}
+.mb-x2:focus-visible{outline:3px solid var(--focus,#C2410C)}
+.mb-box .mb-h{padding-right:44px}
+.mb-prod{font-weight:700;margin:0 0 2px;color:var(--blue-ink,#1D4ED8)}
+.mb-vh{font-size:19px;margin:14px 0 8px}
+.mb-value{list-style:none;padding:0}.mb-value li{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.mb-ic{flex:0 0 26px;font-size:20px;line-height:1.3;text-align:center}
+.mb-link{font-size:16px;word-break:break-all;letter-spacing:0}
+.mb-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mb-count{font-weight:800;font-size:18px;margin:10px 0 6px}
+.mb-bar{height:12px;border-radius:999px;background:var(--soft,#E8EFFF);overflow:hidden;margin:0 0 8px}.mb-bar span{display:block;height:100%;background:var(--blue,#2563EB)}
+.mb-gifts{list-style:none;padding:0;margin:0 0 10px}.mb-gifts li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#D5DDEE)}
+.mb-gifts .mb-code{font-size:17px}.mb-st{font-weight:700;color:var(--mute,#4A5570)}
+.mb-rules{padding-left:20px;color:var(--mute,#4A5570);font-size:15px}
+.mb-path{list-style:none;padding:0;margin:0;counter-reset:p}.mb-path li{margin:0 0 8px}
+.mb-path a{display:block;padding:10px 12px;border:1px solid var(--line,#D5DDEE);border-radius:14px;color:var(--ink,#14213D);text-decoration:none;min-height:48px;box-sizing:border-box}
+.mb-path a b{display:block}.mb-path a span{color:var(--mute,#4A5570);font-size:15px}
+.mb-lbl{display:block;font-weight:700;margin:6px 0 4px}
+.mb-in{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--ctl,#7A86A1);padding:8px 12px;font:inherit;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.mb-msg{min-height:1.4em;font-weight:700;margin:8px 0 0}
+/* «Миний хуудас»: түүх, график (2026-12-06) */
+.mb-hist{list-style:none;padding:0;margin:6px 0 8px}.mb-hist li{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#D5DDEE)}
+.mb-hist a{color:var(--blue-ink,#1D4ED8);font-weight:600}
+.mb-chart li{display:grid;grid-template-columns:1fr 90px 48px;gap:8px}.mb-chart .mb-bar{margin:0}
+@media (max-width:420px){.mb-chart li{grid-template-columns:1fr 60px 44px}}
+.mb-det summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.mb-prog-link{background:none;border:0;padding:0 2px}.mb-prog-link a{color:var(--blue-ink,#1D4ED8);font-weight:700}
+.mb-inst{margin-top:8px}
+.mb-h1{margin:6px 0 12px}

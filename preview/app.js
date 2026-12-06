@@ -139,21 +139,16 @@ function route() {
   clearInterval(pollTimer); notice(''); bar.hidden = true; V = null; E = null; P = null; RV = null; HW = null; window.scrollTo(0, 0); $('#sub').textContent = 'Англиар ярьж эхэлцгээе';
   const h = location.hash.slice(1);
   let m;
+  // offer_v2_fix (эзэн 2026-12-06): хуучин апп нь шинэ системийн давхардал — зөвхөн #buy, #cert-… энд; бусад холбоос шинэ газар руу
+  if (h !== 'buy' && !/^cert-/.test(h)) { const to = h === 'me' ? 'member.html' : h === 'placement' ? 'place.html' : /^help/.test(h) ? 'index.html#' + (h === 'help-contact' ? 'contact' : 'faq')
+    : /^(courses|course-l1|review|lesson-\d+|hw-\d+|exam-)/.test(h) ? 'lesson2.html' : 'index.html'; location.replace(to); return; }
   // «өмнөх хувилбар» мөр төлбөр, тусламж, түвшин тогтоох хэсэгт гарахгүй (site_fix M4)
-  { const ob = $('#old-banner'); if (ob) ob.hidden = /^(buy|help|placement)/.test(h); }
-  if ((m = h.match(/^lesson-(\d+)$/))) { setTab(null); return lessonView(Number(m[1])); }
   if ((m = h.match(/^exam-(U1|U2|U3|FINAL)$/))) { setTab(null); return examView(m[1]); }
   if ((m = h.match(/^cert-([A-Za-z0-9-]+)$/))) { setTab(null); return certView(m[1]); }
   if (h === 'buy') { setTab('courses'); return buyView(); }
-  if (h === 'placement') { setTab(null); return placementView(); }
-  if (h === 'courses') { setTab('courses'); return coursesView(); }
-  if (h === 'course-l1') { setTab('courses'); return courseView(); }
-  if (h === 'me') { setTab('me'); return meView(); }
   if (h === 'review') { setTab(null); return reviewView(); }
   if ((m = h.match(/^hw-(\d+)$/))) { setTab(null); return hwView(Number(m[1])); }
-  if ((m = h.match(/^help(?:-(guide|pay|faq|rules|contact))?$/))) { setTab('help'); return helpView(m[1]); }
-  setTab('home');
-  return homeView();
+  location.replace('index.html');
 }
 window.addEventListener('hashchange', route);
 
@@ -182,110 +177,21 @@ function lessonList() {
 function nextLesson() { for (let n = 1; n <= totalCount(); n++) if (!passed(n)) return n; return totalCount(); }
 function doneCount() { let k = 0; for (let n = 1; n <= totalCount(); n++) if (passed(n)) k++; return k; }
 
-function homeView() {
-  notice(!C.API_URL ? 'Туршилтын горим: сервер холбогдоогүй тул зөвхөн үнэгүй хичээлүүд ажиллана.' : inApp ? 'Фэйсбүүкийн доторх хөтөч дээр нэвтрэх, микрофон ажиллахгүй байж магадгүй. Баруун дээд буланд байрлах цэснээс хөтчөөр нээх сонголтыг дарж Chrome эсвэл Safari хөтчөөр нээгээрэй.' : '');
-  const c = L1, started = token || Object.keys(local).length || store.get('started', false);
-  const pl = store.get('placement', null);
-  let top;
-  if (started) {
-    const n = nextLesson(), dc = doneCount(), st = me && me.status;
-    top = `<div class="card"><h1>Сайн байна уу${me && me.name ? ', ' + esc(me.name.split(' ')[0]) : ''}!</h1>
-      <p class="mute">Анхан шат · ${dc} / ${totalCount()} хичээл дууссан</p><div class="prog"><i style="width:${Math.round(dc / totalCount() * 100)}%"></i></div>
-      <a class="btn primary wide" href="${nextAction().href}" style="margin-top:12px">${esc(nextAction().label)}</a>
-      ${st === 'active' ? `<p class="mute" style="margin-top:10px">Эрх <b>${day(me.until)}</b> хүртэл нээлттэй.</p>` :
-        me && me.pendingOrder ? `<div class="note" style="margin-top:12px">Таны захиалга <b>${esc(me.pendingOrder)}</b> төлбөр баталгаажихыг хүлээж байна. <a href="#buy">Дэлгэрэнгүй</a></div>` :
-        st === 'expired' ? `<p style="margin-top:10px">Таны эрхийн хугацаа дууссан.</p><a class="btn wide" href="#buy">Эрхээ сунгах</a>` :
-        `<p style="margin-top:12px">Эхний ${freeCount()} хичээл үнэгүй. Бүтэн сургалт: <b>${money(L1.price)}</b> · ${L1.lessons} хичээл, 4 шалгалт, батламж, ${L1.months} сар.</p><a class="btn wide" href="#buy">Бүтэн сургалт авах</a>`}
-      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний батламж</a></p>` : ''}</div>
-      ${!token ? `<div class="card"><h2 style="margin-top:0">Ахицаа хадгалах</h2><p class="mute">Google бүртгэлээрээ нэвтэрвэл ахиц тань хадгалагдаж, өөр төхөөрөмжөөс үргэлжлүүлж болно.</p><div class="gsi" id="gsi"></div></div>` : ''}`;
-  } else {
-    top = `<div class="card hero"><div class="big0">0 → Talk</div><h1>Англиар ярьж эхэлцгээе</h1>
-      <p>Англи хэлийг тэгээс нь, монгол хэлний тайлбартай, утсан дээрээ. Эхний хичээлээсээ л англиар ярьж эхэлнэ.</p>
-      <a class="btn wide herobtn" href="#lesson-1">Тэгээс эхлэх · үнэгүй</a>
-      <a class="btn wide ghost" href="#placement">Түвшингээ мэдэх · 10 минут</a></div>
-      <div class="stats">${stat(c.lessons, 'хичээл')}${stat(c.hours, 'цаг')}${stat(c.weeks, 'долоо хоногт дуусна')}${stat(c.free, 'үнэгүй хичээл')}</div>
-      <div class="card"><h2 style="margin-top:0">Сургалтын төгсгөлд та дараахыг хийж чаддаг болно</h2><ul class="ticks">${(c.outcomes || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul><p class="mute">${esc(c.for || '')}</p></div>
-      <div class="card"><h2 style="margin-top:0">Яагаад Zero to Talk гэж?</h2><div class="why">${SITE.why.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
-      <div class="card"><h2 style="margin-top:0">Хичээл хэрхэн явагдах вэ</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol></div>
-      <div class="card price"><h2 style="margin-top:0">Үнэ</h2><div class="pr"><div><b>Үнэгүй</b><span>1–${c.free}-р хичээл, түвшин тогтоох сорил</span></div><div class="main"><b>${money(c.price)}</b><span>Бүтэн сургалт · нэг удаа төлж ${c.months} сар үзнэ · ${c.lessons} хичээл, 4 шалгалт, батламж</span></div></div>
-      <p class="mute" style="margin-top:10px">Нэг хичээл ≈ ${money(Math.round(c.price / c.lessons / 10) * 10)}. <a href="#help-rules">Дүрэм журам</a></p></div>
-      <div class="card"><h2 style="margin-top:0">Дараа нь</h2><p>Эцсийн шалгалтад тэнцвэл дугаартай <b>батламж</b> авна. Дараагийн шат удахгүй нээгдэнэ.</p><a class="btn wide" href="#courses">Бүх сургалт үзэх</a></div>
-      <div class="card"><h2 style="margin-top:0">Түгээмэл асуулт</h2>${faqList(SITE.faq.slice(0, 4))}<a class="btn wide" href="#help-faq">Бүх асуулт</a></div>
-      <div class="card"><h2 style="margin-top:0">Нэвтрэх</h2><p class="mute">Өмнө нь эхэлсэн бол Google бүртгэлээрээ нэвтэрч ахицаа үргэлжлүүлээрэй.</p><div class="gsi" id="gsi"></div></div>`;
-  }
-  const plc = pl ? `<div class="card"><h2 style="margin-top:0">Түвшний сорилын дүн</h2><p>${esc(pl.title)}</p><a href="#placement">Дахин өгөх</a></div>` : '';
-  const install = !standalone && (deferredInstall || isIOS) ? `<div class="card"><h2 style="margin-top:0">Утсандаа суулгах</h2>${deferredInstall ? '<button type="button" id="inst" class="wide">Нүүр дэлгэцэнд нэмэх</button>' : '<p class="mute">Safari хөтчийн «Хуваалцах» товч → «Нүүр дэлгэцэнд нэмэх».</p>'}</div>` : '';
-  app.innerHTML = top + (started ? reviewCard() : '') + (started ? plc : '') + install;
-  mountSignIn($('#gsi'));
-  const ib = $('#inst'); if (ib) ib.onclick = async () => { deferredInstall.prompt(); deferredInstall = null; ib.remove(); };
-}
+// (homeView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 /* ---------- Сургалт ---------- */
-function coursesView() {
-  $('#sub').textContent = 'Сургалт';
-  app.innerHTML = `<div class="card"><h1>Сургалт</h1><p class="mute">Түвшингээ мэдэхгүй бол <a href="#placement">10 минутын үнэгүй сорил</a> өгөөд тохирох сургалтаа сонгоорой.</p></div>` +
-    SITE.courses.map(c => `<${c.status === 'open' ? 'a href="#course-' + c.id + '"' : 'div'} class="card course ${c.status}"><span class="lv">${esc(c.level)}</span><h2>${esc(c.title)}</h2><p>${esc(c.for)}</p>
-      ${c.status === 'open' ? `<p class="mute">${c.lessons} хичээл · ${c.hours} цаг · ${money(c.price)} · эхний ${c.free} хичээл үнэгүй</p><span class="btn primary wide">Дэлгэрэнгүй</span>` : `<span class="soon">Удахгүй</span> <a href="mailto:${esc(SITE.contact.email)}?subject=${encodeURIComponent('Мэдэгдэл: ' + c.title)}" style="margin-left:8px;font-size:14px">Нээгдэхэд мэдэгдэл авах</a>`}</${c.status === 'open' ? 'a' : 'div'}>`).join('');
-}
-function courseView() {
-  const c = L1, active = me && me.status === 'active';
-  $('#sub').textContent = c.level + ' · ' + c.title;
-  app.innerHTML = `<div class="card"><span class="lv">${esc(c.level)}</span><h1>${esc(c.title)}</h1><p>${esc(c.for)}</p>
-    <div class="stats in">${stat(c.lessons, 'хичээл')}${stat(c.hours, 'цаг')}${stat(c.months, 'сарын эрх')}</div>
-    ${active ? `<p class="mute">Таны эрх ${day(me.until)} хүртэл нээлттэй.</p>` : `<a class="btn primary wide" href="#buy">Бүтэн сургалт авах · ${money(c.price)}</a><p class="mute" style="margin-top:8px">Эхний ${c.free} хичээлийг үнэгүй үзэж болно.</p>`}</div>
-    <div class="card"><h2 style="margin-top:0">Хичээлүүд</h2>${lessonList()}</div>`;
-}
+// (coursesView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
+// (courseView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 /* ---------- Миний ахиц ---------- */
-function meView() {
-  $('#sub').textContent = 'Миний ахиц';
-  const dc = doneCount(), pl = store.get('placement', null);
-  const ex = me ? (me.exams || []) : [];
-  app.innerHTML = `<div class="card"><h1>Миний ахиц</h1><p class="mute">Анхан шат · ${esc(L1.title)}</p>
-    <div class="stats in">${stat(dc + '/' + totalCount(), 'хичээл')}${stat(ex.filter(x => x.passed).length + '/4', 'шалгалт')}${stat(dc * 12, 'шинэ үг')}</div>
-    <div class="prog"><i style="width:${Math.round(dc / totalCount() * 100)}%"></i></div>
-    <a class="btn primary wide" href="${nextAction().href}" style="margin-top:12px">${esc(nextAction().label)}</a></div>
-    ${reportCard()}
-    <div class="card"><h2 style="margin-top:0">Эрх</h2>${!token ? '<p class="mute">Нэвтрээгүй байна. Ахиц зөвхөн энэ төхөөрөмжид хадгалагдаж байна.</p><div class="gsi" id="gsi"></div>' :
-      me && me.status === 'active' ? `<p>Бүтэн сургалт · <b>${day(me.until)}</b> хүртэл.</p>` : me && me.status === 'expired' ? '<p>Эрхийн хугацаа дууссан.</p><a class="btn primary wide" href="#buy">Сунгах</a>' : `<p>Үнэгүй эрх · эхний ${freeCount()} хичээл.</p><a class="btn primary wide" href="#buy">Бүтэн сургалт авах</a>`}
-      ${me && me.cert ? `<p style="margin-top:10px"><a href="#cert-${esc(me.cert)}">Миний батламж</a></p>` : ''}</div>
-    ${reviewCard()}
-    <div class="card"><h2 style="margin-top:0">Түвшний сорил</h2>${pl ? `<p>${esc(pl.title)} <span class="mute">(${esc(pl.date)})</span></p>` : '<p class="mute">Өгөөгүй байна.</p>'}<a class="btn wide" href="#placement">${pl ? 'Дахин өгөх' : 'Сорил өгөх'}</a></div>
-    ${token ? `<div class="card"><p class="mute">${esc(me && me.email || '')}</p><button type="button" id="out2" class="wide">Гарах</button></div>` : ''}`;
-  mountSignIn($('#gsi'));
-  const o = $('#out2'); if (o) o.onclick = () => signOut(false);
-}
+// (meView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 /* ---------- Тусламж ---------- */
 const faqList = list => `<div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</div>`;
-function helpView(sec) {
-  const K = SITE.contact || {};
-  const menu = [['guide', 'Хэрхэн суралцах'], ['pay', 'Төлбөр хийх'], ['faq', 'Түгээмэл асуулт'], ['rules', 'Дүрэм журам'], ['contact', 'Холбоо барих']];
-  if (!sec) {
-    $('#sub').textContent = 'Тусламж';
-    app.innerHTML = `<div class="card"><h1>Тусламж</h1><div class="list">${menu.map(([k, t]) => `<a class="item" href="#help-${k}"><span class="t">${t}</span><small>›</small></a>`).join('')}<a class="item" href="privacy.html"><span class="t">Нууцлалын бодлого</span><small>›</small></a></div></div>`;
-    return;
-  }
-  const title = menu.find(x => x[0] === sec)[1];
-  $('#sub').textContent = 'Тусламж · ' + title;
-  let body = '';
-  if (sec === 'guide') body = `<h2>Хичээлийн 8 алхам</h2><ol class="flow">${SITE.steps.map(([t, d]) => `<li><b>${esc(t)}</b> <span class="mute">${esc(d)}</span></li>`).join('')}</ol>
-    <h2>Зөвлөгөө</h2>${SITE.guide.map(([t, d]) => `<p><b>${esc(t)}.</b> ${esc(d)}</p>`).join('')}
-    <h2>Утсандаа хэрэглүүр болгож суулгах</h2>${SITE.install.map(([t, d]) => `<p><b>${esc(t)}:</b> ${esc(d)}</p>`).join('')}
-    <h2>Микрофон ажиллахгүй бол</h2><ol>${SITE.mic.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`;
-  if (sec === 'pay') body = `<ol>${SITE.pay.map(t => `<li>${esc(t)}</li>`).join('')}</ol><a class="btn primary wide" href="#buy">Бүтэн сургалт авах</a>`;
-  if (sec === 'faq') body = faqList(SITE.faq);
-  if (sec === 'rules') body = SITE.rules.map(([t, d], i) => `<p><b>${i + 1}. ${esc(t)}.</b> ${esc(d)}</p>`).join('');
-  if (sec === 'contact') body = `<div class="pay"><div><span>Цахим шуудан</span><b><a href="mailto:${esc(K.email)}">${esc(K.email)}</a></b></div>${K.phone ? `<div><span>Утас</span><b><a href="tel:${esc(K.phone)}">${esc(K.phone)}</a></b></div>` : ''}${K.facebook ? `<div><span>Фэйсбүүк</span><b><a href="${esc(K.facebook)}" target="_blank" rel="noopener">Хуудас</a></b></div>` : ''}</div><p class="mute" style="margin-top:10px">${esc(K.hours || '')}</p>`;
-  app.innerHTML = `<div class="card"><a href="#help" class="mute">‹ Тусламж</a><h1 style="margin-top:6px">${title}</h1>${body}</div>`;
-}
+// (helpView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 /* ---------- Түвшин тогтоох сорил ---------- */
-function placementView() {
-  $('#sub').textContent = 'Түвшин тогтоох сорил';
-  P = { i: 0, ans: {}, qs: SITE.placement.map(q => Object.assign({}, q, { opts: shuffle(q.opts) })) };
-  app.innerHTML = `<div class="card"><h1>Түвшингээ мэдэх</h1><p>${P.qs.length} асуулт, 10 минут орчим. Мэдэхгүй асуултад «Мэдэхгүй» гэж дараарай, таамаглах хэрэггүй. Дүнгээр тань тохирох сургалт, эхлэх цэгийг санал болгоно.</p><button type="button" class="primary wide" data-pa="go">Эхлэх</button></div>`;
-}
+// (placementView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 function drawPlacement() {
   const q = P.qs[P.i];
   app.innerHTML = `<div class="steps" aria-hidden="true">${P.qs.map((_, k) => `<i class="${k < P.i ? 'done' : k === P.i ? 'now' : ''}"></i>`).join('')}</div>
@@ -318,33 +224,7 @@ app.addEventListener('click', e => {
 /* ---------- Хичээл ---------- */
 const STEPS = ['Тайлбар', 'Дүрэм', 'Шинэ үг', 'Сонсох', 'Ярих', 'Бичих', 'Бататгах', 'Сорил'];
 
-async function lessonView(n) {
-  notice('');
-  if (!unlocked(n)) {
-    const paid = n > freeCount() && !(me && me.status === 'active');
-    if (!token && !paid) { app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1><p>Хичээл бүрийн дараа гэрийн даалгавар хийж шалгуулна. Даалгавар, ахиц тань хадгалагдахын тулд Google бүртгэлээрээ нэвтэрээрэй. Үнэгүй.</p><div class="gsi" id="gsi2"></div></div>`; mountSignIn($('#gsi2')); return; }
-    if (token && !paid && passed(n - 1) && hwNeed(n - 1) && !hwDone(n - 1)) { app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1><p>${n - 1}-р хичээлийн гэрийн даалгавраа илгээмэгц энэ хичээл нээгдэнэ. Хэдэн оноо авах нь хамаагүй, гол нь хийж, алдаагаа засуулах.</p><a class="btn primary wide" href="#hw-${n - 1}">Гэрийн даалгавар хийх</a></div>`; return; }
-    app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1>${paid ? `<p>Энэ хичээл төлбөртэй хэсэгт багтана.</p>${token ? '<a class="btn primary wide" href="#buy">Бүтэн сургалт авах</a>' : '<p class="mute">Үргэлжлүүлэхийн тулд Google бүртгэлээрээ нэвтэрээрэй. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi2"></div>'}` : `<p>Өмнөх хичээлийн сорилд эсвэл бүлгийн шалгалтад тэнцсэний дараа нээгдэнэ.</p><a class="btn wide" href="#course-l1">Хичээлийн жагсаалт</a>`}</div>`;
-    mountSignIn($('#gsi2'));
-    return;
-  }
-  app.innerHTML = '<p class="mute">Хичээл ачаалж байна…</p>';
-  let L = null;
-  if (n <= freeCount()) {
-    try { const r = await fetch(`lessons/${pad(n)}.json`); if (r.ok) L = await r.json(); } catch (e) {}
-    if (!L && token) { const r = await api('lesson', { n }); if (r.ok) L = r.lesson; }
-  } else {
-    const r = await api('lesson', { n });
-    if (r.ok) L = r.lesson; else { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Хичээл ачаалж чадсангүй.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
-  }
-  if (L && !L.talk) { try { if (!TALK) { const r = await fetch('lessons/talk.json'); if (r.ok) TALK = await r.json(); } } catch (e) {} if (TALK && TALK[n]) L.talk = TALK[n]; }
-  if (!L) { app.innerHTML = `<div class="card"><h1>${n}-р хичээл</h1><p>Энэ хичээл удахгүй нэмэгдэнэ.</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
-  store.set('started', true);
-  V = { n, L, t0: Date.now(), ms: 0, step: 0, ans: {}, vals: {}, flip: {}, card: 0, orders: {}, game: null, quiz: null, vq: shuffle(L.vocab.map((_, i) => i)).slice(0, 3) };
-  $('#sub').textContent = `Анхан шат · ${n}. ${L.title}`;
-  bar.hidden = false;
-  drawLesson();
-}
+// (lessonView: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 function mcq(id, q, opts, right, reveal) {
   const a = V.ans[id];
@@ -402,27 +282,7 @@ const S = {
     ${L.ai ? `<div class="card"><h2 style="margin-top:0">Хиймэл оюунтай дасгал (заавал биш)</h2><p class="mute">ChatGPT хэрэглүүрийн дуут горимд хуулж тавина.</p><pre id="ai">${esc(L.ai)}</pre><button type="button" data-act="copy">Хуулах</button> <span id="cp" class="tag okc"></span></div>` : ''}`; }
 };
 
-function quizResult(p) {
-  const n = V.n;
-  if (p < PASS) return `<p style="text-align:center">Бараг боллоо. Алдсан хэсгээ давтаад дахин өгөөрэй.</p><div class="row" style="justify-content:center"><button type="button" data-act="requiz">Дахин өгөх</button></div>`;
-  const ex = EXAM_AFTER[n];
-  const hwc = !hwNeed(n) ? '' : `<div class="card mission" style="margin-top:12px"><b>Гэрийн даалгавар</b><p>Богино сорил, бичих, ярих гэсэн 3 хэсэгтэй, 15 минут орчим. Илгээмэгц хиймэл оюун шалгаж, алдааг тань засаж өгнө. ${EXAM_AFTER[n] ? `Даалгавраа илгээсний дараа ${EXAM_AFTER[n] === 'FINAL' ? 'эцсийн' : 'бүлгийн'} шалгалт өгнө.` : 'Даалгавраа илгээсний дараа дараагийн хичээл нээгдэнэ.'}</p>
-    ${token ? `<a class="btn primary wide" href="#hw-${n}">${hwDone(n) ? 'Даалгаврын үнэлгээ харах' : 'Гэрийн даалгавар хийх'}</a>` : '<p>Даалгавраа шалгуулахын тулд Google бүртгэлээрээ нэвтэрээрэй. Үнэгүй.</p><div class="gsi" id="gsi3"></div>'}</div>`;
-  let nextLink = '';
-  if (ex) nextLink = `<a class="btn primary wide" href="#exam-${ex}">${ex === 'FINAL' ? 'Эцсийн шалгалт өгөх' : 'Бүлгийн шалгалт өгөх'}</a>`;
-  else if (n >= freeCount() && !(me && me.status === 'active')) nextLink = `<div class="card price" style="margin-top:12px"><h2 style="margin-top:0">Бүтэн сургалтаар үргэлжлүүлэх</h2><div class="pr"><div class="main"><b>${money(L1.price)}</b><span>${L1.lessons} хичээл, 4 шалгалт, батламж · нэг удаа төлж ${L1.months} сар үзнэ</span></div></div>
-    ${token ? '<a class="btn primary wide" href="#buy">Бүтэн сургалт авах</a>' : '<p>Эхлээд Google бүртгэлээрээ нэвтэрээрэй. Ахиц тань хадгалагдана.</p><div class="gsi" id="gsi3"></div>'}</div>`;
-  else if (!token) nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a><p class="mute" style="margin-top:12px;text-align:center">Ахицаа хадгалахын тулд Google бүртгэлээрээ нэвтэрч болно.</p><div class="gsi" id="gsi3"></div>`;
-  else nextLink = `<a class="btn primary wide" href="#lesson-${n + 1}">${n + 1}-р хичээл рүү</a>`;
-  const L = V.L, k = Object.keys(V.spoke || {}).length;
-  const bits = [`<b>${L.vocab.length}</b> шинэ үг сурч`]; if (k) bits.push(`<b>${k}</b> өгүүлбэр чангаар хэлж`);
-  const card = `<div class="win"><b>Баяр хүргэе! Та тэнцлээ.</b><p>Өнөөдөр та ${bits.join(', ')}, ${L.can ? esc(L.can) : 'хичээлээ амжилттай дуусгалаа'}.</p>
-    ${k ? '' : '<p class="mute">Та «Ярих» хэсэгт чангаар ярьж үзээгүй байна. Буцаж ороод заавал туршаарай: ярьж байж л ярьж сурна.</p>'}
-    <button type="button" data-act="share">Найздаа хуваалцах</button></div>`;
-  const mission = (L.mission ? `<div class="mission"><b>Өнөөдрийн даалгавар</b><p>${fmt(L.mission)}</p></div>` : '') + `<div class="note" style="margin-top:12px">Энэ хичээлийн ${L.vocab.length} үг болон алдсан асуултууд тань <b>давтлагад</b> нэмэгдлээ. Маргаашнаас эхлэн нүүр хуудасны «Өнөөдрийн давтлага» хэсгээр өдөр бүр 5 минут давтаарай. Үг бүр 1, 3, 7, 14, 30 хоногийн дараа дахин гарч ирж, ой тойнд тань бат суух болно.</div>`;
-  const teaser = L.next ? `<p class="mute" style="margin-top:12px">${fmt(L.next)}</p>` : '';
-  return card + hwc + mission + teaser + (hwDone(n) || !hwNeed(n) ? nextLink : '');
-}
+// (quizResult: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 let TALK = null;
 const CONTR = [[/\bi'm\b/g, 'i am'], [/\b(it|he|she|that|what|there|where)'s\b/g, '$1 is'], [/\b(you|we|they)'re\b/g, '$1 are'], [/\b(is|are|do|does|was|were)n't\b/g, '$1 not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bi'd\b/g, 'i would'], [/\bi've\b/g, 'i have'], [/\b([a-z]+)'s (\w+ing)\b/g, '$1 is $2']];
@@ -600,7 +460,7 @@ async function examView(id) {
   if (!token) { app.innerHTML = `<div class="card"><p>Шалгалт өгөхийн тулд нэвтэрээрэй.</p><a class="btn wide" href="#">Нүүр хуудас</a></div>`; return; }
   app.innerHTML = '<p class="mute">Шалгалт ачаалж байна…</p>';
   const r = await api('exam', { id });
-  if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Шалгалт нээх боломжгүй байна.')}</p>${r.error === 'paid' ? '<a class="btn primary wide" href="#buy">Бүтэн сургалт авах</a>' : '<a class="btn wide" href="#">Буцах</a>'}</div>`; return; }
+  if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Шалгалт нээх боломжгүй байна.')}</p>${r.error === 'paid' ? '<a class="btn primary wide" href="#buy">Эрх авах</a>' : '<a class="btn wide" href="#">Буцах</a>'}</div>`; return; }
   E = { id, data: r, ans: {} };
   drawExam();
 }
@@ -628,28 +488,34 @@ app.addEventListener('click', async e => {
 });
 
 /* ---------- Төлбөр ---------- */
-async function buyView() {
-  notice(''); V = null; $('#sub').textContent = 'Анхан шат';
-  // Төлбөрийн хэсэг нээгдэх хүртэл (config.js L2_PAY_LIVE) шинэ захиалга авахгүй. Эрхээ сунгах, хүлээгдэж буй захиалга хэвээр (engine_hooks §22)
-  if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдэхэд нь танд мэдэгдэх бол цахим шуудангийн хаягаа үлдээгээрэй.</p><a class="btn primary wide" href="place.html?lvl=1">Төлбөр нээгдэхэд надад мэдэгдэх</a><a class="btn wide" href="lesson2.html#u0_0">Туршилтын хичээл үзэх</a><a class="btn wide" href="place.html">Түвшингээ мэдэх</a></div>'; return; }
+async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтээгдэхүүн «насан туршийн эрх», найзын урилга (ref.js → ztt:ref)
+  notice(''); V = null; $('#sub').textContent = "Zero to Talk — насан туршийн эрх";
+  const VAL = ["Анхан шатны 56 хичээл: 300 гаруй шинэ үг, 200 гаруй бэлэн хэллэг.", "900 гаруй дасгалын асуулт, 170 гаруй ярих даалгавар.", "Гэрийн даалгаврын 143 ажлыг (95 ярих бичлэг, 48 бичвэр) хиймэл оюун шалгаж, алдааг тань монголоор тайлбарлана.", "«Ярилцах дасгал»: хиймэл оюунтай англиар ярилцаж, зөвлөгөө авна.", "«Сорил дадлага» (нээгдсэний дараа): өөрийн шатны бүтэн сорилуудыг дарааллаар нь өгч, нээсэн сорилоо хязгааргүй дахин өгнө.", "«Миний хуудас» дахь ахиц, тоглоом, «Үгийн сан», толь бичиг насан туршдаа нээлттэй.", "Эцсийн шалгалтад тэнцвэл батламж авна.", "Суурь, Дунд, Ахисан шат нэмэгдэхэд нэмэлт төлбөргүй нээгдэнэ.", "Утасныхаа нүүр дэлгэцэнд суулгаж, хэрэглүүр шиг нээнэ.", "Найзаа урина: найз тань 3 000₮ хямд авч, 3 найз авбал танд 1 эрх бэлэглэнэ."];
+  const valHtml = '<h2>' + "Эрх авбал та юу авах вэ" + '</h2><ul>' + VAL.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="note">' + "Нэг удаа төлнө. Сар бүр төлбөр татахгүй. Эрх насан туршдаа хүчинтэй." + '</p>';
+  const ref = (window.ZTT_REF && window.ZTT_REF.get && window.ZTT_REF.get()) || (() => { try { const v = JSON.parse(localStorage.getItem('ztt:ref') || 'null'); return v && /^Z[A-HJ-NP-Z2-9]{7}$/.test(v.c) && Date.now() - v.t < 60 * 864e5 ? v.c : null; } catch (e) { return null; } })();
+  // offer_v2_fix (review C-H3): нэвтэрсэн бол эхлээд эрхийг шалгана — эрхтэй хүнд «худалдаж ав» гэж хэлэхгүй
+  if (token && !me) { try { const m0 = await api('me'); if (m0 && m0.ok) setMe(m0); } catch (e) {} }
+  if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Танд насан туршийн эрх бий</h1><p>Бүх хичээл, хэсэг танд нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a><a class="btn wide" href="member.html">Миний хуудас, найзаа урих</a></div>`; return; }
+  if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>' + "Zero to Talk — насан туршийн эрх" + ': <span style="white-space:nowrap">' + "39 900₮" + '</span>, нэг удаа төлнө.</p>' + (ref ? '<p class="note" id="buy-ref">Найзын урилгаар орсон тул танд <span style="white-space:nowrap">36 900₮</span>.</p>' : '') + valHtml + '<p>Төлбөрийн хэсэг нээгдэхэд нь танд мэдэгдэх бол цахим шуудангийн хаягаа үлдээгээрэй.</p><a class="btn primary wide" href="place.html?lvl=1">Төлбөр нээгдэхэд надад мэдэгдэх</a><a class="btn wide" href="lesson2.html#u0_0">Туршилтын хичээл үзэх</a><a class="btn wide" href="member.html">Бэлгийн код байна уу? «Миний хуудас»</a></div>'; return; }
   if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд Google бүртгэлээрээ нэвтэрээрэй.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
-  if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Таны эрх нээлттэй</h1><p>${day(me.until)} хүртэл.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a></div>`; return; }
+  if (!me) { try { const m0 = await api('me'); if (m0 && m0.ok) setMe(m0); } catch (e) {} }   // эрхтэй хүнд захиалгын хуудас биш, эрхийнх нь мэдээлэл
+  if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Танд насан туршийн эрх бий</h1><p>Бүх хичээл, хэсэг танд нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a><a class="btn wide" href="member.html">Миний хуудас, найзаа урих</a></div>`; return; }
   app.innerHTML = '<p class="mute">Ачаалж байна…</p>';
-  const r = await api('order');
+  const r = await api('order', ref ? { ref } : {});
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
-  const p = r.pay;
-  app.innerHTML = `<div class="card"><h1>Анхан шат: ${money(p.amount)}</h1><p>Анхан шатны бүх хичээл багтана. Нэг удаа төлнө. Эрх 6 сарын турш хүчинтэй.</p><p class="note" id="buy-refund">Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.</p></div>
+  const p = r.pay, off = Number(r.off) || 0;
+  app.innerHTML = `<div class="card"><h1>${esc("Zero to Talk — насан туршийн эрх")}: ${money(p.amount)}</h1>${off ? `<p class="note" id="buy-ref">Найзын урилгаар ${money(off)} хямдарсан.</p>` : ''}${valHtml}<p class="note" id="buy-refund">${esc("Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.")}</p></div>
   <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
     <div><span>Хүлээн авагч</span><b>${esc(p.accountName)}</b></div>
     <div><span>Дүн</span><b>${money(p.amount)}</b></div></div>
     <h2>Гүйлгээний утга</h2><p>Гүйлгээний утгад <b>зөвхөн энэ кодыг</b> бичээрэй:</p><div class="row"><span class="code">${esc(r.code)}</span><button type="button" data-copy="${esc(r.code)}">Хуулах</button></div>
-    <div class="note" style="margin-top:12px">Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц Анхан шатны бүх хичээл 6 сарын хугацаатай нээгдэж, танд цахим шуудангаар мэдэгдэнэ. Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div><p class="note" id="buy-member" style="margin-top:12px">Сургалт авсан бол гишүүнчлэл насан туршдаа үнэгүй.</p><p class="note" id="buy-gift" style="margin-top:12px">Анхан шатны сургалт авсан бол «Сорил дадлага» хэсгийн Анхан шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Сорил бүр дүрэм, үгийн сан, унших, сонсох, бичих, ярих хэсэгтэй. «Сорил дадлага» нээгдмэгц хийж болно. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй.</p>
+    <div class="note" style="margin-top:12px">${esc("Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ.")} Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div><p class="note" id="buy-gift" style="margin-top:12px">${esc("«Сорил дадлага» эрхэнд тань багтана: нээгдмэгц өөрийн шатны бүтэн сорилуудыг нэмэлт төлбөргүй, дарааллаар нь өгнө.")}</p>
     <p class="mute" id="wait">Төлбөр хүлээж байна…</p></div>`;
   pollTimer = setInterval(async () => {
     const m = await api('me'); setMe(m);
-    if (m.ok && m.status === 'active') { clearInterval(pollTimer); app.innerHTML = `<div class="card"><h1>Таны эрх нээгдлээ!</h1><p>${day(m.until)} хүртэл бүх хичээл нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a></div>`; }
+    if (m.ok && m.status === 'active') { clearInterval(pollTimer); app.innerHTML = `<div class="card"><h1>Таны эрх нээгдлээ!</h1><p>Бүх хичээл, хэсэг танд насан туршдаа нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a><a class="btn wide" href="member.html">Миний хуудас, найзаа урих</a></div>`; }
   }, 30000);
 }
 document.addEventListener('click', e => {
@@ -843,20 +709,10 @@ app.addEventListener('click', async e => {
 });
 
 /* ---------- Үнэлгээний карт ---------- */
-function reportCard() {
-  const R = me && me.report; if (!R) return '';
-  const row = (t, v) => `<div><b>${v == null ? '—' : v}</b><span>${t}</span></div>`;
-  const hwN = Object.keys(me.hw || {}).length;
-  const u2 = [6, 7, 8, 9, 10].filter(n => !hwDone(n)).length, u4 = [16, 17, 18, 19, 20].filter(n => !hwDone(n)).length;
-  return `<div class="card"><h2 style="margin-top:0">Миний үнэлгээ</h2>
-    <div class="stats in">${row('нийт оноо', R.total)}${row('зэрэг', R.grade || '—')}${row('сорил', R.quiz)}${row('даалгавар', R.homework)}${row('шалгалт', R.exam)}${row('идэвх', R.activity + '%')}</div>
-    <p class="mute">Идэвхтэй өдөр: ${R.activeDays} · Нэг хичээлд дунджаар ${R.minutes == null ? '—' : R.minutes + ' минут'} · Илгээсэн даалгавар: ${hwN}</p>
-    <p>${R.bonus.includes(101) ? '✓ 1-р бонус хичээл нээгдсэн. ' : u2 ? `1-р бонус хичээл нээгдэхэд 6–10-р хичээлийн ${u2} даалгавар үлдлээ (дундаж 75+). ` : ''}${R.bonus.includes(102) ? '✓ 2-р бонус хичээл нээгдсэн. ' : doneCount() >= 15 && u4 ? `2-р бонус хичээл нээгдэхэд 16–20-р хичээлийн ${u4} даалгавар үлдлээ (дундаж 75+). ` : ''}${R.discount ? `Одоогийн зэргээр дараагийн шатанд <b>${R.discount}%</b> хөнгөлөлт авна.` : 'Онц (90+) бол дараагийн шатанд 10%, Сайн (75+) бол 5% хөнгөлөлт.'}</p>
-    <a href="#help-rules">Үнэлгээний дүрэм</a></div>`;
-}
+// (reportCard: хуучин аппын хэрэглэгдэхгүй загвар, эцсийн шалгалт A N-L10-аар хасагдсан)
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 renderWho();
 route();
-if (token) api('me').then(m => { if (m.ok) { setMe(m); if (!location.hash) homeView(); } });
+if (token) api('me').then(m => { if (m.ok) setMe(m); });
 }

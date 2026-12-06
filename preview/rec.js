@@ -136,7 +136,7 @@
     '.ztr-lvl{height:14px;border-radius:7px;background:var(--line,#DCE3F2);overflow:hidden;margin:8px 0 4px}.ztr-lvl i{display:block;height:100%;width:0;background:var(--ok,#0F7A4F);transition:width .08s}' +
     '.ztr-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral,#FF5A36);margin-right:8px;animation:ztrb 1s infinite}@keyframes ztrb{50%{opacity:.25}}' +
     '@media (prefers-reduced-motion:reduce){.ztr-dot{animation:none}.ztr-lvl i{transition:none}}' +
-    '.ztr-warn{background:var(--warn,#FFF1EC);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}.ztr-bad{color:var(--bad,#B42318)}.ztr-ok{color:var(--ok,#0F7A4F)}' +
+    '.ztr-warn{background:var(--warn,#FFF1EC);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}.ztr-bad{color:var(--bad,#B42318)}.ztr-calm{color:inherit}.ztr-how summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.ztr-ok{color:var(--ok,#0F7A4F)}' +
     '.ztr-wait{background:var(--soft,#E8EFFF);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}' +
     '.ztr-steps{margin:8px 0 14px;padding-left:22px;font-size:16px}.ztr-steps li{margin:6px 0}' +
     '.ztr-url{width:100%;font:16px monospace;padding:8px;border-radius:10px;border:1px solid var(--line,#DCE3F2);box-sizing:border-box;margin:4px 0;-webkit-user-select:all;user-select:all}' +
@@ -158,7 +158,11 @@
       return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
     }
     if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') {
-      var no = 'Микрофоны зөвшөөрөл өгөөгүй байна.';
+      var no = 'Микрофон ашиглах зөвшөөрөл алга. Санаа зоволтгүй — микрофонгүйгээр үргэлжлүүлж болно.';   // lesson_fix2_patch
+      if (E.inApp) return { msg: no, steps: [
+        'Фэйсбүүк, Мессенжер доторх хөтөч микрофоныг ихэвчлэн зөвшөөрдөггүй.',
+        'Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» (Open in browser) гэснийг сонгоорой.',
+        (E.ios ? 'Safari' : 'Chrome') + ' хөтөч дээр асуухад «Allow» (Зөвшөөрөх) товчийг дараарай.'] };
       if (E.ios && E.chromeIos) return { msg: no, steps: [
         'Утасныхаа Settings → Apps → Chrome хэсэгт орж «Microphone» гэснийг асаагаарай. iOS 17 болон түүнээс хуучин бол Settings → Chrome гэж байна.',
         RELOAD] };
@@ -171,7 +175,7 @@
         'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон) гэснийг асаагаарай.',
         RELOAD,
         'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app» гэснийг сонгоорой.'] };
-      return { msg: no + ' Хаягийн мөрний зүүн талын тэмдгийг дарж микрофоныг зөвшөөрөөд дахин оролдоорой.', steps: [] };
+      return { msg: no, steps: ['Хаягийн мөрний зүүн талын тэмдгийг дараад микрофоныг зөвшөөрөөрэй.', RELOAD] };
     }
     if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError')
       return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоорой.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоорой.', steps: [] };
@@ -250,7 +254,7 @@
   /* ---------------- Апп доторх хөтчийн анхааруулга ---------------- */
   function inAppHtml(E, url) {
     var base = url.split('#')[0];
-    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр хэрэглүүр дотроос нээсэн байна.';
+    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] || E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр хэрэглүүр дотроос нээсэн байна.';
     var title = E.ios ? 'Энэ хуудсыг Safari хөтчөөр нээгээрэй' : E.android ? 'Энэ хуудсыг Chrome хөтчөөр нээгээрэй' : 'Энэ хуудсыг Safari эсвэл Chrome хөтчөөр нээгээрэй';
     var direct = '';
     if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
@@ -259,7 +263,7 @@
     return '<h2 id="ztr-h">' + title + '</h2>' +
       '<p class="ztr-ins">' + where + ' Энд микрофон болон нэвтрэх товч ажиллахгүй байж магадгүй.</p>' +
       direct + (direct ? '<p class="ztr-ins">Товч ажиллахгүй бол:</p>' : '') +
-      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дараарай.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоорой. Facebook монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоорой.</li></ol>') +
+      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дараарай.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоорой. Фэйсбүүк монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоорой.</li></ol>') +
       (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дараарай.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоорой.</li></ol>') +
       '<button type="button" data-z="copy"' + (direct ? '' : ' class="ztr-pri" data-focus') + '>Холбоосыг хуулах</button>' +
       '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
@@ -428,9 +432,10 @@
     function viewError(err) {
       O.full(false);
       var m = micErr(err, E);
-      show('error', head(true) + '<div class="ztr-warn ztr-bad" role="alert">' + esc(m.msg) + '</div>' +
-        (m.steps.length ? '<ol class="ztr-steps">' + m.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
-        '<button type="button" class="ztr-pri" data-z="self" data-focus>Микрофонгүйгээр үргэлжлүүлэх</button>' +
+      var calm = /Санаа зоволтгүй/.test(m.msg);   // C-D17: зөвшөөрөлгүй бол тайван мэдэгдэл (улаан алдаа биш)
+      show('error', head(true) + '<div class="ztr-warn' + (calm ? ' ztr-calm' : ' ztr-bad') + '" role="' + (calm ? 'status' : 'alert') + '">' + esc(m.msg) + '</div>' +
+        '<button type="button" class="ztr-pri" data-z="self" data-focus>Микрофонгүйгээр үргэлжлүүлэх</button>' +   // lesson_fix2_patch: зам эхэнд, заавар эвхэгдэнэ
+        (m.steps.length ? '<details class="ztr-how"><summary>Зөвшөөрөл яаж өгөх вэ?</summary><ol class="ztr-steps">' + m.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>' : '') +
         '<button type="button" data-z="start">Дахин оролдох</button>' + closeBtn);
     }
     function viewSelf() {

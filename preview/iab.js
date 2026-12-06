@@ -48,7 +48,7 @@
     var ios = /iPhone|iPad|iPod/.test(ua) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1), android = /Android/i.test(ua);
     var url = outUrl(), bare = url.replace(/^https?:\/\//, '');
     var br = android ? 'Chrome' : ios ? 'Safari' : 'Chrome эсвэл Safari';
-    var h = '<div class="wp-iab-in"><p class="wp-iab-t"><b>' + esc(br) + ' хөтчөөр нээгээрэй.</b> ' + esc(app) + ' доторх хөтөчид бичлэг, нэвтрэлт ажиллахгүй.</p><div class="wp-iab-b">';
+    var h = '<div class="wp-iab-in"><p class="wp-iab-t"><b>' + esc(br) + ' хөтчөөр нээгээрэй.</b> ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[app] || app) + ' доторх хөтөчид бичлэг, нэвтрэлт ажиллахгүй.</p><div class="wp-iab-b">';
     if (android) h += '<a class="wp-iab-go" href="intent://' + esc(bare) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(url)) + ';end" data-iab="go">Chrome хөтчөөр нээх</a>';
     else if (ios) h += '<a class="wp-iab-go" href="x-safari-' + esc(url) + '" data-iab="go">Safari хөтчөөр нээх</a>';
     h += '<button type="button" data-iab="copy">Холбоосыг хуулах</button><button type="button" class="wp-iab-x" data-iab="x" aria-label="Анхааруулгыг хаах">✕</button></div>' +

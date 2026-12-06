@@ -636,3 +636,51 @@
 .l2 .wb-good .l2-tts{color:var(--ok)}
 .l2 .wb-note{display:block;color:var(--mute);font-size:16px}
 /* watch_box_patch.py end */
+
+/* honest_end_patch (2026-12-06) */
+.hf-res .hf-score{font-size:1.05em}
+.hf-res .hf-list{margin:.3em 0 .6em 1.1em;padding:0}
+.hf-res .hf-list li{margin:.2em 0}
+.hf-step{margin:1.4em 0 .4em;text-align:center}
+.hf .hf-open{font-size:.9em;opacity:.85}
+.hf-on{border:1px solid #d6dbe4;border-radius:12px;padding:.7em .8em;margin:.6em 0;text-align:left}
+.hf-q{font-weight:600;margin:.1em 0 .5em}
+.hf-lab{display:block;margin:.6em 0 .25em;font-size:.92em}
+.hf-t{width:100%;box-sizing:border-box;font:inherit;padding:.5em;border:1px solid #c5ccd8;border-radius:8px}
+.hf-thx{color:#166534;margin:.4em 0}
+
+/* lesson_fix2_patch (2026-12-06) */
+.l2{--focus:#1D4ED8}
+html.lf2-ptr .l2 button:focus,html.lf2-ptr .l2 summary:focus,html.lf2-ptr .l2 [tabindex]:focus,html.lf2-ptr .l2 a:focus{outline:none}
+html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border-color:#1D4ED8;box-shadow:0 0 0 2px #BFD3FE}
+.l2 .lf2-start{margin:.5em 0 .8em}
+.l2.l2-ot .l2-top .l2-auto,.l2.l2-ot .l2-top .l2-pz,.l2.l2-ot .l2-top .l2-speed{display:inline-block;text-align:center;line-height:1.1;min-width:52px;padding:6px 6px 4px}
+.l2.l2-ot .l2-top .l2-auto::after,.l2.l2-ot .l2-top .l2-pz::after,.l2.l2-ot .l2-top .l2-speed::after{display:block;font-size:12px;font-weight:600;margin-top:3px;color:var(--ink,#14213D)}
+.l2.l2-ot .l2-top .l2-auto::after{content:"Өөрөө"}
+.l2.l2-ot .l2-top .l2-pz::after{content:"Зогсоох"}
+.l2.l2-ot .l2-top .l2-pz[aria-pressed="true"]::after{content:"Үргэлжлэх"}
+.l2.l2-ot .l2-top .l2-speed::after{content:"Удаан"}
+.l2.l2-ot .l2-top .l2-spl,.l2.l2-ot .l2-top .l2-autot{display:none}
+.l2 .lf2-nosnd{margin:.6em 0}
+.l2 .lf2-ns{margin:.4em 0 .2em}
+.l2 .lf2-ns .lf2-nsb{margin-top:.3em}
+.l2 .lf2-skipped{margin:.3em 0}
+.l2 .lf2-hint .l2-big{margin:.3em 0}
+.l2 .lf2-hint .lf2-ht{color:#1D4ED8}
+.l2 .lf2-errd{margin:.6em 0}
+.l2 .lf2-errd>summary{cursor:pointer;font-weight:600;padding:.5em 0;min-height:40px}
+.l2 .hf-scale{margin:.2em 0 .6em}
+.l2 .lf2-pg{margin-top:1em}
+/* final_fix5 (C-D16): хүснэгт, жагсаалтын дарж сонсох үг ≥ 32 px өндөр (хуруугаар дарахад) */
+.l2 table .l2-tts,.l2 #l2-sum .l2-tts,.l2 li>.l2-tts{display:inline-block;min-height:32px;padding:4px 2px;line-height:24px;vertical-align:middle}
+/* final_fix5 (C-D6): үнэлгээний картын дараах «дадлага хийсэн зүйл» карт */
+.l2 .hf-res2{margin-top:12px}
+
+/* core4: «Бүлэг N: нэр» гарчиг, «Давтлага» тэмдэг, «Дараагийн хичээл» */
+.l2 .l2-unith{margin:18px 4px 6px;font:800 15px/1.3 Montserrat,system-ui,sans-serif;color:var(--blue-ink,#1e3a8a)}
+.l2 .l2-unit{margin:0 0 2px;font-weight:700;font-size:14px;color:var(--blue-ink,#1e3a8a)}
+.l2 .l2-tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:13px}
+.l2 .l2-li .l2-code{font-size:17px}
+.wp-next{margin:0 0 12px}.wp-next .wp-go{display:block;text-align:center}
+.lp-open .amt{color:#047857}
+@media (min-width:800px){.pg-home .l2 .lp-soons.lp-levels{grid-template-columns:repeat(4,minmax(0,1fr))}}

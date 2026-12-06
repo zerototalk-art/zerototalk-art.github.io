@@ -1,3 +1,9 @@
+/* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
+function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
+function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
+function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
+function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
 /* Zero to Talk — «Сургалтын зам» (path.html; winplan v1, review/winplan_log.md; win plan M4).
    Эх: lessons2/index.json (нийтэлсэн хичээлийн жагсаалт `order`, хичээл бүрийн `canDo` «Одоо би … чадна», `minutes`, `freeIds`).
    Төлөв нь бодит: `order`-т байгаа = нийтлэгдсэн; байхгүй бүлэг = «Удахгүй» (гарчиг нь review/plan_v3.md §8.2-оос, хичээлийн агуулга амлахгүй).
@@ -31,16 +37,16 @@
       if (!paid) return { k: 'pay', open: false };
       if (done[id]) return { k: 'done', open: true, done: true };
       var p = prevOf(id), ok = srv.indexOf(id) >= 0 || !p || (p.hasHw ? !!hw[p.id] : !!done[p.id]);
-      return ok ? { k: 'open', open: true } : { k: 'wait', open: false, why: p ? (p.hasHw ? p.code + ' хичээлийн гэрийн даалгаврыг илгээхэд нээгдэнэ' : p.code + ' хичээлийг дуусгахад нээгдэнэ') : '' };
+      return ok ? { k: 'open', open: true } : { k: 'wait', open: false, why: p ? (p.hasHw ? ztC4Ref(p) + ' хичээлийн гэрийн даалгаврыг илгээхэд нээгдэнэ' : ztC4Ref(p) + ' хичээлийг дуусгахад нээгдэнэ') : '' };
     }
     var bands = [];
     for (var u = 0; u <= 12; u++) {
       var ids = order.filter(function (id) { var m = L[id]; return m && m.unit === u && m.kind !== 'review' && m.kind !== 'try' && /^u\d+_\d+$/.test(id); });
-      bands.push({ key: 'u' + u, label: u + '-р бүлэг', name: UNITS[u], ids: ids, total: PER[u] || 4 });
+      bands.push({ key: 'u' + u, label: 'Бүлэг ' + u, name: UNITS[u], ids: ids, total: PER[u] || 4 });
       REVIEWS.forEach(function (r) {
         if (r[1] !== u) return;
         var rid = 'd' + r[0], m = L[rid];
-        bands.push({ key: rid, label: 'Д' + r[0], name: m && pub[rid] ? m.title : REV_SOON[r[0]] || 'Давтлагын хичээл', ids: m && pub[rid] ? [rid] : [], total: 1, rev: true });
+        bands.push({ key: rid, label: 'Давтлага', name: m && pub[rid] ? m.title : REV_SOON[r[0]] || 'Давтлагын хичээл', ids: m && pub[rid] ? [rid] : [], total: 1, rev: true });
       });
     }
     var tryId = (ix.lessons || []).filter(function (m) { return m && m.kind === 'try'; }).map(function (m) { return m.id; })[0] || '';
@@ -53,7 +59,7 @@
   }
   function bandMeta(b, M) {
     if (!b.ids.length) return '<span class="wp-chip wp-soon">Удахгүй</span>';
-    var n = b.ids.length, part = n < b.total ? n + ' / ' + b.total + ' хичээл нийтлэгдсэн' : (b.rev ? 'Нийтлэгдсэн' : n + ' хичээл');
+    var n = b.ids.length, part = n < b.total ? n + ' / ' + b.total + ' хичээл' : n + ' хичээл';   // review C-L3: дотоод «нийтлэгдсэн» үг суралцагчид харагдахгүй
     var d = b.ids.filter(function (id) { return M.state(id).done; }).length;
     return '<span class="wp-bmeta">' + esc(part) + (d ? ' · ' + d + ' дууссан' : '') + '</span>';
   }
@@ -64,7 +70,7 @@
     else if (m.goal) h += '<p>' + rich(m.goal) + '</p>';
     if (s.open) h += '<a class="l2-primary l2-btna wp-go" href="lesson2.html#' + esc(id) + '">' + (s.done ? 'Дахин үзэх' : 'Хичээлийг нээх') + '</a>';
     else if (s.k === 'wait') h += '<p class="l2-mute">' + esc(s.why) + '.</p>';
-    else h += '<p class="l2-mute">Анхан шатны сургалтын эрхтэй үед нээгдэнэ.</p>' +
+    else h += '<p class="l2-mute">Насан туршийн эрхтэй үед нээгдэнэ.</p>' +
       (M.tryId ? '<a class="l2-btna wp-go" href="lesson2.html?src=path#' + esc(M.tryId) + '">Үнэгүй туршилтын хичээл үзэх</a>' : '');
     return h;
   }
@@ -76,6 +82,8 @@
         (T.canDo && T.canDo.length ? '<ul class="wp-can">' + T.canDo.map(function (c) { return '<li>' + rich(c) + '</li>'; }).join('') + '</ul>' : '') +
         '<a class="l2-primary l2-btna wp-go" href="lesson2.html?src=path#' + esc(M.tryId) + '">Туршилтын хичээлийг эхлэх</a></section>';
     }
+    var nx = null; M.bands.forEach(function (b) { b.ids.forEach(function (id) { var s = M.state(id); if (!nx && s.open && !s.done) nx = id; }); });
+    if (nx && M.paid) h += '<div class="wp-next"><a class="l2-primary l2-btna wp-go" href="lesson2.html#' + esc(nx) + '">Дараагийн хичээл: ' + esc(ztC4Lab(M.L[nx]) + ' · ' + M.L[nx].title) + '</a></div>';
     h += '<ol class="wp-bands">';
     M.bands.forEach(function (b, bi) {
       var pid = 'wp-b-' + b.key;
@@ -87,7 +95,7 @@
       else {
         h += '<ul class="wp-ls">' + b.ids.map(function (id) {
           var m = M.L[id], s = M.state(id), did = 'wp-l-' + id;
-          return '<li><button type="button" class="wp-lh" aria-expanded="false" aria-controls="' + did + '"><span class="wp-code">' + esc(m.code) + '</span>' +
+          return '<li><button type="button" class="wp-lh" aria-expanded="false" aria-controls="' + did + '"><span class="wp-code">' + esc(ztC4Lab(m)) + '</span>' +
             '<span class="wp-lt">' + esc(m.title) + '</span>' + chip(s) + '</button><div class="wp-ld" id="' + did + '" hidden>' + lessonDetail(id, M) + '</div></li>';
         }).join('') + '</ul>';
         if (b.ids.length < b.total) h += '<p class="l2-mute wp-small">Энэ бүлгийн үлдсэн хичээлийг дараалан нийтэлнэ.</p>';
@@ -107,8 +115,8 @@
       var card = (M.price.card || []).map(String), first = card[0] || '', once = card.filter(function (t) { return /^Нэг удаа төлнө/.test(t); })[0] || '';
       var closed = card.filter(function (t) { return /^\{PAY_CLOSED\}/.test(t); })[0] || '';
       closed = closed.replace(/^\{PAY_CLOSED\}/, '').split('. ')[0].replace(/\.?$/, '.');
-      pay.innerHTML = (first ? '<p>' + rich(first) + '</p>' : '') + (once ? '<p>' + rich(once) + ' Сар бүр автоматаар төлбөр татахгүй.</p>' : '') +
-        (!PAY_LIVE && closed ? '<p class="l2-mute">' + esc(closed) + '</p>' : '') + (PAY_LIVE ? '<a class="l2-btna wp-go" href="app.html#buy">Анхан шатыг авах</a>' : '');
+      pay.innerHTML = (first ? '<p>' + rich(first) + '</p>' : '') + (once ? '<p>' + rich(once) + ' Сар бүр төлбөр татахгүй.</p>' : '') +
+        (!PAY_LIVE && closed ? '<p class="l2-mute">' + esc(closed) + '</p>' : '') + (PAY_LIVE ? '<a class="l2-btna wp-go" href="app.html#buy">Эрх авах — 39 900₮</a>' : '');
       pay.hidden = !(first || once);
     }
   }

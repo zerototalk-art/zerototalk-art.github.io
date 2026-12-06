@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zero to Talk — Өмнөх хувилбар</title>
+<title>Zero to Talk — Эрх авах</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Zero to Talk сургалтын өмнөх хувилбар. Өмнө нь бүртгүүлсэн суралцагч хичээл, батламж, төлбөрөө энд харна.">
+<meta name="description" content="Zero to Talk: насан туршийн эрх авах, батламж шалгах.">
 <meta name="theme-color" content="#2563EB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -23,18 +23,17 @@
 <body>
 <div class="wrap">
   <header>
-    <a href="#" class="home" aria-label="Нүүр хуудас">
+    <a href="index.html" class="home" aria-label="Нүүр хуудас">
       <svg width="44" height="40" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat" font-size="56" font-weight="800" fill="#fff">0</text></svg>
       <span><span class="brand">Zero <b>to</b> Talk</span><span class="sub" id="sub">Англиар ярьж эхэлцгээе</span></span>
     </a>
     <span id="who"></span>
   </header>
-  <p class="note" id="old-banner" style="margin:8px 0;font-size:16px;font-weight:600">Энэ бол Zero to Talk сургалтын өмнөх хувилбар. Шинэ сургалтыг эхлэх бол <a href="./">нүүр хуудас руу очоорой</a>.</p>
   <div id="notice"></div>
   <main id="app"><p class="mute">Ачаалж байна…</p></main>
-  <p class="mute foot"><a href="#help-rules">Дүрэм журам</a> · <a href="privacy.html">Нууцлалын бодлого</a> · <a href="#help-contact">Холбоо барих</a></p>
+  <p class="mute foot"><a href="index.html#faq">Түгээмэл асуулт</a> · <a href="privacy.html">Нууцлалын бодлого</a> · <a href="index.html#contact">Холбоо барих</a></p>
 </div>
-<nav class="tabs" id="tabs" aria-label="Үндсэн цэс"><div class="in">
+<nav class="tabs" id="tabs" aria-label="Үндсэн цэс" hidden style="display:none"><div class="in">
   <a href="#" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Нүүр</a>
   <a href="#courses" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Сургалт</a>
   <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Миний ахиц</a>
@@ -42,6 +41,8 @@
 </div></nav>
 <div class="bar" id="bar" hidden><div class="in"><button id="back" type="button">Буцах</button><button id="next" type="button" class="primary">Дараах</button></div></div>
 <script src="app.js"></script>
-<script src="iab.js?v=1" defer></script>
+<script src="iab.js?v=2" defer></script>
+<script src="ref.js?v=1"></script>
+<script src="menu.js?v=2" defer></script>
 </body>
 </html>

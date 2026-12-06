@@ -562,8 +562,9 @@
   /* ---------- Ачаалах ---------- */
   function start(d) {
     D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
-    SETS = d.sets || []; SET = {}; WORD = {}; ALL = [];
+    SETS = (d.sets || []).slice(); SET = {}; WORD = {}; ALL = [];
     SETS.forEach(function (s) { SET[s.id] = s; s.words.forEach(function (w) { w.sid = s.id; WORD[key(w.en)] = w; ALL.push(w); }); });
+    mineSet();
     st = load(); save();
     home();
     var h = location.hash;
@@ -571,6 +572,31 @@
     else if (/^#vocab-/.test(h) && SET[h.slice(7)]) openSet(h.slice(7), 0);
     else if (h === '#vocab') try { root.scrollIntoView({ block: 'start' }); } catch (e) {}
   }
+  /* «Миний цээжлэх үгс» (2026-12-06): толь бичгээс (dict.js) нэмсэн, «Үгийн сан»-д байхгүй үгс. localStorage 'ztt:mywords' [{en, mn, ex, exmn, aid, xaid}] */
+  var MKEY = 'ztt:mywords';
+  function mineWord(w) { return { en: String(w.en), mn: String(w.mn || ''), col: String(w.en), cmn: String(w.mn || ''), ex: String(w.ex || w.en), exmn: String(w.exmn || ''), conf: [], aid: w.aid || '', xaid: w.xaid || '', caid: '', say: w.say || '' }; }
+  function mineSet() {
+    var my = lsGet(MKEY); if (!(my instanceof Array)) my = [];
+    var words = my.filter(function (w) { return w && w.en && w.mn && !WORD[key(w.en)]; }).slice(0, 500).map(mineWord);
+    if (!words.length) return;
+    var s = { id: 'mine', title: C.mine_title || 'Миний цээжлэх үгс', stage: ((D && D.stages && D.stages[0]) || {}).id || 'a1', date: '', codes: [], lesson: '', words: words };
+    SETS.push(s); SET.mine = s; words.forEach(function (w) { w.sid = 'mine'; WORD[key(w.en)] = w; ALL.push(w); });
+  }
+  // dict.js: үгийг цээжлэх жагсаалтад нэмнэ → true (шинээр нэмсэн) | false (аль хэдийн байсан)
+  function addMine(w) {
+    if (!w || !w.en || !w.mn) return false;
+    var k = key(w.en);
+    if (!WORD[k]) {
+      var my = lsGet(MKEY); if (!(my instanceof Array)) my = [];
+      if (!my.some(function (x) { return x && key(x.en) === k; })) { my.push({ en: w.en, mn: w.mn, ex: w.ex || '', exmn: w.exmn || '', aid: w.aid || '', xaid: w.xaid || '', say: w.say || '' }); lsSet(MKEY, my.slice(-500)); }
+      if (D) { var nw = mineWord(w); if (!SET.mine) { SET.mine = { id: 'mine', title: C.mine_title || 'Миний цээжлэх үгс', stage: ((D.stages || [])[0] || {}).id || 'a1', date: '', codes: [], lesson: '', words: [] }; SETS.push(SET.mine); }
+        nw.sid = 'mine'; SET.mine.words.push(nw); WORD[k] = nw; ALL.push(nw); }
+    }
+    if (!st) st = load();
+    var added = addWord(k, WORD[k] ? WORD[k].sid : 'mine'); save(); try { home(); } catch (e) {}
+    return added;
+  }
+  function hasMine(en) { return !!(st && st.w[key(en)]); }
   function init() {
     root = doc.getElementById('vocab'); if (!root) return;
     st = load();
@@ -586,7 +612,7 @@
     });
   }
   // Туршилтад (e2e): дотоод төлөв
-  g.ZTTVocab = { state: function () { return st; }, due: function () { return dueKeys(); }, today: today, home: function () { home(); },
+  g.ZTTVocab = { add: addMine, has: hasMine, state: function () { return st; }, due: function () { return dueKeys(); }, today: today, home: function () { home(); },
     _grade: function (k, ok) { grade(k, ok); save(); } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);

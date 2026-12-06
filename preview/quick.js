@@ -111,7 +111,7 @@
     h += '<div class="l2-card wp-share"><h2>Найзтайгаа хамт өөрийгөө сориорой</h2><p class="wp-val">Дүнгийн зургаа найздаа илгээгээд, давж чадах эсэхийг нь хараарай.</p>' +
       (url ? '<img class="wp-img" src="' + url + '" alt="Дүнгийн зураг: зөв хариулт ' + n + ' / 5. ' + esc(b[2]) + '." width="540" height="540">' : '') +
       '<div class="wp-row">' + (url ? '<button type="button" class="l2-primary" data-q="share">Хуваалцах</button><a class="l2-btna" data-q="save" download="zerototalk-dun.png" href="' + url + '">Зургийг хадгалах</a>' : '') +
-      '<a class="l2-btna" data-q="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link(n)) + '">Facebook хуудсандаа хуваалцах</a>' +
+      '<a class="l2-btna" data-q="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link(n)) + '">Фэйсбүүк хуудсандаа хуваалцах</a>' +
       '<button type="button" data-q="copy">Урилгын холбоос хуулах</button></div><p class="wp-msg l2-mute" role="status" aria-live="polite"></p>' +
       '<p class="l2-mute wp-small">Зураг хадгалагдахгүй бол зураг дээр удаан дарж хадгалаарай.</p></div>' +
       '<p class="wp-center"><button type="button" data-q="again">Дахин оролдох</button></p>';

@@ -1,0 +1,193 @@
+/* Zero to Talk — цэс (offer v2 review C-H1, 2026-12-06; review/offer_v2_fix_log.md; v2: final review C-D1/D8/D9, review/final_fix_20261206_log.md).
+   Утас (960px-ээс нарийн): «☰ Цэс» товч, дарахад жагсаалт: Нүүр, Хичээл, Сорил дадлага, Суралцах булан, Ярилцах дасгал, Миний хуудас.
+   Хуудсанд утасны дээд мөр байвал (.zt-phd, .lp-hdr, .hdr.ds-phone, сорилын .hdr) товчийг түүн дотор нэмнэ; байхгүй бол хуудасны дээд талд
+   нимгэн мөр (лого + товч) нэмнэ.
+   Компьютер (≥960px): дээд мөр (.ds-bar) бүх хуудсанд нэг ижил цэстэй (байхгүй хуудсанд — сорил, худалдан авах, нууцлал — нэмнэ).
+   Мөр багтахгүй бол дарааллаар нь нягтруулна: зай багасгах → логоны бичиг нуух → товчны богино нэр → товч нуух → үлдсэн цэсийг «☰ Цэс»-д.
+   Цэсний холбоос «Үнэгүй туршилтын хичээл» товчны доор хэзээ ч орохгүй, хэвтээ гүйлгээ үүсгэхгүй. ES5 (iOS 14), гадны сан хэрэглэхгүй. */
+(function (g) {
+  'use strict';
+  var doc = g.document;
+  var ITEMS = [['./', 'Нүүр'], ['lesson2.html', 'Хичээл'], ['soril.html', 'Сорил дадлага'], ['learn.html', 'Суралцах булан'], ['talk.html', 'Ярилцах дасгал'], ['member.html', 'Миний хуудас']];
+  var DESK = [['lesson2.html', 'Хичээл'], ['soril.html', 'Сорил дадлага'], ['game.html', 'Тоглоом'], ['learn.html', 'Суралцах булан'], ['place.html', 'Түвшин тогтоох сорил'], ['talk.html', 'Ярилцах дасгал'], ['member.html', 'Миний хуудас']];
+  var ALL = [['./', 'Нүүр']].concat(DESK);
+  var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
+    '.zt-mbar .zt-mlogo{flex:1;min-width:0;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:800 17px/1.2 Montserrat,system-ui,sans-serif;color:#1D4ED8}' +
+    '.zt-mbar .zt-mlogo svg{flex:none;margin-right:8px}.zt-mbar .zt-mfill{flex:1}' +
+    '.zt-mbtn,.zt-dbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;margin-left:8px;border:1px solid #C9D6F2;border-radius:12px;background:#fff;color:#1D4ED8;font:700 15px/1 Montserrat,system-ui,sans-serif;cursor:pointer;flex:none;white-space:nowrap}' +
+    '.zt-mbtn:focus-visible,.zt-dbtn:focus-visible,.zt-menu a:focus-visible{outline:3px solid #C2410C;outline-offset:2px}' +
+    '.zt-menu{position:fixed;z-index:60;top:56px;right:8px;left:8px;max-width:360px;margin-left:auto;background:#fff;border:1px solid #C9D6F2;border-radius:16px;box-shadow:0 12px 32px rgba(20,33,61,.18);padding:6px;box-sizing:border-box}' +
+    '.zt-menu[hidden]{display:none}.zt-menu ul{list-style:none;margin:0;padding:0}' +
+    '.zt-menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;color:#14213D;font:700 17px/1.2 Montserrat,system-ui,sans-serif}' +
+    '.zt-menu a:hover,.zt-menu a[aria-current="page"]{background:#E8EFFF;color:#1D4ED8}' +
+    '@media (prefers-color-scheme:dark){.zt-mbtn,.zt-dbtn{background:#141E38;color:#9DB8FF;border-color:#2A3756}.zt-menu{background:#141E38;border-color:#2A3756}.zt-menu a{color:#EEF2FF}.zt-menu a:hover,.zt-menu a[aria-current="page"]{background:#1E2B4D;color:#9DB8FF}.zt-mbar .zt-mlogo{color:#9DB8FF}}' +
+    '.lp-hdr .lp-logo,.lp-hdr .lp-in,.zt-phd .zt-phd-go{white-space:nowrap}.lp-hdr .lp-in{margin-left:auto}' +
+    '@media (max-width:419px){.lp-hdr .lp-logo{font-size:17px}.lp-hdr .lp-logo svg{width:34px;height:31px;margin-right:8px}}' +
+    '@media (max-width:389px){.lp-hdr .lp-in,.zt-phd .zt-phd-go{display:none!important}}' +   /* нарийн утсанд «Хичээл рүү» цэсэнд бий */
+    '.ds-bar{display:none}.ds-bar .zt-dbtn{display:none}' +
+    '@media (min-width:960px){.zt-mbtn,.zt-mbar{display:none!important}.zt-menu:not(.zt-dopen){display:none!important}.zt-menu.zt-dopen{left:auto;width:320px}' +
+    /* Компьютерийн дээд мөр — ztt-ds.css-гүй хуудсанд ч ижил харагдана (утга нь ztt-ds.css-ийнхтэй ижил) */
+    '.ds-bar,.ds-bar *{box-sizing:border-box}' +
+    '.ds-bar{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #D5DDEE;box-shadow:0 1px 2px rgba(20,33,61,.08);max-width:none}' +
+    '.ds-bar .ds-bar-in{max-width:1440px;margin:0 auto;min-height:68px;display:flex;align-items:center;padding:0 24px;gap:16px;flex-wrap:nowrap}' +
+    '.ds-bar .ds-logo{display:flex;align-items:center;gap:10px;min-height:48px;flex:none;text-decoration:none;color:#1D4ED8;font:800 20px Montserrat,system-ui,sans-serif;white-space:nowrap;border-radius:12px}' +
+    '.ds-bar .ds-nav{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden;padding:4px}' +
+    '.ds-bar .ds-nav a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 12px;border-radius:999px;color:#14213D;text-decoration:none;font:600 15px Montserrat,system-ui,sans-serif;white-space:nowrap}' +
+    '.ds-bar .ds-nav a:hover{background:#EEF4FF;color:#1D4ED8}.ds-bar .ds-nav a[aria-current="page"]{background:#DCE8FF;color:#1D4ED8;font-weight:700}' +
+    '.ds-bar .ds-nav a[hidden]{display:none}' +
+    '.ds-bar .ds-bar-cta{margin-left:auto;flex:none;display:inline-flex;align-items:center;align-self:center;height:auto;min-height:44px;padding:10px 18px;border-radius:14px;background:#2563EB;border:1px solid #2563EB;color:#fff;font:700 16px/1.25 Montserrat,system-ui,sans-serif;text-decoration:none;white-space:nowrap}' +
+    '.ds-bar .ds-bar-cta .zt-cs{display:none}' +
+    '.ds-bar.zt-f1 .ds-bar-in{gap:10px;padding:0 16px}.ds-bar.zt-f1 .ds-nav{gap:2px}.ds-bar.zt-f1 .ds-nav a{padding:8px 7px;font-size:14px}' +
+    '.ds-bar.zt-f2 .ds-logo span{display:none}' +
+    '.ds-bar.zt-f3 .ds-bar-cta .zt-cl{display:none}.ds-bar.zt-f3 .ds-bar-cta .zt-cs{display:inline}.ds-bar.zt-f3 .ds-bar-cta{padding:10px 14px;font-size:15px}' +
+    '.ds-bar.zt-f4 .ds-bar-cta{display:none!important}' +
+    '.ds-bar.zt-f5 .zt-dbtn{display:inline-flex;margin-left:auto}' +
+    'body.zt-dbar .zt-ownlogo{display:none!important}' +
+    '@media (prefers-color-scheme:dark){.ds-bar{background:#141E38;border-color:#2B3858}.ds-bar .ds-logo{color:#9DBBFF}.ds-bar .ds-nav a{color:#EEF2FF}.ds-bar .ds-nav a:hover{background:#1B2A52;color:#9DBBFF}.ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
+    '}';
+  var LOGO = '<svg width="36" height="33" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
+  var DLOGO = LOGO.replace('width="36" height="33"', 'width="40" height="36"');
+  function here() { var p = (g.location.pathname || '').split('/').pop() || 'index.html'; return p === 'index_v2.html' ? 'index.html' : p; }
+  function visible(x) { return !!(x && (x.offsetWidth || x.offsetHeight || (x.getClientRects && x.getClientRects().length))); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function links(list, cur) {
+    return list.map(function (x) {
+      var on = x[0] === cur || (x[0] === './' && cur === 'index.html');
+      return '<a href="' + x[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(x[1]) + '</a>';
+    });
+  }
+  function init() {
+    if (doc.getElementById('zt-mbtn')) return;
+    var st = doc.createElement('style'); st.id = 'zt-menu-css'; st.textContent = CSS; doc.head.appendChild(st);
+    var cur = here();
+    var btn = doc.createElement('button');
+    btn.type = 'button'; btn.id = 'zt-mbtn'; btn.className = 'zt-mbtn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'zt-menu');
+    btn.innerHTML = '<span aria-hidden="true">☰</span><span>Цэс</span>';
+    var nav = doc.createElement('nav'); nav.id = 'zt-menu'; nav.className = 'zt-menu'; nav.setAttribute('aria-label', 'Цэс'); nav.hidden = true;
+    var phoneList = '<ul>' + links(ITEMS, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>';
+    var deskList = '<ul>' + links(ALL, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>';
+    nav.innerHTML = phoneList;
+
+    // ---- компьютерийн дээд мөр: байхгүй бол нэмнэ, цэс бүх хуудсанд нэг ижил
+    var bar = doc.querySelector('header.ds-bar, .ds-bar');
+    if (!bar) {
+      bar = doc.createElement('header'); bar.className = 'ds-bar';
+      bar.innerHTML = '<div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас">' + DLOGO + '<span>Zero to Talk</span></a>' +
+        '<nav class="ds-nav" aria-label="Үндсэн цэс"></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div>';
+      var f0 = doc.body.firstElementChild;
+      while (f0 && /(^|\s)(skip|ds-skip)(\s|$)/.test(String(f0.className || ''))) f0 = f0.nextElementSibling;
+      doc.body.insertBefore(bar, f0 || null);
+      doc.body.className += ' zt-dbar';
+      // хуудасны өөрийн лого компьютер дээр давхардахгүй (утсанд хэвээр)
+      var own = doc.querySelectorAll('.wrap2 > .hdr > a, .wrap > a[href="./"], .wrap > header > a.home');
+      for (var o = 0; o < own.length; o++) own[o].className += ' zt-ownlogo';
+    }
+    var dnav = bar.querySelector('.ds-nav');
+    if (dnav) dnav.innerHTML = links(DESK, cur).join('');
+    var cta = bar.querySelector('.ds-bar-cta');
+    if (cta && !cta.querySelector('.zt-cl')) {
+      var t = cta.textContent;
+      cta.innerHTML = '<span class="zt-cl">' + esc(t) + '</span><span class="zt-cs">Туршилтын хичээл</span>';
+    }
+    var dbtn = doc.createElement('button');
+    dbtn.type = 'button'; dbtn.id = 'zt-dbtn'; dbtn.className = 'zt-dbtn'; dbtn.setAttribute('aria-expanded', 'false'); dbtn.setAttribute('aria-controls', 'zt-menu');
+    dbtn.innerHTML = '<span aria-hidden="true">☰</span><span>Цэс</span>';
+    var inn = bar.querySelector('.ds-bar-in');
+    if (inn) inn.appendChild(dbtn);
+
+    // ---- утасны товч: утасны дээд мөр байвал түүн дотор; үгүй бол өөрийн нимгэн мөр
+    var host = null, cand = doc.querySelectorAll('.zt-phd, .lp-hdr, .hdr.ds-phone, .wrap2 > .hdr');
+    for (var i = 0; i < cand.length && !host; i++) if (visible(cand[i]) || g.innerWidth >= 960) host = cand[i];
+    if (host) host.appendChild(btn);
+    else {
+      var mbar = doc.createElement('div'); mbar.className = 'zt-mbar ds-phone';
+      // хуудсанд утсанд харагдах лого (нүүр рүү холбоос) байхгүй бол лого нэмнэ
+      var logos = doc.querySelectorAll('a[href="./"], a[href="index.html"], a.gm-brand'), has = false;
+      for (var k = 0; k < logos.length; k++) if (visible(logos[k]) && !(logos[k].closest && logos[k].closest('.ds-bar'))) has = true;
+      mbar.innerHTML = has ? '<span class="zt-mfill"></span>' : '<a class="zt-mlogo" href="./" aria-label="Zero to Talk нүүр хуудас">' + LOGO + '<span>Zero to Talk</span></a>';
+      mbar.appendChild(btn);
+      // хуудас өөрөө (game.js, soril.js) логоны мөрөө хожим зурвал давхар лого үлдээхгүй
+      var dedupe = function () {
+        var mine = mbar.querySelector('.zt-mlogo'); if (!mine) return;
+        var ls = doc.querySelectorAll('a[href="./"], a[href="index.html"], a.gm-brand');
+        for (var j = 0; j < ls.length; j++) if (ls[j] !== mine && !mbar.contains(ls[j]) && visible(ls[j]) && !(ls[j].closest && ls[j].closest('.ds-bar, .zt-menu'))) {
+          var f = doc.createElement('span'); f.className = 'zt-mfill'; mbar.replaceChild(f, mine); return;
+        }
+      };
+      g.addEventListener('load', function () { dedupe(); setTimeout(dedupe, 400); setTimeout(dedupe, 1500); });
+      var first = doc.body.firstElementChild;
+      while (first && (/skip/.test(String(first.className || '')) || first === bar)) first = first.nextElementSibling;   // «Агуулга руу шилжих» холбоос эхэндээ үлдэнэ
+      doc.body.insertBefore(mbar, first || null);
+    }
+    doc.body.appendChild(nav);
+
+    // ---- компьютерийн мөрийг багтаах
+    function stretch() {
+      // body нарийн багана (body.l2, 680px) бол мөрийг цонхны өргөнөөр
+      bar.style.marginLeft = ''; bar.style.width = '';
+      if (g.innerWidth < 960 || bar.parentNode !== doc.body) return;
+      var cw = doc.documentElement.clientWidth, br = doc.body.getBoundingClientRect();
+      if (br.width < cw - 1) { bar.style.marginLeft = (-Math.round(br.left)) + 'px'; bar.style.width = cw + 'px'; }
+    }
+    function fits() {
+      if (!inn || !dnav) return true;
+      if (inn.scrollWidth > inn.clientWidth + 1) return false;
+      if (dnav.scrollWidth > dnav.clientWidth + 1) return false;
+      var as = dnav.querySelectorAll('a'), last = null;
+      for (var q = 0; q < as.length; q++) if (visible(as[q])) last = as[q];
+      var lim = null;
+      if (cta && visible(cta)) lim = cta.getBoundingClientRect().left;
+      else if (visible(dbtn)) lim = dbtn.getBoundingClientRect().left;
+      if (last) {
+        var r = last.getBoundingClientRect();
+        if (lim !== null && r.right > lim - 2) return false;
+        if (r.right > doc.documentElement.clientWidth) return false;
+      }
+      return true;
+    }
+    var STAGES = ['zt-f1', 'zt-f2', 'zt-f3', 'zt-f4', 'zt-f5'];
+    function fit() {
+      for (var s = 0; s < STAGES.length; s++) bar.classList.remove(STAGES[s]);
+      var as = dnav ? dnav.querySelectorAll('a') : [];
+      for (var h = 0; h < as.length; h++) as[h].hidden = false;
+      bar.setAttribute('data-fit', '0');
+      stretch();
+      if (g.innerWidth < 960 || !visible(bar)) return;
+      for (var n = 0; n < STAGES.length - 1 && !fits(); n++) { bar.classList.add(STAGES[n]); bar.setAttribute('data-fit', String(n + 1)); }
+      if (!fits()) {
+        // үлдсэн холбоосыг «☰ Цэс» рүү: ардаас нь нуух («Миний хуудас» цэсэнд үлдэнэ)
+        bar.classList.add('zt-f5'); bar.setAttribute('data-fit', '5');
+        for (var m = as.length - 1; m >= 0 && !fits(); m--) as[m].hidden = true;
+      }
+    }
+    var tmr = 0;
+    function refit() { clearTimeout(tmr); tmr = setTimeout(fit, 60); }
+    fit();
+    g.addEventListener('resize', refit);
+    g.addEventListener('load', fit);
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(fit);
+
+    // ---- нээх, хаах
+    var opener = btn;
+    function place() { var r = opener.getBoundingClientRect(); nav.style.top = Math.max(8, Math.round(r.bottom + 6)) + 'px'; }
+    function open(v, from) {
+      if (v) {
+        opener = from || btn;
+        var desk = opener === dbtn;
+        nav.innerHTML = desk ? deskList : phoneList;
+        nav.classList[desk ? 'add' : 'remove']('zt-dopen');
+      } else nav.classList.remove('zt-dopen');
+      nav.hidden = !v;
+      btn.setAttribute('aria-expanded', v && opener === btn ? 'true' : 'false');
+      dbtn.setAttribute('aria-expanded', v && opener === dbtn ? 'true' : 'false');
+      if (v) { place(); var a = nav.querySelector('a'); if (a) try { a.focus(); } catch (e) {} }
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); open(nav.hidden || opener !== btn, btn); });
+    dbtn.addEventListener('click', function (e) { e.stopPropagation(); open(nav.hidden || opener !== dbtn, dbtn); });
+    doc.addEventListener('click', function (e) { if (!nav.hidden && !nav.contains(e.target) && e.target !== btn && e.target !== dbtn) open(false); });
+    doc.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !nav.hidden) { var o2 = opener; open(false); try { o2.focus(); } catch (x) {} } });
+    g.addEventListener('scroll', function () { if (!nav.hidden) place(); }, { passive: true });
+    nav.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) open(false); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})(window);

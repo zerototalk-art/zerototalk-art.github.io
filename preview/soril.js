@@ -1,4 +1,4 @@
-/* Zero to Talk — «Сорил дадлага» (soril.js v1.2: сургалтын бэлэг = өөрийн түвшний эхний 4 бүтэн сорил, review/gift4_log.md). Сервер: soril.gs (action 'soril'). Загвар: lesson2.css + soril.css.
+/* Zero to Talk — «Сорил дадлага» (soril.js v1.3: эзэн 2026-12-06 — тусдаа бүтээгдэхүүн биш, насан туршийн нэг эрхэнд (39 900₮, content2/tools/pay_copy.py) багтана; review/offer_v2_log.md). Сервер: soril.gs (action 'soril'). Загвар: lesson2.css + soril.css.
    Хуудсууд (#): '' түвшний хуудас · buy?lvl= худалдан авах · sample?lvl= үнэгүй 10 жишээ · run бүтэн сорил · part-<gv|rd|ls|wr|sp> хэсэг · result?att= дүн ·
    history түүх · practice «Бие даан хийх». Нэвтрэлт: Google (lesson2.html-тэй ижил токен ztt:token). Бичлэг: rec.js (ZTTRec).
    Хариулт, тайлбарыг сервер зөвхөн илгээсний дараа өгнө. Хариултаа энэ төхөөрөмжид (ztt:soril:<attId>) хадгалж, хэсэг бүрийн
@@ -8,15 +8,16 @@
   var doc = global.document, C = global.ZTT_CONFIG || {};
   // Үнэ, «Эрх авах», нэвтрэлт зөвхөн «Сорил дадлага» нээгдсэн үед: config.js SORIL_OPEN === true (байхгүй = хаалттай; review/site_fix_log.md H1)
   var OPEN = C.SORIL_OPEN === true;
-  var GEN = { A2: 'Анхан шатны', B1: 'Дунд шатны', B2: 'Ахисан шатны' };   // «-ны» хэлбэр (CONTENT_RULES §2г: сургалтын үе шат = «шат»)
-  var DAT = { A2: 'Анхан шатанд', B1: 'Дунд шатанд', B2: 'Ахисан шатанд' };   // «-д» хэлбэр
-  var LV = { A2: { name: 'Анхан шат', cefr: 'A1–A2' }, B1: { name: 'Дунд шат', cefr: 'B1' }, B2: { name: 'Ахисан шат', cefr: 'B2' } };
-  var PARTS = [{ id: 'gv', mn: 'Дүрэм ба үгийн сан', min: 9 }, { id: 'rd', mn: 'Унших', min: 12 }, { id: 'ls', mn: 'Сонсох', min: 10 }, { id: 'wr', mn: 'Бичих', min: 12 }, { id: 'sp', mn: 'Ярих', min: 5 }];
-  var PMN = {}; PARTS.forEach(function (p) { PMN[p.id] = p.mn; });
+  var GEN = { A1: 'Анхан шатны', A2: 'Суурь шатны', B1: 'Дунд шатны', B2: 'Ахисан шатны' };   // core4: A1 = Анхан, A2 = Суурь; «-ны» хэлбэр (CONTENT_RULES §2г, §5)
+  var DAT = { A1: 'Анхан шатанд', A2: 'Суурь шатанд', B1: 'Дунд шатанд', B2: 'Ахисан шатанд' };   // «-д» хэлбэр
+  var LV = { A1: { name: 'Анхан шат', cefr: 'A1' }, A2: { name: 'Суурь шат', cefr: 'A2' }, B1: { name: 'Дунд шат', cefr: 'B1' }, B2: { name: 'Ахисан шат', cefr: 'B2' } };
+  var PARTS = [{ id: 'gv', mn: 'Дүрэм ба үгийн сан', min: 9 }, { id: 'rd', mn: 'Унших', min: 12 }, { id: 'ls', mn: 'Сонсох', min: 10 }, { id: 'wr', mn: 'Бичих', min: 12 }];   // 2026-12-06 (эзэн): ярих хэсгийг хассан, ярих дадлага = «Ярилцах дасгал» (talk.html)
+  var PMN_OLD = { sp: 'Ярих' };   // хуучин оролдлогын дүнд л
+  var PMN = { sp: PMN_OLD.sp }; PARTS.forEach(function (p) { PMN[p.id] = p.mn; });
   var WROWS = ['Агуулга', 'Харилцааны зорилго', 'Зохион байгуулалт', 'Дүрэм ба үгийн сан'], SROWS = ['Даалгавар', 'Дүрэм ба үгийн сан', 'Яриа уялдаатай', 'Дуудлага'];
-  var AI_WAIT = 'Хиймэл оюун таны бичсэн бичвэр, бичлэгийг шалгаж байна. Хэдэн минут хүлээгээрэй. Энэ хуудас өөрөө шинэчлэгдэнэ.';
+  var AI_WAIT = 'Хиймэл оюун таны бичсэн бичвэрийг шалгаж байна. Хэдэн минут хүлээгээрэй. Энэ хуудас өөрөө шинэчлэгдэнэ.';
   // Худалдан авахаас өмнө хэлэх хязгаар (sb_mn_ux 2, owner: сард 30 шалгалт)
-  function aiCapText(n) { n = n || 30; return 'Бичих, ярих хэсгийг хиймэл оюун сард ' + n + ' хүртэл удаа шалгана. Энэ нь 10 орчим бүтэн сорилд хүрэлцэнэ. Нэг бүтэн сорилыг эхний 2 удаа өгөхөд л шалгана. Үүнээс хойш та хариултаа жишиг хариулттай харьцуулж өөрөө шалгана. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.'; }
+  function aiCapText(n) { n = n || 2; return 'Бичих хэсгийг хиймэл оюун өдөрт ' + n + ' бүтэн сорилд шалгана. Нэг бүтэн сорилыг эхний 2 удаа өгөхөд л шалгана. Үүнээс хойш та хариултаа жишиг хариулттай харьцуулж өөрөө шалгана. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.'; }
   var TOUCH = false; try { TOUCH = ('ontouchstart' in global) || (global.matchMedia && global.matchMedia('(pointer:coarse)').matches); } catch (e) {}
   var root, me = null, A = null, tick = null, poll = null;
 
@@ -63,7 +64,8 @@
   function stopTick() { if (tick) { clearInterval(tick); tick = null; } if (poll) { clearTimeout(poll); poll = null; } }
   function params() { var h = global.location.hash.slice(1), i = h.indexOf('?'), o = {}; (i >= 0 ? h.slice(i + 1) : '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); }); return { page: i >= 0 ? h.slice(0, i) : h, q: o }; }
   function go(h) { if (global.location.hash === '#' + h) route(); else global.location.hash = h; }
-  function lvlOf(q) { return LV[q.lvl] ? q.lvl : 'A2'; }
+  // шат: холбоосын ?lvl=, үгүй бол түвшин тогтоох сорилын дүн (place.js → ztt:level, offer_v2_patch.py), үгүй бол Анхан шат
+  function lvlOf(q) { var p = get('level', null); if (p === 'A2') p = 'A1'; return LV[q.lvl] ? q.lvl : LV[p] ? p : 'A1'; }   // core4: хуучин хөтчийн «A2» = Анхан
 
   /* ---------- Google нэвтрэлт (lesson2.html-тэй ижил) ---------- */
   var gsi = null;
@@ -93,19 +95,20 @@
   }
 
   /* ---------- Түвшний хуудас ---------- */
-  function intro(lvl, total) {
+  function intro(lvl, total, owner) {
     return card([
       el('h1', { class: 'l2-h', text: '«Сорил дадлага»: ' + LV[lvl].name + ' (' + LV[lvl].cefr + ')' }),
       el('p', { text: 'Англи хэлээ бүтэн сорилоор шалгаж, алдаанаасаа суралцаарай.' }),
       el('ul', { class: 'sr-ul' }, [
-        el('li', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих, ярих гэсэн 5 хэсэгтэй. Нийт 50 минут орчим. Хэсэг хооронд завсарлаж болно.' }),
-        el('li', { text: 'Алдсан асуулт бүрийн доор зөв хариулт, «Яагаад?» гэсэн монгол тайлбар, дүрэм гарна.' }),
-        el('li', { text: 'Бичих, ярих даалгаварт хиймэл оюун санал өгч, засварласан хувилбар харуулна.' }),
-        el('li', { text: aiCapText(me && me.aiPerMonth) }),
-        el('li', { text: 'Эрхийн хугацаанд хүссэн тоогоороо бүтэн сорил өгнө. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' + (OPEN && total ? ' Одоогоор ' + total + ' бүтэн сорил бэлэн байна.' : '') }),
-        el('li', { text: GEN[lvl] + ' сургалт авсан бол энэ шатны эхний 4 бүтэн сорилыг үнэгүй хийнэ. Эхнийхийг нь сургалтаа төлснөөс хойш 6 сарын дотор эхлүүлээрэй.' })
+        el('li', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй. Нийт 45 минут орчим. Ярих дадлагыг «Ярилцах дасгал»-аар хийнэ. Хэсэг хооронд завсарлаж болно.' }),
+        el('li', { text: 'Илгээсний дараа асуулт бүр дээр таны хариулт зөв, буруу эсэхийг харуулж, алдсан асуултад товч зөвлөмж өгнө. Тухайн бүтэн сорилд 80% ба түүнээс дээш авсны дараа зөв хариулт, «Яагаад?» гэсэн монгол тайлбар нээгдэнэ. Таны хараахан тэнцээгүй дараагийн бүтэн сорилуудад ч гарах асуултын зөв хариулт, тайлбарыг тэр сорилуудад тэнцсэний дараа харуулна. Дахин өгөхөд боломжтой бол тусгай өөр асуултууд, эс бөгөөс ижил асуултууд шинэ дараалалтай гарна.' }),
+        el('li', { text: '80% гэдгийг зөвхөн автоматаар шалгадаг 3 хэсгийн (дүрэм ба үгийн сан, унших, сонсох) дүнгээр тооцно. Бичих хэсгийг хиймэл оюун шалгах боломжтой үед тусад нь /10 дүнгээр харуулна. Дараагийн сорил нээгдэхэд бичих хэсгийн дүн шаардлагагүй.' }),
+        el('li', { text: 'Бичих даалгаварт хиймэл оюун шалгах боломжтой үед санал өгч, засварласан хувилбар харуулна.' }),
+        el('li', { text: aiCapText(me && me.aiPerDay) }),
+        el('li', { text: 'Эрхтэй бол түвшин тогтоох сорилоор тогтоосон шатныхаа бүтэн сорилыг дарааллаар нь өгнө. Дараагийнх нь өмнөхдөө 80% ба түүнээс дээш авсны дараа нээгдэнэ. Нээсэн сорилоо хязгааргүй дахин өгч, «Бие даан хийх» хэсэгт давтана.' + (OPEN && total ? ' Одоогоор ' + total + ' бүтэн сорил бэлэн байна.' : '') }),
+        el('li', { text: '«Сорил дадлага» насан туршийн эрхэнд багтана. Тусдаа төлбөргүй.' })
       ]),
-      OPEN ? el('p', { class: 'sr-price', text: '2 сар · ' + money(19900) }) : el('p', { class: 'l2-note', id: 'sr-soon', text: '«Сорил дадлага» удахгүй нээгдэнэ. Нээгдэхэд манай Facebook хуудсанд зарлана.' }),
+      OPEN ? (owner ? null : el('p', { class: 'sr-price', text: 'Насан туршийн эрхэнд багтана · 39 900₮' })) : el('p', { class: 'l2-note', id: 'sr-soon', text: '«Сорил дадлага» удахгүй нээгдэнэ. Нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.' }),
       el('p', { class: 'l2-mute', text: 'Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.' })
     ]);
   }
@@ -127,53 +130,55 @@
     api('me').then(function (r) {
       if (!r.ok) { if (r.error === 'auth') return home(); return fail(r); }
       me = r; var L = r.levels[lvl] || {};
-      var kids = [intro(lvl, L.total)];
-      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: 'Нээгдэхэд манай Facebook хуудсанд зарлана. Одоогоор Анхан шат (A1–A2) нээлттэй.' }), link('Анхан шат руу очих', '#?lvl=A2', true)])); return shell(kids); }
+      var introCard = intro(lvl, L.total, L.active && L.source === 'life'), kids = [introCard];
+      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: (LV[lvl] ? GEN[lvl] + ' «Сорил дадлага» бэлэн болмогц нэмэгдэнэ.' : 'Энэ шат бэлэн болмогц нэмэгдэнэ.') + ' Одоогоор Анхан шатны (A1) сорил нээлттэй.' }), link('Анхан шатны сорил руу очих', '#?lvl=A1', true), L.locked ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : null])); return shell(kids); }
       var G = L.gift, gift = L.active && L.source === 'gift';
       var kv = function (k, v) { return el('div', { class: 'sr-kv' }, [el('span', { text: k }), el('b', { text: String(v) })]); };
       var cont = function (box) {   // эхлүүлсэн бүтэн сорилоо үргэлжлүүлэх (эрх дууссан ч)
         box.appendChild(btn('Эхлүүлсэн бүтэн сорилоо үргэлжлүүлэх', function () { start(lvl, {}); }, 'l2-primary l2-wide'));
       };
       if (L.active) {
-        var st = card([el('h2', { text: gift ? 'Сургалтын бэлэг: ' + G.n + ' бүтэн сорил үнэгүй' : 'Таны эрх ' + L.until + ' хүртэл нээлттэй' })]);
+        var st = card([el('h2', { text: L.source === 'life' ? 'Бүтэн сорилууд танд дарааллаар нээгдэнэ' : gift ? 'Хуучин бэлэг: ' + G.n + ' бүтэн сорил үнэгүй' : 'Таны эрх ' + L.until + ' хүртэл нээлттэй' })]);
         if (gift) {
           st.appendChild(el('p', { id: 'sr-gift', text: 'Сургалт авсан тул өөрийн шатны эхний ' + G.n + ' бүтэн сорилыг үнэгүй хийнэ. Үлдсэн: ' + G.left + '.' }));
           if (G.until) st.appendChild(el('p', { class: 'l2-mute', text: 'Эхний бүтэн сорилоо ' + G.until + ' хүртэл эхлүүлээрэй. Үлдсэнийг нь хүссэн үедээ хийнэ.' }));
-          st.appendChild(el('p', { class: 'l2-mute', text: 'Үнэгүй бүтэн сорилуудаа хугацаагүй дахин өгч, «Бие даан хийх» хэсэгт давтана. Эдгээрээс хойш шинэ бүтэн сорил өгөх бол 2 сарын эрх (' + money(r.price || 19900) + ') авна.' }));
+          st.appendChild(el('p', { class: 'l2-mute', text: 'Үнэгүй бүтэн сорилуудаа хугацаагүй дахин өгч, «Бие даан хийх» хэсэгт давтана. Бүх бүтэн сорилыг насан туршийн эрхээр (39 900₮) өгнө.' }));
         } else {
-          if (L.source === 'course') st.appendChild(el('p', { text: 'Энэ бол сургалт авсны тань бэлэг.' }));
+          if (L.source === 'life') st.appendChild(el('p', { text: 'Насан туршийн эрхтэй тул өөрийн шатны бүтэн сорилуудыг дарааллаар нь өгнө. Дараагийнх нь өмнөхдөө 80% ба түүнээс дээш авсны дараа нээгдэнэ. Нээсэн сорилоо хязгааргүй дахин өгнө.' }));
           if (G && G.left > 0) st.appendChild(el('p', { class: 'l2-mute', text: 'Сургалтын бэлэг болох ' + G.left + ' үнэгүй бүтэн сорил танд хадгалагдаж байна. Энэ эрхийн хугацаа дууссаны дараа ашиглана.' }));
         }
-        if (typeof r.aiLeft === 'number') st.appendChild(kv('Энэ сард хиймэл оюуны үлдсэн шалгалт', String(r.aiLeft) + ' / ' + r.aiPerMonth));
-        st.appendChild(kv('Нийт бүтэн сорил', L.total));
-        st.appendChild(kv('Таны эхлүүлсэн', L.opened));
-        st.appendChild(kv(gift ? 'Үнэгүй үлдсэн' : 'Шинээр өгөх боломжтой', gift ? Math.min(G.left, L.left) : L.left));
+        if (typeof r.aiDayLeft === 'number') st.appendChild(kv('Өнөөдөр хиймэл оюунаар шалгуулах бүтэн сорил', String(r.aiDayLeft) + ' / ' + r.aiPerDay));
+        st.appendChild(kv('Нээгдсэн / нийт бүтэн сорил', L.opened + ' / ' + L.total));   // review C-M2: «шинээр өгөх боломжтой» гэж хаалттайг тоолохгүй
+        if (gift) st.appendChild(kv('Үнэгүй үлдсэн', Math.min(G.left, L.left)));
         if (L.openAttempt) {
           cont(st);
           st.appendChild(btn('Шинэ бүтэн сорил эхлэх', function () {
             if (global.confirm('Эхлүүлсэн бүтэн сорилыг тань дуусгаагүйд тооцож, хадгалсан хариултаар дүгнэнэ. Шинийг эхлүүлэх үү?')) start(lvl, { next: true });
           }, 'l2-wide'));
+        } else if (L.left > 0 && L.gate) {   // дарааллын хаалга (2026-12-06): өмнөх бүтэн сорилдоо 80%+ авсны дараа
+          st.appendChild(el('p', { class: 'l2-note', id: 'sr-gate', text: 'Дараагийн бүтэн сорил ' + L.gate.num + '-р бүтэн сорилдоо ' + L.gate.pass + '% ба түүнээс дээш авсны дараа нээгдэнэ.' + (L.gate.best != null ? ' Таны хамгийн сайн дүн: ' + L.gate.best + '%.' : '') + ' Дахин өгөхөд боломжтой бол тусгай өөр асуултууд, эс бөгөөс ижил асуултууд шинэ дараалалтай гарна.' }));
+          st.appendChild(btn(L.gate.num + '-р бүтэн сорилоо дахин өгөх', function () { start(lvl, { retake: L.gate.v }); }, 'l2-primary l2-wide'));
         } else if (L.left > 0) st.appendChild(btn('Шинэ бүтэн сорил эхлэх', function () { start(lvl, { next: true }); }, 'l2-primary l2-wide'));
         else st.appendChild(el('p', { class: 'l2-note', text: 'Та одоо байгаа бүх бүтэн сорилыг өгсөн байна. Өмнөх бүтэн сорилоо дахин өгч болно.' }));
         if (gift && G.left === 1 && L.left > 0) st.appendChild(el('p', { class: 'l2-mute', text: 'Энэ бол таны сүүлийн үнэгүй шинэ бүтэн сорил.' }));
         st.appendChild(link('Өмнөх дүнгүүд', '#history?lvl=' + lvl));
         st.appendChild(link('Бие даан хийх', '#practice?lvl=' + lvl));
-        kids.push(st);
-        if (!L.openAttempt) kids.push(card([el('p', { class: 'l2-mute', text: 'Бүтэн сорилын 5 хэсэг тус бүр өөрийн цагтай. Нэг хэсгээ дуусгаад завсарлаж, дараа нь үргэлжлүүлж болно. Нэг бүтэн сорилыг анх болон хоёр дахь удаа өгөхөд хиймэл оюун бичих, ярих хэсгийг шалгана.' })], 'l2-soft'));
+        kids.splice(kids.indexOf(introCard), 1, st, introCard);   // эрхтэй хүнд өөрийн төлөв, товч эхэнд (эцсийн шалгалт C-D8)
+        if (!L.openAttempt) kids.push(card([el('p', { class: 'l2-mute', text: 'Бүтэн сорилын 4 хэсэг тус бүр өөрийн цагтай. Нэг хэсгээ дуусгаад завсарлаж, дараа нь үргэлжлүүлж болно. Нэг бүтэн сорилыг анх болон хоёр дахь удаа өгөхөд хиймэл оюун бичих хэсгийг шалгана.' })], 'l2-soft'));
       } else if (L.giftDone) {   // сургалтын 4 үнэгүй бүтэн сорил дууссан (эзэн 2026-12-05)
         var gd = card([el('h2', { text: 'Таны ' + G.n + ' үнэгүй бүтэн сорил дууссан' }),
-          el('p', { text: 'Сургалтын бэлэг болох бүх бүтэн сорилоо та эхлүүлсэн байна. Шинэ бүтэн сорил өгөх бол 2 сарын эрх аваарай. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' }),
+          el('p', { text: 'Хуучин бэлгийн бүх бүтэн сорилоо та эхлүүлсэн байна. Насан туршийн эрх авбал өөрийн шатны бүтэн сорилуудыг дарааллаар нь өгч, нээсэн сорилоо хязгааргүй дахин өгнө.' }),
           el('p', { class: 'l2-mute', text: 'Үнэгүй бүтэн сорилуудаа хугацаагүй дахин өгч, «Бие даан хийх» хэсэгт давтаж болно.' })]);
         if (L.openAttempt) cont(gd);
-        gd.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах · ' + money(r.price || 19900), '#buy?lvl=' + lvl, !L.openAttempt));
+        gd.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'app.html#buy', !L.openAttempt));
         gd.appendChild(link('Өмнөх дүнгүүд', '#history?lvl=' + lvl));
         gd.appendChild(link('Бие даан хийх', '#practice?lvl=' + lvl));
         kids.push(gd);
       } else {
-        var ex = card([el('h2', { text: L.had ? 'Таны эрхийн хугацаа дууссан' : 'Эрх авах' }),
-          el('p', { text: L.had ? 'Эрхээ сунгавал шинэ 2 сарын хугацаа эхэлнэ. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' : 'Дансаар шилжүүлнэ. Төлбөрийг тань шалгасны дараа бид эрхийг нээнэ.' })]);
+        var ex = card([el('h2', { text: 'Бүтэн сорил насан туршийн эрхэнд багтана' }),
+          el('p', { text: 'Нэг эрх авбал бүх хичээл, тоглоом, толь бичиг насан туршдаа нээгдэж, өөрийн шатны бүтэн сорилууд дарааллаар нээгдэнэ. Нэг удаа 39 900₮ төлнө.' })]);
         if (L.openAttempt) cont(ex);
-        ex.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : L.had ? 'Эрхээ сунгах · ' + money(r.price || 19900) : 'Эрх авах · ' + money(r.price || 19900), '#buy?lvl=' + lvl, !L.openAttempt));
+        ex.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'app.html#buy', !L.openAttempt));
         ex.appendChild(L.had ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : link('10 жишээ асуулт үнэгүй хийх', '#sample?lvl=' + lvl));
         kids.push(ex);
       }
@@ -186,10 +191,13 @@
     var lvl = lvlOf(params().q);
     if (!OPEN) { shell([intro(lvl), soon(lvl)]); return; }
     if (!get('token', null)) { var box = card([el('h1', { class: 'l2-h', text: LV[lvl].name + ' (' + LV[lvl].cefr + ') · «Сорил дадлага»' }), el('p', { text: 'Эрх авахын тулд эхлээд нэвтэрээрэй.' })]); shell([box]); signIn(box); return; }
+    // 2026-12-06: тусдаа «Сорил дадлага» захиалга байхгүй. Сервер хуучин хүлээгдэж буй захиалгыг (байвал) буцаана, бусад үед 'included'.
     wait();
     api('order', { lvl: lvl }).then(function (r) {
       if (!r.ok) {
         if (r.error === 'auth') return buy();
+        if (r.error === 'included') return shell([card([el('h1', { class: 'l2-h', text: 'Бүтэн сорил насан туршийн эрхэнд багтана' }), el('p', { text: r.message || '' }),
+          link('Эрх авах — 39 900₮', 'app.html#buy', true), link('Буцах', '#?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'closed' ? 'Төлбөрийн хэсэг удахгүй нээгдэнэ' : 'Захиалга үүсгэж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
           link('10 жишээ асуулт үнэгүй хийх', '#sample?lvl=' + lvl, true), link('Буцах', '#?lvl=' + lvl)])]);
       }
@@ -202,9 +210,9 @@
       var kv = function (k, v, c) { var b = el('b', { text: v }); return el('div', { class: 'sr-kv' }, [el('span', { text: k }), el('span', { class: 'sr-kvr' }, [b, c ? copy(v, b) : null])]); };
       var codeEl = el('span', { class: 'sr-code', text: r.code });
       shell([
-        card([el('h1', { class: 'l2-h', text: LV[lvl].name + ' (' + LV[lvl].cefr + ') · «Сорил дадлага»' }), el('p', { class: 'sr-price', text: '2 сар · ' + money(p.amount) }),
+        card([el('h1', { class: 'l2-h', text: LV[lvl].name + ' (' + LV[lvl].cefr + ') · «Сорил дадлага»' }), el('p', { class: 'sr-price', text: money(p.amount) }),
           el('p', { text: 'Эрхийн хугацаанд хүссэн тоогоороо бүтэн сорил өгнө. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' + ((me && me.levels && me.levels[lvl] && me.levels[lvl].total) ? ' Одоогоор ' + me.levels[lvl].total + ' бүтэн сорил бэлэн байна.' : '') }),
-          el('p', { class: 'l2-mute', text: aiCapText(me && me.aiPerMonth) }),
+          el('p', { class: 'l2-mute', text: aiCapText(me && me.aiPerDay) }),
           el('p', { class: 'l2-note', text: 'Төлбөрийг буцаан олгохгүй. Тиймээс эхлээд 10 жишээ асуултыг үнэгүй хийж үзээрэй.' }),
           (function (G) { return G && G.left > 0 ? el('p', { class: 'l2-note', id: 'sr-giftbuy', text: 'Танд сургалтын бэлэг болох ' + G.left + ' үнэгүй бүтэн сорил үлдсэн байна. Эхлээд тэдгээрийгээ ашиглаарай.' }) : null; })(me && me.levels && me.levels[lvl] && me.levels[lvl].gift)]),
         card([el('h2', { text: 'Шилжүүлэх данс' }),
@@ -279,6 +287,14 @@
     return w;
   }
 
+  // Тэнцэхээс өмнөх дүн (v1.3): таны хариулт + товч зөвлөмж; зөв хариулт байхгүй
+  function hintView(it) {
+    var w = el('div', { class: 'sr-why' }), y = shown(it.your);
+    w.appendChild(el('p', { html: 'Таны хариулт: ' + (y ? (it.ok ? '<b class="l2-good" lang="en">' + esc(y) + '</b>' : '<s lang="en">' + esc(y) + '</s>') : '«хариулаагүй»') }));
+    if (!it.ok) w.appendChild(el('p', { html: it.hint ? '<b>Зөвлөмж:</b> ' + md(it.hint) : 'Асуултыг дахин анхааралтай уншаарай.' }));
+    return w;
+  }
+
   /* ---------- Сонсох: mp3, хоёр удаа ---------- */
   var player = null;
   // unlimited: дүнгийн хуудас болон «Бие даан хийх» хэсэгт хязгааргүй (sb_mn_ux 16)
@@ -305,9 +321,10 @@
       if (!r.ok) {
         if (r.error === 'auth') return go('?lvl=' + lvl);
         var acc = r.error === 'expired' || r.error === 'noaccess' || r.error === 'giftdone';
+        if (r.error === 'gate' && r.v) return shell([card([el('h1', { class: 'l2-h', text: 'Өмнөх бүтэн сорилоо дахин өгөөрэй' }), el('p', { text: r.message || '' }), btn('Дахин өгөх', function () { start(lvl, { retake: r.v }); }, 'l2-primary l2-wide'), link('Буцах', '#?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'none' ? 'Шинэ бүтэн сорил үлдээгүй' : r.error === 'giftdone' ? 'Үнэгүй бүтэн сорил дууссан' : 'Бүтэн сорил эхлүүлж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
           r.error === 'none' ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl, true) : acc ? null : btn('Дахин оролдох', function () { start(lvl, o); }, 'l2-primary l2-wide'),
-          acc ? link('Эрх авах', '#buy?lvl=' + lvl, true) : null, link('Буцах', '#?lvl=' + lvl)])]);
+          acc ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null, link('Буцах', '#?lvl=' + lvl)])]);
       }
       A = r; A.lvl = lvl; A.off = r.now - Date.now();
       var loc = get('soril:' + r.attId, null) || {};
@@ -347,8 +364,8 @@
     var all = PARTS.every(function (p) { return partDone(p.id); });
     shell([card([
       el('h1', { class: 'l2-h', text: A.num + '-р бүтэн сорил' + (A.n > 1 ? ' (дахин өгч байна)' : '') }),
-      el('p', { text: '5 хэсэг, нийт 50 минут орчим. Хэсэг хооронд завсарлаж болно. Хэсэг бүрийг эхлүүлэхэд цаг нь эхэлнэ.' }),
-      A.ai ? el('p', { class: 'l2-mute', text: 'Бичих, ярих хэсгийг хиймэл оюун шалгаж санал өгнө.' }) : el('p', { class: 'l2-note', text: 'Энэ удаа бичих, ярих хэсгийг хиймэл оюун шалгахгүй. Илгээсний дараа жишээ хариулттай харьцуулж өөрөө шалгаарай.' }),
+      el('p', { text: '4 хэсэг, нийт 45 минут орчим. Хэсэг хооронд завсарлаж болно. Хэсэг бүрийг эхлүүлэхэд цаг нь эхэлнэ.' }),
+      A.ai ? el('p', { class: 'l2-mute', text: 'Бичих хэсгийг хиймэл оюун шалгаж санал өгнө.' }) : el('p', { class: 'l2-note', text: 'Энэ удаа бичих хэсгийг хиймэл оюун шалгахгүй. Илгээсний дараа жишээ хариулттай харьцуулж өөрөө шалгаарай.' }),
       list,
       el('button', { type: 'button', class: 'l2-primary l2-wide', text: 'Бүтэн сорилоо илгээх', on: { click: function () {
         if (!global.confirm(all ? 'Илгээсний дараа хариултаа өөрчлөх боломжгүй. Илгээх үү?' : 'Зарим хэсгийг дуусгаагүй байна. Хариулаагүй асуулт бурууд тооцогдоно. Илгээсний дараа хариултаа өөрчлөх боломжгүй. Илгээх үү?')) return;
@@ -446,7 +463,7 @@
         c.appendChild(box);
       });
       c.appendChild(btn('Микрофон ажиллахгүй байна, алгасах', function () {
-        if (!global.confirm('Ярих хэсгийг алгасвал нийт дүн «бүрэн бус» болж, түвшин ахих тооцоонд орохгүй. Алгасах уу?')) return;
+        if (!global.confirm('Ярих хэсгийг алгасвал энэ хэсэг дүнгүй үлдэнэ. Алгасах уу?')) return;
         A.tasks.sp.forEach(function (t) { if (!A.recs[t.id]) A.recs[t.id] = 'skip'; }); keep(); go('run');
       }, 'l2-link'));
     }
@@ -506,26 +523,27 @@
     var kids = [], first = r.n === 1;
     var top = card([el('h1', { class: 'l2-h', text: r.num + '-р бүтэн сорилын дүн' }),
       el('p', { class: 'l2-mute', text: (first ? 'Анх өгсөн дүн' : 'Дахин өгсөн дүн') + (r.date ? ' · ' + r.date : '') + (r.status === 'unfinished' ? ' · дуусгаагүй' : '') }),
-      el('div', { class: 'sr-big', text: 'Нийт: ' + r.ov + '%' })]);
-    if (!r.full) top.appendChild(el('p', { class: 'l2-note', text: r.ai === 'pending' ? AI_WAIT : 'Энэ дүн бүрэн бус: бичих, ярих хэсгийн аль нэг нь дүнгүй тул нийт дүнг бусад хэсгээр тооцлоо.' }));
-    if (r.approx && r.ov >= 70) top.appendChild(el('p', { html: '<b>Таны ойролцоо түвшин: A2.</b> Түвшин ахихын тулд 7 хоногийн дараа өөр бүтэн сорилыг анх өгөхдөө мөн 70 хувиас дээш аваарай.' }));
+      el('div', { class: 'sr-big', text: 'Дүн: ' + r.ov + '%' }),
+      el('p', { class: 'l2-mute', id: 'sr-auto', text: 'Энэ дүнг автоматаар шалгадаг 3 хэсгээр (дүрэм ба үгийн сан, унших, сонсох) тооцлоо. Дараагийн бүтэн сорил нээгдэх нөхцөл (80%), зөв хариулт харагдах эсэхийг энэ дүнгээр шийднэ. Бичих хэсгийн дүн тусдаа, үүнд нөлөөлөхгүй.' })]);
+    if (r.ai === 'pending') top.appendChild(el('p', { class: 'l2-note', text: AI_WAIT }));
+    if (r.approx && r.ov >= 70) top.appendChild(el('p', { html: '<b>Таны ойролцоо түвшин: ' + esc((LV[r.lvl] || LV.A1).cefr) + '.</b> Дараагийн шатанд шилжих бэлэн эсэхийг мэдэхийн тулд 7 хоногийн дараа өөр бүтэн сорилыг анх өгөхдөө мөн 70 хувиас дээш аваарай. (70% нь шат ахих зөвлөмжийн босго; дараагийн бүтэн сорил нээгдэх босго 80%.)' }));
     if (r.late && r.late.length) top.appendChild(el('p', { class: 'l2-note', text: 'Хугацаа дууссаны дараа илгээсэн: ' + r.late.map(function (p) { return PMN[p]; }).join(', ') + '.' }));
     var BC = { 'Сайн': 'good', 'Дунд': 'mid', 'Илүү анхаарах': 'low', 'Анхаарах': 'low' };
     ['gv', 'rd', 'ls'].forEach(function (p) { var bd = r.bands[p] === 'Анхаарах' ? 'Илүү анхаарах' : r.bands[p]; top.appendChild(el('div', { class: 'sr-band' }, [el('span', { text: PMN[p] }), el('b', { class: BC[bd] || '', text: bd + (r.parts[p] == null ? '' : ' · ' + r.parts[p] + '%') })])); });
-    top.appendChild(el('div', { class: 'sr-band' }, [el('span', { text: 'Бичих' }), el('b', { text: r.parts.wr == null ? '—' : r.parts.wr + ' / 10' })]));
-    top.appendChild(el('div', { class: 'sr-band' }, [el('span', { text: 'Ярих' }), el('b', { text: r.parts.sp == null ? '—' : r.parts.sp + ' / 10' })]));
+    top.appendChild(el('div', { class: 'sr-band' }, [el('span', { text: 'Бичих (тусдаа дүн)' }), el('b', { text: r.parts.wr == null ? (r.ai === 'pending' ? 'шалгаж байна' : 'дүнгүй') : r.parts.wr + ' / 10' })]));
+    if (r.parts.sp != null) top.appendChild(el('div', { class: 'sr-band' }, [el('span', { text: 'Ярих (хуучин сорил)' }), el('b', { text: r.parts.sp + ' / 10' })]));
     top.appendChild(el('p', { class: 'l2-mute', text: 'Сайн: 80 ба түүнээс дээш хувь. Дунд: 50–79 хувь. Илүү анхаарах: 50 хувиас доош.' }));
     if (!first || r.seenShare > 25) top.appendChild(el('p', { class: 'l2-mute', text: 'Энэ бүтэн сорилын зарим асуултыг та өмнө харсан. Ахицаа харахдаа анх өгсөн дүнгээ түлхүү анхаараарай.' + (r.newScore != null ? ' Шинэ асуултын дүн: ' + r.newScore + '%.' : '') }));
     top.appendChild(el('p', { class: 'l2-mute', text: 'Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.' }));
     kids.push(top);
     // илүү анхаарах сэдэв
-    var miss = {}; r.items.forEach(function (it) { if (!it.ok && it.part === 'gv') miss[it.topic] = (miss[it.topic] || 0) + 1; });
+    var miss = {}; r.items.forEach(function (it) { if (it.ok === false && it.part === 'gv') miss[it.topic] = (miss[it.topic] || 0) + 1; });
     var tops = Object.keys(miss).filter(function (t) { return r.topics && r.topics[t]; }).sort(function (a, b) { return miss[b] - miss[a]; }).slice(0, 3);   // нэргүй дотоод кодыг харуулахгүй
     if (tops.length) kids.push(card([el('h2', { text: 'Илүү анхаарах сэдэв' }), el('ul', { class: 'sr-ul' }, tops.map(function (t) { return el('li', { html: md(r.topics[t]) }); })),
-      link('Алдсан асуултаа давтах', '#practice?lvl=' + r.lvl + '&part=gv&mode=missed')], 'l2-soft'));
-    // бичих, ярих
-    var aiNote = r.ai === 'pending' ? '' : r.ai === 'none-retake' ? 'Та энэ бүтэн сорилыг хоёроос олон удаа өгсөн тул хиймэл оюун бичих, ярих хэсгийг шалгаагүй. Жишээ хариулттай харьцуулж өөрөө шалгаарай.'
-      : r.ai === 'none-cap' ? 'Хиймэл оюуны энэ сарын шалгах хязгаар дууссан. Жишээ хариулттай харьцуулж өөрөө шалгаарай.' : r.ai === 'partial' ? 'Хиймэл оюун зарим хэсгийг шалгаж чадсангүй. Тэр хэсгийг жишээ хариулттай харьцуулж өөрөө шалгаарай.' : '';
+      r.keyOpen === false ? null : link('Алдсан асуултаа давтах', '#practice?lvl=' + r.lvl + '&part=gv&mode=missed')], 'l2-soft'));
+    // бичих (хуучин сорилд ярих)
+    var aiNote = r.ai === 'pending' ? '' : r.ai === 'none-retake' ? 'Та энэ бүтэн сорилыг хоёроос олон удаа өгсөн тул хиймэл оюун бичих хэсгийг шалгаагүй. Жишээ хариулттай харьцуулж өөрөө шалгаарай.'
+      : r.ai === 'none-cap' ? 'Хиймэл оюуны шалгах хязгаар (өдрийн эсвэл сарын) дууссан. Жишээ хариулттай харьцуулж өөрөө шалгаарай.' : r.ai === 'partial' ? 'Хиймэл оюун зарим хэсгийг шалгаж чадсангүй. Тэр хэсгийг жишээ хариулттай харьцуулж өөрөө шалгаарай.' : '';
     var w = card([el('h2', { text: 'Бичих' })]);
     if (aiNote) w.appendChild(el('p', { class: 'l2-note', text: aiNote }));
     if (r.tasks.wr) { w.appendChild(el('p', { text: r.tasks.wr.task_mn })); if (r.tasks.wr.points_mn && r.tasks.wr.points_mn.length) w.appendChild(el('ul', { class: 'sr-ul' }, r.tasks.wr.points_mn.map(function (x) { return el('li', { text: x }); }))); }
@@ -540,7 +558,8 @@
     }
     if (r.tasks.wr && r.tasks.wr.model) { w.appendChild(el('h3', { text: 'Жишээ хариулт' })); w.appendChild(el('div', { class: 'sr-text', lang: 'en', html: esc(r.tasks.wr.model).replace(/\n/g, '<br>') })); }
     kids.push(w);
-    var s = card([el('h2', { text: 'Ярих' })]);
+    var hasSp = (r.tasks.sp || []).length > 0;   // 2026-12-06: шинэ бүтэн сорилд ярих хэсэг байхгүй (хуучин дүнд л харуулна)
+    var s = card([el('h2', { text: 'Ярих (хуучин сорил)' })]);
     if (aiNote) s.appendChild(el('p', { class: 'l2-note', text: aiNote }));
     r.tasks.sp.forEach(function (t, i) {
       var g = (r.aiSp || [])[i];
@@ -558,10 +577,15 @@
       s.appendChild(el('p', { class: 'l2-mute', text: 'Жишээ хариулт:' }));
       s.appendChild(el('div', { class: 'sr-text', lang: 'en', text: t.model }));
     });
-    kids.push(s);
+    if (hasSp) kids.push(s);
     // «Яагаад?»
     var rev = card([el('h2', { text: 'Асуултууд' })]), wrong = r.items.filter(function (it) { return !it.ok; });
-    rev.appendChild(el('p', { text: wrong.length ? 'Алдсан асуулт: ' + wrong.length + '. Асуулт бүр дээр дарж «Яагаад?» тайлбарыг уншаарай.' : 'Та бүх асуултад зөв хариуллаа!' }));
+    var locked = r.keyOpen === false;   // v1.3 (review B-M5): тэнцэхээс өмнө зөв хариулт харуулахгүй
+    // v1.6 (зохицуулагч 2026-12-06): асуулт бүр ✓/✗ + алдсанд товч зөвлөмж. Хараахан тэнцээгүй бусад бүтэн сорилд ч гарах асуулт (shared) —
+    // тэнцсэний дараа ч зөв хариулт, «Яагаад?», сонсох бичвэргүй (✓/✗ + зөвлөмж л)
+    if (r.items.length) rev.appendChild(el('p', { text: wrong.length ? 'Алдсан асуулт: ' + wrong.length + '. ' + (locked ? 'Асуулт бүр дээр дарж товч зөвлөмжийг уншаарай.' : r.held ? 'Асуулт бүр дээр дарж «Яагаад?» тайлбар эсвэл товч зөвлөмжийг уншаарай.' : 'Асуулт бүр дээр дарж «Яагаад?» тайлбарыг уншаарай.') : 'Та бүх асуултад зөв хариуллаа!' }));
+    if (r.held) rev.appendChild(el('p', { class: 'l2-note', id: 'sr-held', text: r.held + ' асуулт таны хараахан тэнцээгүй дараагийн бүтэн сорилуудад ч гарна. Тэдгээрийн зөв хариулт, «Яагаад?» тайлбар, сонсох асуултын бичлэгийн бичвэрийг тэр сорилуудад ' + (r.pass || 80) + '% ба түүнээс дээш авсны дараа харуулна. Энд таны хариулт зөв, буруу эсэх, товч зөвлөмж харагдана.' }));
+    if (locked) rev.appendChild(el('p', { class: 'l2-note', id: 'sr-locked', text: 'Зөв хариулт, «Яагаад?» тайлбар энэ бүтэн сорилд ' + (r.pass || 80) + '% ба түүнээс дээш авсны дараа нээгдэнэ. Зөвлөмжийг уншаад дахин өгөөрэй. Дахин өгөхөд боломжтой бол тусгай өөр асуултууд, эс бөгөөс ижил асуултууд шинэ дараалалтай гарна.' }));
     var addRev = function (it) {
       var d = el('details', { class: 'sr-rev' }, [el('summary', { lang: 'en', html: (it.ok ? '✓ ' : '✗ ') + md(it.q || (it.tokens || []).join(' / ')) })]);
       if (it.set && r.sets[it.set]) {
@@ -569,7 +593,7 @@
         if (S.text) d.appendChild(el('details', {}, [el('summary', { text: 'Бичвэрийг харах' }), el('div', { class: 'sr-text', lang: 'en', html: md(S.text) })]));
         if (S.say) d.appendChild(el('details', {}, [el('summary', { text: 'Бичлэгийн бичвэрийг харах' }), audioBtn(S.audio, 0, null, true), el('p', { class: 'sr-tr', lang: 'en', html: S.say.map(function (l) { return esc(l[0]) + ': ' + esc(l[1]); }).join('<br>') })]));
       }
-      d.appendChild(whyView(it, it.your == null ? '' : it.your, it.whyPick, it.ok));
+      d.appendChild(it.locked ? hintView(it) : whyView(it, it.your == null ? '' : it.your, it.whyPick, it.ok));
       return d;
     };
     wrong.forEach(function (it) { rev.appendChild(addRev(it)); });
@@ -592,9 +616,10 @@
     wait(); api('history', { lvl: lvl }).then(function (r) {
       if (!r.ok) return fail(r);
       var kids = [card([el('h1', { class: 'l2-h', text: 'Өмнөх дүнгүүд' }), el('p', { class: 'l2-mute', text: LV[lvl].name + ' (' + LV[lvl].cefr + '). Ахицаа харахдаа анх өгсөн дүнгүүдээ харьцуулаарай.' })])];
-      if (r.levelUp) kids.push(card([el('h2', { text: 'Дараагийн түвшинд шилжихэд бэлэн боллоо' }), el('p', { html: '<b>Таны ойролцоо түвшин: A2</b>' }),
-        el('p', { text: 'Та ' + GEN[lvl] + ' 2 өөр бүтэн сорилд анх өгөхдөө дунджаар ' + r.levelUp.mean + ' хувь авлаа. Энэ нь 70 хувиас дээш тул ' + (LV[r.next] ? DAT[r.next] + ' (' + LV[r.next].cefr + ')' : 'дараагийн шатанд') + ' шилжихэд бэлэн боллоо.' }),
-        el('p', { class: 'l2-mute', text: 'Энэ бол манай сорилоор тооцсон ойролцоо дүн. ' + (LV[r.next] ? GEN[r.next] + ' «Сорил дадлага» тусдаа төлбөртэй. Нээгдэхэд манай Facebook хуудсанд зарлана.' : '') })], 'l2-soft'));
+      if (r.levelUp) kids.push(card([el('h2', { text: 'Дараагийн шатанд шилжих зөвлөмж' }), el('p', { html: '<b>Таны ойролцоо түвшин: ' + esc(LV[lvl].cefr) + '</b>' }),
+        el('p', { text: 'Та ' + GEN[lvl] + ' 2 өөр бүтэн сорилд анх өгөхдөө дунджаар ' + r.levelUp.mean + ' хувь авлаа. Энэ нь 70 хувиас дээш тул ' + (LV[r.next] ? DAT[r.next] + ' (' + LV[r.next].cefr + ')' : 'дараагийн шатанд') + ' шилжихийг зөвлөж байна.' }),
+        el('p', { class: 'l2-mute', text: '70% нь шат ахих зөвлөмжийн босго (2 өөр бүтэн сорилд анх өгсөн дүнгийн дундаж). Дараагийн бүтэн сорил нээгдэх босго нь 80%. Энэ бол манай сорилоор тооцсон ойролцоо дүн.' }),
+        el('p', { class: 'l2-mute', text: LV[r.next] ? GEN[r.next] + ' «Сорил дадлага» эрхэнд тань нэмэлт төлбөргүй багтана. Бэлэн болмогц нэмэгдэнэ.' : '' })], 'l2-soft'));
       var list = card([]);
       if (!r.list.length) list.appendChild(el('p', { text: 'Та одоогоор бүтэн сорил өгөөгүй байна.' }));
       r.list.forEach(function (x) {
@@ -609,7 +634,7 @@
       var seen = {}, vers = r.list.filter(function (x) { if (seen[x.v] || !can(x.v)) return false; seen[x.v] = 1; return true; });
       if (vers.length) {
         var sel = el('select', { class: 'sr-in', 'aria-label': 'Дахин өгөх бүтэн сорил' }, vers.map(function (x) { return el('option', { value: x.v, text: x.num + '-р бүтэн сорил' }); }));
-        kids.push(card([el('h2', { text: 'Дахин өгөх' }), el('p', { text: 'Өмнө өгсөн бүтэн сорилоо дахин өгч болно. Хиймэл оюун бичих, ярих хэсгийг зөвхөн эхний 2 удаад шалгана.' }), sel,
+        kids.push(card([el('h2', { text: 'Дахин өгөх' }), el('p', { text: 'Өмнө өгсөн бүтэн сорилоо дахин өгч болно. Дахин өгөхөд боломжтой бол тусгай өөр асуултууд, эс бөгөөс ижил асуултууд шинэ дараалалтай гарна. Хиймэл оюун бичих хэсгийг зөвхөн эхний 2 удаад шалгана.' }), sel,
           btn('Дахин өгөх', function () {
             var L0 = me && me.levels && me.levels[lvl];
             if (L0 && L0.openAttempt && !global.confirm('Эхлүүлсэн бүтэн сорилыг тань дуусгаагүйд тооцож, хадгалсан хариултаар дүгнэнэ. Дахин өгөх үү?')) return;
@@ -628,13 +653,13 @@
     var part = /^(gv|rd|ls)$/.test(q.part) ? q.part : '', mode = q.mode === 'missed' ? 'missed' : 'part';
     if (!part) {
       return shell([card([el('h1', { class: 'l2-h', text: 'Бие даан хийх' }),
-        el('p', { text: 'Таны өгсөн бүтэн сорилын асуултаас 10 асуулт гарна. Хариулт бүрийн дараа зөв хариулт, «Яагаад?» тайлбар шууд гарна.' }),
+        el('p', { text: 'Та 80% ба түүнээс дээш авсан бүтэн сорилын асуултаас 10 асуулт гарна. Хариулт бүрийн дараа зөв хариулт, «Яагаад?» тайлбар шууд гарна.' }),
         link('Дүрэм ба үгийн сан', '#practice?lvl=' + lvl + '&part=gv', true), link('Унших', '#practice?lvl=' + lvl + '&part=rd'), link('Сонсох', '#practice?lvl=' + lvl + '&part=ls'),
         link('Алдсан асуултаа давтах', '#practice?lvl=' + lvl + '&part=gv&mode=missed'), link('Буцах', '#?lvl=' + lvl)])]);
     }
     wait(); api('practice', { lvl: lvl, part: part, mode: mode, topic: q.topic || '' }).then(function (r) {
       if (!r.ok) return fail(r, '#?lvl=' + lvl);
-      if (!r.items.length) return shell([card([el('h1', { class: 'l2-h', text: 'Бие даан хийх' }), el('p', { text: r.empty ? 'Эхлээд нэг бүтэн сорил өгөөд илгээгээрэй. Дараа нь тэр асуултаараа бие даан хийж болно.' : mode === 'missed' ? 'Алдсан асуулт алга. Сайн байна!' : 'Энэ сэдвээр асуулт алга.' }), link('Буцах', '#practice?lvl=' + lvl)])]);
+      if (!r.items.length) return shell([card([el('h1', { class: 'l2-h', text: 'Бие даан хийх' }), el('p', { text: r.empty ? (r.locked ? 'Бүтэн сорилдоо 80% ба түүнээс дээш авсны дараа тэр сорилын асуултаар бие даан давтана.' : 'Эхлээд нэг бүтэн сорил өгөөд илгээгээрэй. Дараа нь тэр асуултаараа бие даан хийж болно.') : mode === 'missed' ? 'Алдсан асуулт алга. Сайн байна!' : 'Энэ сэдвээр асуулт алга.' }), link('Буцах', '#practice?lvl=' + lvl)])]);
       var topics = r.topics || {};
       var head = [];
       if (part === 'gv' && mode !== 'missed') {
@@ -657,8 +682,8 @@
     var show = function () {
       if (i >= items.length) {
         return shell([card([el('h1', { class: 'l2-h', text: title }), el('div', { class: 'sr-big', text: right + ' / ' + items.length }),
-          el('p', { text: sampleLvl ? 'Бүтэн сорил бүрт ийм 14 асуулт, мөн унших, сонсох, бичих, ярих хэсэг багтана.' : right === items.length ? 'Бүгдийг зөв хариуллаа!' : 'Алдсан асуултынхаа тайлбарыг дахин уншаад, дараа нь дахин хийгээрэй.' }),
-          sampleLvl && OPEN ? link('«Сорил дадлага» авах', '#buy?lvl=' + sampleLvl, true) : null,
+          el('p', { text: sampleLvl ? 'Бүтэн сорил бүрт ийм 14 асуулт, мөн унших, сонсох, бичих хэсэг багтана.' : right === items.length ? 'Бүгдийг зөв хариуллаа!' : 'Алдсан асуултынхаа тайлбарыг дахин уншаад, дараа нь дахин хийгээрэй.' }),
+          sampleLvl && OPEN ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null,
           btn(sampleLvl ? 'Дахин хийх' : 'Дахин 10 асуулт', function () { route(); }, sampleLvl ? 'l2-wide' : 'l2-primary l2-wide'), link('Буцах', back)])]);
       }
       var it = items[i], val = null, c = card([el('h1', { class: 'l2-h', text: title }), el('p', { class: 'l2-mute', text: (i + 1) + ' / ' + items.length })].concat(i === 0 ? head : []));
