@@ -285,7 +285,7 @@
    "start": "▶ Эхлэх",
    "art": "shop",
    "karaoke": [],
-   "instr": "Дэлгүүрт эд зүйлийг зааж, үнийг нь асууж сураарай. Ойрын, холын, ганц, олон зүйлийг англиар хэрхэн хэлдгийг сураарай.",
+   "instr": "Дэлгүүрт эд зүйлийг зааж, үнийг нь асууж сураарай. Ойрын, холын, ганц, олон зүйлийг англиар хэрхэн хэлдгийг мэдээрэй.",
    "who": "Seller",
    "text": "Hi! Can I help you?",
    "mn": "Сайн байна уу! Юугаар туслах вэ?",
@@ -773,16 +773,16 @@
     },
     {
      "who": "Nomin",
-     "en": "OK. This mug and those postcards, please.",
-     "mn": "За. Энэ аяга, тэдгээр ил захидлыг авъя.",
-     "say": "OK. This mug and those postcards, please.",
+     "en": "OK. This mug and two postcards, please.",
+     "mn": "За. Энэ аяга, хоёр ил захидал авъя.",
+     "say": "OK. This mug and two postcards, please.",
      "aid": "u0_0.s12.06"
     },
     {
      "who": "Seller",
-     "en": "That's eleven thousand won. Thank you!",
-     "mn": "Нийт 11 000 вон. Баярлалаа!",
-     "say": "That's eleven thousand won. Thank you!",
+     "en": "That's thirteen thousand won. Thank you!",
+     "mn": "Нийт 13 000 вон. Баярлалаа!",
+     "say": "That's thirteen thousand won. Thank you!",
      "aid": "u0_0.s12.07"
     }
    ],
@@ -794,14 +794,14 @@
      "opts": [
       "9 000 вон",
       "2 000 вон",
-      "11 000 вон"
+      "13 000 вон"
      ],
      "a": "9 000 вон",
      "lines": [
       1,
       2
      ],
-     "why": "**It's nine thousand won.** — аяга 9 000 вон. 11 000 вон бол нийт үнэ."
+     "why": "**It's nine thousand won.** — аяга 9 000 вон. 13 000 вон бол аяга, хоёр ил захидлын нийт үнэ."
     },
     {
      "k": "mcq",
@@ -2128,14 +2128,14 @@
   {
    "id": "u0_0.s12.06",
    "voice": "Nomin",
-   "say": "OK. This mug and those postcards, please.",
+   "say": "OK. This mug and two postcards, please.",
    "rate": "normal",
    "slow": true
   },
   {
    "id": "u0_0.s12.07",
    "voice": "Seller",
-   "say": "That's eleven thousand won. Thank you!",
+   "say": "That's thirteen thousand won. Thank you!",
    "rate": "normal",
    "slow": true
   },

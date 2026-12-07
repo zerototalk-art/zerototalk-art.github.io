@@ -684,3 +684,5 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 .wp-next{margin:0 0 12px}.wp-next .wp-go{display:block;text-align:center}
 .lp-open .amt{color:#047857}
 @media (min-width:800px){.pg-home .l2 .lp-soons.lp-levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* fixH (reviewH C7): утсан дээр «Хичээл 23 · Өдөр тутмын англи хэл: Зам асуух…» 2 мөрөнд багтана (гол сэдэв тасрахгүй) */
+@media (max-width:399px){.l2 .l2-ltitle{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}}

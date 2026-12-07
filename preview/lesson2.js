@@ -2584,8 +2584,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             var a = got[0] && got[0].blob ? blobUrl(got[0].blob) : '', b = got[1] && got[1].blob ? blobUrl(got[1].blob) : '';
             if (!a && !b) return;   // хоёулаа байхгүй бол картыг харуулахгүй
             h += '<div class="l2-card l2-cmp"><h3>Таны ахиц</h3><p>' + fmt(a && b ? x.text : x.missing) + '</p><div class="l2-row">' +
-              (a ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(a) + '">▶ ' + esc(x.firstLabel || 'Анхны бичлэг (1А)') + '</button>' : '') +
-              (b ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(b) + '">▶ ' + esc(x.nowLabel || 'Өнөөдрийн бичлэг (1Г)') + '</button>' : '') + '</div></div>';
+              (a ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(a) + '">▶ ' + esc(x.firstLabel || 'Анхны бичлэг (3-р хичээл)') + '</button>' : '') +
+              (b ? '<button type="button" class="l2-primary" data-a="playurl" data-u="' + esc(b) + '">▶ ' + esc(x.nowLabel || 'Өнөөдрийн бичлэг') + '</button>' : '') + '</div></div>';
           } else if (x.kind === 'canDo') {
             h += '<div class="l2-card"><h3>' + fmt(x.text) + '</h3><ul class="l2-ticks">' + (x.lines || []).map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul></div>';
           } else if (x.kind === 'next') h += '<div class="l2-card"><p>' + fmt(x.text) + '</p></div>';

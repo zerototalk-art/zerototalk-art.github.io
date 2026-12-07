@@ -294,7 +294,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var sc = [el('h2', { text: 'Сорил' })];
       if (!so.length) sc.push(el('p', { class: 'l2-mute', text: 'Одоогоор бүтэн сорил өгөөгүй байна.' }));
       else sc.push(el('ul', { class: 'mb-hist mb-chart' }, so.slice(-12).map(function (x) {
-        return el('li', {}, [el('span', { text: (x.date || '') + ' · ' + x.v.replace(/^a2\.v0?/, '') + '-р сорил' + (x.n > 1 ? ' (дахин)' : '') }), bar(x.ov, x.ov + '%'), el('b', { text: x.ov + '%' })]);
+        return el('li', {}, [el('span', { text: (x.date || '') + ' · ' + x.v.replace(/^[ab][12]\.v0?/, '') + '-р сорил' + (x.n > 1 ? ' (дахин)' : '') }), bar(x.ov, x.ov + '%'), el('b', { text: x.ov + '%' })]);
       })));
       sc.push(go('«Сорил дадлага» руу', 'soril.html' + (r.level ? '#?lvl=' + r.level : '')));
       out.push(card(sc));

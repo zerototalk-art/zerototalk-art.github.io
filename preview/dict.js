@@ -34,7 +34,7 @@
     h += '<div class="dc-acts"><button type="button" data-a="say" data-i="' + i + '">' + esc(c.listen) + '</button>' +
       (x.ex ? '<button type="button" data-a="ex" data-i="' + i + '">' + esc(c.listen_ex) + '</button>' : '') + '</div>';
     if (x.ex) h += '<p class="dc-ex"><span lang="en">' + esc(x.ex) + '</span>' + (x.exmn ? '<br><span class="dc-exmn">' + esc(x.exmn) + '</span>' : '') + '</p>';
-    if (x.l && x.l.length) h += '<p class="dc-ls">' + esc(c.where) + ' ' + x.l.map(function (id) { var L = D.lessons[id] || {}; return '<a href="lesson2.html#' + esc(id) + '">' + esc((L.c || id) + ' ' + (L.t || '')) + '</a>'; }).join(', ') + '</p>';
+    if (x.l && x.l.length) h += '<p class="dc-ls">' + esc(c.where) + ' ' + x.l.map(function (id) { var L = D.lessons[id] || {}; return '<a href="lesson2.html#' + esc(id) + '">' + esc((L.c || id) + ' · ' + (L.t || '')) + '</a>'; }).join(', ') + '</p>';
     var has = g.ZTTVocab && g.ZTTVocab.has && g.ZTTVocab.has(x.en);
     h += '<button type="button" class="dc-add" data-a="add" data-i="' + i + '"' + (has ? ' disabled' : '') + '>' + esc(has ? c.added : c.add) + '</button>';
     box.innerHTML = h;

@@ -126,7 +126,7 @@
       (storeOk ? '' : '<p class="vc-mb">' + esc(C.no_store) + '</p>') + '</div>';
     D.stages.forEach(function (sg) {
       var list = SETS.filter(function (s) { return s.stage === sg.id; });
-      if (!list.length) { h += '<h3 class="vc-st">' + esc(sg.mn) + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
+      if (!list.length) { h += '<h3 class="vc-st">' + esc(sg.mn) + (sg.cefr ? ' <small>' + esc(sg.cefr) + '</small>' : '') + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
       h += '<h3 class="vc-st">' + esc(sg.mn) + ' <small>' + esc(sg.cefr + ' · ' + C.stage_note) + '</small></h3><div class="vc-grid">';
       list.forEach(function (s, i) {
         var a = started(s.id), n = s.words.length;
@@ -251,7 +251,7 @@
     announce(C.cards_done_h + ' ' + line);
     focusFirst('.vc-res .vc-pri');
   }
-  function lessonLink() { var s = cur.set; return s && s.lesson ? '<p class="vc-note"><a href="lesson2.html#' + esc(s.lesson) + '">' + esc(C.lesson_link) + ' (' + esc(s.codes[0] || '') + ')</a></p>' : ''; }
+  function lessonLink() { var s = cur.set; return s && s.lesson ? '<p class="vc-note"><a href="lesson2.html#' + esc(s.lesson) + '">' + esc(C.lesson_link) + (s.lno ? ' (Хичээл ' + esc(s.lno) + ')' : '') + '</a></p>' : ''; }
 
   /* 2. Таних: буруу хариултууд итгэмээр (CONTENT_RULES §0.17в) */
   function lev(a, b) {
