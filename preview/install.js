@@ -24,7 +24,9 @@
     o.appendChild(b); o.addEventListener('click', function (e) { if (e.target === o) close(); });
     doc.body.appendChild(o); doc.addEventListener('keydown', key, true); try { h.focus(); } catch (e) {}
   }
-  function go() {
+  function go(e) {
+    // nav_ux v1 (эзэн 2026-12-08): зөвхөн «Утсандаа суулгах» товчийг хүн өөрөө дарахад нээгдэнэ; ачаалах үед, скриптээр хэзээ ч биш
+    var t = e && e.currentTarget; if (!e || e.isTrusted === false || !t || !t.hasAttribute || !t.hasAttribute('data-install')) return;
     if (INAPP) return guide(['Баруун дээд буланд байгаа ⋯ товчийг дарна.', '«Гадны хөтчөөр нээх» (Open in external browser) гэснийг сонгоно.', 'Нээгдсэн Chrome эсвэл Safari хөтөчид «Утсандаа суулгах» товчийг дахин дарна.'], 'Эхлээд хөтчөөр нээгээрэй');
     if (deferred) { var d = deferred; deferred = null; try { d.prompt(); d.userChoice.then(function (c) { if (c && c.outcome === 'accepted') hideAll(); }, function () {}); } catch (e) {} return; }
     if (IOS) return guide(['Safari хөтчөөр энэ хуудсыг нээнэ.', 'Доод хэсэгт байгаа «Хуваалцах» товчийг (дээшээ сумтай дөрвөлжин) дарна.', '«Нүүр дэлгэцэнд нэмэх» (Add to Home Screen) гэснийг сонгоод «Нэмэх» (Add) дарна.', 'Утасныхаа нүүр дэлгэцэн дэх Zero to Talk тэмдгийг дарж нээнэ.'], 'iPhone, iPad дээр суулгах');
@@ -45,6 +47,6 @@
       doc.head.appendChild(s);
     }
   }
-  g.ZTTInstall = { open: go };
+  g.ZTTInstall = { open: function (e) { go(e); } };   // trusted [data-install] click event only
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
 })(window);

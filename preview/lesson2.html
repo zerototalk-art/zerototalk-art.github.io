@@ -33,7 +33,7 @@
 </head>
 <body class="ds pg-lesson">
 <a class="skip" href="#l2">Агуулга руу шилжих</a>
-<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html" aria-current="page">Хичээл</a><a href="game.html">Тоглоом</a><a href="learn.html">Суралцах булан</a><a href="place.html">Түвшин тогтоох сорил</a><a href="talk.html">Ярилцах дасгал</a><a href="member.html">Миний хуудас</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
+<header class="ds-bar"><div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span>Zero to Talk</span></a><nav class="ds-nav" aria-label="Үндсэн цэс"><a href="lesson2.html" aria-current="page">Хичээл</a><a href="learn.html#vocab">Үгийн сан</a><a href="learn.html#dict">Толь бичиг</a><a href="game.html">Тоглоом</a><a href="soril.html">Сорил дадлага</a><a href="talk.html">Хиймэл оюунтай ярилцах</a><a href="member.html">Миний хуудас</a></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div></header>
 <div class="wrap2">
   <div class="hdr ds-phone"><a href="./" aria-label="Нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>Zero to Talk</a></div>
   <p class="ds-inapp" id="ds-inapp" role="note" hidden>Та <span class="ds-inapp-n">Фэйсбүүк</span> доторх хөтчөөр нээсэн байна. Бичлэг хийх, Google бүртгэлээр нэвтрэхийн тулд ⋯ товчийг дараад «Гадны хөтчөөр нээх» (англиар Open in external browser) гэснийг сонгоорой.</p>
@@ -78,14 +78,14 @@
   function signIn(el, done) {
     if (!el) return;
     // Facebook, Instagram зэрэг апп доторх хөтөчид Google нэвтрэлтийг хаадаг: эхлээд тайлбар (rec.js-ийн карт)
+    if (window.ZTTIab && ZTTIab.step && ZTTIab.inApp && ZTTIab.inApp()) { el.innerHTML = ''; ZTTIab.step(el, 'Нэвтрэхийн тулд'); return; }   // nav_ux v1: ганц алхам, цонх нээхгүй
     var env = window.ZTTRec && ZTTRec.env ? ZTTRec.env() : {};
     if (env.inApp) {
       el.innerHTML = '<p>Энэ хэрэглүүр дотор Google бүртгэлээр нэвтрэх боломжгүй. Хуудсыг ' + (env.ios ? 'Safari хөтчөөр' : env.android ? 'Chrome хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээд нэвтэрээрэй.</p>' +
         '<button type="button" class="l2-primary l2-wide" id="l2-inapp">Хэрхэн нээх вэ?</button>';
       var b = el.querySelector('#l2-inapp');
       b.onclick = function () { if (ZTTRec.inAppCard) ZTTRec.inAppCard({}); };
-      if (ZTTRec.inAppCard) ZTTRec.inAppCard({});
-      return;
+      return;   // nav_ux v1: цонхыг өөрөө нээхгүй (хэрэглэгч «Хэрхэн нээх вэ?» дарвал л)
     }
     loadGsi();
     var tries = 0;
@@ -120,9 +120,9 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
-<script src="iab.js?v=2" defer></script>
+<script src="iab.js?v=3" defer></script>
 <script src="tryai.js?v=1"></script>
-<script src="menu.js?v=2" defer></script>
+<script src="menu.js?v=3" defer></script>
 <script src="edit.js?v=1" defer></script>
 </body>
 </html>

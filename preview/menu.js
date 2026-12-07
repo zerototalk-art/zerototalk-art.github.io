@@ -1,5 +1,5 @@
 /* Zero to Talk — цэс (offer v2 review C-H1, 2026-12-06; review/offer_v2_fix_log.md; v2: final review C-D1/D8/D9, review/final_fix_20261206_log.md).
-   Утас (960px-ээс нарийн): «☰ Цэс» товч, дарахад жагсаалт: Нүүр, Хичээл, Сорил дадлага, Суралцах булан, Ярилцах дасгал, Миний хуудас.
+   Утас (960px-ээс нарийн): «☰ Цэс» товч, дарахад жагсаалт: Нүүр, Хичээл, Үгийн сан, Толь бичиг, Тоглоом, Сорил дадлага, Хиймэл оюунтай ярилцах, Миний хуудас (nav_ux v1, эзэн 2026-12-08: «Богино сэдвүүд»-гүй, шууд зүйлүүд).
    Хуудсанд утасны дээд мөр байвал (.zt-phd, .lp-hdr, .hdr.ds-phone, сорилын .hdr) товчийг түүн дотор нэмнэ; байхгүй бол хуудасны дээд талд
    нимгэн мөр (лого + товч) нэмнэ.
    Компьютер (≥960px): дээд мөр (.ds-bar) бүх хуудсанд нэг ижил цэстэй (байхгүй хуудсанд — сорил, худалдан авах, нууцлал — нэмнэ).
@@ -8,8 +8,8 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var ITEMS = [['./', 'Нүүр'], ['lesson2.html', 'Хичээл'], ['soril.html', 'Сорил дадлага'], ['learn.html', 'Суралцах булан'], ['talk.html', 'Ярилцах дасгал'], ['member.html', 'Миний хуудас']];
-  var DESK = [['lesson2.html', 'Хичээл'], ['soril.html', 'Сорил дадлага'], ['game.html', 'Тоглоом'], ['learn.html', 'Суралцах булан'], ['place.html', 'Түвшин тогтоох сорил'], ['talk.html', 'Ярилцах дасгал'], ['member.html', 'Миний хуудас']];
+  var DESK = [['lesson2.html', 'Хичээл'], ['learn.html#vocab', 'Үгийн сан'], ['learn.html#dict', 'Толь бичиг'], ['game.html', 'Тоглоом'], ['soril.html', 'Сорил дадлага'], ['talk.html', 'Хиймэл оюунтай ярилцах'], ['member.html', 'Миний хуудас']];
+  var ITEMS = [['./', 'Нүүр']].concat(DESK);
   var ALL = [['./', 'Нүүр']].concat(DESK);
   var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
     '.zt-mbar .zt-mlogo{flex:1;min-width:0;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:800 17px/1.2 Montserrat,system-ui,sans-serif;color:#1D4ED8}' +
@@ -47,7 +47,9 @@
     '}';
   var LOGO = '<svg width="36" height="33" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
   var DLOGO = LOGO.replace('width="36" height="33"', 'width="40" height="36"');
-  function here() { var p = (g.location.pathname || '').split('/').pop() || 'index.html'; return p === 'index_v2.html' ? 'index.html' : p; }
+  function here() { var p = (g.location.pathname || '').split('/').pop() || 'index.html'; if (p === 'index_v2.html') return 'index.html';
+    if (p === 'learn.html') { var h = String(g.location.hash || ''); return /^#vocab/.test(h) ? 'learn.html#vocab' : /^#dict/.test(h) ? 'learn.html#dict' : p; }
+    return p; }
   function visible(x) { return !!(x && (x.offsetWidth || x.offsetHeight || (x.getClientRects && x.getClientRects().length))); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function links(list, cur) {
@@ -164,6 +166,8 @@
     function refit() { clearTimeout(tmr); tmr = setTimeout(fit, 60); }
     fit();
     g.addEventListener('resize', refit);
+    g.addEventListener('hashchange', function () { cur = here(); phoneList = '<ul>' + links(ITEMS, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>';
+      deskList = '<ul>' + links(ALL, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>'; if (dnav) { dnav.innerHTML = links(DESK, cur).join(''); fit(); } });
     g.addEventListener('load', fit);
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(fit);
 

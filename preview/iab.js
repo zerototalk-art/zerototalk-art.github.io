@@ -19,6 +19,7 @@
     if (/KAKAOTALK/i.test(ua)) return 'KakaoTalk';
     if (/Snapchat/i.test(ua)) return 'Snapchat';
     if (/Barcelona/.test(ua)) return 'Threads';
+    if (/\bGSA\//.test(ua)) return 'Google';   // Google хэрэглүүрийн доторх хөтөч (nav_ux v1)
     return '';
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -73,7 +74,47 @@
       }
     });
   }
-  function run() { try { show(); } catch (e) {} }
+
+  /* nav_ux v1 (эзэн 2026-12-08): ачаалахад юу ч гаргахгүй (хуучин #ds-inapp, #lp-fb мөрийг нууна).
+     Нэвтрэх, эрх авах шаардлагатай үед ZTTIab.step(box) ГАНЦ алхам харуулна:
+     Android — «Chrome-оор нээх» (intent://, нэг товшилт); iPhone — 2 алхамтай зурагтай заавар (⋯ → «Safari-аар нээх»). */
+  var IOS_PIC = '<svg class="wp-st-pic" viewBox="0 0 240 96" aria-hidden="true"><rect x="4" y="4" width="100" height="88" rx="12" fill="#fff" stroke="#94A3B8" stroke-width="2"/>' +
+    '<circle cx="80" cy="20" r="11" fill="#2563EB"/><circle cx="74" cy="20" r="2" fill="#fff"/><circle cx="80" cy="20" r="2" fill="#fff"/><circle cx="86" cy="20" r="2" fill="#fff"/>' +
+    '<text x="54" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#2563EB">1</text><path d="M112 48h18" stroke="#94A3B8" stroke-width="3"/><path d="M128 41l9 7-9 7z" fill="#94A3B8"/>' +
+    '<rect x="140" y="4" width="96" height="88" rx="12" fill="#fff" stroke="#94A3B8" stroke-width="2"/><rect x="148" y="30" width="80" height="26" rx="8" fill="#2563EB"/>' +
+    '<text x="188" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Safari</text><text x="188" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#2563EB">2</text></svg>';
+  function inApp() { return !!appName((global.navigator || {}).userAgent || ''); }
+  function step(box, why) {
+    if (!box || !inApp()) return false;
+    var nav = global.navigator || {}, ua = nav.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1), android = /Android/i.test(ua);
+    var url = outUrl(), bare = url.replace(/^https?:\/\//, ''), d = doc.createElement('div');
+    d.className = 'wp-step'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Хөтөч солих');
+    var h = '<p class="wp-st-t"><b>' + esc(why || 'Нэвтрэхийн тулд') + ' хуудсыг ' + (android ? 'Chrome' : ios ? 'Safari' : 'Chrome эсвэл Safari') + ' хөтчөөр нээнэ.</b></p>';
+    if (android) h += '<a class="wp-st-go" data-iab="go" href="intent://' + esc(bare) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(url)) + ';end">Chrome-оор нээх</a>';
+    else h += IOS_PIC + '<ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (англиар Open in Safari эсвэл Open in external browser) гэснийг сонгоно.</li></ol>';
+    h += '<button type="button" class="wp-st-cp" data-iab="copy">Холбоосыг хуулах</button><p class="wp-iab-cp" role="status" aria-live="polite"></p>';
+    d.innerHTML = h;
+    d.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-iab="copy"]') : null; if (!b) return;
+      var cp = d.querySelector('.wp-iab-cp');
+      copy(url, function (ok) { cp.textContent = ok ? 'Холбоос хуулагдлаа. Хөтчөө нээгээд хаягийн мөрөнд буулгаарай.' : 'Хуулж чадсангүй: ' + url; });
+    });
+    if (!doc.getElementById('wp-step-css')) {
+      var st = doc.createElement('style'); st.id = 'wp-step-css';
+      st.textContent = '.wp-step{border:2px solid #2563EB;border-radius:18px;padding:14px;margin:10px 0;background:#F5F8FF;color:#14213D;font:16px/1.45 Montserrat,system-ui,sans-serif}' +
+        '.wp-st-t{margin:0 0 10px}.wp-st-go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#2563EB;color:#fff;font-weight:800;font-size:18px;text-decoration:none}' +
+        '.wp-st-pic{display:block;width:100%;max-width:300px;height:auto;margin:0 0 8px}.wp-st-ol{margin:0 0 8px;padding-left:22px}.wp-st-ol li{margin:0 0 6px}' +
+        '.wp-st-cp{margin-top:10px;min-height:44px;padding:0 14px;border:1px solid #C9D6F2;border-radius:12px;background:#fff;color:#1D4ED8;font:inherit;font-weight:700;cursor:pointer}.wp-iab-cp{margin:6px 0 0;font-size:14px}' +
+        '@media (prefers-color-scheme:dark){.wp-step{background:#141E38;color:#EEF2FF}.wp-st-cp{background:#1E2B4D;color:#9DB8FF;border-color:#2A3756}}';
+      doc.head.appendChild(st);
+    }
+    box.appendChild(d);
+    return true;
+  }
+  function quiet() {
+    try { if (!inApp()) return; ['ds-inapp', 'lp-fb'].forEach(function (id) { var x = doc.getElementById(id); if (x) x.hidden = true; }); } catch (e) {}
+  }
+  function run() { quiet(); }   // хуучин show() (дээд мөрийн анхааруулга) ачаалахад дуудагдахгүй
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', run); else run();
-  global.ZTTIab = { name: appName, url: outUrl, version: '1' };
+  global.ZTTIab = { name: appName, url: outUrl, inApp: inApp, step: step, banner: show, version: '3' };
 })(window);

@@ -1,4 +1,4 @@
-/* Zero to Talk — «Ярилцах дасгал» (talk.css v1). Товч ≥ 48px, бичвэр ≥ 16px. */
+/* Zero to Talk — «Хиймэл оюунтай ярилцах» (talk.css v1). Товч ≥ 48px, бичвэр ≥ 16px. */
 .tk-main{max-width:720px;margin:0 auto;padding:8px 16px 64px;font-size:16px}
 .tk-h{font-size:26px;margin:8px 0 8px;outline:none}.tk-p{color:var(--mute,#4A5570);margin:0 0 12px}
 .tk-card{background:var(--card,#fff);border:1px solid var(--line,#D5DDEE);border-radius:18px;padding:14px 16px;margin:0 0 12px}
