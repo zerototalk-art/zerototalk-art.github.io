@@ -1,6 +1,6 @@
 /* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
-function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
-function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && m.exam.n) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
+function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && (m.exam.label || m.exam.n)) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && (m.exam.label || m.exam.n)) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
 function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
 function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
 function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
@@ -317,7 +317,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!token()) {
         var lb = card([el('h2', { text: COPY.soonLogin })]);
         var acct0 = [lb, card([el('p', { text: (ACTIVE ? COPY.freeDay : COPY.freeDaySoon) + ' ' + COPY.alwaysFree }), refCode() ? el('p', { class: 'mb-course', text: COPY.refOn }) : null, ACTIVE ? buyBtn() : el('p', { class: 'l2-note', text: COPY.soonP })], 'l2-soft')];
-        put(g.ZTTCorner ? g.ZTTCorner.blocks(null, acct0) : acct0);   // owner_layout v1: «Миний булан» 8 хэсэг (нэвтрээгүй ч энэ төхөөрөмжийн ахиц)
+        put(g.ZTTCorner ? [acct0[0]].concat(g.ZTTCorner.blocks(null, acct0.slice(1))) : acct0);   // эзэн 12:35: нэвтрэх санал дээд хэсэгт, блокууд мөн хуудсанд   // owner_layout v1: «Миний булан» 8 хэсэг (нэвтрээгүй ч энэ төхөөрөмжийн ахиц)
         signIn(lb, start);
         return;
       }
