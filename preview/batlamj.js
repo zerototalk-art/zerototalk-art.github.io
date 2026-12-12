@@ -50,22 +50,22 @@
     var W = 2000, H = 1414, cv = doc.createElement('canvas'); cv.width = W; cv.height = H;
     var x = cv.getContext('2d'), L = lines(c), mid = W / 2;
     x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
-    x.strokeStyle = '#2563EB'; x.lineWidth = 28; x.strokeRect(14, 14, W - 28, H - 28);
-    x.strokeStyle = '#BFD0F5'; x.lineWidth = 4; x.strokeRect(52, 52, W - 104, H - 104);
+    x.strokeStyle = '#0E7A72'; x.lineWidth = 28; x.strokeRect(14, 14, W - 28, H - 28);
+    x.strokeStyle = '#A9D8D0'; x.lineWidth = 4; x.strokeRect(52, 52, W - 104, H - 104);
     // лого: цэнхэр бөмбөлөг «0»
     var lx = mid - 80, ly = 120, r = 46;
-    x.fillStyle = '#2563EB'; x.beginPath(); x.moveTo(lx + r, ly); x.lineTo(lx + 160 - r, ly); x.quadraticCurveTo(lx + 160, ly, lx + 160, ly + r); x.lineTo(lx + 160, ly + 120 - r);
+    x.fillStyle = '#0E7A72'; x.beginPath(); x.moveTo(lx + r, ly); x.lineTo(lx + 160 - r, ly); x.quadraticCurveTo(lx + 160, ly, lx + 160, ly + r); x.lineTo(lx + 160, ly + 120 - r);
     x.quadraticCurveTo(lx + 160, ly + 120, lx + 160 - r, ly + 120); x.lineTo(lx + 72, ly + 120); x.lineTo(lx + 28, ly + 152); x.lineTo(lx + 40, ly + 120); x.lineTo(lx + r, ly + 120);
     x.quadraticCurveTo(lx, ly + 120, lx, ly + 120 - r); x.lineTo(lx, ly + r); x.quadraticCurveTo(lx, ly, lx + r, ly); x.closePath(); x.fill();
     x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 84px Montserrat, system-ui, sans-serif'; x.fillText('0', mid, ly + 64);
     x.textBaseline = 'alphabetic';
-    x.fillStyle = '#4A5570'; fit(x, L[0], 1700, 40, '600'); x.fillText(L[0], mid, 360);
-    x.fillStyle = '#1D4ED8'; fit(x, L[1], 1760, 84, '800'); x.fillText(L[1], mid, 490);
-    x.fillStyle = '#14213D'; fit(x, L[2], 1700, 104, '800'); x.fillText(L[2], mid, 660);
-    x.fillStyle = '#2563EB'; x.fillRect(mid - 460, 700, 920, 6);
-    x.fillStyle = '#14213D'; fit(x, L[3], 1760, 46, '500'); x.fillText(L[3], mid, 800);
+    x.fillStyle = '#55566E'; fit(x, L[0], 1700, 40, '600'); x.fillText(L[0], mid, 360);
+    x.fillStyle = '#0B635D'; fit(x, L[1], 1760, 84, '800'); x.fillText(L[1], mid, 490);
+    x.fillStyle = '#1E2140'; fit(x, L[2], 1700, 104, '800'); x.fillText(L[2], mid, 660);
+    x.fillStyle = '#0E7A72'; x.fillRect(mid - 460, 700, 920, 6);
+    x.fillStyle = '#1E2140'; fit(x, L[3], 1760, 46, '500'); x.fillText(L[3], mid, 800);
     fit(x, L[4], 1760, 42, '700'); x.fillText(L[4], mid, 900);
-    x.fillStyle = '#4A5570'; fit(x, L[5], 1760, 34, '500'); x.fillText(L[5], mid, 1040);
+    x.fillStyle = '#55566E'; fit(x, L[5], 1760, 34, '500'); x.fillText(L[5], mid, 1040);
     var u = 'Шалгах: ' + checkUrl(c.id); fit(x, u, 1760, 28, '500'); x.fillText(u, mid, 1100);
     return cv;
   }

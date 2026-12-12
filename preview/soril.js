@@ -625,7 +625,7 @@
       var list = card([]);
       if (!r.list.length) list.appendChild(el('p', { text: 'Та одоогоор бүтэн сорил өгөөгүй байна.' }));
       r.list.forEach(function (x) {
-        var b = el('button', { type: 'button', class: 'sr-hist' }, [el('span', { text: x.num + '-р бүтэн сорил · ' + x.ov + '%' }), el('span', { class: 'sr-pill', text: x.n === 1 ? 'Анх өгсөн дүн' : 'Дахин өгсөн дүн' }),
+        var b = el('button', { type: 'button', class: 'sr-hist', 'data-ov': String(x.ov), 'data-st': String(x.status || '') }, [   /* libs v1: status.js */el('span', { text: x.num + '-р бүтэн сорил · ' + x.ov + '%' }), el('span', { class: 'sr-pill', text: x.n === 1 ? 'Анх өгсөн дүн' : 'Дахин өгсөн дүн' }),
           el('small', { text: x.date + (x.full ? '' : ' · бүрэн бус') + (x.status === 'unfinished' ? ' · дуусгаагүй' : '') + (x.ai === 'pending' ? ' · хиймэл оюун шалгаж байна' : '') })]);
         b.addEventListener('click', function () { go('result?att=' + x.attId); });
         list.appendChild(b);

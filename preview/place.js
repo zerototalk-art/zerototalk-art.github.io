@@ -678,7 +678,7 @@
     try {
       var r = st.res, c = doc.createElement('canvas'); c.width = c.height = 1080; var g = c.getContext('2d');
       var F = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', big = bandName(r);
-      g.fillStyle = '#2563EB'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
+      g.fillStyle = '#0E7A72'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
       g.font = '600 56px ' + F; g.fillText('Миний англи хэл', 540, 380, 960);
       g.font = '800 ' + (big.length > 3 ? 104 : 200) + 'px ' + F; g.fillText(big, 540, 600, 980);
       g.font = '600 46px ' + F; g.fillText('Zero to Talk · Англиар ярьж эхэлцгээе', 540, 820, 980);

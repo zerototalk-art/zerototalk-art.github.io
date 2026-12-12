@@ -127,19 +127,19 @@
       var c = doc.createElement('canvas'); c.width = 1080; c.height = 1080;
       var x = c.getContext('2d'); if (!x) return null;
       var F = 'Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-      x.fillStyle = '#F4F7FE'; x.fillRect(0, 0, 1080, 1080);
-      x.fillStyle = '#2563EB'; rr(x, 60, 60, 960, 960, 56); x.fill();
+      x.fillStyle = '#FAF6EF'; x.fillRect(0, 0, 1080, 1080);
+      x.fillStyle = '#0E7A72'; rr(x, 60, 60, 960, 960, 56); x.fill();
       // лого: яриан бөмбөлөг + 0
       x.fillStyle = '#FFFFFF'; rr(x, 120, 120, 112, 84, 28); x.fill();
       x.beginPath(); x.moveTo(146, 200); x.lineTo(136, 228); x.lineTo(176, 200); x.closePath(); x.fill();
-      x.fillStyle = '#2563EB'; x.font = '800 60px ' + F; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('0', 176, 166);
+      x.fillStyle = '#0E7A72'; x.font = '800 60px ' + F; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('0', 176, 166);
       x.fillStyle = '#FFFFFF'; x.textAlign = 'left'; x.font = '800 52px ' + F; x.fillText('Zero to Talk', 256, 164);
       x.textAlign = 'center';
-      x.font = '700 46px ' + F; x.fillStyle = '#DCE8FF'; x.fillText('Англи хэлний 1 минутын сорил', 540, 330);
+      x.font = '700 46px ' + F; x.fillStyle = '#CFEAE5'; x.fillText('Англи хэлний 1 минутын сорил', 540, 330);
       x.font = '800 230px ' + F; x.fillStyle = '#FFFFFF'; x.fillText(n + ' / 5', 540, 520);
-      x.font = '700 56px ' + F; x.fillStyle = '#FFC53D'; x.fillText('зөв хариулт', 540, 680);
+      x.font = '700 56px ' + F; x.fillStyle = '#F4B43C'; x.fillText('зөв хариулт', 540, 680);
       x.font = '700 44px ' + F; x.fillStyle = '#FFFFFF'; wrap(x, b[2], 540, 790, 860, 56);
-      x.font = '600 36px ' + F; x.fillStyle = '#DCE8FF'; x.fillText('Та давж чадах уу? · ' + SITE, 540, 950);
+      x.font = '600 36px ' + F; x.fillStyle = '#CFEAE5'; x.fillText('Та давж чадах уу? · ' + SITE, 540, 950);
       return c;
     } catch (e) { return null; }
   }

@@ -1,0 +1,120 @@
+/* Zero to Talk — design v1 (эзэн 2026-12-12 19:46). Нэг өнгөний давхарга, нэг гарчгийн шат. review/design_v1_plan.md
+   Бүх хуудсанд <head>-ийн ХАМГИЙН СҮҮЛД холбогдоно (review/design_v1_patch.py). Бүтэц, бичвэр, үйлдэл өөрчлөхгүй — зөвхөн харагдах байдал.
+   Өнгө: Шөнө #1E2140 (бичиг) · Оюу #0E7A72 (үндсэн товч) · Оюу гүн #0B635D (холбоос) · Алт #F4B43C (онцлох, бичигт биш) · Шүрэн #C4431F (ярих, тоглох) · Эсгий #FAF6EF (дэвсгэр).
+   Брэндийн цэнхэр #2563EB зөвхөн лого ба «Zero to Talk» нэрэнд. */
+
+/* ============ 1. Token ============ */
+:root{
+  color-scheme:light;
+  --v-ink:#1E2140;--v-mute:#55566E;--v-line:#E4DCCE;--v-line-2:#EFE8DC;--v-ctl:#8A8799;
+  --v-bg:#FAF6EF;--v-card:#FFFFFF;
+  --v-oyu:#0E7A72;--v-oyu-ink:#0B635D;--v-oyu-deep:#084C47;--v-oyu-50:#E3F2EF;--v-oyu-100:#CFEAE5;
+  --v-alt:#F4B43C;--v-alt-50:#FFF1D6;--v-alt-ink:#7A4300;
+  --v-shuren:#C4431F;--v-shuren-ink:#A63A17;--v-shuren-50:#FDEBE4;
+  --v-ok:#2E7D32;--v-okbg:#EAF5E4;--v-bad:#B42318;--v-badbg:#FDECEA;
+  --v-brand:#2563EB;
+  --v-focus:#0B635D;
+  --v-font:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --v-h1:36px;--v-h2:24px;--v-h3:19px;--v-gl:15px;--v-lead:17px;
+  --v-r-card:18px;--v-r-btn:14px;
+  --v-shadow:0 1px 2px rgba(30,33,64,.05);
+  --v-sash:linear-gradient(90deg,#0E7A72 0,#0E7A72 33.4%,#F4B43C 33.4%,#F4B43C 66.7%,#C4431F 66.7%,#C4431F 100%);
+  /* ztt-ds.css */
+  --ds-blue:var(--v-oyu);--ds-blue-ink:var(--v-oyu-ink);--ds-blue-hi:#12867D;--ds-sky-50:var(--v-oyu-50);--ds-sky-100:var(--v-oyu-100);
+  --ds-coral:#E8603C;--ds-coral-ink:var(--v-shuren-ink);--ds-coral-50:var(--v-shuren-50);--ds-coral-btn:var(--v-shuren);
+  --ds-sun:var(--v-alt);--ds-sun-ink:var(--v-alt-ink);--ds-sun-50:var(--v-alt-50);
+  --ds-mint:#5BAF5F;--ds-mint-ink:var(--v-ok);--ds-mint-50:var(--v-okbg);
+  --ds-bg:var(--v-bg);--ds-card:var(--v-card);--ds-ink:var(--v-ink);--ds-mute:var(--v-mute);--ds-line:var(--v-line);--ds-ctl:var(--v-ctl);--ds-focus:var(--v-focus);
+  --ds-font:var(--v-font);
+  --ds-e1:var(--v-shadow);--ds-e2:0 10px 28px -14px rgba(30,33,64,.22);--ds-e3:0 22px 44px -22px rgba(30,33,64,.28);
+  /* style.css (old app pages) */
+  --bg:var(--v-bg);--card:var(--v-card);--ink:var(--v-ink);--mute:var(--v-mute);--blue:var(--v-oyu);--blue-ink:var(--v-oyu-ink);
+  --coral:#E8603C;--coral-ink:var(--v-shuren-ink);--line:var(--v-line);--soft:var(--v-oyu-50);--ok:var(--v-ok);--bad:var(--v-bad);--warn:var(--v-shuren-50)
+}
+/* lesson2.css / game.css set their own variables on .l2 */
+.l2{--bg:var(--v-bg);--card:var(--v-card);--ink:var(--v-ink);--mute:var(--v-mute);--blue:var(--v-oyu);--blue-ink:var(--v-oyu-ink);
+  --coral:#E8603C;--coral-ink:var(--v-shuren-ink);--line:var(--v-line);--ctl:var(--v-ctl);--focus:var(--v-focus);--mic:var(--v-shuren);
+  --soft:var(--v-oyu-50);--ok:var(--v-ok);--okbg:var(--v-okbg);--bad:var(--v-bad);--badbg:var(--v-badbg);--warn:#FFF4E8;
+  --gold:var(--v-alt-ink);--gold-bg:var(--v-alt-50);--fire:var(--v-shuren)}
+
+/* ============ 2. Page ============ */
+html,body{background:var(--v-bg)!important}
+body{color:var(--v-ink);font-family:var(--v-font)}
+/* «бүс» — the sash: one 4px stripe across the very top of every page */
+html::before{content:"";display:block;height:4px;background:var(--v-sash)}
+:focus-visible{outline-color:var(--v-focus)!important}
+/* headings that a script focuses (tabindex=-1) for screen readers show no ring */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none!important}
+a{color:var(--v-oyu-ink)}
+
+/* ============ 3. Headings: one hierarchy on every page ============ */
+/* H1 — page / view title (one per view) */
+h1,#vc-h,#dc-h{font-family:var(--v-font)!important;font-size:var(--v-h1)!important;line-height:1.15!important;font-weight:800!important;
+  color:var(--v-ink)!important;letter-spacing:-.015em!important;text-wrap:balance}
+h1::after,#vc-h::after,#dc-h::after{content:"";display:block;width:48px;height:5px;border-radius:3px;margin:12px 0 2px;background:var(--v-sash)}
+#vc-h,#dc-h{margin:0 0 14px!important}
+/* H2 — section title */
+h2{font-family:var(--v-font)!important;font-size:var(--v-h2)!important;line-height:1.25!important;font-weight:800!important;color:var(--v-ink)!important;letter-spacing:-.01em!important}
+/* H3 — card title (every card, every page) */
+h3:not(.pl-kick):not(.wb-h):not([lang]):not(.l2-unith):not(.vc-st),
+.l2-card h2,.tk-card h2,.card h2,.mb-card h2,.ol-lvlist h2,footer h2,.wp-try h2,.ztr h2,#ztr-h,
+.nv-n,.gm-card>b,.gm-hero-t,.gm-cta-h,.wp-qh{
+  font-family:var(--v-font)!important;font-size:var(--v-h3)!important;line-height:1.3!important;font-weight:700!important;color:var(--v-ink)!important;letter-spacing:0!important}
+/* group label — groups list rows («Бүлэг 1: …», vocab level rows) */
+.l2 .l2-unith,.l2-unith,.vc-st{font-family:var(--v-font)!important;font-size:var(--v-gl)!important;line-height:1.3!important;font-weight:800!important;color:var(--v-oyu-ink)!important;letter-spacing:0!important}
+.vc-st small,.vc-st span{font-weight:600}
+/* coloured cards keep their white title (game «Өдрийн 5») */
+.gm-daily h2{font-family:var(--v-font)!important;font-size:var(--v-h3)!important;font-weight:700!important;color:#fff!important}
+/* sticky toolbar titles stay toolbar size (vocab topic, lesson top bar) */
+.vc-top h2{font-size:20px!important}
+/* «Тухай» — the page's one-sentence lead */
+.ol-about{font:500 var(--v-lead)/1.5 var(--v-font)!important;color:var(--v-mute)!important;border-left:4px solid var(--v-alt);padding-left:12px!important;box-sizing:border-box}
+.wrap2>.ol-about,.tk-main>.ol-about,.mb-main>.ol-about,.ol-top .ol-about{padding-left:12px!important}
+.wrap2>.ol-about{max-width:680px;margin:8px auto 14px!important}
+#ol-about-game{margin:12px 16px 4px!important}
+@media (min-width:960px){#ol-about-game{max-width:1096px;margin:16px auto 4px!important}}
+
+@media (max-width:640px){
+  :root{--v-h1:28px;--v-h2:21px;--v-h3:18px;--v-lead:16px}
+}
+
+/* ============ 4. Cards ============ */
+.l2 .l2-card,.tk-card,.card,.ol-lvlist,.nv-card,.l2 .gm-next{background:var(--v-card);border:1px solid var(--v-line);border-radius:var(--v-r-card);box-shadow:var(--v-shadow)}
+.l2 .l2-card.l2-soft{background:var(--v-oyu-50);border-color:var(--v-oyu-100)}
+.ol-lvlist{font-family:var(--v-font);color:var(--v-ink)}
+.ol-lvlist li{border-top-color:var(--v-line-2)!important}
+.nv-card:hover{border-color:var(--v-oyu)}
+.nv-ic{background:var(--v-alt-50)!important}
+.nv-ic svg{stroke:var(--v-oyu-ink)!important}.nv-ic svg .f{fill:var(--v-oyu-ink)!important}
+/* featured card: the landing price card */
+.ol-three #lp-life{border:2px solid var(--v-oyu)!important;box-shadow:var(--v-shadow)!important}
+
+/* ============ 5. Buttons ============ */
+.l2 .l2-primary,.ds-btn-pri,.mb-pri,.l2 .mb-pri{background:var(--v-oyu)!important;border-color:var(--v-oyu)!important;color:#fff!important;font-weight:700}
+.l2 .l2-primary:hover,.ds-btn-pri:hover,.mb-pri:hover{background:var(--v-oyu-ink)!important;border-color:var(--v-oyu-ink)!important}
+.l2 button:hover{border-color:var(--v-oyu)}
+/* speaking = coral (mic / record) */
+.l2 .l2-mic.l2-primary{background:var(--v-shuren)!important;border-color:var(--v-shuren)!important}
+.l2 .l2-mic.l2-primary:hover{background:var(--v-shuren-ink)!important;border-color:var(--v-shuren-ink)!important}
+
+/* ============ 6. Tags ============ */
+.ol-soonb,.vc-soon,.wp-soon,.l2-tag{display:inline-block;background:var(--v-alt-50)!important;color:var(--v-alt-ink)!important;border:0!important;border-radius:999px!important;
+  padding:2px 10px!important;font:700 13px/1.5 var(--v-font)!important}
+.vc-new{background:var(--v-shuren)!important;color:#fff!important}
+.mb-chip,.sr-pill{background:var(--v-oyu-50)!important;color:var(--v-oyu-ink)!important}
+
+/* ============ 7. Header, menu, banner ============ */
+.ds-bar{background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--v-line)!important;box-shadow:none!important}
+.ds-logo,.ds-logo span,.zt-mlogo,.gm-brand,.hdr a,.ol-hdr .ol-nm{color:var(--v-brand)!important}
+.ds-slogan,.ol-hdr .ol-sl{color:var(--v-mute)!important}
+.ds-nav a:hover,.zt-menu a:hover{background:var(--v-oyu-50)!important;color:var(--v-oyu-ink)!important}
+.ds-nav a[aria-current="page"],.zt-menu a[aria-current="page"]{background:var(--v-oyu)!important;border-color:var(--v-oyu)!important;color:#fff!important}
+.zt-dbtn{color:var(--v-oyu-ink)!important;border-color:var(--v-line)!important}
+/* landing banner: warm felt → saffron glow; logo and wordmark keep the brand blue */
+.ol-banner{background:linear-gradient(120deg,#FFFFFF 0%,var(--v-bg) 45%,var(--v-alt-50) 100%)!important;border-bottom:1px solid var(--v-line)!important}
+.ol-bn{color:var(--v-brand)!important}
+.ol-bnn{color:var(--v-brand)!important}
+.ol-bns{color:var(--v-ink)!important}
+
+/* ============ 8. Progress ============ */
+.l2 progress,.vc progress{accent-color:var(--v-oyu)}

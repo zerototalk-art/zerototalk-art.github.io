@@ -92,7 +92,7 @@
     var ul = el('ul', { 'class': 'cb-units' });
     units.forEach(function (x) {
       var d = x.ids.filter(M.complete).length, lab = (x.u === 0 ? 'Эхлэл' : x.u + '-р бүлэг') + (x.name && x.u !== 0 ? ': ' + x.name : '');
-      ul.appendChild(el('li', { 'class': d === x.ids.length ? 'cb-full' : d ? 'cb-part' : '' }, [el('span', { 'class': 'cb-un', text: lab }), el('b', { 'class': 'cb-uc', text: d + '/' + x.ids.length }), bar(d * 100 / x.ids.length, lab + ': ' + d + '/' + x.ids.length)]));
+      ul.appendChild(el('li', { 'class': d === x.ids.length ? 'cb-full' : d ? 'cb-part' : '', 'data-ids': x.ids.join(' ') }, [   /* libs v1: status.js */el('span', { 'class': 'cb-un', text: lab }), el('b', { 'class': 'cb-uc', text: d + '/' + x.ids.length }), bar(d * 100 / x.ids.length, lab + ': ' + d + '/' + x.ids.length)]));
     });
     kids.push(ul);
     var hist = (r && r.lessons) || [];   // нэвтэрсэн: үзсэн хичээл огноотой (хуучин «Ахиц» картын жагсаалт)
@@ -214,7 +214,7 @@
   }
   // ---------- 7. Үгийн сан ----------
   function b7(V) {
-    return [line('p', 'mb.b7.lesson', { n: V.lesson }, 'mb-count'), line('p', 'mb.b7.extra', { n: V.extra }, 'mb-count'), line('p', 'mb.b7.due', { n: V.due }), btn('mb.b7.go', 'learn.html#vocab', false)];
+    return [line('p', 'mb.b7.lesson', { n: V.lesson }, 'mb-count'), line('p', 'mb.b7.extra', { n: V.extra }, 'mb-count'), line('p', 'mb.b7.due', { n: V.due }), btn('mb.b7.go', 'learn.html#vocab', false)].concat(g.ZTTLibs && g.ZTTLibs.lines ? g.ZTTLibs.lines() : []);   // libs v1: Дүрмийн сан, Уншлагын сан, Сонсох сан
   }
 
   function blocks(r, acct) {
