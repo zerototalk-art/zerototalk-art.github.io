@@ -4586,7 +4586,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var cmp = L.compare;
       if (cmp) h += '<div class="l2-card l2-cmp" id="t7cmp"><p>' + fmt(cmp.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
       h += t7Price(L);
-      if (nx.share && global.navigator && global.navigator.share) h += '<button type="button" class="l2-wide" data-a="t7-share">Найздаа хуваалцах</button>';
+      if (nx.share && (global.ZTTShare || (global.navigator && global.navigator.share))) h += '<button type="button" class="l2-wide" data-a="t7-share">Найздаа хуваалцах</button>';
       h += '<div class="l2-row"><button type="button" data-a="open" data-l="' + esc(id) + '">' + esc(nx.again || 'Хичээлийг дахин үзэх') + '</button><button type="button" data-a="home">' + T.home + '</button></div>';
       root.innerHTML = h; U.hideBrokenImgs(root); focusHead();
       // canSay-г нэг удаа дараалан (Номины дуугаар), дараа нь эхний ба сүүлийн бичлэг
@@ -4602,7 +4602,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var playCmp = function () { if (my !== navSeq || !urls.f || !urls.l) return; playUrl(urls.f, function () { setTimeout(function () { if (my === navSeq) playUrl(urls.l); }, 500); }); };
       setTimeout(function () { if (my !== navSeq) return; if (seq.length) player.seq(seq, null, function () { setTimeout(playCmp, 800); }); else playCmp(); }, 1200);
     }
-    ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}; try { global.navigator.share({ text: nx.share, url: global.location.origin + global.location.pathname + '#' + (R.lid || '') }); } catch (e) {} };
+    ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}, u = global.location.origin + global.location.pathname + '#' + (R.lid || ''); if (global.ZTTShare) return global.ZTTShare.open({ text: nx.share, url: u, src: 'lesson' }); try { global.navigator.share({ text: nx.share, url: u }); } catch (e) {} };   // ux_1213
     if (!ACT.trycta) ACT.trycta = function (b) {
       var href = b.getAttribute('href') || 'place.html';
       t7Stat('tl_cta', { to: /lvl=1/.test(href) ? 'offer' : /place/.test(href) ? 'place' : 'other' });

@@ -690,6 +690,7 @@
     stat('pt_share');
     try { if (shareBlob && global.File) file = new global.File([shareBlob], 'zero-to-talk.png', { type: 'image/png' }); } catch (e) {}
     var d = file && N.canShare && N.canShare({ files: [file] }) ? { files: [file], text: txt + ' ' + url } : { text: txt, url: url };
+    if (global.ZTTShare) { global.ZTTShare.open({ text: txt, url: url, file: file, src: 'place' }); return; }   // ux_1213
     if (N.share) N.share(d).catch(function (e) { if (!e || e.name !== 'AbortError') shareFallback(txt, url); });
     else shareFallback(txt, url);
   }

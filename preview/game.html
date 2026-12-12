@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Англи хэлний тоглоом — Zero to Talk</title>
 <meta name="description" content="«Өдрийн 5», «1 минутын уралдаан», «Үг угсрах», «Өгүүлбэр угсрах», «Хэлээд үз» зэрэг англи хэлний тоглоомыг үнэгүй тоглоод найзтайгаа өрсөлдөөрэй.">
@@ -31,7 +32,10 @@
 <link rel="stylesheet" href="winplan.css?v=1">
 <style id="ol-css">.ol-about{max-width:960px;margin:6px auto 12px;padding:0 16px;box-sizing:border-box;font:500 16px/1.5 Montserrat,system-ui,sans-serif;color:#3A3B55}@media (prefers-color-scheme:dark) and (max-width:0px){.ol-about{color:#C7D2E8}}body.gm-on #ol-about-game{display:none}</style>
 <link rel="stylesheet" href="libs.css?v=7cdac19a" id="zlib">
+<link rel="stylesheet" href="ux.css?v=de51f420" id="zux">
 <link rel="stylesheet" href="design_v1.css?v=15a1e301" id="dv1">
+<!-- ux_1213: og -->
+<meta property="og:url" content="https://zerototalk-art.github.io/preview/game.html">
 </head>
 <body class="l2 ds pg-game">
 <a class="ds-skip" href="#app">Агуулга руу шилжих</a>
@@ -48,7 +52,10 @@
 <script src="mistakes.js?v=1"></script>
 <script src="game.js?v=8"></script>
 <script src="iab.js?v=3" defer></script>
+<script src="share.js?v=8fff2a20" defer></script>
+<script src="back.js?v=3b31a9c3" defer></script>
 <script src="menu.js?v=ba141c" defer></script>
+<script>/* ux_1213: preview (/preview/) → сайтын үндсэн sw.js (scope /), суулгах боломжтой болгоно */if ('serviceWorker' in navigator) { var zp = /\/preview\//.test(location.pathname); navigator.serviceWorker.register(zp ? '../sw.js' : 'sw.js', zp ? { scope: '../' } : undefined).catch(function () {}); }</script>
 <script src="edit.js?v=2" defer></script>
 </body>
 </html>

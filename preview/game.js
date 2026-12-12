@@ -1513,6 +1513,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function shareDaily(no, res) {
     var sv = C.streakView(sget('streak', null), today()), text = C.dailyShare(no, res, sv.s);
     stat('game_share', { form: 'daily', how: 'grid' });
+    if (window.ZTTShare) { window.ZTTShare.open({ text: text, url: GAME_URL, src: 'game_daily' }); return; }   // ux_1213: url үргэлж (өмнө нь зөвхөн бичвэр → Фэйсбүүк хоосон)
     if (navigator.share) {
       try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.'); }); return; } catch (e) {}
     }
@@ -1541,6 +1542,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     shareBox = h('div', 'gm-share'); app.appendChild(shareBox);
     var send = function () {
       var url = chLink(g), how = g.ch ? 'chal' : 'link';
+      if (window.ZTTShare) { stat('game_share', { form: g.kind, how: how }); window.ZTTShare.open({ text: text, url: url, src: 'game' }); return; }   // ux_1213
       if (N.share) {
         stat('game_share', { form: g.kind, how: how });
         try { N.share({ title: 'Zero to Talk', text: text, url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text + ' ' + url, LINK_OK); }); }

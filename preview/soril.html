@@ -23,23 +23,33 @@
 <style id="ol-css">.ol-about{max-width:960px;margin:6px auto 12px;padding:0 16px;box-sizing:border-box;font:500 16px/1.5 Montserrat,system-ui,sans-serif;color:#3A3B55}@media (prefers-color-scheme:dark) and (max-width:0px){.ol-about{color:#C7D2E8}}.wrap2>.ol-about{padding:0}</style>
 <style id="a2-lv-css">.ol-lvlist{max-width:680px;margin:16px auto 24px;padding:14px 16px;border:1px solid #E4DCCE;border-radius:16px;background:#fff;box-sizing:border-box}.ol-lvlist h2{font-size:20px;margin:0 0 8px}.ol-lvlist ul{list-style:none;margin:0;padding:0}.ol-lvlist li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;border-top:1px solid #F3EEE6}.ol-lvlist li:first-child{border-top:0}.ol-lvlist a{font-weight:700}.ol-soonb{font-size:14px;color:#9A3412;background:#FFF4E8;border-radius:999px;padding:2px 10px}@media (prefers-color-scheme:dark) and (max-width:0px){.ol-lvlist{background:#141E38;border-color:#2A3756}}</style>
 <link rel="stylesheet" href="libs.css?v=7cdac19a" id="zlib">
+<link rel="stylesheet" href="ux.css?v=de51f420" id="zux">
 <link rel="stylesheet" href="design_v1.css?v=15a1e301" id="dv1">
+<!-- ux_1213: og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to Talk">
+<meta property="og:url" content="https://zerototalk-art.github.io/preview/soril.html">
+<meta property="og:image" content="https://zerototalk-art.github.io/icons/home-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 </head>
 <body>
 <a class="skip" href="#sr">Агуулга руу шилжих</a>
 <div class="wrap2">
   <div class="hdr"><a href="soril.html" aria-label="«Сорил дадлага» нүүр"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>Zero to Talk</a>
     <span class="sr-tag"><span class="sr-q">«</span>Сорил дадлага<span class="sr-q">»</span></span></div>
-  <p class="ol-about" data-zb="soril.about">Бүлэг бүрийн сорилоор ахицаа шалгана. 80%-иас дээш авбал дараагийн сорил нээгдэнэ.</p>
+  <p class="ol-about" data-zb="soril.about">Дүрэм, үгийн хэрэглээний сорил дадлага. Одоогоор 10 жишээ асуулт нээлттэй, алдаа бүрийн тайлбарыг монголоор уншина.</p>
   <main id="sr" class="l2" tabindex="-1"><p>Ачаалж байна…</p></main>
   <section class="ol-lvlist" aria-labelledby="ol-lvlist-h"><h2 id="ol-lvlist-h">Шатууд</h2><ul><li><a href="soril.html#?lvl=A1">Анхан шат (A1)</a></li><li><span>Суурь шат (A2)</span> <b class="ol-soonb">Тун удахгүй</b></li><li><span>Дунд шат (B1)</span> <b class="ol-soonb">Тун удахгүй</b></li><li><span>Ахисан шат (B2)</span> <b class="ol-soonb">Тун удахгүй</b></li></ul></section>
 </div>
 <script src="rec.js"></script>
 <script src="mistakes.js?v=1"></script>
 <script src="soril.js?v=7"></script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+<script>/* ux_1213: preview (/preview/) → сайтын үндсэн sw.js (scope /), суулгах боломжтой болгоно */if ('serviceWorker' in navigator) { var zp = /\/preview\//.test(location.pathname); navigator.serviceWorker.register(zp ? '../sw.js' : 'sw.js', zp ? { scope: '../' } : undefined).catch(function () {}); }</script>
 <script src="iab.js?v=3" defer></script>
 <script src="status.js?v=63a3dd73" defer></script>
+<script src="share.js?v=8fff2a20" defer></script>
+<script src="back.js?v=3b31a9c3" defer></script>
 <script src="menu.js?v=ba141c" defer></script>
 <script src="edit.js?v=2" defer></script>
 </body>

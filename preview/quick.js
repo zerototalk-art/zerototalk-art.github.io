@@ -162,6 +162,7 @@
   function share() {
     var n = st.ok, nav = global.navigator, t = shareText(n), u = link(n), bl = st.blobUrl && toBlob(st.blobUrl), file = null;
     try { if (bl && global.File) file = new global.File([bl], 'zerototalk-dun.png', { type: 'image/png' }); } catch (e) { file = null; }
+    if (global.ZTTShare) { global.ZTTShare.open({ text: t, url: u, file: file, src: 'quick' }); return; }   // ux_1213
     if (nav.share) {
       var data = file && nav.canShare && nav.canShare({ files: [file] }) ? { files: [file], text: t + ' ' + u } : { text: t, url: u };
       try { nav.share(data).then(null, function () {}); return; } catch (e) {}

@@ -250,7 +250,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var lk = el('b', { class: 'mb-code mb-link', 'data-mb': 'invite', text: link });
       var n = Math.max(0, Number(r.count) || 0), need = Number(r.need) || COPY.need, cn = Math.max(0, Number(r.ready != null ? r.ready : r.count) || 0), rem = need - (cn % need);
       var kids = [el('h2', { id: 'mb-invite', text: COPY.invH }), el('p', { text: COPY.invP }), el('div', { class: 'mb-kv' }, [lk]),
-        el('div', { class: 'mb-row' }, [copyBtn(COPY.invCopy, link, lk), navigator.share ? el('button', { type: 'button', class: 'mb-copy', text: COPY.invShare, on: { click: function () {
+        el('div', { class: 'mb-row' }, [copyBtn(COPY.invCopy, link, lk), (window.ZTTShare || navigator.share) ? el('button', { type: 'button', class: 'mb-copy', text: COPY.invShare, on: { click: function () {
+          if (window.ZTTShare) return window.ZTTShare.open({ text: COPY.invShareText, url: link, src: 'invite' });   // ux_1213
           try { navigator.share({ title: 'Zero to Talk', text: COPY.invShareText, url: link }).catch(function () {}); } catch (e) {}
         } } }) : null]),
         el('p', { class: 'mb-count', 'data-mb': 'count', text: COPY.invCount.replace('{n}', String(cn % need)).replace('{need}', String(need)) }),
