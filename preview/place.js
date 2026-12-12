@@ -219,7 +219,7 @@
     }
     var weak = ['ls', 'rd', 'gv'].filter(function (g) { return pct[g] !== null && pct[g] < 80; })
       .sort(function (a, b) { return pct[a] - pct[b]; });
-    try { global.localStorage.setItem('ztt:level', JSON.stringify(band === 'B2' ? 'B2' : band === 'B1' ? 'B1' : 'A1')); } catch (e) {}   // core4: Анхан шат = A1   // offer_v2: шат → «Сорил дадлага», «Миний хуудас»
+    try { global.localStorage.setItem('ztt:level', JSON.stringify(band === 'B2' ? 'B2' : band === 'B1' ? 'B1' : 'A1')); } catch (e) {}   // core4: Анхан шат = A1   // offer_v2: шат → «Сорил дадлага», «Миний булан»
     try { var tk0 = JSON.parse(global.localStorage.getItem('ztt:token') || 'null'); if (API && tk0) fetch(API, { method: 'POST', body: JSON.stringify({ action: 'offer', op: 'level', token: tk0, band: between || band }) }).catch(function () {}); } catch (e) {}
     st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, nols: sk.ls[1] === 0, t1: Date.now(), quick: !!quick };
     if (st.forms.indexOf(st.form) < 0) st.forms.push(st.form);

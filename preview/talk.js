@@ -131,7 +131,7 @@
       } else h += '<p class="tk-note">' + esc((r && r.message) || 'Дүгнэлт гаргаж чадсангүй.') + '</p>';
       if (r && r.payOpen === false && me) me.payOpen = false;
       h += '<div class="tk-card">' + (me && me.life ? '<button type="button" class="tk-btn tk-pri" data-s="' + esc(sid) + '">Дахин ярилцах</button>' : payOpen() ? '<a class="tk-btn tk-pri" href="app.html#buy">' + esc(BUY) + '</a>' : '<p class="tk-note">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа эрх авбал бүх сэдвээр өдөр бүр ярилцана.</p>') +
-        '<button type="button" class="tk-btn" data-list="1">Өөр сэдэв сонгох</button><a class="tk-btn" href="member.html">Миний хуудас</a></div>';
+        '<button type="button" class="tk-btn" data-list="1">Өөр сэдэв сонгох</button><a class="tk-btn" href="member.html">Миний булан</a></div>';
       put(h);
       api('me').then(function (m) { if (m && m.ok) me = m; });
     });

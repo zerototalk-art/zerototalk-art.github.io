@@ -68,7 +68,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     h += '<p class="wp-k">' + esc((m.minutes ? m.minutes + ' минут' : '') + (m.hasHw ? ' · гэрийн даалгавартай' : '')) + '</p>';
     if (m.canDo && m.canDo.length) h += '<ul class="wp-can">' + m.canDo.map(function (c) { return '<li>' + rich(c) + '</li>'; }).join('') + '</ul>';
     else if (m.goal) h += '<p>' + rich(m.goal) + '</p>';
-    if (s.open) h += '<a class="l2-primary l2-btna wp-go" href="lesson2.html#' + esc(id) + '">' + (s.done ? 'Дахин үзэх' : 'Хичээлийг нээх') + '</a>';
+    if (s.open) h += '<a class="l2-btna wp-go" href="lesson2.html#' + esc(id) + '">' + (s.done ? 'Дахин үзэх' : 'Хичээлийг нээх') + '</a>';
     else if (s.k === 'wait') h += '<p class="l2-mute">' + esc(s.why) + '.</p>';
     else h += '<p class="l2-mute">Насан туршийн эрхтэй үед нээгдэнэ.</p>' +
       (M.tryId ? '<a class="l2-btna wp-go" href="lesson2.html?src=path#' + esc(M.tryId) + '">Үнэгүй туршилтын хичээл үзэх</a>' : '');
@@ -80,10 +80,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       h += '<section class="l2-card wp-try" aria-labelledby="wp-try-h">' + (M.paid ? '' : '<p class="wp-chip wp-free">Үнэгүй · бүртгүүлэхгүй</p>') +
         '<h2 id="wp-try-h">Туршилтын хичээл «' + esc(T.title) + '»</h2>' + (T.minutes ? '<p class="wp-k">' + esc(T.minutes + ' минут') + '</p>' : '') +
         (T.canDo && T.canDo.length ? '<ul class="wp-can">' + T.canDo.map(function (c) { return '<li>' + rich(c) + '</li>'; }).join('') + '</ul>' : '') +
-        '<a class="' + (M.paid ? '' : 'l2-primary ') + 'l2-btna wp-go" href="lesson2.html?src=path#' + esc(M.tryId) + '">' + (M.paid ? 'Туршилтын хичээлийг үзэх' : 'Туршилтын хичээлийг эхлэх') + '</a></section>';
+        '<a class="' + (M.paid ? '' : '') + 'l2-btna wp-go" href="lesson2.html?src=path#' + esc(M.tryId) + '">' + (M.paid ? 'Туршилтын хичээлийг үзэх' : 'Туршилтын хичээлийг эхлэх') + '</a></section>';
     }
     var nx = null; M.bands.forEach(function (b) { b.ids.forEach(function (id) { var s = M.state(id); if (!nx && s.open && !s.done) nx = id; }); });
-    if (nx && M.paid) h += '<div class="wp-next"><a class="l2-primary l2-btna wp-go" href="lesson2.html#' + esc(nx) + '">Дараагийн хичээл: ' + esc(ztC4Lab(M.L[nx]) + ' · ' + M.L[nx].title) + '</a></div>';
+    if (nx && M.paid) h += '<div class="wp-next"><a class="l2-btna wp-go" href="lesson2.html#' + esc(nx) + '">Дараагийн хичээл: ' + esc(ztC4Lab(M.L[nx]) + ' · ' + M.L[nx].title) + '</a></div>';
     h += '<ol class="wp-bands">';
     M.bands.forEach(function (b, bi) {
       var pid = 'wp-b-' + b.key;

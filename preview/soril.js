@@ -587,6 +587,7 @@
     if (r.items.length) rev.appendChild(el('p', { text: wrong.length ? 'Алдсан асуулт: ' + wrong.length + '. ' + (locked ? 'Асуулт бүр дээр дарж товч зөвлөмжийг уншаарай.' : r.held ? 'Асуулт бүр дээр дарж «Яагаад?» тайлбар эсвэл товч зөвлөмжийг уншаарай.' : 'Асуулт бүр дээр дарж «Яагаад?» тайлбарыг уншаарай.') : 'Та бүх асуултад зөв хариуллаа!' }));
     if (r.held) rev.appendChild(el('p', { class: 'l2-note', id: 'sr-held', text: r.held + ' асуулт таны хараахан тэнцээгүй дараагийн бүтэн сорилуудад ч гарна. Тэдгээрийн зөв хариулт, «Яагаад?» тайлбар, сонсох асуултын бичлэгийн бичвэрийг тэр сорилуудад ' + (r.pass || 80) + '% ба түүнээс дээш авсны дараа харуулна. Энд таны хариулт зөв, буруу эсэх, товч зөвлөмж харагдана.' }));
     if (locked) rev.appendChild(el('p', { class: 'l2-note', id: 'sr-locked', text: 'Зөв хариулт, «Яагаад?» тайлбар энэ бүтэн сорилд ' + (r.pass || 80) + '% ба түүнээс дээш авсны дараа нээгдэнэ. Зөвлөмжийг уншаад дахин өгөөрэй. Дахин өгөхөд боломжтой бол тусгай өөр асуултууд, эс бөгөөс ижил асуултууд шинэ дараалалтай гарна.' }));
+    try { if (global.ZTTMistakes) wrong.forEach(function (it) { var q = String(it.q || (it.tokens || []).join(' / ')).replace(/\*\*/g, ''); if (q) global.ZTTMistakes.add({ id: 's:' + (it.id || q.slice(0, 80)), en: q, mn: '', source: 'soril', lessonId: '' }); }); } catch (e) {}   // owner_layout v1: асуулт л (зөв хариултгүй)
     var addRev = function (it) {
       var d = el('details', { class: 'sr-rev' }, [el('summary', { lang: 'en', html: (it.ok ? '✓ ' : '✗ ') + md(it.q || (it.tokens || []).join(' / ')) })]);
       if (it.set && r.sets[it.set]) {
@@ -703,6 +704,7 @@
       function check() {
         if (checked) return; checked = true;
         var ok = okLocal(it, val); if (ok) right++;
+        try { if (global.ZTTMistakes) { var mq = String(it.q || (it.tokens || []).join(' / ')).replace(/\*\*/g, ''), mid = 's:' + (it.id || mq.slice(0, 80)); if (mq) { if (ok) global.ZTTMistakes.ok({ id: mid }); else global.ZTTMistakes.add({ id: mid, en: mq, mn: '', source: 'soril', lessonId: '' }); } } } catch (e) {}   // owner_layout v1
         [].forEach.call(view.querySelectorAll('button,input'), function (x) { x.disabled = true; if (x.classList.contains('sr-opt')) { if (x.textContent === it.a) x.classList.add('ok'); else if (x.textContent === val) x.classList.add('no'); } });
         if (chk.parentNode) chk.parentNode.removeChild(chk);
         res.appendChild(el('p', { class: ok ? 'l2-good' : 'l2-bad', html: '<b>' + (ok ? 'Зөв!' : 'Буруу') + '</b>' }));

@@ -59,7 +59,7 @@
 .mb-lbl{display:block;font-weight:700;margin:6px 0 4px}
 .mb-in{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--ctl,#7A86A1);padding:8px 12px;font:inherit;font-size:18px;letter-spacing:1px;text-transform:uppercase}
 .mb-msg{min-height:1.4em;font-weight:700;margin:8px 0 0}
-/* «Миний хуудас»: түүх, график (2026-12-06) */
+/* «Миний булан»: түүх, график (2026-12-06) */
 .mb-hist{list-style:none;padding:0;margin:6px 0 8px}.mb-hist li{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#D5DDEE)}
 .mb-hist a{color:var(--blue-ink,#1D4ED8);font-weight:600}
 .mb-chart li{display:grid;grid-template-columns:1fr 90px 48px;gap:8px}.mb-chart .mb-bar{margin:0}

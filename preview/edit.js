@@ -2,7 +2,11 @@
  * Open a page with ?edit=KEY once; the key is remembered on this device.
  * A floating «✏️ Засах» button toggles edit mode. In edit mode, tapping any text opens a box
  * with that text; the owner changes it and saves. Each change is sent to the server sheet «Засвар»
- * (lesson id, page, old text, new text, note). Nothing on the site changes until Claude applies them. */
+ * (lesson id, page, old text, new text, note). Nothing on the site changes until Claude applies them.
+ * v2 (owner_layout, 2026-12-12): every text block that carries data-zb="<block id>" (landing, Хичээлүүд, Миний булан, сорил, ярилцах,
+ * тоглоом, үгийн сан, толь бичиг) is saved with that id: lid = "blk:<id>", page = "<file>#<hash> #blk=<id>". A templated line keeps
+ * its {placeholders} (data-zbt) so the owner edits the wording, not the learner's numbers. review/apply_block_edits.py turns the
+ * «Засвар» rows into review/owner_layout_edits.json; review/owner_layout_patch.py applies them on the next build. */
 (function () {
   var KEY = null;
   try {
@@ -36,7 +40,7 @@
     document.documentElement.classList.toggle('zte-on', on);
     btn.textContent = on ? '✓ Засварлаж дууслаа' : '✏️ Засах';
     if (on) mark();
-    toast(on ? 'Засах горим: засах бичвэр дээрээ дарна уу.' : 'Хичээл ердийн горимд орлоо.');
+    toast(on ? 'Засах горим: засах бичвэр дээрээ дарна уу.' : 'Хуудас ердийн горимд орлоо.');
   });
   document.body.appendChild(btn);
 
@@ -48,8 +52,10 @@
     return true;
   }
   function mark() {
-    var all = document.querySelectorAll('main *, header *, section *, .l2 *, body > div *');
+    var all = document.querySelectorAll('main *, header *, section *, .l2 *, body > div *, footer *, aside *');
     for (var i = 0; i < all.length; i++) if (leafy(all[i])) all[i].setAttribute('data-zte', '');
+    var zb = document.querySelectorAll('[data-zb]');
+    for (var j = 0; j < zb.length; j++) if (!zb[j].closest('.zte-dlg')) zb[j].setAttribute('data-zte', '');
   }
   new MutationObserver(function () { if (on) mark(); }).observe(document.body, { childList: true, subtree: true });
 
@@ -58,26 +64,29 @@
     if (!on) return;
     var el = ev.target.closest('[data-zte]');
     if (!el || el.closest('.zte-dlg') || el === btn) return;
+    var z = el.closest('[data-zb]'); if (z) el = z;   // блок бүхэлдээ (тод үг гэх мэт дотор нь дарсан ч)
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
     open(el);
   }, true);
 
   function lessonId() { var m = /#([a-z0-9_]+)/i.exec(location.hash); return m ? m[1] : ''; }
   function open(el) {
-    var old = textOf(el);
+    var bid = el.getAttribute('data-zb') || '', tpl = el.getAttribute('data-zbt');
+    var old = tpl != null ? tpl.replace(/\*\*/g, '') : textOf(el);
     var d = document.createElement('div'); d.className = 'zte-dlg';
     d.innerHTML = '<div class="zte-box" role="dialog" aria-label="Бичвэр засах"><b>Одоогийн бичвэр</b><div class="zte-old"></div>' +
       '<b>Шинэ бичвэр</b><textarea class="zte-new"></textarea>' +
       '<b>Тэмдэглэл (заавал биш)</b><textarea class="zte-note" style="min-height:50px" placeholder="Жишээ нь: энэ дасгалыг хасъя"></textarea>' +
       '<div class="zte-row"><button type="button" class="zte-cancel">Болих</button><button type="button" class="zte-save">Хадгалах</button></div></div>';
     d.querySelector('.zte-old').textContent = old;
+    if (bid) { var tag = document.createElement('p'); tag.style.cssText = 'margin:4px 0;font-size:12px;color:#555'; tag.textContent = 'Блок: ' + bid + (tpl != null ? ' · {…} хэсгийг өөрчлөхгүй, тэнд тоо, нэр өөрөө орно.' : ''); d.querySelector('.zte-old').parentNode.insertBefore(tag, d.querySelector('.zte-old')); }
     var ta = d.querySelector('.zte-new'); ta.value = old;
     d.querySelector('.zte-cancel').onclick = function () { d.remove(); };
     d.querySelector('.zte-save').onclick = function () {
       var nv = ta.value.trim(), note = d.querySelector('.zte-note').value.trim();
       if (nv === old && !note) { d.remove(); return; }
-      send({ lid: lessonId(), page: location.pathname.split('/').pop() + location.hash, old: old, nw: nv, note: note }, function (ok) {
-        if (ok) { el.style.background = '#FEF3C7'; if (nv !== old) el.textContent = nv; sent++; toast('Хадгаллаа (' + sent + ')'); d.remove(); }
+      send({ lid: bid ? ('blk:' + bid).slice(0, 40) : lessonId(), page: location.pathname.split('/').pop() + location.hash + (bid ? ' #blk=' + bid : ''), old: old, nw: nv, note: note }, function (ok) {
+        if (ok) { el.style.background = '#FEF3C7'; if (nv !== old && tpl == null) el.textContent = nv; sent++; toast('Хадгаллаа (' + sent + ')'); d.remove(); }
         else toast('Илгээж чадсангүй. Интернэтээ шалгаад дахин дарна уу.');
       });
     };

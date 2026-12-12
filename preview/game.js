@@ -216,6 +216,17 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function wKey(w) { return 'w:' + w.en; }
   function sKey(s) { return 's:' + s.id; }
   function ltSave(map) { sset('lt', map); }
+  // owner_layout v1: нэг алдааны жагсаалтаас тоглоомын үг, өгүүлбэр (хамгийн их алдсан нь эхэнд, ихдээ 5)
+  function mkPick() {
+    var M = window.ZTTMistakes, out = [], m = ltMap(); if (!M || !DATA) return out;
+    var W = DATA.words, S = DATA.sentences || [];
+    M.list().forEach(function (it) {
+      if (out.length >= 5 || /^s:/.test(it.id)) return; var en = String(it.en || '').toLowerCase(), i;
+      for (i = 0; i < W.length; i++) if (String(W[i].en).toLowerCase() === en) { out.push({ k: wKey(W[i]), w: W[i], e: m[wKey(W[i])] || { b: 1, d: 0 }, mk: 1 }); return; }
+      for (i = 0; i < S.length; i++) if (String(S[i].en).toLowerCase() === en) { out.push({ k: sKey(S[i]), s: S[i], e: m[sKey(S[i])] || { b: 1, d: 0 }, mk: 1 }); return; }
+    });
+    return out;
+  }
   function dueCount() {
     var m = ltMap(), d = today(), keys = DATA.words.map(wKey).concat((DATA.sentences || []).map(sKey));
     return C.ltDue(m, keys, d).length;
@@ -518,10 +529,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (!first) statsPanel().forEach(function (e) { app.appendChild(e); });   // анхны зочинд тэгтэй самбар харуулахгүй
     var inv = invite('home'); if (inv) app.appendChild(inv);
     app.appendChild(dailyCard(!!(CH || (hero && !hero.classList.contains('gm-first')))));
-    var due = dueCount();
-    if (due >= 5) {
+    var due = dueCount(), mkn = mkPick().length;
+    if (due >= 5 || mkn) {
       var rv = btn('gm-card gm-review'), rt = h('b', '', '🔁 Давтах');
-      rv.appendChild(rt); rv.appendChild(h('span', 'gm-cta', CTA.review[0])); rv.appendChild(h('span', 'gm-val', ctaVal('review', due)));
+      rv.appendChild(rt); rv.appendChild(h('span', 'gm-cta', CTA.review[0])); rv.appendChild(h('span', 'gm-val', (mkn ? 'Алдсан ' + mkn + ' үг, өгүүлбэрээ эхэлж давтана' + (due >= 5 ? ' · ' : '') : '') + (due >= 5 ? ctaVal('review', due) : '')));
       rv.onclick = function () { start('review'); }; app.appendChild(rv);
     }
     if (!first) {                                      // цээжилсэн үг (box ≥3), design S8
@@ -694,13 +705,16 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       W.forEach(function (w) { if (C.ltIsDue(m[wKey(w)], d)) due.push({ k: wKey(w), w: w, e: m[wKey(w)] }); });
       S.forEach(function (s) { if (C.ltIsDue(m[sKey(s)], d)) due.push({ k: sKey(s), s: s, e: m[sKey(s)] }); });
       due.sort(function (a, b) { return (a.e.d - b.e.d) || (a.e.b - b.e.b); });
+      var mk = mkPick(), front = [];   // owner_layout v1: алдааны жагсаалт эхэнд (холихгүй)
+      due = mk.concat(due.filter(function (x) { return !mk.some(function (y) { return y.k === x.k; }); }));
       due.slice(0, 10).forEach(function (x, i) {
         if (x.s) tasks.push({ t: 'sent', s: x.s, tiles: C.sentTiles(x.s, rnd) });
         else if (x.e.b >= 2 && C.spellable(x.w)) tasks.push({ t: 'spell', w: x.w, tiles: C.spellTiles(x.w.en, rnd) });   // санах нь танихаас хүчтэй (design S6)
         else if (i % 2) tasks.push({ t: 'recall', w: x.w, opts: C.distract(x.w, 'en', 4, W, rnd) });
         else tasks.push({ t: 'meaning', w: x.w, opts: C.distract(x.w, 'mn', 4, W, rnd) });
+        if (x.mk) front.push(tasks.pop());
       });
-      tasks = C.shuffle(tasks, rnd);
+      tasks = front.concat(C.shuffle(tasks, rnd));
     }
     G.tasks = tasks;
     if (!tasks.length) return home();
@@ -744,6 +758,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       g.score += pts;
       if (r.key && r.grade !== 'n') lt(r.key, r.lg || r.grade);
       if (r.miss && r.grade === 'r') g.miss.push(r.miss);
+      if (r.miss && r.grade === 'g' && window.ZTTMistakes) { try { ZTTMistakes.ok(r.miss.en || r.miss.a); } catch (e) {} }   // owner_layout v1: зөв хариулбал алдааны тоо −1
       if (g.kind === 'daily' && !g.practice) {
         var rec = { res: g.res };
         if (g.res.length >= 5) { award(g, C.xpFor('daily', { res: g.res })); rec.aw = 1; }   // 5 дахь хариултаар шууд (game2_fe M4)
@@ -1379,6 +1394,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   }
   function results(g) {
     fresh(); g.onKey = null;
+    try { if (window.ZTTMistakes) (g.miss || []).forEach(function (x) { ZTTMistakes.add({ en: x.en || x.a, mn: x.mn || x.q || '', source: 'game', lessonId: x.l || '' }); }); } catch (e) {}   // owner_layout v1: нэг алдааны жагсаалт
     var k = g.kind, secsPlayed = Math.round((nowMs() - g.t0) / 1000);
     var aw = award(g, xpOf(g));
     stat('game_end', { form: k, total: k === 'match' ? g.pairs : k === 'daily' ? C.gridScore(g.res) : k === 'speak' ? g.spoke : g.score, n: g.n, secs: secsPlayed, run: g.maxRun, chal: g.ch ? 1 : 0 });
@@ -1599,6 +1615,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (INAPP) stat('game_inapp', { app: appName(), inapp: 1, tts: SOUND ? 1 : 0 });
     if (CH) stat('game_share', { form: CH.k, how: 'chal_open' });
     home();
+    if (location.hash === '#davtah' && (dueCount() || mkPick().length)) start('review');   // owner_layout v1: «Миний булан» → давтах
     if ('serviceWorker' in navigator && !window.GM_TEST) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }   // давтан нээлт, сүлжээгүй үед (game2_fe N1)
   }).catch(fail);
   if (window.GM_TEST) window.GM_TEST.api = { start: start, home: home, get G() { return G; }, today: today };

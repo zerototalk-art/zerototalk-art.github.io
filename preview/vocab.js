@@ -67,7 +67,12 @@
     x.due = today() + (ok ? GAPS[x.b - 1] : 1);
     x.r = (x.r || 0) + (ok ? 1 : 0); x.m = (x.m || 0) + (ok ? 0 : 1);
   }
-  function miss(k, sid) { addWord(k, sid); var x = st.w[k]; x.b = 1; x.due = today() + 1; }
+  function miss(k, sid) { addWord(k, sid); var x = st.w[k]; x.b = 1; x.due = today() + 1; mkAdd(k); }
+  // owner_layout v1: нэг алдааны жагсаалт (mistakes.js); «Өнөөдөр давтах» эхэнд алдсан үгс
+  function mkAdd(k) { try { var w = WORD[k]; if (w && g.ZTTMistakes) g.ZTTMistakes.add({ en: w.en, mn: w.mn, source: 'vocab', lessonId: '' }); } catch (e) {} }
+  function mkOk(k) { try { var w = WORD[k]; if (w && g.ZTTMistakes) g.ZTTMistakes.ok(w.en); } catch (e) {} }
+  function mkKeys() { var out = []; try { if (g.ZTTMistakes) g.ZTTMistakes.list().forEach(function (it) { var k = key(it.en); if (out.length < 5 && WORD[k] && !/^s:/.test(it.id)) out.push(k); }); } catch (e) {} return out; }
+  function reviewKeys() { var mk = mkKeys(); return mk.concat(dueKeys().filter(function (k) { return mk.indexOf(k) < 0; })).slice(0, 20); }
   function dueKeys() {
     var d = today();
     return Object.keys(st.w).filter(function (k) { return WORD[k] && st.w[k].due <= d; })
@@ -78,6 +83,7 @@
 
   /* ---------- Дуу, яриа таних ---------- */
   function play(aid, text, slow, end) {
+    if (!aid && NOAUD && NOAUD[text]) { if (end) end(); return; }   // owner_layout v1
     var L = g.ZTTLearn;
     if (L && L.play) { L.play(aid || null, text, !!slow, end); return; }
     try { var u = new g.SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = slow ? 0.65 : 0.85; u.onend = end || null; g.speechSynthesis.cancel(); g.speechSynthesis.speak(u); } catch (e) { if (end) end(); }
@@ -101,6 +107,7 @@
     x: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
   function listenBtns(aid, text, label) {
+    if (!aid && NOAUD && NOAUD[text]) return '';   // owner_layout v1: «Нэмэлт үг» бичлэггүй
     return '<button type="button" data-v="play" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(C.listen + ': ' + text) + '">' + IC.play + esc(label || C.listen) + '</button>' +
       '<button type="button" data-v="slow" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(C.slow + ': ' + text) + '">' + IC.slow + esc(C.slow) + '</button>';
   }
@@ -110,12 +117,12 @@
   function isNew(s) { var d = dayOf(s.date); return d >= 0 && today() - d < NEW_DAYS && !st.sets[s.id]; }
   function home() {
     if (!root || !D) return;
-    var m = SETS.reduce(function (a, s) { return a + s.words.length; }, 0), due = dueKeys().length, sk = streakNow(), learned = Object.keys(st.w).length;
+    var m = SETS.reduce(function (a, s) { return a + (s.x ? 0 : s.words.length); }, 0), due = reviewKeys().length, sk = streakNow(), learned = Object.keys(st.w).length;
     var dn = st.day.d === today() ? st.day.n : 0, nd = nextDue();
     var msg = due ? fmt(C.today_n, { n: due }) : learned ? C.today_0 + (nd ? ' ' + fmt(C.today_next, { d: dayLabel(nd) }) : '') : C.today_new;
     var h = '<h2 id="vc-h" class="vc-h">' + esc(C.h) + '</h2>' +
       '<p class="vc-uria">' + esc(fmt(C.uria, { days: Math.ceil(m / GOAL), m: m })) + '</p>' +
-      '<p class="vc-val">' + esc(fmt(C.value, { s: SETS.length, m: m })) + (C.value2 ? '<br>' + esc(C.value2) : '') + '</p>' +
+      '<p class="vc-val">' + esc(fmt(C.value, { s: SETS.filter(function (x) { return !x.x; }).length, m: m })) + (C.value2 ? '<br>' + esc(C.value2) : '') + '</p>' +
       '<div class="vc-today"><div class="vc-tt"><b>' + esc(C.today_h) + '</b><span data-vc="due">' + esc(msg) + '</span></div>' +
       '<button type="button" class="vc-pri" data-v="review"' + (due ? '' : ' disabled') + '>' + esc(C.today_btn) + (due ? ' · ' + due : '') + '</button>' +
       '<div class="vc-meter" role="img" aria-label="' + esc(fmt(C.goal, { n: Math.min(dn, GOAL), g: GOAL })) + '"><span style="width:' + Math.min(100, dn * 100 / GOAL) + '%"></span></div>' +
@@ -135,7 +142,7 @@
           '<span class="vc-sm">' + esc(fmt(C.words_n, { n: n })) + ' · ' + esc(fmt(C.progress, { a: a, n: n })) + '</span>' +
           '<span class="vc-bar"><span style="width:' + (a * 100 / n) + '%"></span></span></button>';
       });
-      h += '</div>' + (list.length > 4 ? '<button type="button" class="vc-more" data-v="more" aria-expanded="' + showAll + '">' + esc(showAll ? C.less : fmt(C.more, { n: list.length })) + '</button>' : '');
+      h += '</div>' + (list.length > 4 ? '<button type="button" class="vc-more" data-v="more" aria-expanded="' + showAll + '">' + esc(showAll ? C.less : fmt(C.more, { n: list.filter(function (x) { return !x.x; }).length })) + '</button>' : '');
     });
     root.innerHTML = h;
   }
@@ -217,6 +224,7 @@
     focusFirst('.vc-face');
   }
   function oneBtn(aid, text, label) {
+    if (!aid && NOAUD && NOAUD[text]) return '';   // owner_layout v1
     return '<button type="button" data-v="play" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '" aria-label="' + esc(label + ': ' + text) + '">' + IC.play + esc(label) + '</button>';
   }
   function cardFlip() {
@@ -477,10 +485,11 @@
 
   /* 5. Өнөөдөр давтах үгс (гишүүнчлэлээр хязгаарлахгүй): 1–2-р хайрцагт таних, 3-аас дээш бичих */
   function reviewStart() {
-    var ks = dueKeys(); if (!ks.length) { home(); return; }
+    var ks = reviewKeys(); if (!ks.length) { home(); return; }   // owner_layout v1: алдсан үг эхэнд
     try { history.replaceState(null, '', location.pathname + location.search + '#vocab-review'); } catch (e) {}
     openBox(C.review_h, fmt(C.words_n, { n: ks.length }), false);
     hint(C.box_help);
+    ks.forEach(function (k) { addWord(k, WORD[k].sid); });
     cur = { review: 1, q: ks.map(function (k) { var b = st.w[k].b; return { w: WORD[k], k: k, dir: b >= 2 ? 1 : 0, typ: b >= 3, b: b }; }), i: 0, ok: 0, n: ks.length, up: 0, down: 0 };
     reviewShow();
   }
@@ -499,7 +508,7 @@
   }
   function reviewGrade(item, ok) {
     if (item.again) return;   // нэг үгийг нэг өдөр нэг л удаа хайрцагт шилжүүлнэ
-    grade(item.k, ok); touch(item.k);
+    grade(item.k, ok); touch(item.k); if (ok) mkOk(item.k); else mkAdd(item.k);
     if (ok) { cur.ok++; cur.up++; } else { cur.down++; cur.q.push({ w: item.w, k: item.k, dir: 0, b: 1, again: 1 }); }
     save();
   }
@@ -567,10 +576,29 @@
     mineSet();
     st = load(); save();
     home();
+    extras();
     var h = location.hash;
     if (/^#vocab-review$/.test(h)) reviewStart();
     else if (/^#vocab-/.test(h) && SET[h.slice(7)]) openSet(h.slice(7), 0);
     else if (h === '#vocab') try { root.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+  /* owner_layout v1 (эзэн 2026-12-08 14:02): «Тэлэх» = тухайн сэдэв, тухайн шатны нэмэлт үг, хэллэг. telekh.json { v:1, sets: { <сэдвийн id>: [үг…] } }
+     (review/telekh_words.json-оос review/owner_layout_patch.py үүсгэнэ). Файл байхгүй, хоосон бол юу ч нэмэхгүй. Багцын id = <сэдэв>-x. */
+  var XT = "Нэмэлт үг", NOAUD = {};   // бичлэггүй нэмэлт үгийн бичвэр → сонсох товчгүй
+  function extras() {
+    if (!g.fetch || SET.__x) return; SET.__x = 1;
+    fetch('telekh.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var sets = d && d.sets && typeof d.sets === 'object' ? d.sets : {}, n = 0;
+      Object.keys(sets).forEach(function (sid) {
+        var base = SET[sid], list = sets[sid]; if (!base || !(list instanceof Array) || SET[sid + '-x']) return;
+        var ws = list.filter(function (w) { return w && w.en && w.mn && !WORD[key(w.en)]; }).map(function (w) { return { en: String(w.en), mn: String(w.mn), col: String(w.col || w.en), cmn: String(w.cmn || w.mn), ex: String(w.ex || w.en), exmn: String(w.exmn || ''), conf: w.conf instanceof Array ? w.conf : [], alt: w.alt instanceof Array ? w.alt : [], aid: w.aid || '', xaid: w.xaid || '', caid: w.caid || '', say: w.say || '' }; });
+        if (!ws.length) return;
+        var xs = { id: sid + '-x', title: base.title + ' — ' + XT, stage: base.stage, date: '', codes: [], lesson: '', words: ws, x: 1, lno: base.lno };
+        ws.forEach(function (w) { w.sid = xs.id; WORD[key(w.en)] = w; ALL.push(w); if (!w.aid) NOAUD[w.en] = 1; if (!w.caid) NOAUD[w.col] = 1; if (!w.xaid) NOAUD[w.ex] = 1; });
+        SETS.splice(SETS.indexOf(base) + 1, 0, xs); SET[xs.id] = xs; n++;
+      });
+      if (n) { home(); var h = location.hash; if (/^#vocab-/.test(h) && SET[h.slice(7)] && SET[h.slice(7)].x && !ov) openSet(h.slice(7), 0); }
+    }).catch(function () {});
   }
   /* «Миний цээжлэх үгс» (2026-12-06): толь бичгээс (dict.js) нэмсэн, «Үгийн сан»-д байхгүй үгс. localStorage 'ztt:mywords' [{en, mn, ex, exmn, aid, xaid}] */
   var MKEY = 'ztt:mywords';
@@ -612,7 +640,7 @@
     });
   }
   // Туршилтад (e2e): дотоод төлөв
-  g.ZTTVocab = { add: addMine, has: hasMine, state: function () { return st; }, due: function () { return dueKeys(); }, today: today, home: function () { home(); },
+  g.ZTTVocab = { review: function () { return reviewKeys(); }, add: addMine, has: hasMine, state: function () { return st; }, due: function () { return dueKeys(); }, today: today, home: function () { home(); },
     _grade: function (k, ok) { grade(k, ok); save(); } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);

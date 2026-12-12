@@ -1,5 +1,5 @@
-/* Zero to Talk — цэс (offer v2 review C-H1, 2026-12-06; review/offer_v2_fix_log.md; v2: final review C-D1/D8/D9, review/final_fix_20261206_log.md).
-   Утас (960px-ээс нарийн): «☰ Цэс» товч, дарахад жагсаалт: Нүүр, Хичээл, Үгийн сан, Толь бичиг, Тоглоом, Сорил дадлага, Хиймэл оюунтай ярилцах, Миний хуудас (nav_ux v1, эзэн 2026-12-08: «Богино сэдвүүд»-гүй, шууд зүйлүүд).
+/* Zero to Talk — цэс (owner_layout v1, эзэн 2026-12-08 13:53: 10 зүйл, нэг дараалал утас ба компьютерт: Нүүр хуудас · Хичээлүүд · Сорил дадлага · Хиймэл оюунтай ярилцах · Үгийн сан · Толь бичиг · Тоглоом · Туршилтын хичээл · Түвшин тогтоох сорил · Миний булан; offer v2 review C-H1, 2026-12-06; review/offer_v2_fix_log.md; v2: final review C-D1/D8/D9, review/final_fix_20261206_log.md).
+   Утас (960px-ээс нарийн): «☰ Цэс» товч, дарахад жагсаалт: Нүүр, Хичээл, Үгийн сан, Толь бичиг, Тоглоом, Сорил дадлага, Хиймэл оюунтай ярилцах, Миний булан (nav_ux v1, эзэн 2026-12-08: «Богино сэдвүүд»-гүй, шууд зүйлүүд).
    Хуудсанд утасны дээд мөр байвал (.zt-phd, .lp-hdr, .hdr.ds-phone, сорилын .hdr) товчийг түүн дотор нэмнэ; байхгүй бол хуудасны дээд талд
    нимгэн мөр (лого + товч) нэмнэ.
    Компьютер (≥960px): дээд мөр (.ds-bar) бүх хуудсанд нэг ижил цэстэй (байхгүй хуудсанд — сорил, худалдан авах, нууцлал — нэмнэ).
@@ -8,9 +8,9 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var DESK = [['lesson2.html', 'Хичээл'], ['learn.html#vocab', 'Үгийн сан'], ['learn.html#dict', 'Толь бичиг'], ['game.html', 'Тоглоом'], ['soril.html', 'Сорил дадлага'], ['talk.html', 'Хиймэл оюунтай ярилцах'], ['member.html', 'Миний хуудас']];
-  var ITEMS = [['./', 'Нүүр']].concat(DESK);
-  var ALL = [['./', 'Нүүр']].concat(DESK);
+  var DESK = [["./", "Нүүр хуудас"], ["lesson2.html", "Хичээлүүд"], ["soril.html", "Сорил дадлага"], ["talk.html", "Хиймэл оюунтай ярилцах"], ["learn.html#vocab", "Үгийн сан"], ["learn.html#dict", "Толь бичиг"], ["game.html", "Тоглоом"], ["lesson2.html#u0_0", "Туршилтын хичээл"], ["place.html", "Түвшин тогтоох сорил"], ["member.html", "Миний булан"]];
+  var ITEMS = DESK;
+  var ALL = DESK;
   var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
     '.zt-mbar .zt-mlogo{flex:1;min-width:0;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:800 17px/1.2 Montserrat,system-ui,sans-serif;color:#1D4ED8}' +
     '.zt-mbar .zt-mlogo svg{flex:none;margin-right:8px}.zt-mbar .zt-mfill{flex:1}' +
@@ -44,10 +44,12 @@
     '.ds-bar.zt-f5 .zt-dbtn{display:inline-flex;margin-left:auto}' +
     'body.zt-dbar .zt-ownlogo{display:none!important}' +
     '@media (prefers-color-scheme:dark){.ds-bar{background:#141E38;border-color:#2B3858}.ds-bar .ds-logo{color:#9DBBFF}.ds-bar .ds-nav a{color:#EEF2FF}.ds-bar .ds-nav a:hover{background:#1B2A52;color:#9DBBFF}.ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
+    '/* owner_layout v1: 2 мөр — лого, нэр, уриа / 10 зүйлтэй нэг мөр цэс */html body .ds-bar .ds-logo{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:10px;row-gap:0;align-items:center;line-height:1.15}html body .ds-bar .ds-logo svg{grid-row:1/3}html body .ds-bar .ds-logo span{grid-column:2;align-self:end}html body .ds-bar .ds-logo span{font-size:22px;display:block!important}html body .ds-bar .ds-slogan{grid-column:2;align-self:start;display:block;font:600 14px/1.25 Montserrat,system-ui,sans-serif;color:#475569;white-space:nowrap}html body .ds-bar .ds-bar-in{flex-wrap:wrap;row-gap:2px;min-height:0;padding:8px 24px 0}html body .ds-bar .ds-bar-cta{display:none!important}html body .ds-bar .ds-nav{flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:6px;overflow:visible;padding:6px 0 10px;min-width:0}html body .ds-bar .ds-nav a{flex:1 1 auto;min-width:min-content;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:normal;hyphens:none;min-height:52px;padding:6px 8px;border:1px solid #D5DDEE;border-radius:12px;font:600 14px/1.2 Montserrat,system-ui,sans-serif;color:#14213D;background:#fff}html body .ds-bar .ds-nav a:hover{border-color:#2563EB;background:#EEF4FF;color:#1D4ED8}html body .ds-bar .ds-nav a[aria-current="page"]{border-color:#2563EB;background:#DCE8FF;color:#1D4ED8;font-weight:800}html body .ds-bar{position:relative}@media (min-width:1200px){html body .ds-bar .ds-nav a{font-size:15px}}@media (max-width:1099px){html body .ds-bar .ds-nav{gap:4px}html body .ds-bar .ds-nav a{font-size:13px;padding:4px 5px}html body .ds-bar .ds-bar-in{padding:8px 16px 0}}@media (prefers-color-scheme:dark){html body .ds-bar .ds-slogan{color:#B8C3DC}html body .ds-bar .ds-nav a{background:#141E38;border-color:#2A3756;color:#EEF2FF}html body .ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
     '}';
   var LOGO = '<svg width="36" height="33" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
   var DLOGO = LOGO.replace('width="36" height="33"', 'width="40" height="36"');
   function here() { var p = (g.location.pathname || '').split('/').pop() || 'index.html'; if (p === 'index_v2.html') return 'index.html';
+    if (p === 'lesson2.html' && /^#u0_0(\/|$)/.test(String(g.location.hash || ''))) return 'lesson2.html#u0_0';   // owner_layout: туршилтын хичээл
     if (p === 'learn.html') { var h = String(g.location.hash || ''); return /^#vocab/.test(h) ? 'learn.html#vocab' : /^#dict/.test(h) ? 'learn.html#dict' : p; }
     return p; }
   function visible(x) { return !!(x && (x.offsetWidth || x.offsetHeight || (x.getClientRects && x.getClientRects().length))); }
@@ -74,8 +76,8 @@
     var bar = doc.querySelector('header.ds-bar, .ds-bar');
     if (!bar) {
       bar = doc.createElement('header'); bar.className = 'ds-bar';
-      bar.innerHTML = '<div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас">' + DLOGO + '<span>Zero to Talk</span></a>' +
-        '<nav class="ds-nav" aria-label="Үндсэн цэс"></nav><a class="ds-btn ds-btn-pri ds-bar-cta" href="lesson2.html#u0_0" data-cta="lesson">Үнэгүй туршилтын хичээл</a></div>';
+      bar.innerHTML = '<div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас">' + DLOGO + '<span>Zero to Talk</span><small class="ds-slogan" data-zb="brand.slogan">Тэгээс эхэлж, англиар ярь</small></a>' +
+        '<nav class="ds-nav" aria-label="Үндсэн цэс"></nav></div>';   // owner_layout: уриатай, «Туршилтын хичээл» цэсэнд
       var f0 = doc.body.firstElementChild;
       while (f0 && /(^|\s)(skip|ds-skip)(\s|$)/.test(String(f0.className || ''))) f0 = f0.nextElementSibling;
       doc.body.insertBefore(bar, f0 || null);
@@ -157,7 +159,7 @@
       if (g.innerWidth < 960 || !visible(bar)) return;
       for (var n = 0; n < STAGES.length - 1 && !fits(); n++) { bar.classList.add(STAGES[n]); bar.setAttribute('data-fit', String(n + 1)); }
       if (!fits()) {
-        // үлдсэн холбоосыг «☰ Цэс» рүү: ардаас нь нуух («Миний хуудас» цэсэнд үлдэнэ)
+        // үлдсэн холбоосыг «☰ Цэс» рүү: ардаас нь нуух («Миний булан» цэсэнд үлдэнэ)
         bar.classList.add('zt-f5'); bar.setAttribute('data-fit', '5');
         for (var m = as.length - 1; m >= 0 && !fits(); m--) as[m].hidden = true;
       }
