@@ -76,12 +76,13 @@
     var E = g.ZTTMyProg && g.ZTTMyProg.E, a = null;
     try { a = E && E.assess ? E.assess() : null; } catch (e) {}
     var lv = a && a.level ? a.level : { done: 0, of: 56 }, sk = a ? a.streak || 0 : 0, wk = 0;
+    var cl = g.ZTTCorner && g.ZTTCorner.last, rl = cl ? { done: cl.x, of: cl.n } : lv;   // audit #1: дугуй = Хичээлүүд, «Хичээлийн ахиц»-тай ижил x/56 (ZTTL2.lessonsDone)
     try {   // lesson2.js drawProgress-ийн «Сүүлийн 7 хоногт N хичээл нэмж дуусгалаа»-тай ижил тооцоо
       var P = E.state() || {}, d0 = g.ZTTL2 && g.ZTTL2.util && g.ZTTL2.util.today ? g.ZTTL2.util.today() : Math.floor((Date.now() + 8 * 36e5) / 864e5);
       var w0 = (P.hist || []).filter(function (z) { return z.d <= d0 - 7; }).pop(); wk = w0 ? Math.max(0, lv.done - Math.round((w0.p || 0) * lv.of / 100)) : ((P.hist || []).length ? lv.done : 0);
     } catch (e) {}
     var b1 = doc.getElementById('cb-b1'), stg = b1 ? $('.mb-count', b1) : null, stage = stg ? stg.textContent.replace(/^[^:]*:\s*/, '') : '';
-    var h = '<div class="ux-sumr"><div class="ux-ringw" role="img" aria-label="' + esc(t('ux.mb.ring', { x: lv.done, n: lv.of })) + '">' + ring(lv.done, lv.of) + '</div><ul class="ux-facts">' +
+    var h = '<div class="ux-sumr"><div class="ux-ringw" role="img" aria-label="' + esc(t('ux.mb.ring', { x: rl.done, n: rl.of })) + '">' + ring(rl.done, rl.of) + '</div><ul class="ux-facts">' +
       (stage ? '<li data-zb="ux.mb.stage" data-zbt="' + esc(t('ux.mb.stage')) + '">' + esc(t('ux.mb.stage', { s: stage })) + '</li>' : '') +
       '<li data-zb="ux.mb.week" data-zbt="' + esc(t('ux.mb.week')) + '" class="ux-f-w">' + esc(t('ux.mb.week', { n: wk })) + '</li>' +
       (sk ? '<li data-zb="ux.mb.streak" data-zbt="' + esc(t('ux.mb.streak')) + '" class="ux-f-s">' + esc(t('ux.mb.streak', { n: sk })) + '</li>' : '<li data-zb="ux.mb.streak0" class="ux-f-s">' + esc(t('ux.mb.streak0')) + '</li>') +

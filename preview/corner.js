@@ -58,7 +58,7 @@
       Object.keys(r.hw || {}).forEach(function (k) { hw[k] = r.hw[k] || hw[k] || {}; });
     }
     function complete(id) { var m = L[id]; return !!done[id] && (!m || !m.hasHw || !!hw[id]); }
-    var x = order.filter(complete).length;
+    var x = g.ZTTL2 && g.ZTTL2.lessonsDone ? g.ZTTL2.lessonsDone(order, function (id) { return L[id]; }, done, hw) : order.filter(complete).length;   // audit #1: нэг функц
     var me = lsGet('ztt:me'), paid = !!(me && me.status === 'active') || !!(r && r.life);
     var tryId = ((ix.lessons || []).filter(function (m) { return m && m.kind === 'try'; })[0] || {}).id || 'u0_0';
     return { L: L, order: order, done: done, hw: hw, complete: complete, x: x, n: order.length || 56, paid: paid, tryId: tryId, P: P };
@@ -127,9 +127,29 @@
     return kids;
   }
   // ---------- 4. Сорилын дүн ----------
+  // v2_soril_talk: sgv — «Дүрмийн сорил»: шат бүрийн шилдэг дүн (soril.js-ийн ztt:sgv:me, нэвтэрсэн бол серверээс шинэчилнэ: action 'soril2' op 'me')
+  var T4 = {"mb.b4.gv": "Дүрмийн сорил · {s}: шилдэг дүн {p}%", "mb.b4.gvnone": "Дүрмийн сорил хараахан өгөөгүй байна."};
+  function sgvRows(box, m) {
+    box.innerHTML = ''; var st = ((m && m.stages) || []).filter(function (s) { return s && s.attempts; }), p = (m && m.pass) || 80;
+    if (!st.length) { box.appendChild(el('li', { 'class': 'l2-mute', 'data-zb': 'mb.b4.gvnone', text: T4['mb.b4.gvnone'] })); return; }
+    st.forEach(function (s) { var b = s.best == null ? 0 : s.best, ok = b >= p;
+      var li = el('li', { 'class': ok ? 'zs-done' : 'zs-warn', 'data-sgv': s.id }, [el('span', { 'data-zb': 'mb.b4.gv', 'data-zbt': T4['mb.b4.gv'], text: T4['mb.b4.gv'].replace('{s}', s.name).replace('{p}', b) }), bar(b, b + '%')]);
+      if (g.ZTTStatus && g.ZTTStatus.badge) li.insertAdjacentHTML('beforeend', g.ZTTStatus.badge(ok ? 'done' : 'warn', ok ? '' : p + '%-иас доош'));
+      box.appendChild(li); });
+  }
+  function sgvBox() {
+    var box = el('ul', { 'class': 'mb-hist mb-chart', id: 'mb-sgv' }); sgvRows(box, lsGet('ztt:sgv:me'));
+    var C = g.ZTT_CONFIG || {}, tk = lsGet('ztt:token');
+    if (C.API_URL && typeof tk === 'string' && g.fetch) fetch(C.API_URL, { method: 'POST', body: JSON.stringify({ action: 'soril2', op: 'me', token: tk }) }).then(function (r) { return r.json(); }).then(function (m) {
+      if (!m || !m.ok) return; var c = { t: Date.now(), pass: m.pass, stages: (m.stages || []).map(function (s) { return { id: s.id, name: s.name, range: s.range, best: s.best, attempts: s.attempts, passed: s.passed, open: s.open }; }) };
+      try { g.localStorage.setItem('ztt:sgv:me', JSON.stringify(c)); } catch (e) {} sgvRows(box, c);
+    }, function () {});
+    return box;
+  }
   function sorNo(v) { return String(v || '').replace(/^[ab][12]\.v0?/i, ''); }
   function b4(r) {
     var kids = [];
+    kids.push(sgvBox());   // v2_soril_talk: «Дүрмийн сорил» шат бүрээр (эхэнд)
     if (!r) kids.push(line('p', 'mb.b4.login', null, 'l2-mute'));
     else {
       var best = {}, ord = [];
@@ -220,7 +240,7 @@
   function blocks(r, acct) {
     var S = []; for (var n = 1; n <= 8; n++) S.push(section(n, [el('p', { 'class': 'l2-mute', text: 'Ачаалж байна…' })]));
     function draw() {
-      var M = model(r), V = vocabInfo();
+      var M = model(r), V = vocabInfo(); g.ZTTCorner.last = { x: M.x, n: M.n };   // audit #1: mbux дугуй ижил тоо
       fill(S[0], b1(r)); fill(S[1], b2(M, r)); fill(S[2], b3(M, r)); fill(S[3], b4(r)); fill(S[4], b5(S[4]));
       fill(S[5], b6(M, r, V, S[4])); fill(S[6], b7(V));
       var prog = doc.getElementById('mb-prog'); if (prog) S[1].appendChild(prog);

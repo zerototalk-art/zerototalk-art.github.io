@@ -18,3 +18,14 @@
 .tk-lbl{display:block;font-weight:700;margin:10px 0 4px}.tk-row{display:flex;gap:8px}.tk-row .tk-btn{width:auto;margin:0}
 .tk-tx{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--ctl,#8A8799);padding:8px 12px;font:inherit;font-size:17px;min-width:0}
 .tk-fixes{padding-left:20px}.tk-fixes li{margin:0 0 8px}
+
+/* v2_soril_talk */
+.tk-sec{font-size:21px;margin:18px 0 6px}
+.tk-box summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.tk-box .tk-sit{margin:6px 0}.tk-box .tk-bh{font-size:17px;margin:10px 0 4px}
+.tk-words,.tk-targets{list-style:none;padding:0;margin:0 0 6px}
+.tk-words li,.tk-targets li{padding:5px 0;border-bottom:1px solid var(--line,#E4DCCE)}
+.tk-wd{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--blue-ink,#0B635D);cursor:pointer;min-height:32px;text-align:left}
+.tk-box button.tk-wd{border:0!important;background:none!important;padding:2px 0!important;min-height:32px!important;box-shadow:none!important;width:auto!important;border-radius:0!important;text-decoration:underline dotted;text-underline-offset:3px}
+.tk-nb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:var(--v-alt-50,#FFF1D6);color:var(--v-alt-ink,#7A4300)}
+.tk-mn{color:var(--mute,#55566E)}

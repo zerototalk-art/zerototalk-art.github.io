@@ -678,7 +678,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   }
 
   var T = {   // суралцагчид харагдах бичвэр (нэг газар)
-    next: 'Дараах', back: 'Буцах', finish: 'Дуусгах', exit: 'Гарах', listen: 'Сонсох', listenAll: 'Бүгдийг сонсох', stop: 'Зогсоох',
+    next: 'Дараах', back: 'Буцах', prevStep: 'Өмнөх алхам', finish: 'Дуусгах', exit: 'Гарах', listen: 'Сонсох', listenAll: 'Бүгдийг сонсох', stop: 'Зогсоох',
     check: 'Шалгах', meaning: 'Утга', right: 'Зөв!', wrong1: 'Өөр хариулт сонгоод үзээрэй.', wrongType: 'Дахин бичээд үзээрэй.', answer: 'Зөв хариулт нь: ',
     nextQ: 'Дараагийн асуултаар үргэлжлүүлээрэй.',
     said: 'Би чангаар хэлсэн', again: 'Дахиад', selfCheck: 'Сонсоод өөрөө шалгах', shSelf: 'Сонсоод дагаж хэлэх', micSay: 'Хэлээд шалгуулах', record: 'Бичлэг хийх', sayAgain: 'Дахин хэлэх',
@@ -2259,9 +2259,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     function navHtml() {
       var last = R.i === R.steps.length - 1;
-      if (otOn()) return '<div class="l2-nav">' + (R.i > 0 ? '<button type="button" class="l2-bk2" data-a="back" aria-label="Өмнөх алхам: ' + esc(plain(R.steps[R.i - 1].title)) + '"><span aria-hidden="true">‹</span> ' + T.back + '</button>' : '<span></span>') +
+      if (otOn()) return '<div class="l2-nav">' + (R.i > 0 ? '<button type="button" class="l2-bk2" data-a="back" aria-label="Өмнөх алхам: ' + esc(plain(R.steps[R.i - 1].title)) + '"><span aria-hidden="true">‹</span> ' + T.prevStep + '</button>' : '<span></span>') +
         '<button type="button" class="l2-primary" data-a="next">' + (last ? T.finish : T.next) + '</button></div>';   // §26: нэг үндсэн товч, «Буцах» жижиг
-      return '<div class="l2-nav">' + (R.i > 0 && !R.exam ? '<button type="button" data-a="back">' + T.back + '</button>' : '<span></span>') +   // шалгалтад буцахгүй
+      return '<div class="l2-nav">' + (R.i > 0 && !R.exam ? '<button type="button" data-a="back">‹ ' + T.prevStep + '</button>' : '<span></span>') +   // шалгалтад буцахгүй
         '<button type="button" class="l2-primary" data-a="next">' + ((R.exam && X && X.nextLabel()) || (last ? T.finish : T.next)) + '</button></div>';
     }
     function drawStep(first) {
@@ -2866,7 +2866,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         (open.length ? '<p class="l2-mute">Өнөөдөр нийт ' + pl.min + ' минут орчим зарцуулна.' + (pl.weak.length ? ' Төлөвлөгөөг таны илүү анхаарах ' + (pl.weak.length > 1 ? 'хоёр чадварт' : 'чадварт') + ' (' + pl.weak.map(function (w) { return A.SKN[w.i].toLowerCase(); }).join(', ') + ') тохирууллаа.' : '') + '</p>' : '') +
         (pl.tasks.length ? '<ol class="l2-plan">' + pl.tasks.map(function (t) {
           return t.done ? '<li class="l2-pdone"><p>✓ Өнөөдөр хийсэн: ' + nw(fmt(t.t.replace(/ \(\d+ минут\)/, ''))) + '</p></li>' : '<li><p>' + nw(fmt(t.t)) + '</p>' + taskBtn(t, t === open[0]) + '</li>';
-        }).join('') + '</ol>' : '') + (!open.length ? '<p>Өнөөдрийн бүх ажлаа хийлээ. Маргааш уулзъя!</p>' : '') + '</section>';
+        }).join('') + '</ol>' : '') + (pl.tasks.length && !open.length ? '<p>Өнөөдрийн бүх ажлаа хийлээ. Маргааш уулзъя!</p>' : '') + '</section>';
       if (!any) {
         L2c += '<section class="l2-card" aria-labelledby="l2p-soon"><h3 id="l2p-soon">Удахгүй энд юу харагдах вэ</h3><p>Эхний хичээлээ дуусгахад таны 5 чадварын (сонсох, шинэ үг, дүрэм, дуудлага, ярих) дүн, дүнгийн өөрчлөлт, хичээллэсэн өдөр энд гарна. Эхний 3 хичээл дууссаны дараа 7 хоногийн сорил нээгдэнэ.</p></section>';
       } else {
@@ -3145,8 +3145,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       return tid && !P.done[tid] ? tid : '';
     }
     function olTop(nu, tid) {
-      var u = user(), o = order(), x = 0, n = o.length || 56;
-      o.forEach(function (id) { if (lessonComplete(id)) x++; });
+      var u = user(), o = order(), n = o.length || 56, x = lessonsDone(o, meta, P.done, P.hw);   // audit #1: Миний булан-тай нэг тооцоо
       var h = '<section class="l2-card ol-top" aria-labelledby="ol-top-h">' + olL('h1', 'h1', null, 'l2-h ol-h1', ' id="ol-top-h" tabindex="-1"') + (LV === 'a1' ? olL('p', 'about', null, 'ol-about') : '') + olLvs();
       if (a2Soon()) return h + '<div class="ol-soon">' + olL('p', 'lvsoon', { lv: olT('lv.' + LV) }, 'ol-soonh') + olL('p', 'lvsoonp') + '</div></section>';
       if (LV === 'a2' && a2Owner()) h += olL('p', 'a2.owner', null, 'l2-note');
@@ -6250,5 +6249,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     return E;
   }
 
-  global.ZTTL2 = { create: create, util: U, assess: A, version: '1.2' };
+  // audit 2026-12-13 #1: «x/56» = НЭГ функц (Хичээлүүд, Миний булан): дарааллын хичээл дууссан, гэрийн даалгавартай бол илгээсэн
+  function lessonsDone(order, metaOf, done, hw) { var x = 0; (order || []).forEach(function (id) { var m = metaOf(id); if (done && done[id] && (!m || !m.hasHw || (hw && hw[id]))) x++; }); return x; }
+  global.ZTTL2 = { create: create, util: U, assess: A, lessonsDone: lessonsDone, version: '1.2' };
 })(window);

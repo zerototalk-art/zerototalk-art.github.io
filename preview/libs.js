@@ -174,6 +174,8 @@
       w.appendChild(el('aside', { 'class': 'zl-watch' }, [el('h3', { 'data-zb': 'lib.g.watch', text: t('lib.g.watch') }), wl]));
     }
     var q = quiz('g', it); if (q) w.appendChild(q);
+    w.appendChild(el('section', { 'class': 'l2-card zl-sec zl-ai' }, [el('h3', { 'data-zb': 'lib.g.ai', text: "Хиймэл оюунтай бататгах" }), el('p', { 'data-zb': 'lib.g.aip', text: "Энэ дүрмээр хиймэл оюунтай англиар богино ярилцаж бататгаарай." }),   // v2_soril_talk: talk.gs gr_gNN
+      el('a', { 'class': 'l2-btna zl-aib', href: 'talk.html#scene=gr_' + it.id, text: "Хиймэл оюунтай бататгах" })]));
     seen('g', it.id);
     return w;
   }

@@ -479,13 +479,13 @@
         // C-D13: тайлангийн маягт (gate) энэ хуудсанд байгаа бол хаягийг нэг л удаа асууна
         box.appendChild(!r.noTest && st && st.res && !st.report ? el('p', { class: 'l2-mute', id: 'pl-once', text: 'Доорх «Тайлангаа нээх» хэсэгт цахим шуудангийн хаягаа үлдээвэл төлбөрийн хэсэг нээгдэхэд бид танд мэдэгдэнэ. Хаягаа нэг л удаа бичнэ.' }) : notifyForm(b, 'Төлбөрийн хэсэг нээгдэхэд надад мэдэгдээрэй'));
       }
-      box.appendChild(el('p', { class: 'l2-mute', text: 'Бүтэн сорилоор дадлага хийх «Сорил дадлага» (A1) эрхэнд тань нэмэлт төлбөргүй багтана. Энэ хэсэг удахгүй нээгдэнэ.' }));
+      box.appendChild(el('p', { class: 'l2-mute', text: '«Сорил дадлага»: Дүрмийн сорилын 1-р сорилыг нэг удаа үнэгүй өгч, дүрмээ шалгаарай.' }));
       box.appendChild(tryLink());
     } else {
       var lvl = b === 'B1' ? 'Дунд' : 'Ахисан';
       box.appendChild(el('h2', { text: 'Танд ' + lvl + ' шат (' + b + ') тохирно' }));
       box.appendChild(el('p', { text: lvl + ' шатны сургалт, «Сорил дадлага» хараахан нээгдээгүй байна. Нээгдэхэд нь бид танд хамгийн түрүүнд мэдэгдэнэ.' }));
-      box.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм, үгийн сан, сонсох, унших, бичих хэсэгтэй. Алдсан асуулт бүрт монгол зөвлөмж гарна. Таны бичсэнийг хиймэл оюун шалгаж засна.' }));
+      box.appendChild(el('p', { text: '«Сорил дадлага»-д дүрэм, үгийн хэрэглээгээ шат шатаар шалгаж, алдсан асуулт бүрийн монгол тайлбарыг уншина.' }));
       box.appendChild(notifyForm(b, 'Нээгдэхэд надад мэдэгдээрэй'));
       box.appendChild(tryLink());
     }
@@ -534,24 +534,16 @@
       var open = (global.ZTT_CONFIG || {}).SORIL_OPEN === true;
       var rb = kids[kids.length - 1];
       if (rb && rb.querySelectorAll) Array.prototype.slice.call(rb.querySelectorAll('h2, p')).forEach(function (x) {
-        if (/«Сорил дадлага».*(удахгүй нээгдэнэ|хараахан нээгдээгүй|бэлтгэж байна)/.test(x.textContent) || /^Бүтэн сорил бүр /.test(x.textContent)) x.parentNode.removeChild(x);
+        if (/«Сорил дадлага».*(удахгүй нээгдэнэ|хараахан нээгдээгүй|бэлтгэж байна|нэг удаа үнэгүй)/.test(x.textContent) || /^Бүтэн сорил бүр /.test(x.textContent)) x.parentNode.removeChild(x);
       });
       var inapp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent || '');
-      var c = el('div', { class: 'l2-card', id: 'pl-soril' });
-      c.appendChild(el('h2', { text: 'Бүтэн сорилоор дадлага хийх: Анхан шатны «Сорил дадлага» (A1)' }));
-      c.appendChild(el('p', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй, 45 минут орчим үргэлжилнэ. Алдсан асуулт бүрийн доор зөв хариулт, «Яагаад?» гэсэн монгол тайлбар гарна.' }));
-      if (!open) {
-        c.appendChild(el('p', { class: 'l2-note', text: '«Сорил дадлага» удахгүй нээгдэнэ. Нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.' }));
-        c.appendChild(el('a', { class: 'pl-btn pl-sec', href: 'soril.html#sample?lvl=A2', text: 'Эхлээд 10 жишээ асуулт үнэгүй хийх', on: { click: function () { stat('pt_buy_click', { to: 'soril_sample' }); } } }));
-        kids.push(c);
-        return;
-      }
-      c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Өөрийн шатны бүтэн сорилыг дарааллаар нь өгнө. Дараагийнх нь өмнөхдөө 80% ба түүнээс дээш авсны дараа нээгдэнэ.' }));
-      c.appendChild(el('p', { class: 'l2-mute', text: 'Бичих хэсгийг хиймэл оюун өдөрт 2 бүтэн сорилд шалгана. Хиймэл оюуны дүн ойролцоо бөгөөд багшийн үнэлгээг орлохгүй.' }));
-      // сургалтын бэлэг (эзэн 2026-12-05, gift4_log.md): мөрийг route()-ийн «Яаж төлөх вэ?» хэсэгт нэг эх бичвэрээр (pay_copy.GIFT) харуулна (try_place_patch.py)
-      c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#sample?lvl=A2', text: 'Эхлээд 10 жишээ асуулт үнэгүй хийх', on: { click: function () { stat('pt_buy_click', { to: 'soril_sample' }); } } }));
-      if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Худалдан авахын тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
-      else c.appendChild(el('a', { class: 'pl-btn', href: 'app.html#buy', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      var c = el('div', { class: 'l2-card', id: 'pl-soril' });   // v2_soril_talk: Дүрмийн сорил (SORIL_OPEN-оос үл хамаарна)
+      c.appendChild(el('h2', { text: 'Дүрмийн сорил: Анхан шатны «Сорил дадлага» (A1)' }));
+      c.appendChild(el('p', { text: 'Дүрэм, үгийн хэрэглээний 25 асуулттай сорил: 1-р сорил (Хичээл 1–20), 2-р, 3-р сорил, дараа нь Холимог сорил. Оролдлого бүрт шинэ асуулт гарч, алдсан асуулт бүрт монгол зөвлөмж гарна.' }));
+      c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Шатандаа 80% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө.' }));
+      c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#?lvl=A1', text: '1-р сорилыг үнэгүй өгөх', on: { click: function () { stat('pt_buy_click', { to: 'soril_gv' }); } } }));
+      if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Нэвтэрч сорил өгөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
+      else if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'app.html#buy', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
       kids.push(c);
     })(r.band);
     kids.push(st.report ? report() : gate());
@@ -681,7 +673,7 @@
       g.fillStyle = '#0E7A72'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
       g.font = '600 56px ' + F; g.fillText('Миний англи хэл', 540, 380, 960);
       g.font = '800 ' + (big.length > 3 ? 104 : 200) + 'px ' + F; g.fillText(big, 540, 600, 980);
-      g.font = '600 46px ' + F; g.fillText('Zero to Talk · Англиар ярьж эхэлцгээе', 540, 820, 980);
+      g.font = '600 46px ' + F; g.fillText('Zero to Talk · Англиар ярьж сурцгаая', 540, 820, 980);
       if (c.toBlob) c.toBlob(function (b) { shareBlob = b; }, 'image/png');
     } catch (e) {}
   }

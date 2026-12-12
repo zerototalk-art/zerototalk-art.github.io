@@ -1,8 +1,9 @@
 /* Zero to Talk — «Сорил дадлага» (soril.js v1.3: эзэн 2026-12-06 — тусдаа бүтээгдэхүүн биш, насан туршийн нэг эрхэнд (39 900₮, content2/tools/pay_copy.py) багтана; review/offer_v2_log.md). Сервер: soril.gs (action 'soril'). Загвар: lesson2.css + soril.css.
-   Хуудсууд (#): '' түвшний хуудас · buy?lvl= худалдан авах · sample?lvl= үнэгүй 10 жишээ · run бүтэн сорил · part-<gv|rd|ls|wr|sp> хэсэг · result?att= дүн ·
+   Хуудсууд (#): '' түвшний хуудас · buy?lvl= худалдан авах · sample?lvl= жишээ асуулт · run бүтэн сорил · part-<gv|rd|ls|wr|sp> хэсэг · result?att= дүн ·
    history түүх · practice «Бие даан хийх». Нэвтрэлт: Google (lesson2.html-тэй ижил токен ztt:token). Бичлэг: rec.js (ZTTRec).
    Хариулт, тайлбарыг сервер зөвхөн илгээсний дараа өгнө. Хариултаа энэ төхөөрөмжид (ztt:soril:<attId>) хадгалж, хэсэг бүрийн
-   төгсгөлд сервер рүү илгээнэ. iOS 14 Safari: ?. ?? хэрэглээгүй. */
+   төгсгөлд сервер рүү илгээнэ. iOS 14 Safari: ?. ?? хэрэглээгүй.
+   v2_soril_talk (2026-12-13): нүүр = «Дүрмийн сорил» (soril_gv.gs, action 'soril2'); хуучин бүтэн сорилын нүүр → #full «Бүтэн сорил» (код хэвээр). */
 (function (global) {
   'use strict';
   var doc = global.document, C = global.ZTT_CONFIG || {};
@@ -98,7 +99,8 @@
   /* ---------- Түвшний хуудас ---------- */
   function intro(lvl, total, owner) {
     return card([
-      el('h1', { class: 'l2-h', text: '«Сорил дадлага»: ' + LV[lvl].name + ' (' + LV[lvl].cefr + ')' }),
+      el('h1', { class: 'l2-h', text: 'Бүтэн сорил: ' + LV[lvl].name + ' (' + LV[lvl].cefr + ')' }),
+      el('p', { class: 'l2-note', html: 'Энэ бол унших, сонсох, бичих хэсэгтэй хуучин бүтэн сорил. Дүрэм, үгийн хэрэглээгээ шалгах бол <a href="#?lvl=A1">Дүрмийн сорил</a> руу очоорой.' }),   // audit #5
       el('p', { text: 'Англи хэлээ бүтэн сорилоор шалгаж, алдаанаасаа суралцаарай.' }),
       el('ul', { class: 'sr-ul' }, [
         el('li', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй. Нийт 45 минут орчим. Ярих дадлагыг «Хиймэл оюунтай ярилцах» хэсгээр хийнэ. Хэсэг хооронд завсарлаж болно.' }),
@@ -113,26 +115,26 @@
       el('p', { class: 'l2-mute', text: 'Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.' })
     ]);
   }
-  // «Сорил дадлага» хаалттай үед (SORIL_OPEN биш): нэвтрэлт, «Эрх авах»-гүй; үнэгүй 10 жишээ асуулт л
+  // «Бүтэн сорил» хаалттай үед (SORIL_OPEN биш): нэвтрэлт, «Эрх авах»-гүй; Дүрмийн сорил руу чиглүүлнэ (audit #5)
   function soon(lvl) {
-    return card([el('h2', { text: 'Удахгүй нээгдэнэ' }), el('p', { text: '10 жишээ асуултыг нэвтрэхгүйгээр хийгээд «Яагаад?» тайлбарыг үзээрэй.' }),
-      link('10 жишээ асуулт хийх', '#sample?lvl=' + lvl, true), link('Нүүр хуудас', 'index.html')], 'l2-soft');
+    return card([el('h2', { text: 'Бүтэн сорил удахгүй нээгдэнэ' }), el('p', { text: 'Одоогоор Дүрмийн сорилын 1-р сорилыг нэг удаа үнэгүй бүтэн өгч болно.' }),   // audit #5
+      link('Дүрмийн сорил руу', '#?lvl=A1', true), link('Нүүр хуудас', 'index.html')], 'l2-soft');
   }
-  function home() {
+  function fullHome() {
     var q = params().q, lvl = lvlOf(q);
     if (!OPEN) { shell([intro(lvl), soon(lvl)]); return; }
     if (!get('token', null)) {
       var box = card([el('h2', { text: 'Эхлэхийн тулд Google бүртгэлээрээ нэвтэрээрэй' }), el('p', { text: 'Таны дүн, ахиц таны бүртгэлд хадгалагдана.' })]);
-      shell([intro(lvl), box, card([el('h2', { text: 'Эхлээд үнэгүй туршиж үзэх үү?' }), el('p', { text: '10 жишээ асуултыг нэвтрэхгүйгээр хийгээд «Яагаад?» тайлбарыг үзээрэй.' }), link('10 жишээ асуулт хийх', '#sample?lvl=' + lvl, true)], 'l2-soft')]);
+      shell([intro(lvl), box, card([el('h2', { text: 'Эхлээд үнэгүй туршиж үзэх үү?' }), el('p', { text: 'Дүрмийн сорилын 1-р сорилыг нэг удаа үнэгүй бүтэн өгч үзээрэй.' }), link('Дүрмийн сорил руу', '#?lvl=A1', true)], 'l2-soft')]);
       signIn(box);
       return;
     }
     wait();
     api('me').then(function (r) {
-      if (!r.ok) { if (r.error === 'auth') return home(); return fail(r); }
+      if (!r.ok) { if (r.error === 'auth') return fullHome(); return fail(r); }
       me = r; var L = r.levels[lvl] || {};
       var introCard = intro(lvl, L.total, L.active && L.source === 'life'), kids = [introCard];
-      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: (LV[lvl] ? GEN[lvl] + ' «Сорил дадлага» бэлэн болмогц нэмэгдэнэ.' : 'Энэ шат бэлэн болмогц нэмэгдэнэ.') + ' Одоогоор Анхан шатны (A1) сорил нээлттэй.' }), link('Анхан шатны сорил руу очих', '#?lvl=A1', true), L.locked ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : null])); return shell(kids); }
+      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: (LV[lvl] ? GEN[lvl] + ' «Сорил дадлага» бэлэн болмогц нэмэгдэнэ.' : 'Энэ шат бэлэн болмогц нэмэгдэнэ.') + ' Одоогоор Анхан шатны (A1) сорил нээлттэй.' }), link('Анхан шатны сорил руу очих', '#full?lvl=A1', true), L.locked ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : null])); return shell(kids); }
       var G = L.gift, gift = L.active && L.source === 'gift';
       var kv = function (k, v) { return el('div', { class: 'sr-kv' }, [el('span', { text: k }), el('b', { text: String(v) })]); };
       var cont = function (box) {   // эхлүүлсэн бүтэн сорилоо үргэлжлүүлэх (эрх дууссан ч)
@@ -180,7 +182,7 @@
           el('p', { text: 'Нэг эрх авбал бүх хичээл, тоглоом, толь бичиг насан туршдаа нээгдэж, өөрийн шатны бүтэн сорилууд дарааллаар нээгдэнэ. Нэг удаа 39 900₮ төлнө.' })]);
         if (L.openAttempt) cont(ex);
         ex.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'app.html#buy', !L.openAttempt));
-        ex.appendChild(L.had ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : link('10 жишээ асуулт үнэгүй хийх', '#sample?lvl=' + lvl));
+        ex.appendChild(L.had ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : link('Дүрмийн сорилыг үнэгүй өгөх', '#?lvl=A1'));
         kids.push(ex);
       }
       shell(kids);
@@ -198,9 +200,9 @@
       if (!r.ok) {
         if (r.error === 'auth') return buy();
         if (r.error === 'included') return shell([card([el('h1', { class: 'l2-h', text: 'Бүтэн сорил насан туршийн эрхэнд багтана' }), el('p', { text: r.message || '' }),
-          link('Эрх авах — 39 900₮', 'app.html#buy', true), link('Буцах', '#?lvl=' + lvl)])]);
+          link('Эрх авах — 39 900₮', 'app.html#buy', true), link('Буцах', '#full?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'closed' ? 'Төлбөрийн хэсэг удахгүй нээгдэнэ' : 'Захиалга үүсгэж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
-          link('10 жишээ асуулт үнэгүй хийх', '#sample?lvl=' + lvl, true), link('Буцах', '#?lvl=' + lvl)])]);
+          link('Дүрмийн сорилыг үнэгүй өгөх', '#?lvl=A1', true), link('Буцах', '#full?lvl=' + lvl)])]);
       }
       var p = r.pay, copy = function (v, node) {   // хуулах боломжгүй хөтөчид бичвэрийг сонгоод гараар хуулахыг хэлнэ (sb_mn_ux 7)
         return btn('Хуулах', function (e) {
@@ -214,7 +216,7 @@
         card([el('h1', { class: 'l2-h', text: LV[lvl].name + ' (' + LV[lvl].cefr + ') · «Сорил дадлага»' }), el('p', { class: 'sr-price', text: money(p.amount) }),
           el('p', { text: 'Эрхийн хугацаанд хүссэн тоогоороо бүтэн сорил өгнө. Өгсөн бүтэн сорил тань дахин шинээр гарахгүй.' + ((me && me.levels && me.levels[lvl] && me.levels[lvl].total) ? ' Одоогоор ' + me.levels[lvl].total + ' бүтэн сорил бэлэн байна.' : '') }),
           el('p', { class: 'l2-mute', text: aiCapText(me && me.aiPerDay) }),
-          el('p', { class: 'l2-note', text: 'Төлбөрийг буцаан олгохгүй. Тиймээс эхлээд 10 жишээ асуултыг үнэгүй хийж үзээрэй.' }),
+          el('p', { class: 'l2-note', text: 'Төлбөрийг буцаан олгохгүй. Тиймээс эхлээд Дүрмийн сорилын 1-р сорилыг үнэгүй өгч үзээрэй.' }),
           (function (G) { return G && G.left > 0 ? el('p', { class: 'l2-note', id: 'sr-giftbuy', text: 'Танд сургалтын бэлэг болох ' + G.left + ' үнэгүй бүтэн сорил үлдсэн байна. Эхлээд тэдгээрийгээ ашиглаарай.' }) : null; })(me && me.levels && me.levels[lvl] && me.levels[lvl].gift)]),
         card([el('h2', { text: 'Шилжүүлэх данс' }),
           kv('Банк', p.bank || ''), kv('Данс', p.account || '', true), kv('Хүлээн авагч', p.accountName || ''), kv('Дүн', String(p.amount), true),
@@ -222,12 +224,12 @@
           el('div', { class: 'l2-row' }, [codeEl, copy(r.code, codeEl)]),
           el('p', { class: 'l2-note', text: 'Бид төлбөрийг 24 цагийн дотор шалгаж, эрхийг нээнэ. Нээгдмэгц танд цахим шуудангаар мэдэгдэнэ.' + (p.phone ? ' Асуулт байвал: ' + p.phone : '') }),
           el('p', { class: 'l2-mute', id: 'sr-wait', text: 'Төлбөр хүлээж байна… Энэ хуудас өөрөө шинэчлэгдэнэ.' })]),
-        card([el('p', { text: 'Хүлээх хооронд 10 жишээ асуулт үнэгүй хийж болно.' }), link('10 жишээ асуулт хийх', '#sample?lvl=' + lvl)], 'l2-soft')
+        card([el('p', { text: 'Хүлээх хооронд Дүрмийн сорил өгч болно.' }), link('Дүрмийн сорил руу', '#?lvl=A1')], 'l2-soft')
       ]);
       var n = 0;
       tick = setInterval(function () {
         if (++n > 120) { stopTick(); var w0 = doc.getElementById('sr-wait'); if (w0) w0.textContent = 'Хуудас өөрөө шинэчлэгдэхээ больсон. Эрх нээгдэхэд бид цахим шуудангаар мэдэгдэнэ. Дараа нь энэ хуудсыг дахин нээгээрэй.'; return; }
-        api('me').then(function (m) { var x = m.ok && m.levels[lvl]; if (x && x.active && x.source !== 'gift' && !x.pendingOrder) { stopTick(); go('?lvl=' + lvl); } });   // бэлгийн эрх төлбөр биш
+        api('me').then(function (m) { var x = m.ok && m.levels[lvl]; if (x && x.active && x.source !== 'gift' && !x.pendingOrder) { stopTick(); go('full?lvl=' + lvl); } });   // бэлгийн эрх төлбөр биш
       }, 30000);
     });
   }
@@ -320,12 +322,12 @@
     wait('Бүтэн сорилыг бэлтгэж байна…');
     api('start', { lvl: lvl, next: !!o.next, retake: o.retake || '' }, 45000).then(function (r) {
       if (!r.ok) {
-        if (r.error === 'auth') return go('?lvl=' + lvl);
+        if (r.error === 'auth') return go('full?lvl=' + lvl);
         var acc = r.error === 'expired' || r.error === 'noaccess' || r.error === 'giftdone';
-        if (r.error === 'gate' && r.v) return shell([card([el('h1', { class: 'l2-h', text: 'Өмнөх бүтэн сорилоо дахин өгөөрэй' }), el('p', { text: r.message || '' }), btn('Дахин өгөх', function () { start(lvl, { retake: r.v }); }, 'l2-primary l2-wide'), link('Буцах', '#?lvl=' + lvl)])]);
+        if (r.error === 'gate' && r.v) return shell([card([el('h1', { class: 'l2-h', text: 'Өмнөх бүтэн сорилоо дахин өгөөрэй' }), el('p', { text: r.message || '' }), btn('Дахин өгөх', function () { start(lvl, { retake: r.v }); }, 'l2-primary l2-wide'), link('Буцах', '#full?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'none' ? 'Шинэ бүтэн сорил үлдээгүй' : r.error === 'giftdone' ? 'Үнэгүй бүтэн сорил дууссан' : 'Бүтэн сорил эхлүүлж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
           r.error === 'none' ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl, true) : acc ? null : btn('Дахин оролдох', function () { start(lvl, o); }, 'l2-primary l2-wide'),
-          acc ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null, link('Буцах', '#?lvl=' + lvl)])]);
+          acc ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null, link('Буцах', '#full?lvl=' + lvl)])]);
       }
       A = r; A.lvl = lvl; A.off = r.now - Date.now();
       var loc = get('soril:' + r.attId, null) || {};
@@ -351,7 +353,7 @@
     return api('save', { attId: A.attId, part: p, ans: p === 'wr' ? { text: A.wr } : A.ans[p], seq: A.seq }, 20000);
   }
   function runMenu() {
-    if (!A) { var cur = get('soril:cur', null); if (cur) return start(cur.lvl, {}); return go(''); }
+    if (!A) { var cur = get('soril:cur', null); if (cur) return start(cur.lvl, {}); return go('full'); }
     var list = el('div', { class: 'sr-parts' });
     PARTS.forEach(function (p) {
       var d = partDone(p.id);
@@ -516,7 +518,7 @@
 
   /* ---------- Дүн ---------- */
   function result() {
-    var id = params().q.att; if (!id) return go('');
+    var id = params().q.att; if (!id) return go('full');
     wait(); api('result', { attId: id }).then(function (r) { if (!r.ok) return fail(r, '#history'); showResult(r, id); });
   }
   function fbList(notes) { return el('ul', { class: 'sr-ul sr-fb' }, (notes || []).map(function (n) { return el('li', { html: '<s lang="en">' + esc(n.wrong) + '</s> → <b lang="en">' + esc(n.right) + '</b><br>' + md(n.why) }); })); }
@@ -602,7 +604,7 @@
     var right = r.items.filter(function (it) { return it.ok; });
     if (right.length) { var more = btn('Зөв хариулсан асуултыг харах (' + right.length + ')', function () { right.forEach(function (it) { rev.insertBefore(addRev(it), more); }); more.parentNode.removeChild(more); }); rev.appendChild(more); }
     kids.push(rev);
-    kids.push(card([link('Нүүр хуудас руу буцах', '#?lvl=' + r.lvl, true), link('Өмнөх дүнгүүд', '#history?lvl=' + r.lvl), link('Бие даан хийх', '#practice?lvl=' + r.lvl)]));
+    kids.push(card([link('Нүүр хуудас руу буцах', '#full?lvl=' + r.lvl, true), link('Өмнөх дүнгүүд', '#history?lvl=' + r.lvl), link('Бие даан хийх', '#practice?lvl=' + r.lvl)]));
     shell(kids);
     if (r.ai === 'pending') {
       var tries = 0;
@@ -614,14 +616,14 @@
   /* ---------- Түүх ---------- */
   function hist() {
     var lvl = lvlOf(params().q);
-    if (!get('token', null)) return go('?lvl=' + lvl);
+    if (!get('token', null)) return go('full?lvl=' + lvl);
     wait(); api('history', { lvl: lvl }).then(function (r) {
       if (!r.ok) return fail(r);
       var kids = [card([el('h1', { class: 'l2-h', text: 'Өмнөх дүнгүүд' }), el('p', { class: 'l2-mute', text: LV[lvl].name + ' (' + LV[lvl].cefr + '). Ахицаа харахдаа анх өгсөн дүнгүүдээ харьцуулаарай.' })])];
       if (r.levelUp) kids.push(card([el('h2', { text: 'Дараагийн шатанд шилжих зөвлөмж' }), el('p', { html: '<b>Таны ойролцоо түвшин: ' + esc(LV[lvl].cefr) + '</b>' }),
         el('p', { text: 'Та ' + GEN[lvl] + ' 2 өөр бүтэн сорилд анх өгөхдөө дунджаар ' + r.levelUp.mean + ' хувь авлаа. Энэ нь 70 хувиас дээш тул ' + (LV[r.next] ? DAT[r.next] + ' (' + LV[r.next].cefr + ')' : 'дараагийн шатанд') + ' шилжихийг зөвлөж байна.' }),
         el('p', { class: 'l2-mute', text: '70% нь шат ахих зөвлөмжийн босго (2 өөр бүтэн сорилд анх өгсөн дүнгийн дундаж). Дараагийн бүтэн сорил нээгдэх босго нь 80%. Энэ бол манай сорилоор тооцсон ойролцоо дүн.' }),
-        el('p', { class: 'l2-mute', text: LV[r.next] ? GEN[r.next] + ' «Сорил дадлага» эрхэнд тань нэмэлт төлбөргүй багтана. Бэлэн болмогц нэмэгдэнэ.' : '' })], 'l2-soft'));
+        null], 'l2-soft'));   // audit #4 (мөр 57): бэлгийн мөр хассан
       var list = card([]);
       if (!r.list.length) list.appendChild(el('p', { text: 'Та одоогоор бүтэн сорил өгөөгүй байна.' }));
       r.list.forEach(function (x) {
@@ -643,7 +645,7 @@
             start(lvl, { retake: sel.value });
           }, 'l2-wide')]));
       }
-      kids.push(link('Буцах', '#?lvl=' + lvl));
+      kids.push(link('Буцах', '#full?lvl=' + lvl));
       shell(kids);
     });
   }
@@ -651,16 +653,16 @@
   /* ---------- «Бие даан хийх» ба үнэгүй жишээ ---------- */
   function practice() {
     var q = params().q, lvl = lvlOf(q);
-    if (!get('token', null)) return go('?lvl=' + lvl);
+    if (!get('token', null)) return go('full?lvl=' + lvl);
     var part = /^(gv|rd|ls)$/.test(q.part) ? q.part : '', mode = q.mode === 'missed' ? 'missed' : 'part';
     if (!part) {
       return shell([card([el('h1', { class: 'l2-h', text: 'Бие даан хийх' }),
         el('p', { text: 'Та 80% ба түүнээс дээш авсан бүтэн сорилын асуултаас 10 асуулт гарна. Хариулт бүрийн дараа зөв хариулт, «Яагаад?» тайлбар шууд гарна.' }),
         link('Дүрэм ба үгийн сан', '#practice?lvl=' + lvl + '&part=gv', true), link('Унших', '#practice?lvl=' + lvl + '&part=rd'), link('Сонсох', '#practice?lvl=' + lvl + '&part=ls'),
-        link('Алдсан асуултаа давтах', '#practice?lvl=' + lvl + '&part=gv&mode=missed'), link('Буцах', '#?lvl=' + lvl)])]);
+        link('Алдсан асуултаа давтах', '#practice?lvl=' + lvl + '&part=gv&mode=missed'), link('Буцах', '#full?lvl=' + lvl)])]);
     }
     wait(); api('practice', { lvl: lvl, part: part, mode: mode, topic: q.topic || '' }).then(function (r) {
-      if (!r.ok) return fail(r, '#?lvl=' + lvl);
+      if (!r.ok) return fail(r, '#full?lvl=' + lvl);
       if (!r.items.length) return shell([card([el('h1', { class: 'l2-h', text: 'Бие даан хийх' }), el('p', { text: r.empty ? (r.locked ? 'Бүтэн сорилдоо 80% ба түүнээс дээш авсны дараа тэр сорилын асуултаар бие даан давтана.' : 'Эхлээд нэг бүтэн сорил өгөөд илгээгээрэй. Дараа нь тэр асуултаараа бие даан хийж болно.') : mode === 'missed' ? 'Алдсан асуулт алга. Сайн байна!' : 'Энэ сэдвээр асуулт алга.' }), link('Буцах', '#practice?lvl=' + lvl)])]);
       var topics = r.topics || {};
       var head = [];
@@ -676,17 +678,17 @@
   function sample() {
     var lvl = lvlOf(params().q);
     wait(); fetch('soril/' + lvl + '.sample.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      runPractice(d.items, {}, '10 жишээ асуулт', [el('p', { class: 'l2-mute', text: 'Эдгээр нь «Сорил дадлага» дахь дүрэм ба үгийн сангийн асуулттай ижил хэлбэртэй жишээ асуулт юм.' })], '#?lvl=' + lvl, lvl);
-    }, function () { fail({ message: 'Асуултыг ачаалж чадсангүй. Интернэт холболтоо шалгаарай.' }, '#?lvl=' + lvl); });
+      runPractice(d.items, {}, 'Жишээ асуулт', [el('p', { class: 'l2-mute', text: 'Эдгээр нь Дүрмийн сорилын асуулттай ижил хэлбэрийн жишээ асуулт юм.' })], '#full?lvl=' + lvl, lvl);
+    }, function () { fail({ message: 'Асуултыг ачаалж чадсангүй. Интернэт холболтоо шалгаарай.' }, '#full?lvl=' + lvl); });
   }
   function runPractice(items, sets, title, head, back, sampleLvl) {
     var i = 0, right = 0;
     var show = function () {
       if (i >= items.length) {
         return shell([card([el('h1', { class: 'l2-h', text: title }), el('div', { class: 'sr-big', text: right + ' / ' + items.length }),
-          el('p', { text: sampleLvl ? 'Бүтэн сорил бүрт ийм 14 асуулт, мөн унших, сонсох, бичих хэсэг багтана.' : right === items.length ? 'Бүгдийг зөв хариуллаа!' : 'Алдсан асуултынхаа тайлбарыг дахин уншаад, дараа нь дахин хийгээрэй.' }),
-          sampleLvl && OPEN ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null,
-          btn(sampleLvl ? 'Дахин хийх' : 'Дахин 10 асуулт', function () { route(); }, sampleLvl ? 'l2-wide' : 'l2-primary l2-wide'), link('Буцах', back)])]);
+          el('p', { text: sampleLvl ? 'Дүрмийн сорил бүрт ийм 25 асуулт гарна.' : right === items.length ? 'Бүгдийг зөв хариуллаа!' : 'Алдсан асуултынхаа тайлбарыг дахин уншаад, дараа нь дахин хийгээрэй.' }),
+          sampleLvl ? link('Дүрмийн сорил руу', '#?lvl=A1', true) : null,
+          btn('Дахин хийх', function () { route(); }, sampleLvl ? 'l2-wide' : 'l2-primary l2-wide'), link('Буцах', back)])]);
       }
       var it = items[i], val = null, c = card([el('h1', { class: 'l2-h', text: title }), el('p', { class: 'l2-mute', text: (i + 1) + ' / ' + items.length })].concat(i === 0 ? head : []));
       if (it.set && sets[it.set]) {
@@ -717,6 +719,319 @@
     show();
   }
 
+  /* ---------- «Дүрмийн сорил» (v2_soril_talk 2026-12-13, эзэн 00:28 + 02:53; review/soril_v2_plan.md §6). Сервер: soril_gv.gs (action 'soril2').
+     Хуудсууд (#): '' нүүр (танилцуулга, 3 шат + Холимог, Бие даан хийх, Бүтэн сорил) · gvrun 25 асуулт · gvres?att= дүн · gvh түүх ·
+     gvp «Бие даан хийх» (дүрмүүд) · gvp?pt=<цэг> 15 асуулт. Түлхүүр клиентэд хэзээ ч ирэхгүй: бүх шалгалтыг сервер хийнэ.
+     Бичвэр: GT (засах горимын id sgv.*; review/v2_soril_talk_texts.json, эзний засвар давамгайлна). ---------- */
+  var GT = {"sgv.h1": "Дүрмийн сорил", "sgv.lead": "Хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.how.h": "Сорил хэрхэн явагдах вэ?", "sgv.how.what": "Юуг шалгах вэ: англи хэлний дүрэм, үгийн хэрэглээ. Хариултаа сонгох, хоосон зайд үг бичих, үгсийг зөв дараалалд оруулах гэсэн 3 төрлийн асуулттай.", "sgv.how.n": "Нэг сорил {n} асуулттай, {m} минут орчим үргэлжилнэ. Асуултыг 5-аар нь хуудаслаж харуулна.", "sgv.how.new": "Оролдлого бүр шинэ хувилбар: асуултыг 300 гаруй асуултын сангаас тухай бүр шинээр сугална. Таны өмнө хараагүй асуулт түрүүлж гарна.", "sgv.how.stages": "3 шат ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.how.gate": "Шатандаа {p}% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. Нээсэн шатаа хэдэн ч удаа дахин өгч болно.", "sgv.how.res": "Дүн: илгээмэгц асуулт бүр дээр таны хариулт зөв (✓) эсвэл буруу (✗) гэж гарна. Тэнцэхээсээ өмнө алдсан асуултад зөв хариултыг хэлэлгүйгээр зөвлөмж өгнө. Тухайн шатанд {p}% авсны дараа зөв хариулт, «Яагаад?» тайлбар нээгдэнэ.", "sgv.how.prac": "Бие даан хийх: Дүрмийн сангийн дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.how.free": "Үнэгүй: 1-р сорилыг нэг удаа бүтэн өгч үзнэ. Дахин өгөх, 2, 3-р сорил, Холимог сорил, Бие даан хийх хэсэг насан туршийн эрхэнд багтана.", "sgv.how.mist": "Алдсан асуулт тань «Миний булан» дахь «Давтах зүйл» хэсэгт нэмэгдэнэ.", "sgv.how.full": "Унших, сонсох, бичих хэсэгтэй өмнөх бүтэн сорил «Бүтэн сорил» нэрээр доор хэвээр байна.", "sgv.official": "Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.", "sgv.full.h": "Бүтэн сорил (унших, сонсох, бичихтэй)", "sgv.full.p": "Дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил. Өмнөх дүн, түүх тань хэвээр хадгалагдана.", "sgv.full.btn": "Бүтэн сорил руу орох", "sgv.stages.h": "Шатууд", "sgv.st.best": "Шилдэг дүн: {p}% · {n} оролдлого", "sgv.st.passed": "Тэнцсэн", "sgv.st.low": "{p}%-иас доош", "sgv.st.todo": "Өгөөгүй", "sgv.cont": "Үргэлжлүүлэх", "sgv.again": "Дахин өгөх (шинэ асуултаар)", "sgv.start": "Эхлүүлэх", "sgv.locked": "{prev}д {p}% авбал нээгдэнэ", "sgv.freeused": "Үнэгүй оролдлогоо ашигласан. Дахин өгөх нь эрхэнд багтана.", "sgv.lifeonly": "Насан туршийн эрхэнд багтана.", "sgv.free1": "Нэвтэрвэл нэг удаа үнэгүй өгнө.", "sgv.free.left": "Танд 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.free.used": "Та үнэгүй оролдлогоо ашигласан. Насан туршийн эрх авбал бүх шатыг хязгааргүй, оролдлого бүрт шинэ асуулттай өгнө.", "sgv.buy": "Эрх авах — 39 900₮", "sgv.paysoon": "Төлбөрийн хэсэг удахгүй нээгдэнэ.", "sgv.hist": "Өмнөх дүнгүүд", "sgv.hist.none": "Та одоогоор Дүрмийн сорил өгөөгүй байна.", "sgv.hist.first": "Анх өгсөн", "sgv.prac.h": "Бие даан хийх", "sgv.prac.p": "Дүрмээ сонгоод {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана. Тэнцсэн шатныхаа асуултад зөв хариулт, «Яагаад?» тайлбар, бусад асуултад зөвлөмж гарна.", "sgv.prac.btn": "Дүрэм сонгох", "sgv.prac.g": "Дүрмийн сангийн дүрмүүд", "sgv.prac.x": "Бусад дүрэм", "sgv.prac.v": "Үгийн хэрэглээ", "sgv.prac.t": "Бие даан хийх: {t}", "sgv.prac.all": "Бүгдийг зөв хариуллаа!", "sgv.prac.end": "Алдсан асуултынхаа тайлбарыг дахин уншаад, дахин хийгээрэй.", "sgv.prac.more": "Дахин хийх", "sgv.prac.list": "Өөр дүрэм сонгох", "sgv.prac.check": "Шалгах", "sgv.prac.checking": "Шалгаж байна…", "sgv.prac.empty": "Та хариулаагүй байна. Шалгах уу?", "sgv.prac.ok": "Зөв!", "sgv.prac.no": "Буруу", "sgv.prac.lockednote": "Зөв хариулт тухайн шатанд тэнцсэний дараа нээгдэнэ.", "sgv.prac.nextq": "Дараагийн асуулт", "sgv.prac.sum": "Дүнгээ харах", "sgv.login.h": "Эхлэхийн тулд Google бүртгэлээрээ нэвтэрнэ үү", "sgv.login.p": "Нэвтэрвэл 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө. Таны дүн бүртгэлд тань хадгалагдана.", "sgv.soon": "Дүрмийн сорил удахгүй нээгдэнэ. Нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.", "sgv.confirm.next": "Эхлүүлсэн оролдлогыг тань хадгалсан хариултаар нь «дуусгаагүй» гэж дүгнэнэ. Шинийг эхлүүлэх үү?", "sgv.wait": "Асуултыг бэлтгэж байна…", "sgv.gate.h": "Энэ шат хараахан нээгдээгүй", "sgv.free.h": "Үнэгүй оролдлого дууссан", "sgv.err.h": "Сорил эхлүүлж чадсангүй", "sgv.retry": "Дахин оролдох", "sgv.back": "Дүрмийн сорил руу буцах", "sgv.run.q": "Асуулт {a}–{b} / {n}", "sgv.run.done": "Хариулсан: {k}/{n}", "sgv.run.over": "Хугацаа дууссан", "sgv.run.overnote": "Хугацаа дууслаа. Хариултаа шалгаад илгээгээрэй. Дүн тань тоологдох бөгөөд «хугацаа хэтэрсэн» гэж тэмдэглэнэ.", "sgv.run.again": "(дахин)", "sgv.run.prev": "‹ Өмнөх", "sgv.run.next": "Дараах ›", "sgv.run.send": "Сорилоо илгээх", "sgv.run.keep": "Хариулт тань энэ төхөөрөмжид хадгалагдана. Хуудсаа хаасан ч дараа нь үргэлжлүүлж болно.", "sgv.confirm.miss": "{k} асуултад хариулаагүй байна. Хариулаагүй асуулт буруу тооцогдоно. Илгээх үү?", "sgv.confirm.send": "Илгээсний дараа хариултаа өөрчлөх боломжгүй. Илгээх үү?", "sgv.sending": "Илгээж байна…", "sgv.err.send": "Илгээж чадсангүй", "sgv.err.sendp": "Хариулт тань энэ төхөөрөмжид хадгалагдсан. Дахин илгээгээрэй.", "sgv.resend": "Дахин илгээх", "sgv.back.run": "Асуулт руу буцах", "sgv.res.h": "{s}ын дүн", "sgv.res.nth": "{n} дахь оролдлого", "sgv.res.unfin": "дуусгаагүй", "sgv.res.big": "Дүн: {p}% ({r}/{n})", "sgv.res.pass": "Баяр хүргэе! Та тэнцлээ. {next} нээгдлээ.", "sgv.res.passlast": "Баяр хүргэе! Та тэнцлээ.", "sgv.res.fail": "Дараагийн шат нээгдэхэд {p}% хэрэгтэй. Зөвлөмжийг уншаад дахин өгөөрэй. Дахин өгөхөд шинэ асуулт гарна.", "sgv.res.late": "Хугацаа хэтэрсний дараа илгээсэн.", "sgv.res.pts": "Дүрэм тус бүрээр", "sgv.res.lib": "Дүрмийн сангаас дахин унших", "sgv.res.q": "Асуултууд", "sgv.res.wrong": "Алдсан асуулт: {k}. Асуулт дээр дарж тайлбарыг уншаарай.", "sgv.res.allok": "Та бүх асуултад зөв хариуллаа!", "sgv.res.locked": "Зөв хариулт, «Яагаад?» тайлбар {s}д {p}% ба түүнээс дээш авсны дараа нээгдэнэ. Одоогоор алдсан асуултад зөвлөмж гарна.", "sgv.res.locked2": "Таны тэнцсэн шатны асуултад зөв хариулт, «Яагаад?» тайлбар гарлаа. Бусад асуултынх тухайн шатанд {p}% авсны дараа нээгдэнэ.", "sgv.res.next": "Дараагийн шат: {next}", "_stages": [{"id": "s1", "name": "1-р сорил", "range": "Хичээл 1–20"}, {"id": "s2", "name": "2-р сорил", "range": "Хичээл 1–38"}, {"id": "s3", "name": "3-р сорил", "range": "Хичээл 1–56"}, {"id": "mix", "name": "Холимог сорил", "range": "Хичээл 1–56, бүх дүрэм холимог"}]};   /*GTX*/
+  function gt(k, o) { var s = GT[k] != null ? String(GT[k]) : k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
+  function zb(tag, k, o, cls) { var a = { 'data-zb': k, text: gt(k, o) }; if (o) a['data-zbt'] = GT[k]; if (cls) a['class'] = cls; return el(tag, a); }
+  var G = null, GX = null, gvTick = null;   // G: серверийн 'me'; GX: явагдаж буй оролдлого
+  function api2(op, data, ms) {
+    if (!C.API_URL) return Promise.resolve({ ok: false, error: 'noapi', message: 'Тохиргоо дутуу байна. Бидэнд мэдэгдээрэй.' });
+    var body = { action: 'soril2', op: op, token: get('token', null) };
+    Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    var ctl = null, tm = null; try { if (global.AbortController) ctl = new AbortController(); } catch (e) { ctl = null; }
+    var o = { method: 'POST', body: JSON.stringify(body) };
+    if (ctl) { o.signal = ctl.signal; tm = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 30000); }
+    return fetch(C.API_URL, o).then(function (r) { return r.text(); }).then(function (t) {
+      clearTimeout(tm);
+      var j; try { j = JSON.parse(t); } catch (e) { return { ok: false, error: 'busy', retry: true, message: 'Түр ачаалалтай байна. Хэсэг хүлээгээд дахин оролдоорой.' }; }
+      if (j && j.error === 'auth') { del('token'); del('me'); }
+      return j;
+    }, function () { clearTimeout(tm); return { ok: false, error: 'net', retry: true, message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+  }
+  function gvSoon(r) { return !r || r.error === 'unknown' || r.error === 'soon' || r.error === 'noapi' || r.error === 'bad'; }
+  function gvPay() { return C.L2_PAY_LIVE === true && !(G && G.payOpen === false); }
+  function gvBuy(primary) { return gvPay() ? link(gt('sgv.buy'), 'app.html#buy', primary) : zb('p', 'sgv.paysoon', null, 'l2-note'); }
+  function gvCache(r) { try { set('sgv:me', { t: Date.now(), pass: r.pass, stages: (r.stages || []).map(function (s) { return { id: s.id, name: s.name, range: s.range, best: s.best, attempts: s.attempts, passed: s.passed, open: s.open }; }) }); } catch (e) {} }
+  function gvBadge(s, why) {
+    if (global.ZTTStatus && ZTTStatus.badge) return el('span', { html: ZTTStatus.badge(s, why) }).firstChild;
+    return el('span', { 'class': 'zs-b zs-' + s, text: (s === 'done' ? '✓ ' : s === 'warn' ? '! ' : '○ ') + (why || '') });
+  }
+  function gvStateOf(s) { return s.passed ? { s: 'done' } : s.attempts ? { s: 'warn', why: gt('sgv.st.low', { p: (G && G.pass) || 80 }) } : { s: 'todo' }; }
+  // Танилцуулга заавар (эзэн 02:53: шинэ «Дүрмийн сорил»-ыг энгийнээр)
+  function gvIntro(lead) {
+    var pass = (G && G.pass) || 80, li = function (k, o) { return el('li', { 'data-zb': k, 'data-zbt': GT[k], text: gt(k, o) }); };
+    return card([
+      lead ? el('h1', { 'class': 'l2-h', 'data-zb': 'sgv.h1', text: gt('sgv.h1') }) : null,
+      lead ? zb('p', 'sgv.lead') : null,
+      el('h2', { 'data-zb': 'sgv.how.h', text: gt('sgv.how.h') }),
+      el('ul', { 'class': 'sr-ul sgv-how' }, [li('sgv.how.what'), li('sgv.how.n', { n: (G && G.n) || 25, m: (G && G.minutes) || 20 }), li('sgv.how.new'), li('sgv.how.stages'),
+        li('sgv.how.gate', { p: pass }), li('sgv.how.res', { p: pass }), li('sgv.how.prac', { n: (G && G.practiceN) || 15 }), li('sgv.how.free'), li('sgv.how.mist'), li('sgv.how.full')]),
+      zb('p', 'sgv.official', null, 'l2-mute')
+    ], lead ? 'sgv-intro' : 'sgv-intro l2-soft');
+  }
+  function gvFullCard() {
+    return card([el('h2', { 'data-zb': 'sgv.full.h', text: gt('sgv.full.h') }), zb('p', 'sgv.full.p'), link(gt('sgv.full.btn'), '#full?lvl=A1')], 'l2-soft sgv-full');
+  }
+  // Шатуудын жагсаалт: онцлох (ганц primary) = дуусгаагүй оролдлого эсвэл нээлттэй, тэнцээгүй эхний шат
+  function gvStages(r) {
+    var box = card([el('h2', { 'data-zb': 'sgv.stages.h', text: gt('sgv.stages.h') })], 'sgv-stages'), list = el('div', { 'class': 'sgv-list' });
+    var life = r && r.life, freeLeft = r && r.free && r.free.left > 0, prog = r && r.inProgress;
+    var hot = null;
+    if (r) (r.stages || []).forEach(function (s) { if (!hot && s.open && !s.passed && (life || (s.id === 's1' && freeLeft))) hot = s.id; });
+    if (prog) hot = prog.stage;
+    var stages = r ? r.stages : (GT._stages || []);
+    stages.forEach(function (s, i) {
+      var row = el('div', { 'class': 'sr-hist sgv-stage', 'data-stage': s.id });
+      row.appendChild(el('b', { 'class': 'sgv-sn', text: s.name }));
+      row.appendChild(el('span', { 'class': 'sgv-range', text: s.range }));
+      if (r) {
+        var st = gvStateOf(s); row.classList.add('zs-' + st.s);
+        if (s.attempts) row.appendChild(el('small', { text: gt('sgv.st.best', { p: s.best == null ? '—' : s.best, n: s.attempts }) }));
+        row.appendChild(gvBadge(st.s, st.s === 'warn' ? st.why : ''));   // ✓ Дууссан / ○ Үзээгүй / ! Анхаарах · 80%-иас доош (status.js)
+        var canStart = s.open && (life || (s.id === 's1' && freeLeft) || (prog && prog.stage === s.id));
+        if (prog && prog.stage === s.id) row.appendChild(btn(gt('sgv.cont'), function () { gvStart(s.id, false); }, 'l2-primary l2-wide'));
+        else if (canStart) row.appendChild(btn(s.attempts ? gt('sgv.again') : gt('sgv.start'), function () { gvStart(s.id, !!prog); }, (hot === s.id ? 'l2-primary ' : '') + 'l2-wide'));
+        else if (!s.open && life) row.appendChild(el('p', { 'class': 'l2-mute sgv-lock', text: '🔒 ' + gt('sgv.locked', { prev: (stages[i - 1] || {}).name || '', p: r.pass }) }));
+        else if (!life) row.appendChild(el('p', { 'class': 'l2-mute sgv-lock', text: '🔒 ' + gt(s.id === 's1' ? 'sgv.freeused' : 'sgv.lifeonly') }));
+      } else row.appendChild(el('p', { 'class': 'l2-mute sgv-lock', text: i === 0 ? gt('sgv.free1') : '🔒 ' + gt('sgv.lifeonly') }));
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    if (r && !life && r.free) {
+      box.appendChild(zb('p', r.free.left > 0 ? 'sgv.free.left' : 'sgv.free.used', null, 'l2-note'));
+      if (!r.free.left) box.appendChild(gvBuy(!hot));
+    }
+    if (r && (r.stages || []).some(function (s) { return s.attempts; })) box.appendChild(link(gt('sgv.hist'), '#gvh'));
+    return box;
+  }
+  function gvPracticeCard(r) {
+    var c = card([el('h2', { 'data-zb': 'sgv.prac.h', text: gt('sgv.prac.h') }), zb('p', 'sgv.prac.p', { n: (r && r.practiceN) || 15 })], 'sgv-prac');
+    if (r && r.life) c.appendChild(link(gt('sgv.prac.btn'), '#gvp'));
+    else c.appendChild(zb('p', 'sgv.lifeonly', null, 'l2-mute'));
+    return c;
+  }
+  function gvHome() {
+    if (!get('token', null)) {
+      var box = card([el('h2', { 'data-zb': 'sgv.login.h', text: gt('sgv.login.h') }), zb('p', 'sgv.login.p')]);
+      shell([gvIntro(true), box, gvStages(null), gvFullCard()]);
+      signIn(box);
+      return;
+    }
+    wait();
+    api2('me').then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'auth') return gvHome();
+        if (gvSoon(r)) return shell([gvIntro(true), card([zb('p', 'sgv.soon', null, 'l2-note')]), gvFullCard()]);
+        return fail(r);
+      }
+      G = r; gvCache(r);
+      var used = (r.stages || []).some(function (s) { return s.attempts; }) || r.inProgress;
+      var kids = used ? [gvStages(r), gvPracticeCard(r), gvIntro(false), gvFullCard()] : [gvIntro(true), gvStages(r), gvPracticeCard(r), gvFullCard()];
+      if (used) kids[0].insertBefore(el('h1', { 'class': 'l2-h', 'data-zb': 'sgv.h1', text: gt('sgv.h1') }), kids[0].firstChild);
+      shell(kids);
+    });
+  }
+  /* ---------- 25 асуулт ---------- */
+  function gvKeep() { if (GX) set('sgv:' + GX.attId, { ans: GX.ans, seq: GX.seq, page: GX.page }); }
+  function gvStart(stage, next) {
+    if (next && !global.confirm(gt('sgv.confirm.next'))) return;
+    wait(gt('sgv.wait'));
+    api2('start', { stage: stage, next: !!next }, 45000).then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'auth') return go('');
+        if (r.error === 'open') { if (global.confirm(gt('sgv.confirm.next'))) return gvStart(stage, true); return go(''); }
+        var kids = [el('h1', { 'class': 'l2-h', text: r.error === 'gate' ? gt('sgv.gate.h') : r.error === 'free' ? gt('sgv.free.h') : gt('sgv.err.h') }), el('p', { text: r.message || '' })];
+        if (r.error === 'free' || r.error === 'noaccess') { if (r.payOpen === false && G) G.payOpen = false; kids.push(gvBuy(true)); }
+        else if (r.error === 'gate' && r.prev) kids.push(btn(gt('sgv.again'), function () { gvStart(r.prev, false); }, 'l2-primary l2-wide'));
+        else if (!gvSoon(r)) kids.push(btn(gt('sgv.retry'), function () { gvStart(stage, next); }, 'l2-primary l2-wide'));
+        kids.push(link(gt('sgv.back'), '#?lvl=A1'));
+        return shell([card(kids)]);
+      }
+      var loc = get('sgv:' + r.attId, null) || {};
+      GX = { attId: r.attId, stage: r.stage, name: r.name, range: r.range, n: r.n, items: r.items, t0: r.t0, off: r.now - Date.now(), minutes: r.minutes,
+        ans: {}, seq: Math.max(r.seq || 0, loc.seq || 0), page: loc.page || 0 };
+      Object.keys(r.saved || {}).forEach(function (k) { GX.ans[k] = r.saved[k]; });
+      Object.keys(loc.ans || {}).forEach(function (k) { GX.ans[k] = loc.ans[k]; });
+      gvKeep(); set('sgv:cur', { attId: r.attId, stage: r.stage });
+      go('gvrun');
+    });
+  }
+  function gvAnswered(v) { return v != null && v !== '' && !(Array.isArray(v) && !v.length); }
+  function gvSave() { if (!GX) return Promise.resolve(); GX.seq++; gvKeep(); return api2('save', { attId: GX.attId, ans: GX.ans, seq: GX.seq }, 20000); }
+  function gvRun() {
+    if (!GX) { var cur = get('sgv:cur', null); if (cur) return gvStart(cur.stage, false); return go(''); }
+    if (gvTick) { clearInterval(gvTick); gvTick = null; }
+    var per = 5, pages = Math.ceil(GX.items.length / per), pg = Math.min(GX.page, pages - 1), from = pg * per, to = Math.min(GX.items.length, from + per);
+    var cnt = el('span', { 'class': 'sr-cnt' }), clock = el('span', { text: '…' });
+    var bar = el('div', { 'class': 'sr-timer sgv-timer', role: 'timer', 'aria-live': 'off' }, [el('span', { text: gt('sgv.run.q', { a: from + 1, b: to, n: GX.items.length }) }), cnt, clock]);
+    var count = function () { cnt.textContent = gt('sgv.run.done', { k: GX.items.filter(function (it) { return gvAnswered(GX.ans[it.id]); }).length, n: GX.items.length }); };
+    var limit = GX.minutes * 60000, warned = false;
+    var draw = function () {
+      var left = GX.t0 + limit - (Date.now() + GX.off), s = Math.max(0, Math.round(left / 1000));
+      clock.textContent = left > 0 ? Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60 : gt('sgv.run.over');
+      bar.className = 'sr-timer sgv-timer' + (left <= 0 ? ' over' : '');
+      if (left <= 0 && !warned) { warned = true; var c0 = root.querySelector('.sgv-run'); if (c0 && !root.querySelector('.sr-over')) c0.insertBefore(zb('p', 'sgv.run.overnote', null, 'l2-note sr-over'), c0.children[1] || null); }
+    };
+    var c = card([el('h1', { 'class': 'l2-h', text: GX.name + ' · ' + GX.range + (GX.n > 1 ? ' ' + gt('sgv.run.again') : '') })], 'sgv-run');
+    for (var i = from; i < to; i++) (function (it, num) {
+      c.appendChild(itemView(it, num, GX.ans[it.id], function (v) { GX.ans[it.id] = v; gvKeep(); count(); }));
+    })(GX.items[i], i + 1);
+    var nav = el('div', { 'class': 'l2-row sgv-nav' });
+    if (pg > 0) nav.appendChild(btn(gt('sgv.run.prev'), function () { GX.page = pg - 1; gvKeep(); gvSave(); gvRun(); }, ''));
+    if (pg < pages - 1) nav.appendChild(btn(gt('sgv.run.next'), function () { GX.page = pg + 1; gvKeep(); gvSave(); gvRun(); }, 'l2-primary'));
+    else nav.appendChild(btn(gt('sgv.run.send'), function () {
+      var miss = GX.items.filter(function (it) { return !gvAnswered(GX.ans[it.id]); }).length;
+      if (!global.confirm(miss ? gt('sgv.confirm.miss', { k: miss }) : gt('sgv.confirm.send'))) return;
+      gvSubmit();
+    }, 'l2-primary'));
+    c.appendChild(nav);
+    c.appendChild(zb('p', 'sgv.run.keep', null, 'l2-mute'));
+    shell([bar, c]);
+    count(); draw(); gvTick = setInterval(draw, 1000); tick = gvTick;
+  }
+  function gvSubmit() {
+    wait(gt('sgv.sending'));
+    api2('submit', { attId: GX.attId, ans: GX.ans }, 60000).then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'gone') { del('sgv:' + GX.attId); del('sgv:cur'); }
+        return shell([card([el('h1', { 'class': 'l2-h', text: gt('sgv.err.send') }), el('p', { text: r.message || gt('sgv.err.sendp') }),
+          btn(gt('sgv.resend'), gvSubmit, 'l2-primary l2-wide'), link(gt('sgv.back.run'), '#gvrun')])]);
+      }
+      del('sgv:' + GX.attId); del('sgv:cur');
+      var id = GX.attId; GX = null;
+      gvShow(r);
+      try { history.replaceState(null, '', '#gvres?att=' + id); } catch (e) {}
+    });
+  }
+  /* ---------- Дүн ---------- */
+  function gvQText(it) { return String(it.q || (it.tokens || []).join(' / ')).replace(/\*\*/g, ''); }
+  function gvMist(it) {
+    try {
+      if (!global.ZTTMistakes) return;
+      var q = gvQText(it), id = 's:' + it.id; if (!q) return;
+      if (it.ok) global.ZTTMistakes.ok({ id: id }); else global.ZTTMistakes.add({ id: id, en: q, mn: '', source: 'soril', lessonId: '' });   // асуулт л (зөв хариултгүй)
+    } catch (e) {}
+  }
+  function gvShow(r) {
+    var pass = r.pass || 80, kids = [];
+    var top = card([el('h1', { 'class': 'l2-h', text: gt('sgv.res.h', { s: r.name }) }),
+      el('p', { 'class': 'l2-mute', text: r.range + (r.date ? ' · ' + r.date : '') + (r.n > 1 ? ' · ' + gt('sgv.res.nth', { n: r.n }) : '') + (r.status === 'unfinished' ? ' · ' + gt('sgv.res.unfin') : '') }),
+      el('div', { 'class': 'sr-big', text: gt('sgv.res.big', { p: r.pct, r: r.right, n: r.total }) })], 'sgv-top ' + (r.passed ? 'zs-done' : 'zs-warn'));
+    top.appendChild(gvBadge(r.passed ? 'done' : 'warn', r.passed ? '' : gt('sgv.st.low', { p: pass })));
+    if (r.passed) top.appendChild(el('p', { 'class': 'l2-good', text: r.next ? gt('sgv.res.pass', { next: r.next.name }) : gt('sgv.res.passlast') }));
+    else top.appendChild(el('p', { text: gt('sgv.res.fail', { p: pass }) }));
+    if (r.late) top.appendChild(zb('p', 'sgv.res.late', null, 'l2-note'));
+    top.appendChild(zb('p', 'sgv.official', null, 'l2-mute'));
+    kids.push(top);
+    if (r.points && r.points.length) {
+      var pc = card([el('h2', { 'data-zb': 'sgv.res.pts', text: gt('sgv.res.pts') })], 'sgv-pts'), ul = el('ul', { 'class': 'mb-hist sgv-ptl' });
+      r.points.forEach(function (p) {
+        var li = el('li', { 'class': p.r === p.n ? 'zs-done' : 'zs-warn' }, [el('span', { html: md(p.mn) + ' — <b>' + p.r + '/' + p.n + '</b>' })]);
+        if (p.g && p.r < p.n) li.appendChild(el('a', { href: 'grammar.html#g=' + p.g, text: gt('sgv.res.lib') }));
+        ul.appendChild(li);
+      });
+      pc.appendChild(ul); kids.push(pc);
+    }
+    var rev = card([el('h2', { 'data-zb': 'sgv.res.q', text: gt('sgv.res.q') })]), wrong = r.items.filter(function (it) { return !it.ok; });
+    rev.appendChild(el('p', { text: wrong.length ? gt('sgv.res.wrong', { k: wrong.length }) : gt('sgv.res.allok') }));
+    if (!r.keyOpen) rev.appendChild(el('p', { 'class': 'l2-note', id: 'sgv-locked', text: gt(r.anyOpen ? 'sgv.res.locked2' : 'sgv.res.locked', { p: pass, s: r.name }) }));
+    r.items.forEach(function (it, i) {
+      gvMist(it);
+      var d = el('details', { 'class': 'sr-rev ' + (it.ok ? 'sgv-ok' : 'sgv-no') }, [el('summary', { lang: 'en', html: (it.ok ? '✓ ' : '✗ ') + '<span class="sr-num">' + (i + 1) + '.</span> ' + md(it.q || (it.tokens || []).join(' / ')) })]);
+      d.appendChild(it.locked ? hintView(it) : whyView(it, it.your == null ? '' : it.your, it.whyPick, it.ok));
+      if (!it.ok) d.open = false;
+      rev.appendChild(d);
+    });
+    kids.push(rev);
+    var act = card([], 'sgv-act');
+    if (r.passed && r.next && r.next.open) act.appendChild(btn(gt('sgv.res.next', { next: r.next.name }), function () { gvStart(r.next.id, false); }, 'l2-primary l2-wide'));
+    if (r.life) act.appendChild(btn(gt('sgv.again'), function () { gvStart(r.stage, false); }, (r.passed && r.next && r.next.open ? '' : 'l2-primary ') + 'l2-wide'));
+    else { act.appendChild(zb('p', 'sgv.free.used', null, 'l2-note')); act.appendChild(gvBuy(true)); }
+    act.appendChild(link(gt('sgv.back'), '#?lvl=A1'));
+    act.appendChild(link(gt('sgv.hist'), '#gvh'));
+    kids.push(act);
+    shell(kids);
+  }
+  function gvResult() {
+    var id = params().q.att; if (!id) return go('');
+    wait(); api2('result', { attId: id }).then(function (r) { if (!r.ok) return fail(r, '#?lvl=A1'); gvShow(r); });
+  }
+  function gvHist() {
+    if (!get('token', null)) return go('');
+    wait(); api2('history').then(function (r) {
+      if (!r.ok) return fail(r, '#?lvl=A1');
+      if (G) { G.stages = r.stages; } gvCache(r);
+      var list = card([el('h1', { 'class': 'l2-h', 'data-zb': 'sgv.hist', text: gt('sgv.hist') })]);
+      if (!r.list.length) list.appendChild(zb('p', 'sgv.hist.none'));
+      r.list.forEach(function (x) {
+        var b = el('button', { type: 'button', 'class': 'sr-hist', 'data-ov': String(x.pct), 'data-st': String(x.status || '') }, [
+          el('span', { text: x.name + ' · ' + x.pct + '%' }), el('span', { 'class': 'sr-pill', text: x.n === 1 ? gt('sgv.hist.first') : gt('sgv.res.nth', { n: x.n }) }),
+          el('small', { text: x.date + (x.status === 'unfinished' ? ' · ' + gt('sgv.res.unfin') : '') })]);
+        b.addEventListener('click', function () { go('gvres?att=' + x.attId); });
+        list.appendChild(b);
+      });
+      list.appendChild(link(gt('sgv.back'), '#?lvl=A1'));
+      shell([list]);
+    });
+  }
+  /* ---------- «Бие даан хийх»: дүрэм бүрээр 15 асуулт, хариулт бүрийг сервер шалгана ---------- */
+  function gvPractice() {
+    var pt = params().q.pt;
+    if (!get('token', null)) return go('');
+    if (!pt) {
+      wait(); return (G ? Promise.resolve(G) : api2('me')).then(function (r) {
+        if (!r.ok) return gvSoon(r) ? go('') : fail(r, '#?lvl=A1');
+        G = r;
+        if (!r.life) return shell([card([el('h1', { 'class': 'l2-h', text: gt('sgv.prac.h') }), zb('p', 'sgv.lifeonly'), gvBuy(true), link(gt('sgv.back'), '#?lvl=A1')])]);
+        var groups = [['g', 'sgv.prac.g'], ['x', 'sgv.prac.x'], ['vocab', 'sgv.prac.v']], kids = [card([el('h1', { 'class': 'l2-h', text: gt('sgv.prac.h') }), zb('p', 'sgv.prac.p', { n: r.practiceN || 15 })])];
+        groups.forEach(function (gr) {
+          var pts = (r.points || []).filter(function (p) { return p.kind === gr[0]; }); if (!pts.length) return;
+          var c = card([el('h2', { 'data-zb': gr[1], text: gt(gr[1]) })], 'sgv-pgrp');
+          pts.forEach(function (p) {
+            var a = el('a', { 'class': 'sr-btn sgv-pt', href: '#gvp?pt=' + encodeURIComponent(p.id), html: md(p.mn) });
+            c.appendChild(a);
+          });
+          kids.push(c);
+        });
+        kids.push(card([link(gt('sgv.back'), '#?lvl=A1')]));
+        shell(kids);
+      });
+    }
+    wait(); api2('practice', { point: pt }).then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'noaccess') return shell([card([el('h1', { 'class': 'l2-h', text: gt('sgv.prac.h') }), el('p', { text: r.message || '' }), gvBuy(true), link(gt('sgv.back'), '#?lvl=A1')])]);
+        return fail(r, '#gvp');
+      }
+      var i = 0, right = 0, title = gt('sgv.prac.t', { t: String(r.mn || '').replace(/\*\*/g, '') });
+      var show = function () {
+        if (i >= r.items.length) {
+          return shell([card([el('h1', { 'class': 'l2-h', text: title }), el('div', { 'class': 'sr-big', text: right + ' / ' + r.items.length }),
+            el('p', { text: right === r.items.length ? gt('sgv.prac.all') : gt('sgv.prac.end') }),
+            r.g ? link(gt('sgv.res.lib'), 'grammar.html#g=' + r.g) : null,
+            btn(gt('sgv.prac.more'), function () { route(); }, 'l2-primary l2-wide'), link(gt('sgv.prac.list'), '#gvp')])]);
+        }
+        var it = r.items[i], val = null, c = card([el('h1', { 'class': 'l2-h', text: title }), el('p', { 'class': 'l2-mute', text: (i + 1) + ' / ' + r.items.length })]);
+        var view = itemView(it, 0, null, function (v) { val = v; });
+        c.appendChild(view);
+        var res = el('div', { 'aria-live': 'polite' }), busy = false;
+        var chk = btn(gt('sgv.prac.check'), function () {
+          if (busy) return;
+          if (!gvAnswered(val) && !global.confirm(gt('sgv.prac.empty'))) return;
+          busy = true; chk.disabled = true; chk.textContent = gt('sgv.prac.checking');
+          api2('check', { pid: r.pid, id: it.id, a: val }).then(function (x) {
+            busy = false;
+            if (!x.ok) { chk.disabled = false; chk.textContent = gt('sgv.prac.check'); res.innerHTML = ''; res.appendChild(el('p', { 'class': 'l2-note', text: x.message || gt('sgv.err.h') })); return; }
+            var R = x.item; if (R.ok) right++;
+            gvMist(R);
+            [].forEach.call(view.querySelectorAll('button,input'), function (b) { b.disabled = true; if (b.classList.contains('sr-opt')) { if (!R.locked && b.textContent === R.a) b.classList.add('ok'); else if (b.textContent === val && !R.ok) b.classList.add('no'); else if (b.textContent === val && R.ok) b.classList.add('ok'); } });
+            if (chk.parentNode) chk.parentNode.removeChild(chk);
+            res.innerHTML = '';
+            res.appendChild(el('p', { 'class': R.ok ? 'l2-good' : 'l2-bad', html: '<b>' + (R.ok ? gt('sgv.prac.ok') : gt('sgv.prac.no')) + '</b>' }));
+            res.appendChild(R.locked ? hintView(R) : whyView(R, val == null ? '' : val, R.whyPick, R.ok));
+            if (R.locked && !R.ok) res.appendChild(zb('p', 'sgv.prac.lockednote', null, 'l2-mute'));
+            res.appendChild(btn(i + 1 < r.items.length ? gt('sgv.prac.nextq') : gt('sgv.prac.sum'), function () { i++; show(); }, 'l2-primary l2-wide'));
+          });
+        }, 'l2-primary l2-wide');
+        c.appendChild(chk); c.appendChild(res);
+        shell([c]);
+      };
+      show();
+    });
+  }
+
   /* ---------- Чиглүүлэгч ---------- */
   function route() {
     stopTick();
@@ -728,15 +1043,20 @@
     if (p === 'result') return result();
     if (p === 'history') return hist();
     if (p === 'practice') return practice();
-    return home();
+    if (p === 'full') return fullHome();
+    if (p === 'gvrun') return gvRun();
+    if (p === 'gvres') return gvResult();
+    if (p === 'gvh') return gvHist();
+    if (p === 'gvp') return gvPractice();
+    return gvHome();   // v2_soril_talk: «Дүрмийн сорил»
   }
   function startApp() {
     root = doc.getElementById('sr');
     global.addEventListener('hashchange', route);
     // Хуудас хаагдахаас өмнө нээлттэй хэсгийг сервер рүү хадгална (кэш, 6 цаг)
-    doc.addEventListener('visibilitychange', function () { if (doc.hidden && A) ['gv', 'rd', 'ls'].forEach(function (p) { if (A.ps[p] && !A.done[p]) saveServer(p); }); });
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden && A) ['gv', 'rd', 'ls'].forEach(function (p) { if (A.ps[p] && !A.done[p]) saveServer(p); }); if (doc.hidden && GX) gvSave(); });
     route();
   }
-  global.ZTT_SORIL = { _t: { okLocal: okLocal, words: words, md: md, params: params } };
+  global.ZTT_SORIL = { _t: { okLocal: okLocal, words: words, md: md, params: params, gt: gt } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', startApp); else startApp();
 })(window);

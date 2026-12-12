@@ -24,6 +24,8 @@
     var pg = h.split('?')[0], q = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?')) : '', lv = (/[?&]lvl=([A-Z0-9]+)/.exec(q) || [])[1];
     if (!pg || pg === '' || /^\?/.test(h)) return null;
     if (/^part-/.test(pg)) return '#run' + (lv ? '?lvl=' + lv : '');
+    if (/^(run|buy|sample|result|history|practice)$/.test(pg)) return '#full' + (lv ? '?lvl=' + lv : '');   // v2_soril_talk: «Бүтэн сорил»-ын хуудас → #full
+    if (pg === 'gvp' && /[?&]pt=/.test(q)) return '#gvp';
     return '#' + (lv ? '?lvl=' + lv : '');
   }
   // { href: эцгийн хаяг } эсвэл { act: функц }; null = товч хэрэггүй (нүүр хуудас)
@@ -75,7 +77,7 @@
     return any;
   }
   var bar = null;
-  function mainEl() { return doc.querySelector('main'); }
+  function mainEl() { return doc.querySelector('main') || doc.querySelector('.wrap > .card');   /* audit #2: privacy.html */ }
   function place() {
     var m = mainEl(); if (!m || !m.parentNode) return;
     if (!bar) {
@@ -85,17 +87,33 @@
     }
     var anchor = m, pv = m.previousElementSibling, nb = doc.getElementById('nv-back');
     if (pv && pv.classList && pv.classList.contains('ol-about')) anchor = pv;
-    if (nb && nb.parentNode) anchor = nb;   // learn.html: хуучин «← Бүх хэсэг»-ийн байранд (Үгийн сан, Толь бичиг main-ээс дээр)
+    if (nb && nb.parentNode) anchor = nb;
+    var hub = doc.getElementById('nv-hub'); if (hub && doc.body.classList.contains('nv-home')) anchor = hub;   // audit #2: «Бүх хэсэг» — зүүн дээд буланд   // learn.html: хуучин «← Бүх хэсэг»-ийн байранд (Үгийн сан, Толь бичиг main-ээс дээр)
     if (bar.nextElementSibling !== anchor || bar.parentNode !== anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
     var cs = g.getComputedStyle(m);
     bar.style.maxWidth = cs.maxWidth !== 'none' ? cs.maxWidth : '';
     bar.style.paddingLeft = cs.paddingLeft;
     bar.style.boxSizing = cs.boxSizing;
   }
+
+  // audit 2026-12-13 #3: «Тухай» мөр h1-ийн ЯГ ДООР (сорил, ярилцах, тоглоом — h1-ийг скрипт зурдаг тул мөрийг h1-ийн ард зөөнө; дэд хуудсанд нуух)
+  var AB = { 'soril.html': function () { var h = hash().split('?')[0]; return h === '' || h === 'full'; },
+    'talk.html': function () { return !!doc.querySelector('#tk .tk-list'); },
+    'game.html': function () { return !(g.history.state && g.history.state.gm); } };
+  var abEl = null;
+  function aboutPos() {
+    var f = file(), ok = AB[f]; if (!ok) return;
+    abEl = abEl || doc.querySelector('.ol-about[data-zb]'); if (!abEl) return;
+    var root = mainEl(), h1 = root && root.querySelector('h1');
+    if (!h1 || !ok()) { abEl.hidden = true; return; }
+    abEl.hidden = false;
+    if (h1.nextElementSibling !== abEl) h1.parentNode.insertBefore(abEl, h1.nextSibling);
+  }
   var busy = false;
   function update() {
     if (busy) return; busy = true;
     try {
+      try { aboutPos(); } catch (e) {}
       var p = parent(), hasX = engineX();
       if (!p) { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); return; }
       place();

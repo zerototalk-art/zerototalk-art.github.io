@@ -71,7 +71,7 @@
     order.forEach(function (x) { var k = norm(x[field]); if (out.length < n && !seen[k]) { seen[k] = 1; out.push(x[field]); } });
     return shuffle(out, rnd);
   }
-  // «Сонсоод таних»: дуудлага төстэй сонголтыг (sim) түрүүлнэ (design M8). simOnly: зөвхөн sim (Шат 5-аас)
+  // «Сонсоод ол»: дуудлага төстэй сонголтыг (sim) түрүүлнэ (design M8). simOnly: зөвхөн sim (Шат 5-аас)
   function listenOpts(w, n, words, rnd, simOnly) {
     rnd = rnd || Math.random; n = n || 4;
     var out = [w.en], seen = {}; seen[norm(w.en)] = 1;
@@ -382,7 +382,7 @@
     var t = k === 'race' ? 'Би 1 минутын уралдаанд ' + s + ' оноо авлаа!'
       : k === 'match' ? 'Би англи, монгол үгийн 15 хосыг ' + secs(s) + ' секундэд оллоо!'
       : k === 'spell' ? 'Би англи үг угсрах тоглоомд ' + s + ' оноо авлаа!'
-      : k === 'listen' ? 'Би англи үг сонсож таних тоглоомд ' + s + ' оноо авлаа!'
+      : k === 'listen' ? 'Би «Сонсоод ол» тоглоомд ' + s + ' оноо авлаа!'
       : k === 'quiz' ? 'Би англи хэлний сорилд ' + s + ' оноо авлаа!'
       : 'Би англи өгүүлбэр угсрах тоглоомд ' + s + ' оноо авлаа!';
     return t + ' Та намайг давж чадах уу?';
@@ -413,7 +413,7 @@
     if (k === 'match') s = Math.max(50, s);
     return base + '?ch=' + seed + '&k=' + k + '&s=' + s + (idx ? '&i=' + idx : '') + (n ? '&n=' + encodeURIComponent(n) : '');
   }
-  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', listen: 'Сонсоод таних', quiz: 'Сорил' };
+  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', listen: 'Сонсоод ол', quiz: 'Сорил' };
   function chalText(ch) {
     return (ch.n || 'Найз тань') + ' таныг «' + MODE_NAME[ch.k] + '» тоглоомд уралдахыг урьж байна. Түүний амжилт: ' + scoreText(ch.k, ch.s) + '. Та давж чадах уу?';
   }
