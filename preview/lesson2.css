@@ -667,6 +667,7 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 .l2 .lf2-skipped{margin:.3em 0}
 .l2 .lf2-hint .l2-big{margin:.3em 0}
 .l2 .lf2-hint .lf2-ht{color:#1D4ED8}
+.l2 .lf2-hint .lf2-hm{margin:8px 0 2px;font-weight:600}
 .l2 .lf2-errd{margin:.6em 0}
 .l2 .lf2-errd>summary{cursor:pointer;font-weight:600;padding:.5em 0;min-height:40px}
 .l2 .hf-scale{margin:.2em 0 .6em}

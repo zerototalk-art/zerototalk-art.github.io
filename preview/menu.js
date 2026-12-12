@@ -76,7 +76,7 @@
     var bar = doc.querySelector('header.ds-bar, .ds-bar');
     if (!bar) {
       bar = doc.createElement('header'); bar.className = 'ds-bar';
-      bar.innerHTML = '<div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас">' + DLOGO + '<span>Zero to Talk</span><small class="ds-slogan" data-zb="brand.slogan">Тэгээс эхэлж, англиар ярь</small></a>' +
+      bar.innerHTML = '<div class="ds-bar-in"><a class="ds-logo" href="./" aria-label="Zero to Talk нүүр хуудас">' + DLOGO + '<span>Zero to Talk</span><small class="ds-slogan" data-zb="brand.slogan">Та англиар огт ярьдаггүй байж болно. Тэгээс эхэлж сурцгаая.</small></a>' +
         '<nav class="ds-nav" aria-label="Үндсэн цэс"></nav></div>';   // owner_layout: уриатай, «Туршилтын хичээл» цэсэнд
       var f0 = doc.body.firstElementChild;
       while (f0 && /(^|\s)(skip|ds-skip)(\s|$)/.test(String(f0.className || ''))) f0 = f0.nextElementSibling;
