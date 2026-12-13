@@ -39,6 +39,15 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   /* ================= Туслах ================= */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function bold(h) { return h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function seeHtml(list) {   // grammar_see v1: «Холбоотой» — өөр хичээл, Дүрмийн сангийн карт руу
+    if (!list || !list.length) return '';
+    var li = list.map(function (x) {
+      var m = /^([lg]):([A-Za-z0-9_-]+)$/.exec(String(x && x.to || '')); if (!m) return '';
+      var href = m[1] === 'l' ? 'lesson2.html?l=' + m[2] + '#' + m[2] : 'grammar.html#g=' + m[2];
+      return '<li><a class="l2-see-a" href="' + href + '">' + fmt(x.label || (m[1] === 'l' ? m[2] : 'Дүрмийн сан')) + '</a></li>';
+    }).join('');
+    return li ? '<aside class="l2-see"><h3>Холбоотой: дэлгэрэнгүй үзэх</h3><ul>' + li + '</ul></aside>' : '';
+  }
   function fmt(s) { return bold(esc(s)).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0'); }   // «79 000₮» мөр дундуур тасрахгүй
   function rich(s) { return bold(esc(s)).replace(/\[([^\]]+)\]/g, '<u class="l2-slot">$1</u>'); }
   function plain(s) { return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/\[([^\]]+)\]/g, '$1'); }
@@ -1809,7 +1818,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       phrases: function (s) { return newHtml(s); },
       spelling: function (s) { return '<div class="l2-card"><p>' + fmt(s.rule) + '</p></div>' + itemsHtml(s.items, s.id + '.i'); },
       grammar: function (s) {
-        return explainHtml(s) + otRestOpen(s) + tableHtml(s.table) + errorsHtml(s.errors) +
+        return explainHtml(s) + otRestOpen(s) + tableHtml(s.table) + errorsHtml(s.errors) + seeHtml(s.see) +
           (s.check && s.check.length ? '<h3>Шалгах асуулт</h3>' + itemsHtml(s.check, s.id + '.c') : '') + '</div>';
       },
       exercise: function (s) {
@@ -2250,7 +2259,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var consumed = { dialogue: 1, context: 1, read: 1, shop: 1 };   // try7a: shop алхам scene-ээ өөрөө харуулна (давхардал, эзэн 2026-12-05)
       if (s.scene && !consumed[s.type] && s.type !== 'roleplay') h += '<p class="l2-scene">' + fmt(s.scene) + '</p>';
       if (s.img && !consumed[s.type] && img(s.img, true)) h += '<figure class="l2-fig">' + img(s.img, true) + '</figure>';
-      h += body;
+      h += body + (s.type === 'grammar' ? '' : seeHtml(s.see));   // grammar_see v1: давтлага, Г хичээлийн алхамд ч
       var used = { letters_lookalike: 1, alphabet: 1, numbers: 1, dialogue: 1, vocab: 1, phrases: 1, exercise: 1, prepare: 1, repeat: 1 };
       if (!used[s.type] && s.notes) h += notesHtml(s.notes);
       if (s.errors && !{ grammar: 1, vocab: 1, phrases: 1, write: 1 }[s.type]) h += errorsHtml(s.errors);

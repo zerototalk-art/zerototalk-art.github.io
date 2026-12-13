@@ -195,3 +195,6 @@ html body .zs-todo.zl-item,html body .l2 .zs-todo.l2-li{box-shadow:inset 4px 0 0
 .zl-time{font:600 15px var(--v-font);color:var(--v-mute);font-variant-numeric:tabular-nums;min-width:5.5em}
 .zl-lines.zl-tap li{cursor:pointer}
 .zl-lines.zl-tap li:hover{background:var(--v-alt-50)}
+
+/* grammar_see v1 */
+.l2-see{margin:14px 0;padding:12px 14px;border-radius:12px;background:#F2F6FF;border:1px solid #C9D6F2}.l2-see h3{margin:0 0 6px;font-size:1rem}.l2-see ul{margin:0;padding-left:1.1em}.l2-see li{margin:4px 0}.l2-see-a{font-weight:600}
