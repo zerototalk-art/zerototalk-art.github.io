@@ -590,11 +590,14 @@
   var XT = "Нэмэлт үг", NOAUD = {};   // бичлэггүй нэмэлт үгийн бичвэр → сонсох товчгүй
   function extras() {
     if (!g.fetch || SET.__x) return; SET.__x = 1;
-    fetch('telekh.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    // media_1213: «Нэмэлт үг»-ийн бичлэгийн id-г зөвхөн lessons2/audio/index.json-д байвал үлдээнэ (бичлэггүй бол сонсох товчгүй хэвээр)
+    Promise.all([fetch('telekh.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }),
+      fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (dd) {
+      var d = dd[0], AH = {}; (Array.isArray(dd[1]) ? dd[1] : []).forEach(function (x) { AH[String(typeof x === 'string' ? x : (x && x.id) || '').replace(/\.mp3$/, '')] = 1; });
       var sets = d && d.sets && typeof d.sets === 'object' ? d.sets : {}, n = 0;
       Object.keys(sets).forEach(function (sid) {
         var base = SET[sid], list = sets[sid]; if (!base || !(list instanceof Array) || SET[sid + '-x']) return;
-        var ws = list.filter(function (w) { return w && w.en && w.mn && !WORD[key(w.en)]; }).map(function (w) { return { en: String(w.en), mn: String(w.mn), col: String(w.col || w.en), cmn: String(w.cmn || w.mn), ex: String(w.ex || w.en), exmn: String(w.exmn || ''), conf: w.conf instanceof Array ? w.conf : [], alt: w.alt instanceof Array ? w.alt : [], aid: w.aid || '', xaid: w.xaid || '', caid: w.caid || '', say: w.say || '' }; });
+        var ws = list.filter(function (w) { return w && w.en && w.mn && !WORD[key(w.en)]; }).map(function (w) { return { en: String(w.en), mn: String(w.mn), col: String(w.col || w.en), cmn: String(w.cmn || w.mn), ex: String(w.ex || w.en), exmn: String(w.exmn || ''), conf: w.conf instanceof Array ? w.conf : [], alt: w.alt instanceof Array ? w.alt : [], aid: AH[w.aid] ? w.aid : '', xaid: AH[w.xaid] ? w.xaid : '', caid: AH[w.caid] ? w.caid : '', say: w.say || '' }; });
         if (!ws.length) return;
         var xs = { id: sid + '-x', title: base.title + ' — ' + XT, stage: base.stage, date: '', codes: [], lesson: '', words: ws, x: 1, lno: base.lno };
         ws.forEach(function (w) { w.sid = xs.id; WORD[key(w.en)] = w; ALL.push(w); if (!w.aid) NOAUD[w.en] = 1; if (!w.caid) NOAUD[w.col] = 1; if (!w.xaid) NOAUD[w.ex] = 1; });

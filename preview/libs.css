@@ -190,3 +190,8 @@ html body .zs-todo.zl-item,html body .l2 .zs-todo.l2-li{box-shadow:inset 4px 0 0
 #mp-prog .l2-hist th,#mp-prog .l2-hist td{overflow-wrap:anywhere;word-break:normal;padding-left:4px;padding-right:4px}
 #mp-prog .l2-tscroll{overflow-x:auto;max-width:100%}
 #mp-prog .l2-tscroll .l2-hist{font-size:13px}
+
+/* media_1213 */
+.zl-time{font:600 15px var(--v-font);color:var(--v-mute);font-variant-numeric:tabular-nums;min-width:5.5em}
+.zl-lines.zl-tap li{cursor:pointer}
+.zl-lines.zl-tap li:hover{background:var(--v-alt-50)}
