@@ -190,6 +190,8 @@ html body .zs-todo.zl-item,html body .l2 .zs-todo.l2-li{box-shadow:inset 4px 0 0
 #mp-prog .l2-hist th,#mp-prog .l2-hist td{overflow-wrap:anywhere;word-break:normal;padding-left:4px;padding-right:4px}
 #mp-prog .l2-tscroll{overflow-x:auto;max-width:100%}
 #mp-prog .l2-tscroll .l2-hist{font-size:13px}
+/* a2 libs: Суурь шатны картын «Хиймэл оюунтай бататгах» нуух мөрийг S-TALK устгав (2026-12-13: talk.gs/talk_a2.json gr_g23…gr_g45) */
+.zl-a2own{margin:8px 0 12px}
 
 /* media_1213 */
 .zl-time{font:600 15px var(--v-font);color:var(--v-mute);font-variant-numeric:tabular-nums;min-width:5.5em}

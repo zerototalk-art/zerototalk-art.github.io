@@ -29,3 +29,6 @@
 .tk-box button.tk-wd{border:0!important;background:none!important;padding:2px 0!important;min-height:32px!important;box-shadow:none!important;width:auto!important;border-radius:0!important;text-decoration:underline dotted;text-underline-offset:3px}
 .tk-nb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:var(--v-alt-50,#FFF1D6);color:var(--v-alt-ink,#7A4300)}
 .tk-mn{color:var(--mute,#55566E)}
+
+/* a2_sides S-TALK */
+.tk-unit{font-size:18px;margin:14px 0 6px}

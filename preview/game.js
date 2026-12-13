@@ -4,6 +4,7 @@ function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam 
 function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
 function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
 function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
+/* game_a2 v1 (2026-12-13): Суурь шат — games_a2.json, «Анхан шат | Суурь шат» (review/game_a2_patch.py). */
 /* Zero to Talk — Тоглоомын төв v2 (game.html). Гадны сан, CDN ашиглахгүй.
    Цэвэр логик: game-core.js (GMCore). Энд: DOM, дуу, хадгалалт, урсгал.
    v1-ээс хадгалсан: дууг нээх (iOS unlock), дуугүй/дотоод хөтөч илрүүлэх, хуваалцах урсгал, цагийн хамгаалалт (G === g && !g.over),
@@ -15,6 +16,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   var C = window.GMCore;
   var app = document.getElementById('app'), live = document.getElementById('gm-live');
   var DATA = null, AUD = {}, timer = null, homeTimer = null, G = null;
+  /* game_a2 v1: Суурь шат — D1 = games.json (Анхан шат), D2 = games_a2.json (зөвхөн A2 харагдах үед), LVG = сонгосон шат. */
+  var D1 = null, D2 = null, A2IX = null, LVG = 'a1', CH_LV = /[?&]lv=a2(?:&|#|$)/.test(location.search) ? 'a2' : 'a1';
   var SITE = 'https://zerototalk-art.github.io/', GAME_URL = SITE + 'game.html';
   var UA = navigator.userAgent || '', AND = /Android/i.test(UA), INAPP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(UA);
   var TTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance), SOUND = TTS, NO_EN_VOICE = false;
@@ -212,6 +215,40 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function speakTier() { if (!MIC || INAPP) return 'C'; return SR ? 'A' : (GUM && MR) ? 'B' : 'C'; }
 
   /* ---------- Явц: оноо, түвшин, тасралтгүй өдөр, давтлага ---------- */
+  function lvData() { return LVG === 'a2' && D2 ? D2 : D1 || DATA; }   // game_a2 v1
+  function a2Owner() {                                // lesson2.js a2Owner()-той ижил
+    try { if (localStorage.getItem('ztt_edit')) return true; var me = JSON.parse(localStorage.getItem('ztt:me') || 'null'); if (me && String(me.email || '').toLowerCase() === 'zerototalk@gmail.com') return true; } catch (e) {}
+    var P = l2prog(); return !!(P && P.srv && Array.isArray(P.srv.unlocked) && P.srv.unlocked.indexOf('a2_u20_9') >= 0);   // lv_server v1: эзэмшигчийн жагсаалт
+  }
+  function a2Fetch() {                                // a2_index.json → (эзэмшигч эсвэл open) → games_a2.json; алдаа бүр → null
+    var j = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); };
+    return j('lessons2/a2_index.json').then(function (ix) {
+      if (!ix || !(a2Owner() || ix.open === true)) return null;
+      return j('games_a2.json').then(function (d) { return d ? { ix: ix, data: d } : null; });
+    }).catch(function () { return null; });
+  }
+  function a2Ready(x) {
+    var d = x && x.data;
+    if (d && d.words && d.words.length >= 8 && d.quiz) {
+      if (!Array.isArray(d.sentences) || d.sentences.length < 3) d.sentences = [];
+      D2 = d; A2IX = x.ix;
+      var M = {}; (A2IX.lessons || []).forEach(function (m) { M[m.id] = m; });
+      Object.keys(D2.units || {}).forEach(function (u) { (D2.units[u] || []).forEach(function (l) { var m = M[l.id]; if (m) { l.no = m.no; l.unit = m.unit; l.unitName = m.unitName; } }); });
+    }
+    if (CH && CH_LV === 'a2' && !D2) CH = null;        // Суурь шатны урилга, гэхдээ энд A2 нээлттэй биш
+    LVG = D2 && (CH ? CH_LV === 'a2' : sget('lv', 'a1') === 'a2') ? 'a2' : 'a1';
+    DATA = lvData();
+  }
+  function lvSwitch() {                               // «Анхан шат | Суурь шат» (lesson2 «Хичээлүүд»-ийн шат сонгохтой ижил)
+    if (!D2) return null;
+    var box = h('div', 'gm-lv'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Шат сонгох');
+    [['a1', 'Анхан шат'], ['a2', 'Суурь шат']].forEach(function (x) {
+      var b = btn('', x[1], function () { if (LVG === x[0]) return; LVG = x[0]; sset('lv', LVG); home(); say(x[1] + ' сонгогдлоо.'); });
+      b.setAttribute('aria-pressed', LVG === x[0] ? 'true' : 'false'); box.appendChild(b);
+    });
+    return box;
+  }
+  function bestKey(k) { return (LVG === 'a2' ? 'best:a2:' : 'best:') + k; }
   function ltMap() { var m = sget('lt', {}); return m && typeof m === 'object' ? m : {}; }
   function wKey(w) { return 'w:' + w.en; }
   function sKey(s) { return 's:' + s.id; }
@@ -470,7 +507,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (k === 'listen' && !SOUND) off = 'Энэ тоглоомыг тоглохын тулд хуудсаа Chrome эсвэл Safari хөтчөөр нээгээрэй.';
     if (off || !CTA[k]) b.appendChild(h('span', '', off || m[3]));
     else { b.appendChild(h('span', 'gm-cta', CTA[k][0])); b.appendChild(h('span', 'gm-val', ctaVal(k))); }   // game_cta
-    var best = sget('best:' + k, null);
+    var best = sget(bestKey(k), null);   // game_a2 v1
     if (typeof best === 'number' && isFinite(best) && !off) b.appendChild(h('span', 'gm-best', 'Таны дээд амжилт: ' + C.scoreText(k, best)));
     var u = UNLOCK[k];
     if (u && !off && SOUND && lv() < u[0]) b.appendChild(h('span', 'gm-lock', '🔒 ' + u[1]));
@@ -513,6 +550,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   }
   function home() {
     quit(); G = null; evalSound(); fresh();
+    if (D1) { DATA = lvData(); MN2EN = null; }        // game_a2 v1
     var r5 = d5Rec(today());                           // 5 дахь хариултын дараа хуудсаа хаасан бол оноог нөхөж бичнэ (game2_fe M4)
     if (r5 && r5.res.length >= 5 && !r5.aw) { award({}, C.xpFor('daily', { res: r5.res })); sset('d5:' + today(), { res: r5.res, aw: 1 }); }
     if (!CH && DQ == null && /[?&](ch|d)=/.test(location.search)) stripParams();
@@ -542,6 +580,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       app.appendChild(sb);
     }
     app.appendChild(h('h2', 'gm-h2', 'Тоглоомууд'));
+    var lsw = lvSwitch(); if (lsw) app.appendChild(lsw);   // game_a2 v1
+    if (LVG === 'a2' && D2) {
+      app.appendChild(h('p', 'gm-note gm-lvn', 'Суурь шатны тоглоом: 0–12-р бүлгийн ' + D2.words.length + ' үг, хэллэг, ' + (D2.sentences || []).length + ' өгүүлбэр. «Өдрийн 5» нь Анхан шатных хэвээр.'));
+      if (!(A2IX && A2IX.open === true)) app.appendChild(h('p', 'gm-note gm-lvn', 'Эзэмшигчийн харагдац: Суурь шатны тоглоом танд нээлттэй. Бусад хэрэглэгч зөвхөн Анхан шатны тоглоомыг харна.'));
+    }
     MODES.forEach(function (m) { var c = modeCard(m); if (c) app.appendChild(c); });
     var row = h('div', 'gm-row');
     var tg = btn('gm-tog', '', function () {
@@ -551,7 +594,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var paint = function () { tg.innerHTML = (FX.on ? SVG.bell : SVG.off) + '<span>' + (FX.on ? 'Дохионы дуу: асаалттай' : 'Дохионы дуу: унтраалттай') + '</span>'; tg.setAttribute('aria-pressed', FX.on ? 'true' : 'false'); };
     paint(); row.appendChild(tg); app.appendChild(row);
     app.appendChild(h('p', 'gm-note', 'Дохионы дуу гэдэг нь зөв, буруу хариулт, цагийн богино дохио юм. Энэ товчийг унтраасан ч англи үгийн дуудлага сонсогдоно. Дуудлагыг «Сонсох» товчоор дахин сонсож болно.'));
-    app.appendChild(h('p', 'gm-note', 'Тоглоомын үгсийг Zero to Talk сургалтын эхний ' + lessons().length + ' хичээлээс авсан. Туршилтын хичээлийг үнэгүй үзэж болно.'));
+    app.appendChild(h('p', 'gm-note', LVG === 'a2' && D2 ? 'Тоглоомын үгсийг Zero to Talk сургалтын Суурь шатны ' + lessons().length + ' хичээлээс авсан.' : 'Тоглоомын үгсийг Zero to Talk сургалтын эхний ' + lessons().length + ' хичээлээс авсан. Туршилтын хичээлийг үнэгүй үзэж болно.'));   // game_a2 v1
     hubLayout();
     mascot('home');
     focusEl(hero && hero.firstChild ? hero.firstChild : h1);
@@ -573,6 +616,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function lessons() { var out = []; Object.keys(DATA.units || {}).sort(function (a, b) { return a - b; }).forEach(function (u) { (DATA.units[u] || []).forEach(function (x) { out.push(x); }); }); return out; }
   function l2prog() { try { var v = JSON.parse(localStorage.getItem('ztt:l2:prog') || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   function lessonOpen(id, P) {                         // lesson2.js isOpen()-той ижил дүрэм (1-р бүлэг хүртэл үнэгүй)
+    if (/^a2_/.test(String(id)) && a2Owner()) return true;   // game_a2 v1
     var ls = lessons(), i = -1, k;
     for (k = 0; k < ls.length; k++) if (ls[k].id === id) i = k;
     if (i <= 0) return i === 0 && !!(P.srv && Array.isArray(P.srv.unlocked) && P.srv.unlocked.indexOf(id) >= 0);   // 2026-12-03: сургалтын хичээл бүгд төлбөртэй
@@ -594,7 +638,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (!f) return { href: 'lesson2.html?src=game#u0_0', lesson: null, words: null, trial: true };   // game_cta: эх сурвалж «game»   // нээлттэй хичээлгүй бол туршилтын хичээл
     return { href: 'lesson2.html#' + f.id, lesson: f, words: null };
   }
-  function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : ztC4Ref(c.lesson) + ' хичээлийг үзэх'; }
+  function ctaLabel(c) { return c.trial || !c.lesson ? 'Үнэгүй туршилтын хичээл үзэх' : (/^a2_/.test(c.lesson.id) ? 'Суурь шатны ' : '') + ztC4Ref(c.lesson) + ' хичээлийг үзэх'; }   // game_a2 v1
   function ctaText(c) {                                // game_cta: хичээлийн товчны доорх нэг мөр
     if (c.words && c.lesson) return 'Таны алдсан **' + c.words.join('**, **') + '** зэргийг «' + ztC4Lab(c.lesson) + ' · ' + c.lesson.title + '» хичээлд заадаг.';
     if (c.trial || !c.lesson) return TRY_VAL;
@@ -627,8 +671,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (window.ZTTMember && !ZTTMember.gate('game:' + kind, function () { start(kind, o); })) return;   // өдөрт 3 үнэгүй зүйл (membership_patch.py)
     quit(); unlock();
     try { if (inGame()) history.replaceState({ gm: 1 }, ''); else history.pushState({ gm: 1 }, ''); } catch (e) {}
+    DATA = kind === 'daily' && D1 ? D1 : lvData();   // game_a2 v1: «Өдрийн 5» нэг л багц (Анхан шат)
     var ch = o.ch || null, seed = ch ? ch.seed : C.newSeed(), W = DATA.words, S = DATA.sentences || [];
-    G = { kind: kind, score: 0, n: 0, ok: 0, miss: [], again: [], t0: nowMs(), run: 0, maxRun: 0, over: false, ch: ch, seed: seed, xp: 0, res: [], i: 0, spoke: 0, stars3: 0, str0: strength() };
+    G = { lv: kind === 'daily' ? 'a1' : LVG, kind: kind, score: 0, n: 0, ok: 0, miss: [], again: [], t0: nowMs(), run: 0, maxRun: 0, over: false, ch: ch, seed: seed, xp: 0, res: [], i: 0, spoke: 0, stars3: 0, str0: strength() };
     stat('game_start', { form: kind, inapp: INAPP ? 1 : 0, tts: SOUND ? 1 : 0, chal: ch ? 1 : 0 });
     var rnd = C.rng(seed + ':' + kind), r;
     if (kind === 'race') {
@@ -1364,7 +1409,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   // Урилгын ба өнгөрсөн өдрийн параметрийг хаягаас хасна (тоглосны дараа дахин гарахгүй, design S10)
   function stripParams() {
     try {
-      var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(ch|k|s|i|n|d)=/.test(p); }).join('&');
+      var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(ch|k|s|i|n|d|lv)=/.test(p); }).join('&');
       history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
     } catch (e) {}
   }
@@ -1399,10 +1444,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var aw = award(g, xpOf(g));
     stat('game_end', { form: k, total: k === 'match' ? g.pairs : k === 'daily' ? C.gridScore(g.res) : k === 'speak' ? g.spoke : g.score, n: g.n, secs: secsPlayed, run: g.maxRun, chal: g.ch ? 1 : 0 });
     app.appendChild(brandLink());
-    var sc, lower = C.lowerBetter(k), best = sget('best:' + k, null), up = false, first = false;
+    var sc, lower = C.lowerBetter(k), best = sget(bestKey(k), null), up = false, first = false;
     if (typeof best !== 'number' || !isFinite(best)) best = null;   // эвдэрсэн хадгалалт (game2_fe N2)
     var hasBest = k === 'race' || k === 'spell' || k === 'sent' || k === 'listen' || k === 'quiz' || k === 'fix' || k === 'reply' || (k === 'match' && g.done);
-    if (hasBest) { first = best == null; up = C.isBest(g.score, best, lower); if ((first && g.score > 0) || up) sset('best:' + k, g.score); }
+    if (hasBest) { first = best == null; up = C.isBest(g.score, best, lower); if ((first && g.score > 0) || up) sset(bestKey(k), g.score); }
     if (k === 'daily') {
       var no = C.dayNo(g.day);
       sc = h('h1', 'gm-score', C.gridScore(g.res) + '/' + C.D5_SCORED); app.appendChild(sc);
@@ -1519,7 +1564,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.');
   }
-  function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx); }
+  function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx) + (g.lv === 'a2' ? '&lv=a2' : ''); }   // game_a2 v1
   function card(g) {
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1080; var x = c.getContext('2d');
     var F = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
@@ -1605,7 +1650,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     fetch('games.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
     waitVoices(250),
-    detectMic()
+    detectMic(),
+    a2Fetch()   // game_a2 v1
   ]).then(function (a) {
     DATA = a[0];
     if (!DATA || !DATA.words || DATA.words.length < 8 || !DATA.quiz) throw new Error('data');
@@ -1613,6 +1659,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var list = Array.isArray(a[1]) ? a[1] : (a[1] && a[1].files) || [];
     list.forEach(function (x) { AUD[String(x).replace(/\.mp3$/, '')] = 1; });
     MIC = !!a[3];
+    D1 = DATA; a2Ready(a[4]);   // game_a2 v1
     evalSound();
     if (INAPP) stat('game_inapp', { app: appName(), inapp: 1, tts: SOUND ? 1 : 0 });
     if (CH) stat('game_share', { form: CH.k, how: 'chal_open' });

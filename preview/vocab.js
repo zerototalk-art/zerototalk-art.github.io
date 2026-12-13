@@ -571,10 +571,20 @@
     else { var n = ov.querySelector('.vc-row:not([hidden]) button:not([disabled])'); if (n) n.click(); }   /* ux_1213 */
   });
 
+  /* vocab_a2 (S-VOC 2026-12-13): Суурь шатны сэдвүүд (stage a2). lesson2.js a2Open()-тэй ижил: эзэмшигч (ztt_edit, zerototalk@gmail.com)
+     эсвэл lessons2/a2_index.json open:true. Бусдад A2 сэдэв огт ачаалахгүй — «Суурь шат … Тун удахгүй» мөр хэвээр, Анхан шат өөрчлөгдөхгүй. */
+  var A2OK = false;
+  function a2Owner() { try { if (g.localStorage.getItem('ztt_edit')) return true; var me = JSON.parse(g.localStorage.getItem('ztt:me') || 'null'); if (me && String(me.email || '').toLowerCase() === 'zerototalk@gmail.com') return true; } catch (e) {} return false; }
+  function a2Check() {
+    if (a2Owner()) { A2OK = true; return Promise.resolve(); }
+    return fetch('lessons2/a2_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { A2OK = !!(x && x.open === true); lsSet('ztt:vocab:a2', A2OK); },
+      function () { A2OK = lsGet('ztt:vocab:a2') === true; });
+  }
+  function stageOk(s) { return !!s && (s.stage !== 'a2' || A2OK); }
   /* ---------- Ачаалах ---------- */
   function start(d) {
     D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
-    SETS = (d.sets || []).slice(); SET = {}; WORD = {}; ALL = [];
+    SETS = (d.sets || []).filter(stageOk); SET = {}; WORD = {}; ALL = [];   // vocab_a2: Суурь шат зөвхөн нээлттэй үед
     SETS.forEach(function (s) { SET[s.id] = s; s.words.forEach(function (w) { w.sid = s.id; WORD[key(w.en)] = w; ALL.push(w); }); });
     mineSet();
     st = load(); save();
@@ -635,7 +645,7 @@
     root = doc.getElementById('vocab'); if (!root) return;
     st = load();
     var c = lsGet('ztt:vocab:data');
-    fetch('vocab.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    a2Check().then(function () { return fetch('vocab.json', { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {   // vocab_a2
       lsSet('ztt:vocab:data', d); start(d);
     }, function () { if (c) start(c); else root.innerHTML = '<p class="vc-note">' + esc((c && c.copy && c.copy.offline) || 'Интернэт холболтоо шалгаад хуудсаа дахин ачаалаарай.') + '</p>'; });
     g.addEventListener('hashchange', function () {
