@@ -897,7 +897,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
        дараагийн хичээл нээгдэхгүй, «Дунд шат — Удахгүй» (үнэгүй, үнэ бичихгүй). */
     function isFin(L) { return !!(L && L.exam && L.exam.final); }
     var LS = {}, CUI = {}, CGOT = {}, PSEUDO = {};
-    function nOf(a) { return Number(String((a && a.lid) || '').replace(/^d(\d+).*$/, '$1')) || 6; }
+    function nOf(a) { var m = api.meta((a && a.lid) || '') || {}, n0 = Number((m.exam || {}).n); if (n0) return n0; return Number(String((a && a.lid) || '').replace(/^d(\d+).*$/, '$1')) || 6; }
+    function lvOf(a) { var m = /^(a2|b1)_/.exec(String((a && a.lid) || '')); return m ? m[1].toUpperCase() : 'A1'; }   // шат бүрт тусдаа батламж (final.gs, review/a2_final/)
     function attFor(id) { return findAtt(id) || PSEUDO[id] || null; }
     function withL(lid, fn) { if (LS[lid]) return fn(LS[lid]); return api.loadLesson(lid).then(function (L) { if (L) { LS[lid] = L; fn(L); } }, function () {}); }
     function finApply(a, j, n) {
@@ -958,7 +959,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         '<button type="button" class="l2-wide" data-a="x-cedit" data-id="' + id + '"' + (u.busy ? ' disabled' : '') + '>Нэрээ засах</button></div>';
     }
     function certGet(a) {
-      return Promise.resolve(api.call('final', { get: 1 })).then(function (j) {
+      return Promise.resolve(api.call('final', { get: 1, lv: lvOf(a) })).then(function (j) {
         var u = CUI[a.id] || (CUI[a.id] = {});
         if (j && j.ok && j.cert) { a.cert = j.cert; xs(nOf(a)).cert = j.cert; u.err = ''; api.save(); }
         else u.err = j && j.ok ? 'Батламжийн мэдээлэл хараахан бэлэн болоогүй байна. Хэсэг хугацааны дараа дахин оролдоорой.' : C_NET;

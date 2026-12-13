@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
   var doc = global.document, C = global.ZTT_CONFIG || {};
-  var LINES = ["Zero to Talk · Англи хэлний цахим сургалт", "Анхан шатыг дүүргэсний батламж", "{нэр}", "Анхан шатны 12 бүлгийг үзэж, эцсийн шалгалтад тэнцэв.", "Эцсийн шалгалт: {auto}/30 · Бичих: {w}/10 · Ярих: {s}/10", "Олгосон огноо: {огноо} · Дугаар: {id}"];
+  var LINES = {"A1": ["Zero to Talk · Англи хэлний цахим сургалт", "Анхан шатыг дүүргэсний батламж", "{нэр}", "Анхан шатны 12 бүлгийг үзэж, эцсийн шалгалтад тэнцэв.", "Эцсийн шалгалт: {auto}/30 · Бичих: {w}/10 · Ярих: {s}/10", "Олгосон огноо: {огноо} · Дугаар: {id}"], "A2": ["Zero to Talk · Англи хэлний цахим сургалт", "Суурь шатыг дүүргэсний батламж", "{нэр}", "Суурь шатны 12 бүлгийг үзэж, эцсийн шалгалтад тэнцэв.", "Эцсийн шалгалт: {auto}/27 · Бичих: {w}/10 · Ярих: {s}/10", "Олгосон огноо: {огноо} · Дугаар: {id}"]};
   var ID_RE = /^ZT-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
   var MSG_NET = 'Интернэт холболтоо шалгаад дахин оролдоорой.';
 
@@ -29,7 +29,7 @@
     return t.replace(/Бичих: \{w\}\/10/, function (m0) { return sc(c.w, 'Бичих') || m0; }).replace(/Ярих: \{s\}\/10/, function (m0) { return sc(c.s, 'Ярих') || m0; })
       .replace('{нэр}', c.name).replace('{auto}', c.auto).replace('{w}', c.w).replace('{s}', c.s).replace('{огноо}', dateMn(c.date)).replace('{id}', c.id);
   }
-  function lines(c) { return LINES.map(function (t) { return lineText(t, c); }); }
+  function lines(c) { return (LINES[LINES[c.lv] && LINES[c.lv].length ? c.lv : 'A1'] || []).map(function (t) { return lineText(t, c); }); }
   var LOGO = '<svg class="bt-logo" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/>' +
     '<text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
   function paperHtml(c) {
@@ -100,15 +100,15 @@
     if (!tok) return msg('Батламжаа харахын тулд нэвтэрээрэй', 'Шалгалт өгсөн Google бүртгэлээрээ «Хичээл» хуудсаар нэвтэрсний дараа энэ хуудсыг дахин нээгээрэй.',
       '<a class="bt-btn bt-pri" href="lesson2.html">Хичээл рүү очих</a>' + chk);
     el.innerHTML = '<p class="bt-mute">Ачаалж байна…</p>';
-    return api({ action: 'final', token: tok, get: 1 }).then(function (j) {
+    return api(id ? { action: 'final', token: tok, get: 1, id: id } : { action: 'final', token: tok, get: 1, lv: ((/[?&]lv=(A2|B1)\b/.exec(global.location.search || '') || [])[1]) || 'A1' }).then(function (j) {
       if (!j || !j.ok) {
         if (j && j.error === 'auth') return msg('Дахин нэвтэрээрэй', 'Нэвтрэх хугацаа дууссан байна. «Хичээл» хуудсаар дахин нэвтэрсний дараа энэ хуудсыг нээгээрэй.', '<a class="bt-btn bt-pri" href="lesson2.html">Хичээл рүү очих</a>' + chk);
         return msg('Батламжийг ачаалж чадсангүй', MSG_NET, '<button type="button" class="bt-btn bt-pri" data-bt="again">Дахин оролдох</button>');
       }
       me = j.cert;
-      if (!me) return msg('Танд батламж хараахан алга', 'Анхан шатны эцсийн шалгалтад тэнцсэний дараа батламж таны нэр дээр бэлэн болно.', '<a class="bt-btn bt-pri" href="lesson2.html">Хичээл рүү очих</a>' + chk);
+      if (!me) return msg('Танд батламж хараахан алга', 'Аль нэг шатны эцсийн шалгалтад тэнцсэний дараа батламж таны нэр дээр бэлэн болно.', '<a class="bt-btn bt-pri" href="lesson2.html">Хичээл рүү очих</a>' + chk);
       if (!me.named) return msg('Эхлээд нэрээ баталгаажуулаарай', 'Батламж дээр бичигдэх нэрээ эцсийн шалгалтын дүнгийн хуудсанд баталгаажуулаарай. Дараа нь энэ хуудсанд батламж тань гарна.',
-        '<a class="bt-btn bt-pri" href="lesson2.html#d6_exam">Дүнгийн хуудас руу очих</a>');
+        '<a class="bt-btn bt-pri" href="lesson2.html#' + (me.lv === 'A2' ? 'a2_d6_exam' : me.lv === 'B1' ? 'b1_d6_exam' : 'd6_exam') + '">Дүнгийн хуудас руу очих</a>');
       var wait = me.w == null || me.s == null;
       el.innerHTML = '<div class="bt-noprint l2-card bt-card"><h1 class="bt-h" tabindex="-1">Таны батламж</h1>' +
         '<p>Батламжаа хэвлэж эсвэл зураг болгон татаж авч болно. Хэвлэхдээ цаасаа хэвтээ байрлалаар сонгоорой.</p>' +

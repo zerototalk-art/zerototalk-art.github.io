@@ -39,15 +39,6 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   /* ================= Туслах ================= */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function bold(h) { return h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
-  function seeHtml(list) {   // grammar_see v1: «Холбоотой» — өөр хичээл, Дүрмийн сангийн карт руу
-    if (!list || !list.length) return '';
-    var li = list.map(function (x) {
-      var m = /^([lg]):([A-Za-z0-9_-]+)$/.exec(String(x && x.to || '')); if (!m) return '';
-      var href = m[1] === 'l' ? 'lesson2.html?l=' + m[2] + '#' + m[2] : 'grammar.html#g=' + m[2];
-      return '<li><a class="l2-see-a" href="' + href + '">' + fmt(x.label || (m[1] === 'l' ? m[2] : 'Дүрмийн сан')) + '</a></li>';
-    }).join('');
-    return li ? '<aside class="l2-see"><h3>Холбоотой: дэлгэрэнгүй үзэх</h3><ul>' + li + '</ul></aside>' : '';
-  }
   function fmt(s) { return bold(esc(s)).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0'); }   // «79 000₮» мөр дундуур тасрахгүй
   function rich(s) { return bold(esc(s)).replace(/\[([^\]]+)\]/g, '<u class="l2-slot">$1</u>'); }
   function plain(s) { return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/\[([^\]]+)\]/g, '$1'); }
@@ -675,6 +666,15 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   'use strict';
   var U = global.ZTTL2_UTIL, doc = global.document, A = global.ZTTL2_ASSESS;
   var esc = U.esc, fmt = U.fmt, rich = U.rich, plain = U.plain;
+  function seeHtml(list) {   // grammar_see v1: «Холбоотой» — өөр хичээл, Дүрмийн сангийн карт руу
+    if (!list || !list.length) return '';
+    var li = list.map(function (x) {
+      var m = /^([lg]):([A-Za-z0-9_-]+)$/.exec(String(x && x.to || '')); if (!m) return '';
+      var href = m[1] === 'l' ? 'lesson2.html?l=' + m[2] + '#' + m[2] : 'grammar.html#g=' + m[2];
+      return '<li><a class="l2-see-a" href="' + href + '">' + fmt(x.label || (m[1] === 'l' ? m[2] : 'Дүрмийн сан')) + '</a></li>';
+    }).join('');
+    return li ? '<aside class="l2-see"><h3>Холбоотой: дэлгэрэнгүй үзэх</h3><ul>' + li + '</ul></aside>' : '';
+  }
   // Догол мөр ба «- » эхтэй мөрийг жагсаалт болгоно (шалгалтын бичих даалгавар «Юу бичих вэ:», exam2_ux_mn Б13). «\n»-гүй бичвэр өмнөх шигээ нэг <p>.
   function paras(t) {
     var out = '', ul = false;
