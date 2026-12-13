@@ -3166,7 +3166,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       return tid && !P.done[tid] ? tid : '';
     }
     function olTop(nu, tid) {
-      var u = user(), o = order(), n = o.length || 56, x = lessonsDone(o, meta, P.done, P.hw);   // audit #1: Миний булан-тай нэг тооцоо
+      var u = user(), o = order().filter(function (id) { var m = meta(id); return !(m && m.kind === 'exam'); }), n = o.length || 56, /* count_patch v1: шалгалт тоолохгүй */ x = lessonsDone(o, meta, P.done, P.hw);   // audit #1: Миний булан-тай нэг тооцоо
       var h = '<section class="l2-card ol-top" aria-labelledby="ol-top-h">' + olL('h1', 'h1', null, 'l2-h ol-h1', ' id="ol-top-h" tabindex="-1"') + (LV === 'a1' ? olL('p', 'about', null, 'ol-about') : '') + olLvs();
       if (a2Soon()) return h + '<div class="ol-soon">' + olL('p', 'lvsoon', { lv: olT('lv.' + LV) }, 'ol-soonh') + olL('p', 'lvsoonp') + '</div></section>';
       if (LV === 'a2' && a2Owner()) h += olL('p', 'a2.owner', null, 'l2-note');

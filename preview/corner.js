@@ -58,6 +58,7 @@
       Object.keys(r.hw || {}).forEach(function (k) { hw[k] = r.hw[k] || hw[k] || {}; });
     }
     function complete(id) { var m = L[id]; return !!done[id] && (!m || !m.hasHw || !!hw[id]); }
+    order = order.filter(function (id) { var m = L[id]; return !(m && m.kind === 'exam'); });   // count_patch v1: шалгалт тоолохгүй
     var x = g.ZTTL2 && g.ZTTL2.lessonsDone ? g.ZTTL2.lessonsDone(order, function (id) { return L[id]; }, done, hw) : order.filter(complete).length;   // audit #1: нэг функц
     var me = lsGet('ztt:me'), paid = !!(me && me.status === 'active') || !!(r && r.life);
     var tryId = ((ix.lessons || []).filter(function (m) { return m && m.kind === 'try'; })[0] || {}).id || 'u0_0';
