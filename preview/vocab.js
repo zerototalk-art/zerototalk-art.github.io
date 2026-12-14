@@ -580,7 +580,19 @@
     return fetch('lessons2/a2_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { A2OK = !!(x && x.open === true); lsSet('ztt:vocab:a2', A2OK); },
       function () { A2OK = lsGet('ztt:vocab:a2') === true; });
   }
-  function stageOk(s) { return !!s && (s.stage !== 'a2' || A2OK); }
+  /* vocab_b1 v1: Дунд шат (stage mid) — эзэмшигч (a2Owner, серверийн b1_u20_9 тэмдэг) эсвэл lessons2/b1_index.json open:true */
+  var B1OK = false;
+  function b1Owner() {
+    if (a2Owner()) return true;
+    try { var pv = JSON.parse(g.localStorage.getItem('ztt:l2:prog') || 'null'); if (pv && pv.srv && Array.isArray(pv.srv.unlocked) && pv.srv.unlocked.indexOf('b1_u20_9') >= 0) return true; } catch (e) {}
+    return false;
+  }
+  function b1Check() {
+    if (b1Owner()) { B1OK = true; return Promise.resolve(); }
+    return fetch('lessons2/b1_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { B1OK = !!(x && x.open === true); lsSet('ztt:vocab:b1', B1OK); },
+      function () { B1OK = lsGet('ztt:vocab:b1') === true; });
+  }
+  function stageOk(s) { return !!s && (s.stage === 'a2' ? A2OK : s.stage === 'mid' ? B1OK : true); }
   /* ---------- Ачаалах ---------- */
   function start(d) {
     D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
@@ -645,7 +657,7 @@
     root = doc.getElementById('vocab'); if (!root) return;
     st = load();
     var c = lsGet('ztt:vocab:data');
-    a2Check().then(function () { return fetch('vocab.json', { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {   // vocab_a2
+    a2Check().then(b1Check).then(function () { return fetch('vocab.json', { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {   // vocab_a2
       lsSet('ztt:vocab:data', d); start(d);
     }, function () { if (c) start(c); else root.innerHTML = '<p class="vc-note">' + esc((c && c.copy && c.copy.offline) || 'Интернэт холболтоо шалгаад хуудсаа дахин ачаалаарай.') + '</p>'; });
     g.addEventListener('hashchange', function () {
