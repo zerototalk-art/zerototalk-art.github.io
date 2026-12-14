@@ -3,7 +3,8 @@
    уншина. Эрхтэй бол өдөрт 30 удаа хариулт солилцоно; эрхгүй (нэвтэрсэн) бол «Дэлгүүрт» туршилтын ганц ярилцлага (4 ээлж). Түлхүүр хэзээ ч энд байхгүй.
    Нэвтрэлт: membership.js ZTTMember.signIn. ES5 (iOS 14).
    v2_soril_talk (2026-12-13): + 20 «Шинэ нөхцөл» (x_*, хичээлгүй; talk.gs v1.3-тай ижил id), нөхцөл + «Хэрэгтэй үг» + «Хэлж үзэх хэллэг» хайрцаг.
-   a2_sides S-TALK (2026-12-13): + Суурь шат (A2) 51 ярилцлага (a2s_*, talk_a2.json — A2 харагдах үед л татна), тусдаа «Суурь шат» хэсэг (A2 нээгдээгүй бол харагдахгүй). */
+   a2_sides S-TALK (2026-12-13): + Суурь шат (A2) 51 ярилцлага (a2s_*, talk_a2.json — A2 харагдах үед л татна), тусдаа «Суурь шат» хэсэг (A2 нээгдээгүй бол харагдахгүй).
+   b1_sides B1-TALK (2026-12-14): + Дунд шат (B1) 75 ярилцлага (b1s_*, gr_g46…g69; talk_b1.json — B1 харагдах үед л), «Дунд шат» хэсэг. */
 (function (g) {
   'use strict';
   var doc = g.document, C = g.ZTT_CONFIG || {}, root;
@@ -98,6 +99,40 @@
     });
     return h + '</ul>';
   }
+  // b1_sides B1-TALK: Дунд шат — өгөгдөл talk_b1.json-д; B1 харагдах үед л (b1Vis) татна
+  var B1URL = 'talk_b1.json?v=2999efc2', B1D = null, B1L = false, B1Q = [], T4 = {}, U4 = {};
+  function t4(k, o) { var s = T4[k] != null ? String(T4[k]) : k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
+  function b1Vis() {
+    if (me && me.b1 === true) return true;
+    try { if (g.localStorage.getItem('ztt_edit')) return true; var m = ls('ztt:me'); if (m && String(m.email || '').toLowerCase() === 'zerototalk@gmail.com') return true;
+      var pv = ls('ztt:l2:prog'); if (pv && pv.srv && Array.isArray(pv.srv.unlocked) && pv.srv.unlocked.indexOf('b1_u20_9') >= 0) return true; } catch (e) {}
+    return false;
+  }
+  function lvVis(lv) { return lv === 'B1' ? b1Vis() : a2Vis(); }
+  function b1Load(then) {
+    if (B1D) { if (then) then(); return; }
+    if (then) B1Q.push(then); if (B1L || !g.fetch) return; B1L = true;
+    g.fetch(B1URL).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.scenes) throw new Error('talk_b1');
+      B1D = d; T4 = d.texts || {}; U4 = d.units || {};
+      d.scenes.forEach(function (s) { SCENES.push(s); }); Object.keys(d.tkx || {}).forEach(function (k) { TKX[k] = d.tkx[k]; });
+      var q = B1Q; B1Q = []; q.forEach(function (f) { try { f(); } catch (e) {} });
+    }).then(null, function () { B1L = false; B1Q = []; });
+  }
+  function secB1(one) {
+    if (!b1Vis()) return '';
+    if (!B1D) { b1Load(function () { if (onList) list(LMSG); }); return ''; }
+    var b1 = SCENES.filter(function (s) { return s.lv === 'B1'; }); if (!b1.length) return '';
+    var h = '<h2 class="tk-sec" id="tk-b1" data-zb="tk4.b1">' + esc(t4('tk4.b1')) + '</h2>';
+    h += '<p class="tk-p" data-zb="tk4.b1p">' + esc(t4('tk4.b1p')) + '</p>';
+    var u = null;
+    b1.forEach(function (s) {
+      var k = s.u == null ? 'free' : String(s.u);
+      if (k !== u) { if (u !== null) h += '</ul>'; u = k; h += '<h3 class="tk-unit"' + (k === 'g' ? ' id="tk-b1-gram"' : '') + '>' + esc(k === 'free' ? t4('tk4.free') : k === 'g' ? t4('tk4.gram') : t4('tk4.unit', { n: k, t: U4[k] || '' })) + '</h3><ul class="tk-list tk-b1' + (k === 'g' ? ' tk-b1g' : '') + '">'; }
+      h += one(s);
+    });
+    return h + '</ul>';
+  }
   var BUY = 'Эрх авах — 39 900₮';   // content2/tools/pay_copy.py BUY_LABEL (offer_v2_patch.py шалгана)
   var me = null, S = null, hist = [], busy = false;
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -135,13 +170,15 @@
       return '<li class="tk-card' + (s.l ? '' : ' tk-x') + '" id="tk-s-' + esc(s.id) + '"><h2>' + esc(s.t) + '</h2><p class="tk-meta">' + meta + '</p><p>' + esc(s.goal) + '</p>' +
         (can ? '<button type="button" class="tk-btn tk-pri" data-s="' + esc(s.id) + '">Ярилцаж эхлэх</button>' : '<p class="tk-mute">' + (token() ? 'Эрхэнд багтана' : 'Нэвтэрсний дараа') + '</p>') + '</li>';
     };
-    var a1 = SCENES.filter(function (s) { return !s.lv; });   // a2_sides S-TALK: Анхан шатны хэсгүүд хэвээр
+    var a1 = SCENES.filter(function (s) { return !s.lv; });   // b1_sides B1-TALK: lv A2/B1 тусдаа хэсэгт
+   // a2_sides S-TALK: Анхан шатны хэсгүүд хэвээр
     var nw = a1.filter(function (s) { return !s.l && !s.g; }), gr = a1.filter(function (s) { return !!s.g; }), old = a1.filter(function (s) { return !!s.l; });
     var secNew = '<h2 class="tk-sec" data-zb="tk2.new">' + esc(t2('tk2.new')) + '</h2><p class="tk-p" data-zb="tk2.newp">' + esc(t2('tk2.newp')) + '</p><ul class="tk-list tk-new">' + nw.map(one).join('') + '</ul>';
     var secOld = '<h2 class="tk-sec" data-zb="tk2.lessons">' + esc(t2('tk2.lessons')) + '</h2><ul class="tk-list">' + old.map(one).join('') + '</ul>';
     var secGr = '<h2 class="tk-sec" id="tk-gram" data-zb="tk2.gram">' + esc(t2('tk2.gram')) + '</h2><p class="tk-p" data-zb="tk2.gramp">' + esc(t2('tk2.gramp')) + '</p><ul class="tk-list tk-gr">' + gr.map(one).join('') + '</ul>';
     h += life ? secNew + secGr + secOld : secOld + secNew + secGr;   // эрхгүй бол үнэгүй «Сөүлийн дэлгүүрт» эхэнд
     h += secA2(one);   // a2_sides S-TALK: Суурь шат хамгийн доор
+    h += secB1(one);   // b1_sides B1-TALK: Дунд шат Суурь шатны доор
     put(h);
     var gsi = doc.getElementById('tk-gsi');
     if (gsi && g.ZTTMember && g.ZTTMember.signIn) g.ZTTMember.signIn(gsi, boot);
@@ -204,7 +241,7 @@
       if (!r || !r.ok) {
         if (r && r.error === 'end') return end();
         status((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.');
-        if (r && (r.error === 'trial' || r.error === 'day' || r.error === 'nolife' || r.error === 'a2')) return summaryOr(r.message);
+        if (r && (r.error === 'trial' || r.error === 'day' || r.error === 'nolife' || r.error === 'a2' || r.error === 'b1')) return summaryOr(r.message);
         return;
       }
       hist.push({ r: 'me', t: text }); hist.push({ r: 'ai', t: r.reply });
@@ -229,7 +266,7 @@
       var h = '<h1 class="tk-h">Дүгнэлт: ' + esc(S.t) + '</h1>';
       if (r && r.ok) {
         h += '<div class="tk-card"><h2>Сайн болсон зүйл</h2><p>' + rich(r.good || 'Та англиар ярилцлагыг дуусгалаа.') + '</p>';
-        if (r.fixes && r.fixes.length) h += '<h2>Засах зүйл</h2><ul class="tk-fixes">' + r.fixes.map(function (f) { return '<li>' + (f.wrong ? '<s lang="en">' + esc(f.wrong) + '</s> → ' : '') + '<b lang="en">' + esc(f.right) + '</b><br>' + rich(f.why) + '</li>'; }).join('') + '</ul>';
+        if (r.fixes && r.fixes.length) h += '<h2>Засах зүйл</h2><ul class="tk-fixes">' + r.fixes.map(function (f) { return '<li>' + (f.wrong ? (/^Илүү сайн хэллэг/.test(f.why || '') ? '<span lang="en">' + esc(f.wrong) + '</span> → ' : '<s lang="en">' + esc(f.wrong) + '</s> → ') : '') + '<b lang="en">' + esc(f.right) + '</b><br>' + rich(f.why) + '</li>'; }).join('') + '</ul>';
         h += '</div>';
       } else h += '<p class="tk-note">' + esc((r && r.message) || 'Дүгнэлт гаргаж чадсангүй.') + '</p>';
       if (r && r.payOpen === false && me) me.payOpen = false;
@@ -248,9 +285,9 @@
   function deep() {
     var m = /[#&]scene=([a-z0-9_]+)/.exec(g.location.hash || ''); if (!m) return;
     var s = SCENES.filter(function (x) { return x.id === m[1]; })[0];
-    if (!s) { if (!A2D && a2Vis()) a2Load(deep); return; }   // a2_sides S-TALK: A2 өгөгдөл ачаалсны дараа
+    if (!s) { if (/^(b1s_|gr_g(4[6-9]|5\d|6\d))/.test(m[1])) { if (!B1D && b1Vis()) b1Load(deep); return; } if (!A2D && a2Vis()) a2Load(deep); return; }   // b1_sides B1-TALK   // a2_sides S-TALK: A2 өгөгдөл ачаалсны дараа
     try { g.history.replaceState(null, '', g.location.pathname + g.location.search); } catch (e) {}
-    if (s.lv && !a2Vis()) return;   // a2_sides S-TALK: Суурь шат нээгдээгүй
+    if (s.lv && !lvVis(s.lv)) return;   // b1_sides B1-TALK   // a2_sides S-TALK: Суурь шат нээгдээгүй
     if (token() && ((me && me.life) || s.free)) return chat(s.id);
     var c = doc.getElementById('tk-s-' + s.id); if (c) { c.classList.add('tk-hl'); try { c.scrollIntoView({ block: 'center' }); } catch (e) {} }
   }
