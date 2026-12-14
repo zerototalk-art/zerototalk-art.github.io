@@ -66,7 +66,7 @@
   var T2 = {"tk2.new": "Шинэ нөхцөл", "tk2.newp": "Хичээлд ороогүй бодит нөхцөлд шинэ үг, хэллэг сурч ярилцана.", "tk2.lessons": "Хичээлийн сэдвүүд", "tk2.you": "Та: {r}", "tk2.ai": "Хиймэл оюун: {r}", "tk2.words": "Хэрэгтэй үг", "tk2.targets": "Хэлж үзэх хэллэг", "tk2.newb": "шинэ", "tk2.box": "Үг, хэллэг", "tk2.gram": "Дүрмээр ярилцах", "tk2.gramp": "Дүрмийн сангийн дүрэм бүрээр хиймэл оюунтай богино ярилцана. Хиймэл оюун тэр дүрмийг өөрөө хэрэглэж, танд хэрэглүүлнэ."};
   function t2(k, o) { var s = T2[k] != null ? String(T2[k]) : k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
   // a2_sides S-TALK: Суурь шат — өгөгдөл (ярилцлага, үг хэллэг, бичвэр, бүлгийн нэр) talk_a2.json-д; A2 харагдах үед л (a2Vis) татна
-  var A2URL = 'talk_a2.json?v=dd434989', A2D = null, A2L = false, A2Q = [], T3 = {}, U3 = {}, onList = false, LMSG = '';
+  var A2URL = 'talk_a2.json?v=781b14c9', A2D = null, A2L = false, A2Q = [], T3 = {}, U3 = {}, onList = false, LMSG = '';
   function t3(k, o) { var s = T3[k] != null ? String(T3[k]) : k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
   // Суурь шат: сервер A2-ыг нээсэн (talk.gs op 'me' → a2: эзэмшигч эсвэл A2_OPEN=1), эсвэл энэ төхөөрөмж дээр эзэмшигч (lesson2.js a2Owner-тэй ижил)
   function a2Vis() {
