@@ -574,7 +574,7 @@
   /* vocab_a2 (S-VOC 2026-12-13): Суурь шатны сэдвүүд (stage a2). lesson2.js a2Open()-тэй ижил: эзэмшигч (ztt_edit, zerototalk@gmail.com)
      эсвэл lessons2/a2_index.json open:true. Бусдад A2 сэдэв огт ачаалахгүй — «Суурь шат … Тун удахгүй» мөр хэвээр, Анхан шат өөрчлөгдөхгүй. */
   var A2OK = false;
-  function a2Owner() { try { if (g.localStorage.getItem('ztt_edit')) return true; var me = JSON.parse(g.localStorage.getItem('ztt:me') || 'null'); if (me && String(me.email || '').toLowerCase() === 'zerototalk@gmail.com') return true; } catch (e) {} return false; }
+  function a2Owner() { try { if (g.localStorage.getItem('ztt_edit')) return true; var me = JSON.parse(g.localStorage.getItem('ztt:me') || 'null'); if (me && String(me.email || '').toLowerCase() === 'zerototalk@gmail.com') return true; } catch (e) {} try { var pv = JSON.parse(g.localStorage.getItem('ztt:l2:prog') || 'null'); if (pv && pv.srv && Array.isArray(pv.srv.unlocked) && pv.srv.unlocked.indexOf('a2_u20_9') >= 0) return true; } catch (e) {}   /* owner_lv v1: серверийн эзэмшигчийн тэмдэг (lesson2.js-тэй ижил) */ return false; }
   function a2Check() {
     if (a2Owner()) { A2OK = true; return Promise.resolve(); }
     return fetch('lessons2/a2_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { A2OK = !!(x && x.open === true); lsSet('ztt:vocab:a2', A2OK); },

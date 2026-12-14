@@ -56,6 +56,7 @@
   var A2OPEN = false;
   function a2Owner() {
     try { if (g.localStorage.getItem('ztt_edit')) return true; var me = JSON.parse(g.localStorage.getItem('ztt:me') || 'null'); if (me && String(me.email || '').toLowerCase() === 'zerototalk@gmail.com') return true; } catch (e) {}
+    try { var pv = JSON.parse(g.localStorage.getItem('ztt:l2:prog') || 'null'); if (pv && pv.srv && Array.isArray(pv.srv.unlocked) && pv.srv.unlocked.indexOf('a2_u20_9') >= 0) return true; } catch (e) {}   /* owner_lv v1: серверийн эзэмшигчийн тэмдэг (lesson2.js-тэй ижил) */
     return false;
   }
   function lvOpen(lv) { return lv !== 'A2' || A2OPEN || a2Owner(); }
