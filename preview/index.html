@@ -121,7 +121,7 @@
 <link rel="stylesheet" href="libs.css?v=c7921ffe" id="zlib">
 <link rel="stylesheet" href="ux.css?v=de51f420" id="zux">
 <link rel="stylesheet" href="design_v1.css?v=15a1e301" id="dv1">
-<style id="ab-css">.ab{max-width:1080px;margin:8px auto 28px;padding:20px 22px;border:1px solid #E4DCCE;border-radius:18px;background:#fff;box-sizing:border-box}.ab h2{margin:0 0 12px}.ab-g{display:grid;grid-template-columns:1fr;gap:14px 28px}@media (min-width:760px){.ab-g{grid-template-columns:1fr 1fr}}.ab-it h3{font-size:18px;margin:0 0 6px}.ab-it p{margin:0 0 6px;line-height:1.55}.ab-it ul,.ab-it ol{margin:0;padding-left:22px;line-height:1.55}.ab-it li{margin:2px 0}</style></head>
+<style id="ab-css">.ab{max-width:1080px;margin:8px auto 28px;padding:20px 22px;border:1px solid #E4DCCE;border-radius:18px;background:#fff;box-sizing:border-box}.ab h2{margin:0 0 12px}.ab-g{display:grid;grid-template-columns:1fr;gap:14px 28px}@media (min-width:760px){.ab-g{grid-template-columns:1fr 1fr}}.ab-it h3{font-size:18px;margin:0 0 6px}.ab-it p{margin:0 0 6px;line-height:1.55}.ab-it ul,.ab-it ol{margin:0;padding-left:22px;line-height:1.55}.ab-it li{margin:2px 0}</style><style id="early-css">.lp-early{margin:6px 0 8px;padding:8px 12px;border-radius:12px;background:#FFF4D6;color:#5A4300;line-height:1.5}</style></head>
 <body class="ds pg-home">
 <a class="skip" href="#main">Агуулга руу шилжих</a>
 <header class="ol-banner" id="ol-banner"><a class="ol-bn" href="./" aria-label="Zero to Talk нүүр хуудас"><svg width="40" height="36" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg><span class="ol-bnn">Zero to Talk</span><span class="ol-bns" data-zb="brand.slogan">Та англиар огт ярьдаггүй байж болно. Тэгээс эхэлж сурцгаая.</span></a></header>
@@ -180,6 +180,7 @@
   <div class="ol-three" id="une">
   <section class="l2-card lp-price" id="lp-life" aria-labelledby="ol-price-h"><h2 id="ol-price-h" data-zb="ix.price.h">Үнэ</h2>
     <p data-zb="ix.price.p">39 900₮ · нэг удаа төлнө, насан туршдаа. Бүх шат, сорил, ярилцах, үгийн сан, толь бичиг, дүрэм, уншлага, сонсох сан, тоглоом багтана. Найзын урилгаар орвол 36 900₮.</p>
+    <p class="lp-early" data-early><!-- EARLY-PRICE v1 --><b>Нээлтийн үнэ: эхний 100 хүнд 39&nbsp;900₮.</b> Дараа нь 59&nbsp;900₮ болно. <span data-early-n></span></p>
     <p class="lp-ref" data-ref-on hidden>Найзын урилгаар орсон тул танд 36 900₮.</p>
     <p class="l2-note" id="lp-paynote" data-ph="early">Төлбөрийн хэсэг удахгүй нээгдэнэ. Одоохондоо туршилтын хичээлийг үзэж, түвшингээ мэдээрэй.</p>
     <details class="nv-more ol-go"><summary data-zb="ix.price.btn">Дэлгэрэнгүй</summary><p><span class="lp-badge" data-ph="early">Туршилтын хичээл үнэгүй</span><span class="lp-badge" data-ph="launch" hidden>Одоо суралцаж болно</span></p>
@@ -262,6 +263,6 @@
 <script src="share.js?v=8fff2a20" defer></script>
 <script src="back.js?v=3b31a9c3" defer></script>
 <script src="menu.js?v=ba141c" defer></script>
-<script src="edit.js?v=2" defer></script>
+<script>(function(){try{var u=(window.ZTT_CONFIG||{}).API_URL;if(!u||!window.fetch)return;fetch(u+(u.indexOf('?')<0?'?':'&')+'early=1').then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||typeof d.left!=='number')return;var els=document.querySelectorAll('[data-early]');for(var i=0;i<els.length;i++){var n=els[i].querySelector('[data-early-n]');if(d.left<=0){els[i].innerHTML='Нээлтийн үнийн байр дууссан.';}else if(n){n.textContent='Үлдсэн байр: '+d.left+'.';}}})['catch'](function(){});}catch(e){}})();</script><script src="edit.js?v=2" defer></script>
 </body>
 </html>
