@@ -31,28 +31,28 @@
  "new": {
   "words": [
    {
-    "en": "straight",
-    "mn": "чигээрээ",
-    "stress": "straight",
-    "approx": "стрэйт",
-    "say": "straight",
-    "aid": "u0_0.ub_new.07"
-   },
-   {
     "en": "left",
-    "mn": "зүүн тийш",
+    "mn": "⬅️ зүүн",
     "stress": "left",
     "approx": "лэфт",
     "say": "left",
-    "aid": "u0_0.ub_new.08"
+    "aid": "u0_0.ub2_new.07"
    },
    {
     "en": "right",
-    "mn": "баруун тийш",
+    "mn": "➡️ баруун",
     "stress": "right",
     "approx": "райт",
     "say": "right",
-    "aid": "u0_0.ub_new.09"
+    "aid": "u0_0.ub2_new.08"
+   },
+   {
+    "en": "straight",
+    "mn": "⬆️ чигээрээ",
+    "stress": "straight",
+    "approx": "стрэйт",
+    "say": "straight",
+    "aid": "u0_0.ub2_new.09"
    },
    {
     "en": "near",
@@ -60,15 +60,63 @@
     "stress": "near",
     "approx": "ниэ",
     "say": "near",
-    "aid": "u0_0.ub_new.10"
+    "aid": "u0_0.ub2_new.10"
+   },
+   {
+    "en": "far",
+    "mn": "хол",
+    "stress": "far",
+    "approx": "фаа",
+    "say": "far",
+    "aid": "u0_0.ub2_new.11"
+   },
+   {
+    "en": "first",
+    "mn": "эхлээд",
+    "stress": "first",
+    "approx": "фөөст",
+    "say": "first",
+    "aid": "u0_0.ub2_new.12"
+   },
+   {
+    "en": "then",
+    "mn": "дараа нь, тэгээд",
+    "stress": "then",
+    "approx": "зэн",
+    "say": "then",
+    "aid": "u0_0.ub2_new.13"
    },
    {
     "en": "on foot",
-    "mn": "явганаар",
+    "mn": "🚶 явганаар",
     "stress": "on **foot**",
     "approx": "он ФУТ",
     "say": "on foot",
-    "aid": "u0_0.ub_new.11"
+    "aid": "u0_0.ub2_new.14"
+   },
+   {
+    "en": "by taxi",
+    "mn": "🚕 таксигаар",
+    "stress": "by **ta**xi",
+    "approx": "бай ТЭК-си",
+    "say": "by taxi",
+    "aid": "u0_0.ub2_new.15"
+   },
+   {
+    "en": "five minutes",
+    "mn": "5 минут",
+    "stress": "five **mi**nutes",
+    "approx": "файв МИ-нитс",
+    "say": "five minutes",
+    "aid": "u0_0.ub2_new.16"
+   },
+   {
+    "en": "bank",
+    "mn": "банк",
+    "stress": "bank",
+    "approx": "бэнк",
+    "say": "bank",
+    "aid": "u0_0.ub2_new.17"
    }
   ],
   "phrases": [
@@ -76,19 +124,19 @@
     "en": "Can I help you?",
     "mn": "Юугаар туслах вэ?",
     "say": "Can I help you?",
-    "aid": "u0_0.ub_new.01"
+    "aid": "u0_0.ub2_new.01"
    },
    {
     "en": "It's near here.",
     "mn": "Ойрхон байгаа.",
     "say": "It's near here.",
-    "aid": "u0_0.ub_new.02"
+    "aid": "u0_0.ub2_new.02"
    },
    {
     "en": "Go straight.",
     "mn": "Чигээрээ яв.",
     "say": "Go straight.",
-    "aid": "u0_0.ub_new.03"
+    "aid": "u0_0.ub2_new.03"
    },
    {
     "en": "Turn left. / Turn right.",
@@ -97,19 +145,19 @@
      "Turn left.",
      "Turn right."
     ],
-    "aid": "u0_0.ub_new.04"
+    "aid": "u0_0.ub2_new.04"
    },
    {
     "en": "You're welcome!",
     "mn": "Зүгээр зүгээр!",
     "say": "You're welcome!",
-    "aid": "u0_0.ub_new.05"
+    "aid": "u0_0.ub2_new.05"
    },
    {
     "en": "Excuse me! Where is the bank?",
     "mn": "Уучлаарай! Банк хаана байдаг вэ?",
     "say": "Excuse me! Where is the bank?",
-    "aid": "u0_0.ub_new.06"
+    "aid": "u0_0.ub2_new.06"
    }
   ],
   "grammar": [
@@ -213,25 +261,25 @@
    "en": "Hi! Can I help you?",
    "mn": "Сайн байна уу! Юугаар туслах вэ?",
    "say": "Hi! Can I help you?",
-   "aid": "u0_0.ub_say.01"
+   "aid": "u0_0.ub2_say.01"
   },
   {
-   "en": "It's near here. Go straight.",
-   "mn": "Ойрхон байгаа. Чигээрээ яв.",
-   "say": "It's near here. Go straight.",
-   "aid": "u0_0.ub_say.02"
+   "en": "It's near here. First, go straight.",
+   "mn": "Ойрхон байгаа. Эхлээд чигээрээ яв.",
+   "say": "It's near here. First, go straight.",
+   "aid": "u0_0.ub2_say.02"
   },
   {
    "en": "Then turn left at the bank.",
    "mn": "Тэгээд банкны дэргэдээс зүүн тийш эргэ.",
    "say": "Then turn left at the bank.",
-   "aid": "u0_0.ub_say.03"
+   "aid": "u0_0.ub2_say.03"
   },
   {
    "en": "You're welcome!",
    "mn": "Зүгээр зүгээр!",
    "say": "You're welcome!",
-   "aid": "u0_0.ub_say.04"
+   "aid": "u0_0.ub2_say.04"
   }
  ],
  "canHearTitle": "Сонсоод юу гэж байгааг ойлгоорой",
@@ -240,19 +288,19 @@
    "en": "Excuse me! Where is the State Department Store?",
    "mn": "Уучлаарай! Их дэлгүүр хаана байдаг вэ?",
    "say": "Excuse me! Where is the State Department Store?",
-   "aid": "u0_0.ub_hear.01"
+   "aid": "u0_0.ub2_hear.01"
   },
   {
    "en": "Left or right?",
    "mn": "Зүүн үү, баруун уу?",
    "say": "Left or right?",
-   "aid": "u0_0.ub_hear.02"
+   "aid": "u0_0.ub2_hear.02"
   },
   {
-   "en": "It's about five minutes on foot.",
-   "mn": "Явганаар 5 минут орчим.",
-   "say": "It's about five minutes on foot.",
-   "aid": "u0_0.ub_hear.03"
+   "en": "It's five minutes on foot.",
+   "mn": "Явганаар 5 минут.",
+   "say": "It's five minutes on foot.",
+   "aid": "u0_0.ub2_hear.03"
   }
  ],
  "compare": {
@@ -269,11 +317,11 @@
    "sub": "Can I help you? · Go straight · Turn left",
    "min": 1,
    "role": "intro",
-   "auto": "start",
+   "auto": "off",
    "method": "Халаалт: дуу шалгаж, нөхцөлийг нэг мөрөөр танилцуулна. Сүхбаатарын талбай дээр гадаад жуулчин танаас тусламж хүснэ.",
    "start": "▶ Эхлэх",
    "karaoke": [],
-   "instr": "Та Сүхбаатарын талбай дээр явж байтал гадаад жуулчин танаас тусламж хүслээ. Энэ хичээлээр түүнд англиар зам зааж сураарай. Эхлээд тайлбар уншиж, дараа нь сонсож, шалгаж, өөрөө хэлж үзээд, эцэст нь жуулчинтай ярилцаарай.",
+   "instr": "Та Сүхбаатарын талбай дээр явж байтал гадаад жуулчин танаас тусламж хүслээ. Энэ хичээлээр түүнд англиар зам зааж сураарай. Эхлээд шинэ үг сурч, тайлбар уншина. Дараа нь сонсож, шалгаж, өөрөө хэлж үзээд, эцэст нь жуулчинтай ярилцана. Уншиж дуусаад «Дараах» товчийг дараарай.",
    "who": "Mark",
    "text": "Excuse me! Can you help me?",
    "mn": "Уучлаарай! Надад тусалж чадах уу?",
@@ -287,21 +335,39 @@
     "Дуу өөрөө эхэлнэ. Нэвтрэх, төлөх шаардлагагүй."
    ],
    "say": "Excuse me! Can you help me?",
-   "aid": "u0_0.s21.01"
+   "aid": "u0_0.ub2_s21.01"
+  },
+  {
+   "id": "s27",
+   "type": "vocab",
+   "skill": "vocabulary",
+   "title": "1. Шинэ үг: зүг чиг, явах арга",
+   "min": 3,
+   "auto": "off",
+   "method": "Ном шиг: эхлээд шинэ үг, хэллэгийг сонсож, дагаж хэлнэ. Дараагийн бүх алхам зөвхөн энд заасан үг, хэллэгийг хэрэглэнэ.",
+   "instr": "Үг, хэллэг бүрийг дарж сонсоод чангаар дагаж хэлээрэй. Тод үсгээр бичсэн үеийг илүү чанга хэлээрэй. Бүгдийг сонсоод «Дараах» товчийг дараарай.",
+   "useNew": true,
+   "notes": [
+    "**left** ⬅️ зүүн, **right** ➡️ баруун, **straight** ⬆️ чигээрээ: зам заахад хамгийн хэрэгтэй гурван үг.",
+    "**First** (эхлээд), **Then** (дараа нь): замыг дарааллаар нь хэлнэ.",
+    "**on foot** 🚶 явганаар, **by taxi** 🚕 таксигаар: юугаар явахыг хэлнэ."
+   ]
   },
   {
    "id": "s26",
    "type": "grammar",
    "skill": "grammar",
-   "title": "1. Тайлбар: зам асуух, заах, хариулах",
-   "min": 3,
+   "title": "2. Тайлбар: зам асуух, заах, хариулах",
+   "min": 4,
+   "auto": "off",
    "method": "Эхлээд энгийнээр тайлбарлана: хэрхэн асуудаг, хэрхэн зам заадаг, хэрхэн хариулдаг. Тод англи өгүүлбэр бүрийг дарж сонсоно (хичээлийн бэлэн бичлэг).",
-   "instr": "Тайлбарыг уншаарай. Тод бичсэн англи өгүүлбэр дээр дарж хэрхэн хэлдгийг сонсоорой.",
+   "instr": "Тайлбарыг яаралгүй уншаарай. Тод бичсэн англи өгүүлбэр дээр дарж хэрхэн хэлдгийг сонсоорой. › товчоор дараагийн тайлбар руу шилжинэ. Бүгдийг уншаад «Дараах» товчийг дараарай.",
    "explain": [
     "**Зам асуух.** Гадаад хүн эхлээд **Excuse me!** (Уучлаарай!) гэж анхаарал татна. Дараа нь **Where is…?** (… хаана байдаг вэ?) гэж асууна. Жишээ нь: **Excuse me! Where is the bank?** (Уучлаарай! Банк хаана байдаг вэ?)",
     "**Тусламж санал болгох.** Төөрсөн хүнд өөрөө очиж туслах бол **Hi! Can I help you?** (Сайн байна уу! Юугаар туслах вэ?) гэж асууна.",
     "**Зам заах.** Зам заахдаа өгүүлбэрээ үйл үгээр шууд эхлүүлнэ. **Go straight.** (Чигээрээ яв.) **Turn left.** (Зүүн тийш эргэ.) **Turn right.** (Баруун тийш эргэ.) Англиар ингэж хэлэх нь эелдэг, тушаасан мэт сонсогдохгүй.",
-    "**Хаана, хэр хол.** Ойрхон бол **It's near here.** (Ойрхон байгаа.) гэнэ. Хаана эргэхийг **at** гэдэг үгээр хэлнэ: **Then turn left at the bank.** (Тэгээд банкны дэргэдээс зүүн тийш эргэ.)",
+    "**Эхлээд, дараа нь.** Замыг дарааллаар нь хэлэхдээ **First** (эхлээд), **Then** (дараа нь, тэгээд) гэнэ: **It's near here. First, go straight.** (Ойрхон байгаа. Эхлээд чигээрээ яв.) **Then turn left at the bank.** (Тэгээд банкны дэргэдээс зүүн тийш эргэ.)",
+    "**Хаана, хэр хол, юугаар.** Хаана эргэхийг **at** гэдэг үгээр хэлнэ: **at the bank** (банкны дэргэдээс). Ойрхон бол **near**, хол бол **far** гэнэ. Явганаар бол **on foot**, таксигаар бол **by taxi** гэнэ. Жишээ нь: **It's five minutes on foot.** (Явганаар 5 минут.)",
     "**Хариулах.** Хүн **Thank you so much!** (Маш их баярлалаа!) гэвэл **You're welcome!** (Зүгээр зүгээр!) гэж хариулна. Хүн ойлгоогүй бол **Sorry? Left or right?** (Уучлаарай? Зүүн үү, баруун уу?) гэж дахин асууна. Тэгвэл дахин тодорхой хэлнэ: **Left. Turn left.**"
    ],
    "table": {
@@ -360,7 +426,7 @@
    "id": "s22",
    "type": "dialogue",
    "skill": "listening",
-   "title": "2. Сонсоорой: Туул жуулчинд зам заана",
+   "title": "3. Сонсоорой: Туул жуулчинд зам заана",
    "min": 2,
    "pause": true,
    "method": "Бодит нөхцөлийн богино яриаг эхлээд бичвэргүй сонсож гол санааг ойлгоно, дараа нь бичвэртэй сонсож хэллэгүүдийг танина.",
@@ -372,81 +438,79 @@
      "en": "Excuse me! Where is the State Department Store?",
      "mn": "Уучлаарай! Их дэлгүүр хаана байдаг вэ?",
      "say": "Excuse me! Where is the State Department Store?",
-     "aid": "u0_0.s22.02"
+     "aid": "u0_0.ub2_s22.02"
     },
     {
      "who": "Tuul",
-     "en": "It's near here. Go straight.",
-     "mn": "Ойрхон байгаа. Чигээрээ яваарай.",
-     "say": "It's near here. Go straight.",
-     "aid": "u0_0.s22.03"
+     "en": "It's near here. First, go straight.",
+     "mn": "Ойрхон байгаа. Эхлээд чигээрээ яваарай.",
+     "say": "It's near here. First, go straight.",
+     "aid": "u0_0.ub2_s22.03"
     },
     {
      "who": "Tuul",
      "en": "Then turn left at the bank.",
      "mn": "Тэгээд банкны дэргэдээс зүүн тийш эргээрэй.",
      "say": "Then turn left at the bank.",
-     "aid": "u0_0.s22.04"
+     "aid": "u0_0.ub2_s22.04"
     },
     {
      "who": "Mark",
      "en": "Go straight, then turn left?",
      "mn": "Чигээрээ яваад, зүүн тийш эргэх үү?",
      "say": "Go straight, then turn left?",
-     "aid": "u0_0.s22.05"
+     "aid": "u0_0.ub2_s22.05"
     },
     {
      "who": "Tuul",
-     "en": "Yes! It's about five minutes on foot.",
-     "mn": "Тийм ээ! Явганаар 5 минут орчим.",
-     "say": "Yes! It's about five minutes on foot.",
-     "aid": "u0_0.s22.06"
+     "en": "Yes! It's five minutes on foot.",
+     "mn": "Тийм ээ! Явганаар 5 минут.",
+     "say": "Yes! It's five minutes on foot.",
+     "aid": "u0_0.ub2_s22.06"
     },
     {
      "who": "Mark",
      "en": "Thank you so much!",
      "mn": "Маш их баярлалаа!",
      "say": "Thank you so much!",
-     "aid": "u0_0.s22.07"
+     "aid": "u0_0.ub2_s22.07"
     },
     {
      "who": "Tuul",
      "en": "You're welcome. Enjoy Ulaanbaatar!",
      "mn": "Зүгээр зүгээр. Улаанбаатарт сайхан аялаарай!",
      "say": "You're welcome. Enjoy Ulaanbaatar!",
-     "aid": "u0_0.s22.08"
+     "aid": "u0_0.ub2_s22.08"
     }
    ],
    "gist": [
     {
      "k": "mcq",
      "skill": "listening",
-     "q": "Их дэлгүүр хүртэл хэр хол вэ?",
+     "q": "Туулын хэлснээр Их дэлгүүр хүртэл хэр хол вэ?",
      "opts": [
       "Явганаар 5 минут",
-      "Явганаар 15 минут",
-      "Машинаар 5 минут"
+      "Таксигаар 5 минут"
      ],
      "a": "Явганаар 5 минут",
      "lines": [
       4
      ],
-     "why": "**It's about five minutes on foot.** — явганаар 5 минут орчим. **on foot** = явганаар."
+     "why": "**It's five minutes on foot.** — явганаар 5 минут. **on foot** = явганаар, **by taxi** = таксигаар."
     },
     {
      "k": "mcq",
      "skill": "listening",
-     "q": "Хаана зүүн тийш эргэх вэ?",
+     "q": "Туулын хэлснээр хаана зүүн тийш эргэх вэ?",
      "opts": [
       "Банкны дэргэд",
-      "Музейн дэргэд",
       "Талбайн голд"
      ],
      "a": "Банкны дэргэд",
      "lines": [
       2
      ],
-     "why": "**Then turn left at the bank.** — тэгээд банкны дэргэдээс зүүн тийш эргэ."
+     "why": "**Then turn left at the bank.** — тэгээд банкны дэргэдээс зүүн тийш эргэ. **at the bank** = банкны дэргэдээс."
     }
    ],
    "after": "Одоо бичвэртэй нь сонсоорой. Туулын мөр бүрийг дарж сонсоод дагаж хэлээрэй.",
@@ -458,7 +522,7 @@
    "id": "s23",
    "type": "exercise",
    "skill": "listening",
-   "title": "3. Шалгаарай: аль зүг рүү явах вэ?",
+   "title": "4. Шалгаарай: аль зүг рүү явах вэ?",
    "min": 2,
    "auto": "next",
    "oneByOne": true,
@@ -485,7 +549,7 @@
        "a": "⬅️ Зүүн тийш",
        "why": "**left** = зүүн. **right** = баруун.",
        "skill": "listening",
-       "aid": "u0_0.s23.09"
+       "aid": "u0_0.ub2_s23.09"
       },
       {
        "k": "mcq",
@@ -503,7 +567,7 @@
        "a": "➡️ Баруун тийш",
        "why": "**right** = баруун. **left** = зүүн.",
        "skill": "listening",
-       "aid": "u0_0.s23.10"
+       "aid": "u0_0.ub2_s23.10"
       },
       {
        "k": "mcq",
@@ -521,7 +585,7 @@
        "a": "⬆️ Чигээрээ",
        "why": "**Go straight.** = чигээрээ яв.",
        "skill": "listening",
-       "aid": "u0_0.ub_new.03"
+       "aid": "u0_0.ub2_new.03"
       },
       {
        "k": "mcq",
@@ -538,7 +602,7 @@
        "a": "Ойрхон",
        "why": "**near** = ойрхон. Хол бол **far** гэнэ.",
        "skill": "listening",
-       "aid": "u0_0.ub_new.02"
+       "aid": "u0_0.ub2_new.02"
       }
      ]
     }
@@ -551,7 +615,7 @@
    "id": "s24",
    "type": "record",
    "skill": "speaking",
-   "title": "4. Өөрөө хэлээд үзээрэй",
+   "title": "5. Өөрөө хэлээд үзээрэй",
    "min": 1,
    "auto": "record",
    "method": "Яриа, сонсох дасгалын дараах анхны өөрийн өгүүлбэр. Хичээлийн төгсгөлд ижил хэллэгийг дахин бичиж харьцуулна.",
@@ -594,13 +658,13 @@
     "speaking"
    ],
    "modelSay": "Can I help you?",
-   "aid": "u0_0.ub_new.01"
+   "aid": "u0_0.ub2_new.01"
   },
   {
    "id": "s25",
    "type": "roleplay",
    "skill": "speaking",
-   "title": "5. Жуулчинтай ярилцаарай",
+   "title": "6. Жуулчинтай ярилцаарай",
    "min": 4,
    "auto": "roleplay",
    "method": "Бодит яриа: тусламж санал болгож, зам зааж, дахин тайлбарлаж, баярлалаа гэхэд хариулна. Хиймэл оюун яриаг тань сонсож монголоор зөвлөнө.",
@@ -613,7 +677,7 @@
      "en": "Excuse me!",
      "mn": "Уучлаарай!",
      "say": "Excuse me!",
-     "aid": "u0_0.s25.14"
+     "aid": "u0_0.ub2_s25.14"
     },
     {
      "who": "You",
@@ -629,30 +693,30 @@
      ],
      "aiTask": "The learner offers help to a tourist. Target: (Hi!) Can I help you? Accept any understandable offer of help. Give one short Mongolian tip only if it is not understandable. You see a speech-to-text transcript: do not judge pronunciation.",
      "say": "Hi! Can I help you?",
-     "aid": "u0_0.s25.15"
+     "aid": "u0_0.ub2_s25.15"
     },
     {
      "who": "Mark",
      "en": "Yes, please! Where is the State Department Store?",
      "mn": "Тийм ээ! Их дэлгүүр хаана байдаг вэ?",
      "say": "Yes, please! Where is the State Department Store?",
-     "aid": "u0_0.s25.16"
+     "aid": "u0_0.ub2_s25.16"
     },
     {
      "who": "You",
      "you": true,
      "showEn": true,
-     "en": "It's near here. Go straight.",
-     "mn": "Ойрхон, чигээрээ яв гэж хэлээрэй.",
-     "say": "It's near here. Go straight.",
-     "aid": "u0_0.s25.17"
+     "en": "It's near here. First, go straight.",
+     "mn": "Ойрхон байгаа, эхлээд чигээрээ яв гэж хэлээрэй.",
+     "say": "It's near here. First, go straight.",
+     "aid": "u0_0.ub2_s25.17"
     },
     {
      "who": "Mark",
      "en": "Go straight. OK. And then?",
      "mn": "Чигээрээ. За. Тэгээд?",
      "say": "Go straight. OK. And then?",
-     "aid": "u0_0.s25.18"
+     "aid": "u0_0.ub2_s25.18"
     },
     {
      "who": "You",
@@ -670,7 +734,7 @@
      ],
      "aiTask": "The learner tells the tourist to turn left at the bank. Target: (Then) turn left at the bank. Accept 'Turn left at the bank', 'At the bank, turn left', 'Go left at the bank'. If they say right instead of left, give one kind Mongolian tip (left = зүүн). You see a speech-to-text transcript: do not judge pronunciation.",
      "say": "Then turn left at the bank.",
-     "aid": "u0_0.s25.19"
+     "aid": "u0_0.ub2_s25.19"
     },
     {
      "who": "Mark",
@@ -678,7 +742,7 @@
      "mn": "Уучлаарай? Зүүн үү, баруун уу?",
      "rate": "fast",
      "say": "Sorry? Left or right?",
-     "aid": "u0_0.s25.20"
+     "aid": "u0_0.ub2_s25.20"
     },
     {
      "who": "You",
@@ -687,14 +751,14 @@
      "en": "Left. Turn left.",
      "mn": "Зүүн тийш гэдгийг дахин хэлээрэй.",
      "say": "Left. Turn left.",
-     "aid": "u0_0.s25.21"
+     "aid": "u0_0.ub2_s25.21"
     },
     {
      "who": "Mark",
      "en": "Great! Thank you so much!",
      "mn": "Гоё! Маш их баярлалаа!",
      "say": "Great! Thank you so much!",
-     "aid": "u0_0.s25.22"
+     "aid": "u0_0.ub2_s25.22"
     },
     {
      "who": "You",
@@ -703,14 +767,14 @@
      "en": "You're welcome!",
      "mn": "«Зүгээр зүгээр» гэж хариулаарай.",
      "say": "You're welcome!",
-     "aid": "u0_0.s25.23"
+     "aid": "u0_0.ub2_s25.23"
     },
     {
      "who": "Mark",
      "en": "Have a nice day!",
      "mn": "Сайхан өдөр өнгөрүүлээрэй!",
      "say": "Have a nice day!",
-     "aid": "u0_0.s25.24"
+     "aid": "u0_0.ub2_s25.24"
     }
    ],
    "passes": [
@@ -736,7 +800,7 @@
    ],
    "needShow": [
     "Hi! Can I help you?",
-    "It's near here. Go straight.",
+    "It's near here. First, go straight.",
     "Then turn left at the bank.",
     "You're welcome!"
    ],
@@ -802,17 +866,17 @@
   "s25.1",
   "s25.5"
  ],
- "minutes": 13,
+ "minutes": 17,
  "audio": [
   {
-   "id": "u0_0.ub_new.01",
+   "id": "u0_0.ub2_new.01",
    "voice": "N",
    "say": "Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.02",
+   "id": "u0_0.ub2_new.02",
    "voice": "N",
    "say": "It's near here.",
    "rate": "normal",
@@ -823,7 +887,7 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.ub_new.03",
+   "id": "u0_0.ub2_new.03",
    "voice": "N",
    "say": "Go straight.",
    "rate": "normal",
@@ -834,7 +898,7 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.ub_new.04",
+   "id": "u0_0.ub2_new.04",
    "voice": "N",
    "say": [
     "Turn left.",
@@ -844,112 +908,154 @@
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.05",
+   "id": "u0_0.ub2_new.05",
    "voice": "N",
    "say": "You're welcome!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.06",
+   "id": "u0_0.ub2_new.06",
    "voice": "N",
    "say": "Excuse me! Where is the bank?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.07",
-   "voice": "N",
-   "say": "straight",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.ub_new.08",
+   "id": "u0_0.ub2_new.07",
    "voice": "N",
    "say": "left",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.09",
+   "id": "u0_0.ub2_new.08",
    "voice": "N",
    "say": "right",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.10",
+   "id": "u0_0.ub2_new.09",
+   "voice": "N",
+   "say": "straight",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.10",
    "voice": "N",
    "say": "near",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_new.11",
+   "id": "u0_0.ub2_new.11",
+   "voice": "N",
+   "say": "far",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.12",
+   "voice": "N",
+   "say": "first",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.13",
+   "voice": "N",
+   "say": "then",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.14",
    "voice": "N",
    "say": "on foot",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s21.01",
+   "id": "u0_0.ub2_new.15",
+   "voice": "N",
+   "say": "by taxi",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.16",
+   "voice": "N",
+   "say": "five minutes",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_new.17",
+   "voice": "N",
+   "say": "bank",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub2_s21.01",
    "voice": "Mark",
    "say": "Excuse me! Can you help me?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.02",
+   "id": "u0_0.ub2_s22.02",
    "voice": "Mark",
    "say": "Excuse me! Where is the State Department Store?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.03",
+   "id": "u0_0.ub2_s22.03",
    "voice": "Tuul",
-   "say": "It's near here. Go straight.",
+   "say": "It's near here. First, go straight.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.04",
+   "id": "u0_0.ub2_s22.04",
    "voice": "Tuul",
    "say": "Then turn left at the bank.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.05",
+   "id": "u0_0.ub2_s22.05",
    "voice": "Mark",
    "say": "Go straight, then turn left?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.06",
+   "id": "u0_0.ub2_s22.06",
    "voice": "Tuul",
-   "say": "Yes! It's about five minutes on foot.",
+   "say": "Yes! It's five minutes on foot.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.07",
+   "id": "u0_0.ub2_s22.07",
    "voice": "Mark",
    "say": "Thank you so much!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s22.08",
+   "id": "u0_0.ub2_s22.08",
    "voice": "Tuul",
    "say": "You're welcome. Enjoy Ulaanbaatar!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s23.09",
+   "id": "u0_0.ub2_s23.09",
    "voice": "N",
    "say": "Turn left.",
    "rate": "normal",
@@ -960,7 +1066,7 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.s23.10",
+   "id": "u0_0.ub2_s23.10",
    "voice": "N",
    "say": "Turn right.",
    "rate": "normal",
@@ -971,128 +1077,128 @@
    "gapMs": 600
   },
   {
-   "id": "u0_0.s25.14",
+   "id": "u0_0.ub2_s25.14",
    "voice": "Mark",
    "say": "Excuse me!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.15",
+   "id": "u0_0.ub2_s25.15",
    "voice": "You",
    "say": "Hi! Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.16",
+   "id": "u0_0.ub2_s25.16",
    "voice": "Mark",
    "say": "Yes, please! Where is the State Department Store?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.17",
+   "id": "u0_0.ub2_s25.17",
    "voice": "You",
-   "say": "It's near here. Go straight.",
+   "say": "It's near here. First, go straight.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.18",
+   "id": "u0_0.ub2_s25.18",
    "voice": "Mark",
    "say": "Go straight. OK. And then?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.19",
+   "id": "u0_0.ub2_s25.19",
    "voice": "You",
    "say": "Then turn left at the bank.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.20",
+   "id": "u0_0.ub2_s25.20",
    "voice": "Mark",
    "say": "Sorry? Left or right?",
    "rate": "fast",
    "slow": true
   },
   {
-   "id": "u0_0.s25.21",
+   "id": "u0_0.ub2_s25.21",
    "voice": "You",
    "say": "Left. Turn left.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.22",
+   "id": "u0_0.ub2_s25.22",
    "voice": "Mark",
    "say": "Great! Thank you so much!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.23",
+   "id": "u0_0.ub2_s25.23",
    "voice": "You",
    "say": "You're welcome!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s25.24",
+   "id": "u0_0.ub2_s25.24",
    "voice": "Mark",
    "say": "Have a nice day!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_say.01",
+   "id": "u0_0.ub2_say.01",
    "voice": "Tuul",
    "say": "Hi! Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_say.02",
+   "id": "u0_0.ub2_say.02",
    "voice": "Tuul",
-   "say": "It's near here. Go straight.",
+   "say": "It's near here. First, go straight.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_say.03",
+   "id": "u0_0.ub2_say.03",
    "voice": "Tuul",
    "say": "Then turn left at the bank.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_say.04",
+   "id": "u0_0.ub2_say.04",
    "voice": "Tuul",
    "say": "You're welcome!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_hear.01",
+   "id": "u0_0.ub2_hear.01",
    "voice": "Mark",
    "say": "Excuse me! Where is the State Department Store?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_hear.02",
+   "id": "u0_0.ub2_hear.02",
    "voice": "Mark",
    "say": "Left or right?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.ub_hear.03",
+   "id": "u0_0.ub2_hear.03",
    "voice": "Mark",
-   "say": "It's about five minutes on foot.",
+   "say": "It's five minutes on foot.",
    "rate": "normal",
    "slow": true
   }
