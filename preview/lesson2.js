@@ -1309,6 +1309,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var el = doc.getElementById('l2ai-' + key); if (!el || !R) return;
       var c = R.kind === 'test' ? R.T : R.exam && X ? X.spStore() : R.lid ? P.att[R.lid] : null, x = c && c.sp ? c.sp[key] : null;
       el.textContent = (R.exam && X ? X.aiText : aiText)(x);
+      try { var m = /^(.+)\.l(\d+)$/.exec(key), s0 = R.steps && R.steps[R.i]; if (m && s0 && s0.id === m[1] && s0.lines && el.previousElementSibling) { var lt = el.previousElementSibling.querySelector('.l2-lt'), wb = lt && lt.querySelector('.l2-who'); if (lt) lt.innerHTML = (wb ? wb.outerHTML + ' ' : '') + uxRpLine(s0.lines[+m[2]], s0, +m[2]); } } catch (e) {}   /* ux1: хиймэл оюуны хариу ирмэгц үгийг өнгөөр */
     }
     // Хариу удаж дараалалд орсон (queued) бичлэгийг «Миний ахиц» нээхэд шалгаж, дүнд нэмнэ
     function checkQueued() {
@@ -3906,7 +3907,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var vid = otVideoHtml(s);
       st0.slides = 0;
       if (vid) return vid + (ex.length ? '<details class="l2-exmp"><summary>Тайлбарыг бичвэрээр унших</summary>' + txt + '</details>' : '');
-      var pts = otOn() && !otStepOff(s) && !st0.slAll ? otPoints(s) : [];
+      var pts = otOn() && !otStepOff(s) && !st0.slAll && !s.noSlides ? otPoints(s) : [];   /* ux1: noSlides — тайлбарыг нэг дор */
       if (pts.length < 2) return txt;
       st0.slides = pts.length; if (st0.sl == null || st0.sl >= pts.length) st0.sl = 0;
       return '<div class="l2-slides" id="l2sl-' + esc(s.id) + '" role="group" aria-label="Тайлбар">' + otSlideInner(s, pts) + '</div>' +
@@ -4691,7 +4692,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var gets = cmp ? Promise.all([recdb.get(cmp.first), recdb.get(cmp.last)]) : Promise.resolve([]);
       gets.then(function (r) { if (r[0] && r[0].blob) urls.f = blobUrl(r[0].blob); if (r[1] && r[1].blob) urls.l = blobUrl(r[1].blob); both(); });
       var playCmp = function () { if (my !== navSeq || !urls.f || !urls.l) return; playUrl(urls.f, function () { setTimeout(function () { if (my === navSeq) playUrl(urls.l); }, 500); }); };
-      setTimeout(function () { if (my !== navSeq) return; if (seq.length) player.seq(seq, null, function () { setTimeout(playCmp, 800); }); else playCmp(); }, 1200);
+      /* ux1 (эзэн 04:19): дүнгийн дэлгэц өөрөө дуу тоглуулахгүй — суралцагч ▶ дарж сонсоно */ void seq; void playCmp;
     }
     ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}, u = global.location.origin + global.location.pathname + '#' + (R.lid || ''); if (global.ZTTShare) return global.ZTTShare.open({ text: nx.share, url: u, src: 'lesson' }); try { global.navigator.share({ text: nx.share, url: u }); } catch (e) {} };   // ux_1213
     if (!ACT.trycta) ACT.trycta = function (b) {
