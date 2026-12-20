@@ -510,8 +510,9 @@ async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтэ�
   <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
-    <div><span>Хүлээн авагч</span><b>${esc(p.accountName)}</b></div>
-    <div><span>Дүн</span><b>${money(p.amount)}</b></div></div>
+    <div><span>Хүлээн авагч</span><b>${esc(p.accountName)}</b><button type="button" data-copy="${esc(p.accountName)}">Хуулах</button></div>
+    <div><span>Дүн</span><b>${money(p.amount)}</b><button type="button" data-copy="${esc(String(p.amount))}">Хуулах</button></div></div>
+    <button type="button" class="btn wide" style="margin-top:10px" data-copy="${esc('Банк: ' + p.bank + '\nДанс: ' + p.account + '\nХүлээн авагч: ' + p.accountName + '\nДүн: ' + p.amount + '\nГүйлгээний утга: ' + r.code)}"><!-- paycopy_v1 --> Бүх мэдээллийг нэг дор хуулах</button>
     <h2>Гүйлгээний утга</h2><p>Гүйлгээний утгад <b>зөвхөн энэ код, утсаа</b> бичээрэй:</p><div class="row"><span class="code">${esc(r.code)}</span><button type="button" data-copy="${esc(r.code)}">Хуулах</button></div>
     <div class="note" style="margin-top:12px">${esc("Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ.")} Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div>
     <p class="mute" id="wait">Төлбөр хүлээж байна…</p></div>`;
@@ -522,7 +523,9 @@ async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтэ�
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-copy]'); if (!b) return;
-  try { navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Хуулагдлаа'; }, () => {}); } catch (err) {}
+  const t0 = b.textContent; const ok = () => { b.textContent = 'Хуулагдлаа ✓'; setTimeout(() => { b.textContent = t0; }, 2000); };
+  const fb = () => { try { const ta = document.createElement('textarea'); ta.value = b.dataset.copy; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); } catch (e2) { b.textContent = 'Гараар хуулаарай'; } };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(ok, fb); else fb(); } catch (err) { fb(); }   // paycopy_v1
 });
 
 /* ---------- Батламж ---------- */

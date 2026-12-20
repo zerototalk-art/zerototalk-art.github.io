@@ -22,7 +22,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   var D1 = null, D2 = null, A2IX = null, LVG = 'a1', CH_LV = (/[?&]lv=(a2|b1|b2)(?:&|#|$)/.exec(location.search) || [0, 'a1'])[1];
   var D4 = null, B2IX = null;   /* game_b2 v1: Ахисан шат — games_b2.json (зөвхөн B2 харагдах үед) */
   var D3 = null, B1IX = null;   /* game_b1 v1: Дунд шат — games_b1.json (зөвхөн B1 харагдах үед) */
-  var SITE = 'https://zerototalk-art.github.io/', GAME_URL = SITE + 'game.html';
+  var SITE = 'https://zerototalk.mn/', GAME_URL = SITE + 'game.html';
   var UA = navigator.userAgent || '', AND = /Android/i.test(UA), INAPP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(UA);
   var TTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance), SOUND = TTS, NO_EN_VOICE = false;
   var PREVIEW = /[?&]preview=1/.test(location.search);
@@ -742,10 +742,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       else {
         var lm = ltMap(), novice = !Object.keys(lm).length;
         // Зээлсэн үг (taxi, bank…) 1 удаа таньсны дараа уралдаанд гарахгүй, үг угсрахад гарна (design S5)
-        var rw = W.filter(function (w) { var e = lm[wKey(w)]; return !(w.k === 'loan' && e && e.b >= 1); });
+        var rw = W.filter(function (w) { return w.k !== 'loan'; });   // noloan_v1: зээлсэн үг уралдаанд гарахгүй
         order = pickIdx(rw, wKey, Math.min(rw.length, 30), rnd, novice ? function (w) { return C.easyRank(w, W.indexOf(w)); } : null);
       }
-      order = order.concat(C.shuffle(W.filter(function (w) { return order.indexOf(w) < 0; }), rnd));
+      order = order.concat(C.shuffle(W.filter(function (w) { return order.indexOf(w) < 0 && (ch || w.k !== 'loan'); }), rnd));
       G.pool = order; G.idx = C.encIdx(idxOf(W, order.slice(0, C.IDX_MAX)));
       return intro(raceStart);
     }
@@ -1636,7 +1636,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     x.font = '700 52px ' + F; x.fillText(g.kind === 'match' ? 'секунд' : 'оноо', 540, 680, 980);
     if (g.kind === 'race') { x.font = '800 56px ' + F; x.fillText(C.rank(g.ok), 540, 770, 980); }
     x.font = '600 44px ' + F; x.fillText('Та намайг давж чадах уу?', 540, 870, 980);
-    x.font = '600 36px ' + F; x.fillText('zerototalk-art.github.io/game.html', 540, 970, 980);
+    x.font = '600 36px ' + F; x.fillText('zerototalk.mn/game.html', 540, 970, 980);
     return c;
   }
   // Нэг гол товч «Найзаа уралдаанд урих»; нэрээ эхний удаа л асууна. Бусад арга нь жижиг холбоос (design S3)

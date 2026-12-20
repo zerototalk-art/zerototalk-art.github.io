@@ -365,7 +365,7 @@
   function gridScore(res) { return res.slice(0, D5_SCORED).filter(function (r) { return r === 'g' || r === 'y'; }).length; }
 
   /* ---------- Хуваалцах бичвэр (тооны ард нөхцөл залгахгүй: game_mn A1) ---------- */
-  var HOST = 'zerototalk-art.github.io/game.html';
+  var HOST = 'zerototalk.mn/game.html';
   function dailyShare(no, res, streak) {
     var t = 'Zero to Talk · Өдрийн 5 · №' + no + '\n' + grid(res.slice(0, D5_SCORED)) + '  ' + gridScore(res) + '/' + D5_SCORED + (spoke(res[D5_SCORED]) ? ' 🎤' : '');
     if (streak >= 2) t += '\n🔥 ' + streak + ' өдөр тасралтгүй';

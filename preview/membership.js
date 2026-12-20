@@ -246,7 +246,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       }))]);
     }
     function inviteCard(r) {
-      var link = 'https://' + (C.SITE || 'zerototalk-art.github.io') + '/?ref=' + encodeURIComponent(r.invite.code);
+      var link = 'https://' + (C.SITE || 'zerototalk.mn') + '/?ref=' + encodeURIComponent(r.invite.code);
       try { g.localStorage.setItem('ztt:inv', String(r.invite.code)); } catch (e) {}   // challenge_v1: хуваалцах холбоосонд ref
       var lk = el('b', { class: 'mb-code mb-link', 'data-mb': 'invite', text: link });
       var n = Math.max(0, Number(r.count) || 0), need = Number(r.need) || COPY.need, cn = Math.max(0, Number(r.ready != null ? r.ready : r.count) || 0), rem = need - (cn % need);

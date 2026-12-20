@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /lesson2-test.html
 
-Sitemap: https://zerototalk-art.github.io/sitemap.xml
+Sitemap: https://zerototalk.mn/sitemap.xml
