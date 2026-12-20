@@ -761,9 +761,9 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2 .ux-sub { font-size: 14px; color: #5A6072; }
 #l2 .ux-res h4 { margin: 18px 0 4px; font-size: 16px; }
 /* Бичлэг хараахан бэлэн биш дуу (төхөөрөмжийн дуу хоолой) */
-#l2 .l2-play.ux-tts, #l2 .ux-explay { border-style: dashed; }
+/* эзэн 03:19: тасархай хүрээгүй; тайлбар зөвхөн «Тусламж»-д */
 #l2 .ux-ttsnote { display: none; font-size: 13px; color: #5A6072; margin: 18px 0 0; }
-#l2 .l2-step:has(.l2-play.ux-tts:not([hidden]), .ux-explay) .ux-ttsnote { display: block; }
+
 #l2 .ux-saydone { margin-top: 8px; }
 #l2 .ux-mis { list-style: none; padding: 0; margin: 8px 0; }
 #l2 .ux-mis li { padding: 8px 0; border-bottom: 1px solid var(--line, #E3E6EE); }
