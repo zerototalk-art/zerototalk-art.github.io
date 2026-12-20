@@ -382,7 +382,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if ((m = /^emo:(.+)$/.exec(name))) return '<span class="l2-pic l2-emo">' + esc(m[1]) + '</span>';
     if ((m = /^clock:(\d{1,2}:\d{2})$/.exec(name))) return '<span class="l2-pic">' + clockSvg(m[1]) + '</span>';
     if (EMOJI[name]) return '<span class="l2-pic l2-emo" role="img" aria-label="' + esc(name) + '">' + EMOJI[name] + '</span>';
-    if (/^(a2|b1)_/.test(name) && (!imgs || !imgs[name])) return '<span class="l2-pic l2-noimg" role="img" aria-label="Зураг удахгүй нэмэгдэнэ"><svg viewBox="0 0 48 36" width="72" height="54" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="6" fill="#EEF2F8" stroke="#C9D6F2"/><circle cx="15" cy="13" r="4" fill="#C9D6F2"/><path d="M6 30l11-11 8 8 6-6 11 9z" fill="#C9D6F2"/></svg></span>';   // a2_site v1
+    if (/^(a2|b1|b2)_/.test(name) && (!imgs || !imgs[name])) return '<span class="l2-pic l2-noimg" role="img" aria-label="Зураг удахгүй нэмэгдэнэ"><svg viewBox="0 0 48 36" width="72" height="54" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="6" fill="#EEF2F8" stroke="#C9D6F2"/><circle cx="15" cy="13" r="4" fill="#C9D6F2"/><path d="M6 30l11-11 8 8 6-6 11 9z" fill="#C9D6F2"/></svg></span>';   // a2_site v1
     if (imgs && !imgs[name]) return '';
     return '<img class="l2-photo' + (big ? ' big' : '') + '" data-img="1" alt="" src="' + esc(base + 'img/' + name + '.png') + '">';
   }
@@ -999,7 +999,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (INDEX) return Promise.resolve(INDEX);
       if (idxP) return idxP;
       idxP = fetchJson(base + 'index.json', 10000).then(function (ix) { idxP = null; if (ix && Array.isArray(ix.order)) INDEX = ix; return INDEX; })
-        .then(function (ix) { if (!ix) return ix; return Promise.all([fetchJson(base + 'a2_index.json', 10000), fetchJson(base + 'levels.json', 10000), fetchJson(base + 'b1_index.json', 10000)]).then(function (a) { if (a[0] && Array.isArray(a[0].order)) ix.a2 = a[0]; if (a[2] && Array.isArray(a[2].order)) ix.b1 = a[2]; if (a[1] && a[1].levels) ix.plan = a[1].levels; return ix; }, function () { return ix; }); });   // a2_site v1: Суурь шат + бүх шатны төлөвлөгөө
+        .then(function (ix) { if (!ix) return ix; return Promise.all([fetchJson(base + 'a2_index.json', 10000), fetchJson(base + 'levels.json', 10000), fetchJson(base + 'b1_index.json', 10000), fetchJson(base + 'b2_index.json', 10000)]).then(function (a) { if (a[0] && Array.isArray(a[0].order)) ix.a2 = a[0]; if (a[2] && Array.isArray(a[2].order)) ix.b1 = a[2]; if (a[3] && Array.isArray(a[3].order)) ix.b2 = a[3]; if (a[1] && a[1].levels) ix.plan = a[1].levels; return ix; }, function () { return ix; }); });   // a2_site v1: Суурь шат + бүх шатны төлөвлөгөө
       return idxP;
     }
     function setImgs(list) { if (!Array.isArray(list)) return; var h = {}; list.forEach(function (x) { h[String(x).replace(/\.png$/, '')] = 1; }); IMGS = h; }
@@ -1025,6 +1025,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       else if (R.kind === 'locked' && isOpen(R.lid)) lesson(root, R.lid);
     }
 
+    /* b2_site v1 (2026-12-20): Ахисан шат b2_ ids, owner-only preview (review/b2_site_patch.py). */
     /* b1_site v1 (2026-12-13): Дунд шат b1_ ids, owner-only preview (review/b1_site_patch.py). */
     /* a2_site v1: Суурь шат — a2_ id, өөрийн дараалал (INDEX.a2 = lessons2/a2_index.json), шат сонгох LV. open=false үед зөвхөн эзэмшигч. */
     var LV = /^(a1|a2|b1|b2)$/.test(st.get('lv', 'a1')) ? st.get('lv', 'a1') : 'a1';
@@ -1038,10 +1039,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function b1Id(id) { return /^b1_/.test(String(id || '')); }
     function b1Owner() { return a2Owner() || !!(P && P.srv && (P.srv.unlocked || []).indexOf('b1_u20_9') >= 0); }   // lv_server v1
     function b1Open() { return !!(INDEX && INDEX.b1 && (b1Owner() || INDEX.b1.open === true)); }
-    function a2Soon() { return LV === 'b2' || (LV === 'b1' && !b1Open()) || (LV === 'a2' && !a2Open()); }   // шат «Тун удахгүй» (жагсаалт харагдана)
-    function ordOf(id) { return (a2Id(id) ? INDEX && INDEX.a2 && INDEX.a2.order : b1Id(id) ? INDEX && INDEX.b1 && INDEX.b1.order : INDEX && INDEX.order) || []; }
-    function order() { return (LV === 'a2' && INDEX && INDEX.a2 ? INDEX.a2.order : LV === 'b1' && b1Open() ? INDEX.b1.order : INDEX && INDEX.order) || []; }   // b1_site v1: Дунд шат зөвхөн нээлттэй үед
-    function meta(id) { var l = ((INDEX && INDEX.lessons) || []).concat((INDEX && INDEX.a2 && INDEX.a2.lessons) || [], (INDEX && INDEX.b1 && INDEX.b1.lessons) || []); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+    /* b2_site v1: Ахисан шат — b2_ id, өөрийн дараалал (INDEX.b2 = lessons2/b2_index.json). open=false үед зөвхөн эзэмшигч (a2Owner + серверийн b2_u20_9 тэмдэг). */
+    function b2Id(id) { return /^b2_/.test(String(id || '')); }
+    function b2Owner() { return a2Owner() || !!(P && P.srv && (P.srv.unlocked || []).indexOf('b2_u20_9') >= 0); }
+    function b2Open() { return !!(INDEX && INDEX.b2 && (b2Owner() || INDEX.b2.open === true)); }
+    function a2Soon() { return (LV === 'b2' && !b2Open()) || (LV === 'b1' && !b1Open()) || (LV === 'a2' && !a2Open()); }   // шат «Тун удахгүй» (жагсаалт харагдана)
+    function ordOf(id) { return (a2Id(id) ? INDEX && INDEX.a2 && INDEX.a2.order : b1Id(id) ? INDEX && INDEX.b1 && INDEX.b1.order : b2Id(id) ? INDEX && INDEX.b2 && INDEX.b2.order : INDEX && INDEX.order) || []; }
+    function order() { return (LV === 'a2' && INDEX && INDEX.a2 ? INDEX.a2.order : LV === 'b1' && b1Open() ? INDEX.b1.order : LV === 'b2' && b2Open() ? INDEX.b2.order : INDEX && INDEX.order) || []; }   // b1_site v1: Дунд шат зөвхөн нээлттэй үед
+    function meta(id) { var l = ((INDEX && INDEX.lessons) || []).concat((INDEX && INDEX.a2 && INDEX.a2.lessons) || [], (INDEX && INDEX.b1 && INDEX.b1.lessons) || [], (INDEX && INDEX.b2 && INDEX.b2.lessons) || []); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
     function unitOf(id) { var m = meta(id), u = Number((/^u(\d+)_/.exec(id) || [])[1]) || 0; return Math.max(u, Number(m && m.unit) || 0); }
     function loadLesson(id) {
       if (LESSONS[id]) return Promise.resolve(LESSONS[id]);
@@ -1069,6 +1074,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (m.hidden && m.main) return m.main !== id && isOpen(m.main);   // шалгалтын бусад хувилбар (d1_exam_b): үндсэн хувилбартай адил
       if (a2Id(id)) { if (!a2Open()) return false; if (a2Owner()) return true; }   // a2_site v1: эзэмшигч бүгдийг; нээгдсэний дараа доорх гинж
       if (b1Id(id)) { if (!b1Open()) return false; if (b1Owner()) return true; }   // b1_site v1: Дунд шат ижил журмаар
+      if (b2Id(id)) { if (!b2Open()) return false; if (b2Owner()) return true; }   // b2_site v1: Ахисан шат ижил журмаар
       if (isPaidLesson(id) && !paid()) return false;
       if (opts.allOpen) return true;
       if (P.srv.unlocked.indexOf(id) >= 0) return true;
@@ -1080,6 +1086,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function lockReason(id) {
       if (a2Id(id) && !a2Open()) return OLT['a2.soon'];
       if (b1Id(id) && !b1Open()) return OLT['b1.soon'];
+      if (b2Id(id) && !b2Open()) return OLT['b2.soon'];
       if (isPaidLesson(id) && !paid()) return 'Энэ хичээл төлбөртэй хэсэгт багтана';
       var p = prevOf(id); if (!p) return '';
       if (p.kind === 'exam') return ztC4Ref(p) + ' шалгалтад тэнцэхэд нээгдэнэ';   // «Ш1 шалгалтад …» (exam2_ux_mn Б11)
@@ -1359,7 +1366,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function pobj(o, who) { return { aid: o.aid, say: o.say, en: o.en || o.text || o.full, rate: o.rate, pitch: pitchOf(who || o.who), entry: amap(o.aid) }; }
     function reg(o) { R.pl.push(o); return R.pl.length - 1; }
     function playBtn(o, who, label, cls) {
-      var na = !!(R && (a2Id(R.lid) || b1Id(R.lid)) && !player.hasFile(o.aid));   // a2_site v1: бичлэг хараахан алга → товчгүй
+      var na = !!(R && (a2Id(R.lid) || b1Id(R.lid) || b2Id(R.lid)) && !player.hasFile(o.aid));   // a2_site v1: бичлэг хараахан алга → товчгүй
       return '<button type="button" class="l2-play' + (cls ? ' ' + cls : '') + '"' + (na ? ' data-noaud="1" hidden' : '') + ' data-a="play" data-p="' + reg(pobj(o, who)) + '" aria-label="' + esc(label || T.listen) + (o.en ? ': ' + esc(plain(o.en)) : '') + '"><span aria-hidden="true">▶</span>' + (label === '' ? '' : ' ' + esc(label || T.listen)) + '</button>';
     }
     function ttsBtn(text, inner, quiet) { return '<button type="button" class="l2-tts" data-a="tts" data-t="' + esc(text) + '" lang="en"' + (quiet ? ' tabindex="-1"' : '') + '>' + inner + '</button>'; }
@@ -2215,6 +2222,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           drawStep(true);
     }
     function lockedView(el, id) {
+      if (b2Id(id) && !b2Open()) {   // b2_site v1: Ахисан шат бэлтгэгдэж байна
+        R = { kind: 'locked', lid: id, pl: [], st: {}, items: {}, sw: {}, seqs: {} };
+        el.innerHTML = '<div class="l2-card ol-soon">' + olL('h2', 'b2.soon', null, 'l2-h', ' tabindex="-1"') + olL('p', 'b2.soonp') + '<button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>';
+        focusHead(); return;
+      }
       if (b1Id(id) && !b1Open()) {   // b1_site v1: Дунд шат бэлтгэгдэж байна
         R = { kind: 'locked', lid: id, pl: [], st: {}, items: {}, sw: {}, seqs: {} };
         el.innerHTML = '<div class="l2-card ol-soon">' + olL('h2', 'b1.soon', null, 'l2-h', ' tabindex="-1"') + olL('p', 'b1.soonp') + '<button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>';
@@ -3138,7 +3150,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     /* owner_layout v1 (эзэн 2026-12-08 14:04; site_content_v1 §8): «Хичээлүүд» хуудасны дээд хэсэг — суралцагчийн өөрийн мэдээлэл.
        Нэвтэрсэн: шат, одоогийн хичээл, x/56 ахиц, «Үргэлжлүүлэх» (ганц үндсэн товч) · «Дахин эхлэх» · «Өөрөө сонгох», «Ахицаа дэлгэрэнгүй харах».
        Нэвтрээгүй: туршилтын хичээлээс эхлэх зөвлөмж. Бичвэр: review/owner_layout_texts.json (lessons.*), data-zb = засах горимын блок. */
-    var OLT = {"a2.owner": "Эзэмшигчийн харагдац: Суурь шатны бэлэн хичээлүүд танд нээлттэй. Бусад суралцагчид бүх хичээлийг «Тун удахгүй» гэж харна.", "a2.soon": "Суурь шат · Тун удахгүй", "a2.soonp": "Суурь шатны хичээлүүд бэлэн болмогц нээгдэнэ. Одоогоор Анхан шатны хичээлээр суралцаарай.", "about": "Анхан шатны 56 хичээл: 12 бүлэг, бүлэг бүр 4 хичээл, цагаан толгой, тоо, 6 давтлагын хичээл. Дүрэм монголоор тайлбартай, үг бүр англи дуутай.", "b1.owner": "Эзэмшигчийн харагдац: Дунд шатны бэлэн хичээлүүд танд нээлттэй. Бусад суралцагчид бүх хичээлийг «Тун удахгүй» гэж харна.", "b1.soon": "Дунд шат · Тун удахгүй", "b1.soonp": "Дунд шатны хичээлүүд бэлэн болмогц нээгдэнэ. Одоогоор Анхан шатны хичээлээр суралцаарай.", "h1": "Хичээлүүд", "list.cur": "Одоо үзэж буй", "list.h": "Бүх хичээл", "lv.a1": "Анхан шат", "lv.a2": "Суурь шат", "lv.b1": "Дунд шат", "lv.b2": "Ахисан шат", "lvsoon": "{lv} · Тун удахгүй", "lvsoonp": "Энэ шатны бүх хичээл доорх жагсаалтад байна. Бэлэн болмогц нээгдэнэ.", "role.ab": "Дүрэм, шинэ үг", "role.exam": "Шалгалт", "role.g": "Унших, бичих дадлага", "role.intro": "Эхлэлийн хичээл", "role.review": "Давтлага", "role.v": "Өдөр тутмын англи хэл", "soon": "Тун удахгүй", "top.all": "Та нийтлэгдсэн бүх хичээлийг дуусгалаа.", "top.back": "Та өмнө нь хичээл үзэж эхэлсэн байна.", "top.continue": "Үргэлжлүүлэх", "top.done": "{x}/{n} хичээл дууссан", "top.level": "Таны шат: Анхан шат A1", "top.level2": "Таны шат: Суурь шат A2", "top.level3": "Таны шат: Дунд шат B1", "top.more": "Ахицаа дэлгэрэнгүй харах", "top.now": "Одоо: {unit}, «{title}»", "top.out": "Туршилтын хичээлээс эхлээрэй. Нэвтэрвэл ахиц тань хадгалагдана.", "top.outbtn": "Туршилтын хичээл эхлэх", "top.pick": "Өөрөө сонгох", "top.restart": "Дахин эхлэх", "top.try": "Туршилтын хичээл", "top.unit": "{n}-р бүлэг", "top.unit0": "Эхлэл хэсэг", "top.unitrev": "Давтлагын хичээл"};
+    var OLT = {"a2.owner": "Эзэмшигчийн харагдац: Суурь шатны бэлэн хичээлүүд танд нээлттэй. Бусад суралцагчид бүх хичээлийг «Тун удахгүй» гэж харна.", "a2.soon": "Суурь шат · Тун удахгүй", "a2.soonp": "Суурь шатны хичээлүүд бэлэн болмогц нээгдэнэ. Одоогоор Анхан шатны хичээлээр суралцаарай.", "about": "Анхан шатны 56 хичээл: 12 бүлэг, бүлэг бүр 4 хичээл, цагаан толгой, тоо, 6 давтлагын хичээл. Дүрэм монголоор тайлбартай, үг бүр англи дуутай.", "b1.owner": "Эзэмшигчийн харагдац: Дунд шатны бэлэн хичээлүүд танд нээлттэй. Бусад суралцагчид бүх хичээлийг «Тун удахгүй» гэж харна.", "b1.soon": "Дунд шат · Тун удахгүй", "b1.soonp": "Дунд шатны хичээлүүд бэлэн болмогц нээгдэнэ. Одоогоор Анхан шатны хичээлээр суралцаарай.", "h1": "Хичээлүүд", "list.cur": "Одоо үзэж буй", "list.h": "Бүх хичээл", "lv.a1": "Анхан шат", "lv.a2": "Суурь шат", "lv.b1": "Дунд шат", "lv.b2": "Ахисан шат", "lvsoon": "{lv} · Тун удахгүй", "lvsoonp": "Энэ шатны бүх хичээл доорх жагсаалтад байна. Бэлэн болмогц нээгдэнэ.", "role.ab": "Дүрэм, шинэ үг", "role.exam": "Шалгалт", "role.g": "Унших, бичих дадлага", "role.intro": "Эхлэлийн хичээл", "role.review": "Давтлага", "role.v": "Өдөр тутмын англи хэл", "soon": "Тун удахгүй", "top.all": "Та нийтлэгдсэн бүх хичээлийг дуусгалаа.", "top.back": "Та өмнө нь хичээл үзэж эхэлсэн байна.", "top.continue": "Үргэлжлүүлэх", "top.done": "{x}/{n} хичээл дууссан", "top.level": "Таны шат: Анхан шат A1", "top.level2": "Таны шат: Суурь шат A2", "top.level3": "Таны шат: Дунд шат B1", "top.more": "Ахицаа дэлгэрэнгүй харах", "top.now": "Одоо: {unit}, «{title}»", "top.out": "Туршилтын хичээлээс эхлээрэй. Нэвтэрвэл ахиц тань хадгалагдана.", "top.outbtn": "Туршилтын хичээл эхлэх", "top.pick": "Өөрөө сонгох", "top.restart": "Дахин эхлэх", "top.try": "Туршилтын хичээл", "top.unit": "{n}-р бүлэг", "top.unit0": "Эхлэл хэсэг", "top.unitrev": "Давтлагын хичээл", "b2.owner": "Эзэмшигчийн харагдац: Ахисан шатны бэлэн хичээлүүд танд нээлттэй. Бусад суралцагчид бүх хичээлийг «Тун удахгүй» гэж харна.", "b2.soon": "Ахисан шат · Тун удахгүй", "b2.soonp": "Ахисан шатны хичээлүүд бэлэн болмогц нээгдэнэ. Одоогоор Дунд шат хүртэлх хичээлээр суралцаарай.", "top.level4": "Таны шат: Ахисан шат B2"};
     function olT(k, v) { var s = String(OLT[k] == null ? k : OLT[k]); return v ? s.replace(/\{(\w+)\}/g, function (a, b) { return v[b] != null ? String(v[b]) : a; }) : s; }
     function olRich(s) { return esc(s).replace(/\*\*([^*]{1,120})\*\*/g, '<b>$1</b>'); }
     function olL(tag, k, v, cls, ex) { return '<' + tag + (cls ? ' class="' + cls + '"' : '') + ' data-zb="lessons.' + k + '"' + (v ? ' data-zbt="' + esc(olT(k)) + '"' : '') + (ex || '') + '>' + olRich(olT(k, v)) + '</' + tag + '>'; }
@@ -3171,6 +3183,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (a2Soon()) return h + '<div class="ol-soon">' + olL('p', 'lvsoon', { lv: olT('lv.' + LV) }, 'ol-soonh') + olL('p', 'lvsoonp') + '</div></section>';
       if (LV === 'a2' && a2Owner()) h += olL('p', 'a2.owner', null, 'l2-note');
       if (LV === 'b1' && b1Owner()) h += olL('p', 'b1.owner', null, 'l2-note');   // b1_site v1
+      if (LV === 'b2' && b2Owner()) h += olL('p', 'b2.owner', null, 'l2-note');   // b2_site v1
       // эзэн 2026-12-08 11:42 (Засвар мөр 60): нүүрний «Та өмнө нь хичээл үзэж эхэлсэн байна.» энд — үзсэн, эхэлсэн хичээлтэй үед
       if (Object.keys(P.done || {}).length || Object.keys(P.pos || {}).length) h += olL('p', 'top.back', null, 'ol-back');
       if (!u.token && !paid()) {   // нэвтрээгүй (эрхтэй төхөөрөмж ч нэвтэрсэнд тооцно)
@@ -3183,7 +3196,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         return h + '</section>';
       }
       var cid = olCur(nu, tid), m = cid ? meta(cid) : null;
-      h += olL('p', LV === 'a2' ? 'top.level2' : LV === 'b1' ? 'top.level3' : 'top.level', null, 'ol-lv');
+      h += olL('p', LV === 'a2' ? 'top.level2' : LV === 'b1' ? 'top.level3' : LV === 'b2' ? 'top.level4' : 'top.level', null, 'ol-lv');
       if (m) {
         var un = m.kind === 'try' ? olT('top.try') : m.kind === 'review' ? olT('top.unitrev') : m.unit === 0 ? olT('top.unit0') : olT('top.unit', { n: m.unit });
         h += olL('p', 'top.now', { unit: un, title: m.title }, 'ol-now');
@@ -6235,10 +6248,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (route === 'review') return review(el);
       if (route === 'progress') { global.location.replace('member.html'); return; }   // a2_site v1
       if (route === 'test') return weeklyTest(el);
-      if ((m = /^(a2_|b1_)?[ud]\d/.exec(route))) { var lv0 = m[1] ? m[1].slice(0, 2) : 'a1'; if (lv0 !== LV) { LV = lv0; st.set('lv', LV); } }   // a2_site v1: нээсэн хичээлийн шат
-      if ((m = /^((?:a2_|b1_)?u\d+_\d+)\/hw$/.exec(route))) return homework(el, m[1]);
-      if ((m = /^((?:a2_|b1_)?u\d+_\d+)\/end$/.exec(route))) return finalScreen(el, m[1]);
-      if ((m = /^((?:a2_|b1_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\d+|kbd))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b1_site v1: b1_
+      if ((m = /^(a2_|b1_|b2_)?[ud]\d/.exec(route))) { var lv0 = m[1] ? m[1].slice(0, 2) : 'a1'; if (lv0 !== LV) { LV = lv0; st.set('lv', LV); } }   // a2_site v1: нээсэн хичээлийн шат
+      if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/hw$/.exec(route))) return homework(el, m[1]);
+      if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/end$/.exec(route))) return finalScreen(el, m[1]);
+      if ((m = /^((?:a2_|b1_|b2_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\d+|kbd))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b2_site v1: b2_   // b1_site v1: b1_
       return home(el);
     }
 
@@ -6256,6 +6269,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var E = {
       a2: { open: function () { return a2Open(); }, owner: function () { return a2Owner(); }, order: function (id) { return ordOf(id); }, level: function () { return LV; } },
       b1: { open: function () { return b1Open(); }, owner: function () { return b1Owner(); }, order: function (id) { return ordOf(id); } },   // b1_site v1
+      b2: { open: function () { return b2Open(); }, owner: function () { return b2Owner(); }, order: function (id) { return ordOf(id); } },   // b2_site v1
       ready: ready, show: show, home: home, lesson: lesson, homework: homework, review: review, finalScreen: finalScreen, progress: progress, weeklyTest: weeklyTest,
       _compare: function (a, b) { return compareHtml(a, b); },   // туршилтад
       assess: function () { var x = assessNow(); return { level: x.lv, profile: x.pf, streak: A.streak(P.days, today()), test: testAvail(), plan: dailyPlan(x.pf).tasks }; },

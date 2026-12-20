@@ -439,7 +439,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function begin(el, L, m, n, x, my) {
       var miss = audioMissing(L), late = x.cur && x.cur.autoDone;   // сонсох хэсэг дууссан бол дуу хэрэггүй (exam2_code S10)
       if (miss === null && !late) return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Шалгалтын бичлэгийг ачаалж чадсангүй</h2><p>Интернэт холболтоо шалгаад дахин оролдоорой. Таны ахиц хадгалагдсан.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(m.id) + '">Дахин оролдох</button><button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>');
-      if (miss && miss.length && !late && !(api.a2Owner && api.a2Owner() && /^(a2|b1)_/.test(L.id))) { api.ev('exam_audio_missing', { lid: L.id, n: miss.length }); return soonCard(el, m, x); }   // a2_site v1: эзэмшигчийн хяналт
+      if (miss && miss.length && !late && !(api.a2Owner && api.a2Owner() && /^(a2|b1|b2)_/.test(L.id))) { api.ev('exam_audio_missing', { lid: L.id, n: miss.length }); return soonCard(el, m, x); }   // a2_site v1: эзэмшигчийн хяналт
       if (x.soon) delete x.soon;
       var lid = L.id, steps = L.steps, auto = autoSteps(L), idx = function (ids) { var r = -1; steps.forEach(function (s, j) { if (r < 0 && ids.indexOf(s.id) >= 0) r = j; }); return r; };
       var resIdx = -1; steps.forEach(function (s, j) { if (s.type === 'result') resIdx = j; });
@@ -898,7 +898,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function isFin(L) { return !!(L && L.exam && L.exam.final); }
     var LS = {}, CUI = {}, CGOT = {}, PSEUDO = {};
     function nOf(a) { var m = api.meta((a && a.lid) || '') || {}, n0 = Number((m.exam || {}).n); if (n0) return n0; return Number(String((a && a.lid) || '').replace(/^d(\d+).*$/, '$1')) || 6; }
-    function lvOf(a) { var m = /^(a2|b1)_/.exec(String((a && a.lid) || '')); return m ? m[1].toUpperCase() : 'A1'; }   // шат бүрт тусдаа батламж (final.gs, review/a2_final/)
+    function lvOf(a) { var m = /^(a2|b1|b2)_/.exec(String((a && a.lid) || '')); return m ? m[1].toUpperCase() : 'A1'; }   // шат бүрт тусдаа батламж (final.gs, review/a2_final/)
     function attFor(id) { return findAtt(id) || PSEUDO[id] || null; }
     function withL(lid, fn) { if (LS[lid]) return fn(LS[lid]); return api.loadLesson(lid).then(function (L) { if (L) { LS[lid] = L; fn(L); } }, function () {}); }
     function finApply(a, j, n) {
