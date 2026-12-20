@@ -449,7 +449,7 @@
     var b = r.band, box = el('div', { class: 'l2-card l2-soft' });
     var live = (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true, tried = triedTry();
     var tryLink = function () {
-      return el('a', { class: 'pl-btn pl-sec', href: 'lesson2.html#u0_0', text: tried ? 'Туршилтын хичээлийг дахин үзэх' : 'Үнэгүй туршилтын хичээл үзэх · 10 минут', on: { click: function () { stat('pt_try_click'); } } });
+      return el('a', { class: 'pl-btn pl-sec', href: 'lesson2.html#u0_0', text: tried ? 'Туршилтын хичээлийг дахин үзэх' : 'Үнэгүй туршилтын хичээл үзэх · 13 минут', on: { click: function () { stat('pt_try_click'); } } });
     };
     if (b === 'pre' || b === 'A1' || b === 'A2' || b === 'B1' || b === 'B2') {
       box.appendChild(el('h2', { text: r.noTest ? 'Анхан шат (A1)' : ({ A2: 'Танд Суурь шат (A2) тохирно', B1: 'Танд Дунд шат (B1) тохирно', B2: 'Танд Ахисан шат (B2) тохирно' })[b] || 'Танд Анхан шатны сургалт тохирно' }));
