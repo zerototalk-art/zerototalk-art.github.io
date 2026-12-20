@@ -196,4 +196,17 @@ html body.zt-v2 .ol-lvlist ul,html body.zt-v2 .ol-lvlist ol{list-style:none!impo
 html body.zt-v2 .ol-lvlist li{border:0!important;padding:0!important;margin:0!important}
 html body.zt-v2 .ol-lvlist li a,html body.zt-v2 .ol-lvlist li>span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #CFE0F7;background:#fff;color:#1677E8!important;font-weight:700;text-decoration:none!important}
 html body.zt-v2 .ol-lvlist li a:hover{background:#EAF4FF}
-html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* v2.8 (эзэн 21:35 «бүх хэсэг Хичээлүүдтэй ижил дизайн»): нэг бүтэц — компьютер дээр зүүн талд гарчиг+тайлбар, баруун талд жагсаалт */
+html body.zt-v2 .vc-grid>.zs-legend{grid-column:1/-1;flex-wrap:wrap}
+@media (min-width:1040px){
+  html body.zt-v2 main.zl-main{display:grid!important;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-items:start;max-width:1240px!important}
+  html body.zt-v2 main.zl-main>*{grid-column:2}
+  html body.zt-v2 main.zl-main>h1{grid-column:1;grid-row:1;margin-top:0!important}
+  html body.zt-v2 main.zl-main>.ol-about{grid-column:1;grid-row:2;position:sticky;top:88px}
+  html body.zt-v2 main.zl-main>#zl-app{grid-column:2;grid-row:1/4}
+  html body.zt-v2 main.zl-main .zl-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body.zt-v2 .zt-split{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}
+  html body.zt-v2 .zt-split>.zt-side{position:sticky;top:88px}
+  html body.zt-v2 .zt-split>.zt-side .tk-login{margin-top:14px}
+  html body.zt-v2 main.tk-main{max-width:1240px!important}
+}
