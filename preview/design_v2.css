@@ -69,7 +69,7 @@ html body.zt-v2 .l2-card{border-color:#E2E8F0!important;border-radius:18px!impor
   html body.zt-v2 #ux-mb>.l2-card{margin:0!important}
 }
 /* ---- Хичээлүүд: илүү өргөн ---- */
-@media (min-width:1040px){html body.zt-v2 main:has(#ol-list),html body.zt-v2 main:has(.l2-ltitle){max-width:1120px!important}}
+@media (min-width:1040px){html body.zt-v2 main:has(#ol-list){max-width:1120px!important}}
 
 /* ---- v2.2 Хичээлүүд (эзэн 17:19 «урт хэвээрээ, загвараас санаа ав»): компьютерт зүүн самбар + баруун талд нягт жагсаалт, утсанд 2 баганат жижиг карт ---- */
 html body.zt-v2 .l2-li.lock small{display:none!important}
@@ -107,3 +107,36 @@ html body.zt-v2 .l2-list>.l2-unith .dv2-n{flex:none;font:500 13px/1 Inter,system
 html body.zt-v2 .l2-list>.l2-unith .dv2-n::after{content:"";width:8px;height:8px;border-right:2px solid #475569;border-bottom:2px solid #475569;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
 html body.zt-v2 .l2-list>.l2-unith.dv2-on .dv2-n::after{transform:rotate(-135deg)}
 html body.zt-v2 .l2-list>.l2-unith.dv2-on{background:#EFF4FF;border-color:#BFD3FB}
+
+/* ---- v2.3 «ZERO TO TALK — UI DESIGN SPECIFICATION» (эзэн 17:33): нэг typography, spacing систем бүх 9 хэсэгт ---- */
+:root{--v-ink:#172554;--v-mute:#64748B;--v-bg:#F4F8FE;--v-oyu:#1677E8;--v-oyu-ink:#1265C8;--v-oyu-50:#EAF4FF;--v-oyu-100:#D6E9FF;--v-r-card:14px;--v-r-btn:12px;
+  --v-h1:24px;--v-h2:20px;--v-h3:16px;--v-lead:15px}
+html body.zt-v2{background:#F4F8FE!important;color:#172554;font-family:Inter,"Noto Sans",system-ui,sans-serif!important;font-size:14px}
+html body.zt-v2 :is(h1,h2,h3,h4,p,li,button,a,label,summary,small,span,input,textarea,select,td,th){font-family:Inter,"Noto Sans",system-ui,sans-serif!important}
+html body.zt-v2 main{padding-left:24px!important;padding-right:24px!important}
+html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:24px!important;line-height:1.25!important;font-weight:800!important;color:#172554!important}
+html body.zt-v2 main h2{font-size:19px!important;line-height:1.3!important;font-weight:700!important;color:#172554!important}
+html body.zt-v2 main h3{font-size:16px!important;line-height:1.35!important;font-weight:700!important}
+html body.zt-v2 main p,html body.zt-v2 main li{font-size:14px;line-height:1.55}
+html body.zt-v2 .ol-about,html body.zt-v2 main small,html body.zt-v2 .l2-mute{color:#64748B!important}
+html body.zt-v2 .ol-about{font-size:14px!important;line-height:1.55!important;border-left-color:#1677E8!important}
+html body.zt-v2 .l2-card{padding:16px!important;border-radius:14px!important;margin-bottom:16px!important}
+html body.zt-v2 .l2-card>*+*{margin-top:12px}
+html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){min-height:44px;border-radius:12px!important;font-size:14.5px!important}
+html body.zt-v2 main :is(input[type="text"],input[type="search"],input[type="email"],textarea,select){min-height:44px;border-radius:12px!important;font-size:14px!important}
+html body.zt-v2 .ds-bar .zt-login,html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#fff}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#1677E8!important;box-shadow:inset 0 -3px 0 #1677E8!important}
+html body.zt-v2 .ds-bar .zt-login{background:#1677E8}
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#1677E8!important;border-color:#1677E8!important}
+/* гар утас: padding 16, карт 12; уншихад 15px (эзний насанд хүрсэн суралцагчид утсаар ихэвчлэн уншина) */
+@media (max-width:759px){
+  html body.zt-v2 main{padding-left:16px!important;padding-right:16px!important}
+  html body.zt-v2 .l2-card{padding:12px!important}
+  html body.zt-v2 main p,html body.zt-v2 main li{font-size:15px}
+  html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:22px!important}
+  html body.zt-v2 main h2{font-size:18px!important}
+  html body.zt-v2 main :is(button,a.mb-btn,.lp-btn){min-height:46px}
+}
+
+/* компьютер: дотоод хуудсууд өргөн (олон баганатай), хичээлийн дотор уншихад тохиромжтой 820px */
+@media (min-width:1040px){html body.zt-v2 main{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important}html body.zt-v2 main:has(> .l2-step),html body.zt-v2 main:has(> .l2-top){max-width:820px!important}html body.zt-v2.l2:not(:has(main > .l2-step)):not(:has(main > .l2-top)){max-width:none!important}html body.zt-v2.pg-talk main,html body.zt-v2.pg-lib main{max-width:1000px!important}}
