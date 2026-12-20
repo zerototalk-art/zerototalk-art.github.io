@@ -790,3 +790,57 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2 .l2-opt { font-size: 16px; }
 #l2 .l2-play { min-height: 44px; min-width: 44px; }
 #l2 .ux-verdict { font-weight: 600; }
+/* ===== ux1 3-р шат: ChatGPT-ийн 5 дэлгэцийн загвар (2026-12-21 03:50) ===== */
+/* (1) Танилцуулга */
+#l2 .ux-intro { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 2px 12px rgba(30, 33, 64, .06); }
+#l2 .ux-introimg img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 14px; display: block; }
+#l2 .ux-kick { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 999px; background: #EAF2FF; color: var(--blue, #1F6FEB); font-size: 14px; font-weight: 700; }
+#l2 .ux-intro .l2-h { margin: 8px 0 4px; font-size: 26px; }
+#l2 .ux-introsub { font-weight: 700; margin: 10px 0 4px; }
+#l2 .ux-check { list-style: none; padding: 0; margin: 6px 0 12px; }
+#l2 .ux-check li { position: relative; padding: 5px 0 5px 30px; }
+#l2 .ux-check li::before { content: "✓"; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #2E9D5B; color: #fff; font-size: 13px; font-weight: 800; text-align: center; line-height: 22px; }
+#l2 .ux-meta { background: #F3F7FF; border-radius: 14px; padding: 10px 14px; margin: 8px 0 16px; }
+#l2 .ux-meta p { margin: 6px 0; }
+#l2 .ux-types { display: flex; flex-wrap: wrap; gap: 8px; }
+#l2 .ux-types > span { background: #fff; border: 1px solid #DCE6FA; border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+#l2 .ux-introgo { font-size: 18px; min-height: 54px; }
+/* (2) Алдааны тайлбар хайрцаг */
+#l2 .l2-fb.l2-bad, #l2 .l2-fb.l2-good, #l2 .l2-fb.l2-reveal { border-radius: 12px; padding: 12px 14px 12px 42px; position: relative; margin-top: 12px; }
+#l2 .l2-fb.l2-bad { background: #FDECEC; color: #B42318; }
+#l2 .l2-fb.l2-bad::before { content: "✕"; position: absolute; left: 12px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: #D92D20; color: #fff; font-size: 13px; text-align: center; line-height: 22px; font-weight: 800; }
+#l2 .l2-fb.l2-good, #l2 .l2-fb.l2-reveal { background: #EAF7EE; color: #1E6B3A; }
+#l2 .l2-fb.l2-good::before, #l2 .l2-fb.l2-reveal::before { content: "✓"; position: absolute; left: 12px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: #2E9D5B; color: #fff; font-size: 13px; text-align: center; line-height: 22px; font-weight: 800; }
+#l2 .l2-fb:empty { display: none; }
+/* (3) Ярианы дасгал — чатын бөмбөлөг, том микрофон */
+#l2 .l2-rp { display: flex; flex-direction: column; gap: 10px; }
+#l2 .l2-rp > .l2-line { border: 0; display: flex; align-items: flex-end; gap: 8px; padding: 0; max-width: 92%; }
+#l2 .l2-rp > .l2-line > .l2-lt { background: #fff; border: 1px solid #E3E6EE; border-radius: 16px 16px 16px 4px; padding: 10px 12px; box-shadow: 0 1px 4px rgba(30, 33, 64, .05); }
+#l2 .l2-rp > .l2-line:not(.l2-mine)::before { content: "🧑"; font-size: 26px; line-height: 1; flex: none; }
+#l2 .l2-rp > .l2-line.l2-mine { align-self: flex-end; flex-direction: row-reverse; }
+#l2 .l2-rp > .l2-line.l2-mine > .l2-lt { background: #EAF2FF; border-color: #C9DBFB; border-radius: 16px 16px 4px 16px; }
+#l2 .l2-rp > .l2-line.l2-mine::before { content: "🙂"; font-size: 26px; line-height: 1; flex: none; }
+#l2 .l2-rp .l2-who { display: block; font-size: 13px; color: #5A6072; }
+#l2 .ux-rpw .ux-wok { color: #1E7B3A; text-decoration: underline; text-decoration-color: #7CC89A; }
+#l2 .ux-rpw .ux-wbad { color: #D92D20; text-decoration: underline; text-decoration-color: #F3A19A; }
+#l2 .ux-rpsc { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #FFF4E0; color: #B26B00; font-weight: 800; font-size: 14px; }
+#l2 .ux-rpcr { display: block; margin-top: 6px; font-size: 14px; color: #1E6B3A; }
+#l2 .l2-you { background: #fff; border-radius: 18px; padding: 14px; text-align: center; box-shadow: 0 2px 12px rgba(30, 33, 64, .06); }
+#l2 .l2-you .l2-row { flex-direction: column; align-items: center; gap: 10px; }
+#l2 .l2-you .l2-mic { width: 96px; height: 96px; min-height: 96px; border-radius: 50%; padding: 0; font-size: 0; margin: 8px auto 30px; position: relative; box-shadow: 0 6px 18px rgba(31, 111, 235, .35); }
+#l2 .l2-you .l2-mic::before { content: "🎤"; font-size: 40px; }
+#l2 .l2-you .l2-mic::after { content: "Дарж ярь"; position: absolute; top: 104px; left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 700; color: var(--ink, #1E2140); white-space: nowrap; }
+/* (4) Дүн — дугуй %, чадварын зураас */
+#l2 .ux-ring { --p: 0; width: 132px; height: 132px; margin: 6px auto 8px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(closest-side, #fff 78%, transparent 79% 100%), conic-gradient(var(--blue, #1F6FEB) calc(var(--p) * 1%), #E3E8F2 0); }
+#l2 .ux-ring b { font-size: 32px; color: var(--blue, #1F6FEB); }
+#l2 .hf-res .hf-score { text-align: center; }
+#l2 .ux-verdict { text-align: center; }
+#l2 .ux-sk { display: grid !important; grid-template-columns: 1fr 34% auto; align-items: center; gap: 10px; }
+#l2 .ux-bar { height: 8px; border-radius: 99px; background: #E3E8F2; overflow: hidden; }
+#l2 .ux-bar i { display: block; height: 100%; border-radius: 99px; background: #2E9D5B; }
+#l2 .ux-redo { margin-top: 12px; }
+/* (5) Эрх авах */
+#l2 .ux-pay { text-align: left; }
+#l2 .ux-pay .ux-crown { font-size: 40px; text-align: center; }
+#l2 .ux-pay h3 { text-align: center; font-size: 22px; margin: 4px 0 10px; }

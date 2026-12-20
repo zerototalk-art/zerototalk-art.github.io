@@ -2073,6 +2073,17 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
 
     /* ---------- Дүрд тоглох (roleplay) ---------- */
+    function uxRpLine(l, s, i) {   /* ux1: зөв хэлсэн үг ногоон, дутуу/буруу улаан (хиймэл оюуны «heard»-тэй харьцуулна; нэмэлт зардалгүй) */
+      var base = '<span lang="en">' + rich(l.en).replace(/<u class="l2-slot">[^<]*<\/u>/g, '<u class="l2-slot">…</u>') + '</span> <span class="l2-good">✓</span>';
+      var x = null; try { x = spBox(true).sp[s.id + '.l' + i]; } catch (e) {}
+      if (!x || x.st !== 'ok' || !x.hd) return base;
+      var heard = {}; String(x.hd).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).forEach(function (w) { w = w.replace(/'/g, ''); if (w) heard[w] = 1; });
+      var nrm = function (t) { return String(t || '').replace(/[^a-z0-9]/gi, '').toLowerCase(); };
+      var h = '<span lang="en" class="ux-rpw">' + plain(l.en).split(/\s+/).map(function (w) { var k = w.toLowerCase().replace(/[^a-z0-9]/g, ''); return k ? '<span class="' + (heard[k] ? 'ux-wok' : 'ux-wbad') + '">' + esc(w) + '</span>' : esc(w); }).join(' ') + '</span>' +
+        ' <span class="ux-rpsc">' + esc(String(x.sc)) + '%</span>';
+      if (x.cr && nrm(x.cr) !== nrm(x.hd)) h += '<span class="ux-rpcr">Зөв хувилбар: <b lang="en">«' + esc(x.cr) + '»</b></span>';
+      return h;
+    }
     function roleplayHtml(s) {
       var st = S(s.id);
       if (st.pass == null) { st.pass = 0; st.pos = -1; st.wait = null; st.log = {}; st.fin = {}; st.playing = false; }
@@ -2108,7 +2119,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           h += '</div>';
         } else {
           // Суралцагчийн хэлсэн мөрөнд жишээний нэрийг (Bat) биш «…»-ыг харуулна (v2 personas M6)
-          h += '<div class="l2-line l2-mine"><div class="l2-lt"><b class="l2-who">' + esc(who2(l.who) || l.who) + ':</b> <span lang="en">' + rich(l.en).replace(/<u class="l2-slot">[^<]*<\/u>/g, '<u class="l2-slot">…</u>') + '</span> <span class="l2-good">✓</span></div>' +
+          h += '<div class="l2-line l2-mine"><div class="l2-lt"><b class="l2-who">' + esc(who2(l.who) || l.who) + ':</b> ' + uxRpLine(l, s, i) + '</div>' +
             (lg && lg.url ? '<button type="button" data-a="playurl" data-u="' + esc(lg.url) + '" aria-label="' + T.myRec + '">▶</button>' : '') + '</div>' +
             (aiLine(s, i, st) ? '<p class="l2-ai" id="l2ai-' + esc(s.id + '.l' + i) + '">' + esc((R.exam && X ? X.aiText : aiText)(spBox(true).sp[s.id + '.l' + i])) + '</p>' : '');
         }
@@ -2309,8 +2320,19 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       return '<div class="l2-nav">' + (R.i > 0 && !R.exam ? '<button type="button" data-a="back">‹ ' + T.prevStep + '</button>' : '<span></span>') +   // шалгалтад буцахгүй
         '<button type="button" class="l2-primary" data-a="next">' + ((R.exam && X && X.nextLabel()) || (last ? T.finish : T.next)) + '</button></div>';
     }
+    function uxIntroHtml(L) {   /* ux1: хичээлийн танилцуулга дэлгэц */
+      var i = L.intro || {};
+      return '<section class="l2-step ux-intro" id="l2-body" data-type="intro">' + (i.img && img(i.img, true) ? '<div class="ux-introimg">' + img(i.img, true) + '</div>' : '') +
+        (i.kicker ? '<span class="ux-kick">' + esc(i.kicker) + '</span>' : '') + '<h2 class="l2-h" tabindex="-1">' + esc(i.title || L.title || '') + '</h2>' +
+        ((i.learn || []).length ? '<p class="ux-introsub">Энэ хичээлээр та:</p><ul class="ux-check">' + i.learn.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul>' : '') +
+        '<div class="ux-meta">' + (i.min ? '<p><span aria-hidden="true">⏱</span> Хугацаа: ~' + esc(String(i.min)) + ' минут' + (R.steps ? ' · ' + R.steps.length + ' алхам' : '') + '</p>' : '') +
+        ((i.types || []).length ? '<p class="ux-types">' + i.types.map(function (t) { return '<span><span aria-hidden="true">' + esc(t[0]) + '</span> ' + esc(t[1]) + '</span>'; }).join('') + '</p>' : '') +
+        (i.sound ? '<p class="ux-snd"><span aria-hidden="true">🔊</span> ' + fmt(i.sound) + '</p>' : '') + '</div>' +
+        '<button type="button" class="l2-primary l2-wide ux-introgo" data-a="ux-intro">' + esc(i.btn || 'Хичээл эхлэх') + ' <span aria-hidden="true">→</span></button></section>';
+    }
     function drawStep(first) {
       player.stop(); srStop();
+      if (R.kind === 'lesson' && !R.exam && R.i === 0 && R.L && R.L.intro && !R.uxIntro && !R.resumed) { root.innerHTML = topBar() + uxIntroHtml(R.L); U.hideBrokenImgs(root); focusHead(first); return; }   /* ux1 */
       root.innerHTML = topBar() + (R.resumed && first ? '<div class="l2-note">Та ' + (R.i + 1) + '-р алхмаас үргэлжлүүлж байна. <button type="button" class="l2-link" data-a="goto" data-i="0">Эхнээс нь эхлэх</button></div>' : '') +
         '<section class="l2-step" id="l2-body" data-type="' + esc(String((R.steps[R.i] || {}).type || '')) + '">' + bodyHtml() + '</section>' + navHtml();
       U.hideBrokenImgs(root);
@@ -4196,6 +4218,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     ACT['ot-now'] = function () { if (R && R.otCd) R.otCd(); };
     ACT['ot-stay'] = function () { otStayNow(true); otCalm(); };
     function uxChk(it) { return !it.style || (typeof V3_STYLE === 'undefined' || !V3_STYLE[it.style]); }   /* ux1: энгийн болон хос үгийн сонголт → «Шалгах»; тоглоом хэвээр */
+    ACT['ux-intro'] = function () { if (R) { R.uxIntro = 1; drawStep(false); } };   /* ux1: танилцуулгаас эхлэх */
     ACT.mcheck = function (b) {   /* ux1: «Шалгах» — сонгосон хариултыг шалгана */
       var key = b.getAttribute('data-k'), s = S(key); if (s.done || s.sel == null) return;
       var i = (s.opts || []).indexOf(s.sel); s.sel = null;
@@ -4628,7 +4651,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var sub = function (t) { return String(t || '').replace(/\s*Одоогоор \{N\} хичээл бэлэн байна\.(\s*Үлдсэн хичээлүүдийг дараалан нийтэлнэ\.)?/g, '').replace(/\{N\}/g, String(n)).trim(); };
       if (!p.short) return '';
       var card = t7PayF((p.card || []).map(function (t) { if (/^\{IF_NO_U7\}/.test(t)) return u7 ? '' : t.replace(/^\{IF_NO_U7\}/, ''); return t; }).filter(String));
-      return '<div class="l2-card l2-price"><p>' + fmt(sub(p.short)) + '</p>' +
+      return '<div class="l2-card l2-price ux-pay"><div class="ux-crown" aria-hidden="true">👑</div><h3>Бүх хичээлд нэвтрэх эрх</h3>' +   /* ux1 */
+        '<ul class="ux-check">' + ['Бүх хичээл (A1–B2)', 'Сорил, шалгалт', 'Хиймэл оюуны ярианы үнэлгээ', 'Үгийн сан, дүрэм, тоглоом'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<p>' + fmt(sub(p.short)) + '</p>' +
         (card.length ? '<details class="l2-exmp"><summary>Дэлгэрэнгүй</summary>' + card.map(sub).filter(String).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + '</details>' : '') +
         (opts.payLive ? '<button type="button" class="l2-wide" data-a="pay">' + esc((p.buttons || [])[0] || 'Төлбөр төлөх') + '</button>' :
           (p.notify && L.next && L.next.altHref ? '<a class="l2-wide l2-btna" href="' + esc(L.next.altHref) + '" data-a="trycta">' + esc(p.notify) + '</a>' : '')) + '</div>';
@@ -5824,11 +5849,12 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           if (!x[1]) continue;
           var ans = x[1] - k, pct = ans ? Math.round(100 * x[0] / ans) : null;
           if (pct != null && pct < 80 && (!low || pct < low.p)) low = { i: i, p: pct };
-          rows += '<li><span>' + NM[i] + '</span><b>' + x[0] + ' / ' + x[1] + ' зөв' + (k ? ' · ' + k + ' хариулаагүй' : '') + '</b></li>';
+          rows += '<li class="ux-sk"><span>' + ['🎧', '📖', '🧩', '🗣'][i] + ' ' + NM[i] + '</span><span class="ux-bar"><i style="width:' + (pct || 0) + '%"></i></span><b>' + x[0] + '/' + x[1] + (k ? ' · ' + k + ' хариулаагүй' : '') + '</b></li>';
         }
         if (n) {
           var pc = Math.round(100 * ok / n);
-          h += '<p class="hf-score"><b>' + n + ' асуултаас ' + ok + ' нь эхний оролдлогоор зөв (' + pc + '%).</b></p>' +
+          h += '<div class="ux-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '%"><b>' + pc + '%</b></div>' +
+            '<p class="hf-score"><b>' + n + ' асуултаас ' + ok + ' нь эхний оролдлогоор зөв.</b></p>' +
             '<p class="hf-scale ux-verdict">' + (n - sp === 0 ? 'Энэ удаа асуултад хариулаагүй байна.' : pc >= 80 ? 'Сайн байна! 80%-иас дээш авлаа.' : '80%-д хүрвэл сайн. Доорх «Алдаагаа засъя» хэсгийг үзээд давтаарай.') + '</p>' +
             '<ul class="ux-cnt"><li><span class="ux-ok">Эхний оролдлогоор зөв</span><b>' + ok + '</b></li>' +
             '<li><span class="ux-bad">Алдаатай (дахин оролдсон)</span><b>' + (n - ok - sp) + '</b></li>' +
@@ -5857,8 +5883,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       Object.keys(R.uxAll).forEach(function (k) {
         var it = R.uxAll[k], s = R.st && R.st[k]; if (!it || !s || !it.skill || it.predict) return;
         var q = it.q ? plain(it.q) : it.text ? plain(it.text) : it.say && it.style === 'pair' ? 'Сонссон үг' : '';
-        if (it.k === 'mcq' && s.wrong && s.wrong.length) rows.push({ q: q, my: plain(s.wrong[0]), ok: plain(it.a) });
-        else if (it.k === 'gap' && s.tries) rows.push({ q: q, my: '', ok: plain(it.full || [].concat(it.a).map(function (x) { return [].concat(x)[0]; }).join(' … ')) });
+        if (it.k === 'mcq' && s.wrong && s.wrong.length) rows.push({ k: k, q: q, my: plain(s.wrong[0]), ok: plain(it.a) });
+        else if (it.k === 'gap' && s.tries) rows.push({ k: k, q: q, my: '', ok: plain(it.full || [].concat(it.a).map(function (x) { return [].concat(x)[0]; }).join(' … ')) });
       });
       Object.keys(R.uxSp || {}).forEach(function (k) { var x = R.uxSp[k]; if (x && x.st === 'ok' && x.cr && x.hd && nrm(x.cr) !== nrm(x.hd)) sp.push(x); });
       if (!rows.length && !sp.length) return '';
@@ -5867,6 +5893,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       }).join('') + sp.slice(0, 6).map(function (x) {
         return '<li><p class="ux-misq">Ярианы дасгал</p><p><span class="ux-bad">Таны хэлсэн:</span> <span lang="en">«' + esc(x.hd) + '»</span></p><p><span class="ux-ok">Зөв хувилбар:</span> <b lang="en">«' + esc(x.cr) + '»</b></p></li>';
       }).join('') + '</ul>';
+      if (rows.length) h += '<a class="l2-primary l2-wide l2-btna ux-redo" href="#' + esc(id) + '/' + esc(String(rows[0].k).split('.')[0]) + '">Алдсан асуултуудаа давтах</a>';
       return h;
     }
     function hfResultOld(L, id) {
