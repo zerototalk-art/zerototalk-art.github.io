@@ -55,3 +55,18 @@ html body.zt-v2 .l2-card{border-color:#E2E8F0;border-radius:16px;box-shadow:0 1p
   html body.zt-v2 #ux-mb{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
   html body.zt-v2 #ux-mb>section{margin:0!important}
 }
+
+/* ---- v2.1 (эзэн 16:35/16:41: 9 дэлгэцийн загвар) — нэг үндсэн өнгө: алтан товч → цэнхэр ---- */
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#2563EB!important;border:1px solid #2563EB!important;color:#fff!important;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+html body.zt-v2 .l2 a.zt-cta:hover,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"]:hover,html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]:hover{background:#1D4ED8!important;border-color:#1D4ED8!important}
+html body.zt-v2 .ds-bar .zt-more>summary::before{content:none!important;display:none!important}
+/* карт: зөөлөн сүүдэр, дугуй булан */
+html body.zt-v2 .l2-card{border-color:#E2E8F0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(15,27,51,.04),0 8px 24px rgba(37,99,235,.06)!important}
+/* ---- Миний булан: компьютер дээр 2 баганат самбар ---- */
+@media (min-width:1040px){
+  html body.zt-v2.pg-member main,html body.zt-v2 main:has(#ux-mb){max-width:1120px!important}
+  html body.zt-v2 #ux-mb{display:grid!important;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  html body.zt-v2 #ux-mb>.l2-card{margin:0!important}
+}
+/* ---- Хичээлүүд: илүү өргөн ---- */
+@media (min-width:1040px){html body.zt-v2 main:has(#ol-list),html body.zt-v2 main:has(.l2-ltitle){max-width:1120px!important}}

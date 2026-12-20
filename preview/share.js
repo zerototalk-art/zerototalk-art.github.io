@@ -65,7 +65,9 @@
     li.appendChild(a); return li;
   }
   function open(o) {
-    o = o || {}; o.url = absUrl(o.url); o.text = String(o.text || '').trim(); o.title = o.title || 'Zero to Talk';
+    o = o || {}; o.url = absUrl(o.url);
+    try { var inv = g.localStorage.getItem('ztt:inv'); if (inv && /^(game|game_daily|soril|soril_ch|lesson|place|quick)$/.test(String(o.src || '')) && !/[?&]ref=/.test(o.url)) { var hi = o.url.indexOf('#'), base = hi < 0 ? o.url : o.url.slice(0, hi), hs = hi < 0 ? '' : o.url.slice(hi); o.url = base + (base.indexOf('?') < 0 ? '?' : '&') + 'ref=' + encodeURIComponent(inv) + hs; } } catch (e) {}   // challenge_v1
+ o.text = String(o.text || '').trim(); o.title = o.title || 'Zero to Talk';
     css(); close(); last = doc.activeElement;
     var L = links(o), all = (o.text ? o.text + ' ' : '') + o.url;
     var ov = el('div', 'zt-share-ov'); ov.id = 'zt-share';

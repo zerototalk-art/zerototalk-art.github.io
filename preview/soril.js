@@ -993,6 +993,10 @@
     else { act.appendChild(zb('p', 'sgv.free.used', null, 'l2-note')); act.appendChild(gvBuy(true)); }
     var lvn = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' }[GL] || '';   // B1-SOR: хуваалцах — тухайн шатны 1-р (үнэгүй) сорил руу
     shPrep('Дүрмийн сорил · ' + lvn, r.pct + '%', r.name || '');
+    act.appendChild(btn('Найзаа сорих', function () { var u = location.href.split('?')[0].split('#')[0] + '#?lvl=' + GL;   // challenge_v1
+      var tx = 'Би Zero to Talk-ийн Дүрмийн сорилд (' + lvn + ') ' + r.pct + '% авлаа. Чи миний оноог давж чадах уу?';
+      if (window.ZTTShare) { window.ZTTShare.open({ text: tx, url: u, src: 'soril_ch' }); return; }
+      try { navigator.clipboard.writeText(tx + ' ' + u); } catch (e) {} }, 'l2-wide'));
     act.appendChild(shBtn('Би Zero to Talk-ийн Дүрмийн сорилд (' + lvn + ') ' + r.pct + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + GL));
     act.appendChild(link(gt('sgv.back'), '#?lvl=' + GL));
     act.appendChild(link(gt('sgv.hist'), '#gvh' + gvQ()));
