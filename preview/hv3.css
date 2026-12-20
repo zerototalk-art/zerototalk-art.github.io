@@ -319,3 +319,8 @@ body.hv3{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,
 @media (min-width:960px){.hv5 .hv-acts .hv-btn{padding:0 18px;font-size:16.5px}.hv5 .hv-acts{gap:10px}}
 .hv5 .hv-in,.hv5 .hv-top .hv-in,.hv5 .hv-ft .hv-in{max-width:1320px}
 @media (min-width:960px){.hv5 .hv-hero>.hv-in:first-child{max-width:1320px;padding:44px 20px 0 20px}.hv5 .hv-nav{flex:1 1 auto;min-width:0}}
+/* v2.5b: утсан дээр хөлийн хэсэг хэвтээ гүйлгээ үүсгэхгүй */
+.hv-ft .hv-in>*{min-width:0}
+.hv-ft a{overflow-wrap:anywhere}
+@media (max-width:640px){.hv-ft .hv-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.hv-ft .hv-c2{columns:1}}
+@media (max-width:380px){.hv-ft .hv-in{grid-template-columns:minmax(0,1fr)!important}}
