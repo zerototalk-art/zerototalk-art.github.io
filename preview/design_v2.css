@@ -143,3 +143,7 @@ html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.z
 /* хэсэг бүрийн хэмжээ (spec): сорилын сонголт 44px+, 15px */
 html body.zt-v2 .sr-opt{min-height:44px;font-size:15px!important;border-radius:12px!important}
 html body.zt-v2 .l2-prog{height:7px!important;border-radius:7px!important}
+/* v2.4 (эзний стандарт 17:33): Уншлага 15–16/1.6, AI ярианы бөмбөлөг 14px дотор зай 12–14 */
+body.zt-v2 .zl-text p{font-size:16px;line-height:1.6}
+body.zt-v2 .zl-text .zl-ptr{font-size:14px}
+body.zt-v2 .tk-b{padding:12px 14px;font-size:14px;line-height:1.5}
