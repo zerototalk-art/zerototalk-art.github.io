@@ -58,7 +58,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       : s.k === 'open' ? '<span class="wp-chip wp-open">Нээлттэй</span>' : '<span class="wp-chip wp-lock"><span aria-hidden="true">🔒 </span>' + (s.k === 'pay' ? 'Төлбөртэй' : 'Түгжээтэй') + '</span>';
   }
   function bandMeta(b, M) {
-    if (!b.ids.length) return '<span class="wp-chip wp-soon">Тун удахгүй</span>';
+    if (!b.ids.length) return '<span class="wp-chip wp-soon">Одоогоор хоосон</span>';
     var n = b.ids.length, part = n < b.total ? n + ' / ' + b.total + ' хичээл' : n + ' хичээл';   // review C-L3: дотоод «нийтлэгдсэн» үг суралцагчид харагдахгүй
     var d = b.ids.filter(function (id) { return M.state(id).done; }).length;
     return '<span class="wp-bmeta">' + esc(part) + (d ? ' · ' + d + ' дууссан' : '') + '</span>';

@@ -134,7 +134,7 @@
       if (!r.ok) { if (r.error === 'auth') return fullHome(); return fail(r); }
       me = r; var L = r.levels[lvl] || {};
       var introCard = intro(lvl, L.total, L.active && L.source === 'life'), kids = [introCard];
-      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: (LV[lvl] ? GEN[lvl] + ' «Сорил дадлага» бэлэн болмогц нэмэгдэнэ.' : 'Энэ шат бэлэн болмогц нэмэгдэнэ.') + ' Одоогоор Анхан шатны (A1) сорил нээлттэй.' }), link('Анхан шатны сорил руу очих', '#full?lvl=A1', true), L.locked ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : null])); return shell(kids); }
+      if (!L.published) { kids.push(card([el('h2', { text: 'Энэ шат хараахан нээгдээгүй байна' }), el('p', { text: (LV[lvl] ? GEN[lvl] + ' «Сорил дадлага» одоогоор хаалттай.' : 'Энэ шат одоогоор хаалттай.') + ' Одоогоор Анхан, Суурь, Дунд, Ахисан шатны сорил нээлттэй.' }), link('Анхан шатны сорил руу очих', '#full?lvl=A1', true), L.locked ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : null])); return shell(kids); }
       var G = L.gift, gift = L.active && L.source === 'gift';
       var kv = function (k, v) { return el('div', { class: 'sr-kv' }, [el('span', { text: k }), el('b', { text: String(v) })]); };
       var cont = function (box) {   // эхлүүлсэн бүтэн сорилоо үргэлжлүүлэх (эрх дууссан ч)

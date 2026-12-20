@@ -186,3 +186,14 @@ html body.zt-v2 .tk-list>.dv2t-more>button{min-height:44px;padding:0 22px;border
   html body.zt-v2 .zl-ipal{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important}
   html body.zt-v2 .zl-ipal>li{margin:0!important;min-width:0}
 }
+/* v2.7 (эзэн 21:27 сорилын хуудас): дээд талын «Сорил дадлага» шошго нуух, «хэрхэн явагдах» жагсаалт авсаархан,
+   доод «Шатууд» → дээрх шиг нэг мөр товчнууд */
+html body.zt-v2 .hdr .sr-tag{display:none}
+html body.zt-v2 .sgv-how{margin:6px 0 0!important;padding-left:20px!important}
+html body.zt-v2 .sgv-how>li{font-size:15px!important;line-height:1.5!important;margin:0 0 4px!important}
+html body.zt-v2 .ol-lvlist{max-width:1120px!important;margin:18px auto 30px!important;padding:16px 18px!important;border-radius:14px!important}
+html body.zt-v2 .ol-lvlist ul,html body.zt-v2 .ol-lvlist ol{list-style:none!important;padding:0!important;margin:8px 0 0!important;display:flex!important;flex-wrap:wrap;gap:10px}
+html body.zt-v2 .ol-lvlist li{border:0!important;padding:0!important;margin:0!important}
+html body.zt-v2 .ol-lvlist li a,html body.zt-v2 .ol-lvlist li>span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #CFE0F7;background:#fff;color:#1677E8!important;font-weight:700;text-decoration:none!important}
+html body.zt-v2 .ol-lvlist li a:hover{background:#EAF4FF}
+html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){display:inline-flex;align-items:center;justify-content:center;text-align:center}

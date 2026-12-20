@@ -431,7 +431,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function soonCard(el, m, x) {
       var rm = m.exam && m.exam.review ? api.meta(m.exam.review) : null;
       x.soon = Date.now(); api.save();
-      return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Шалгалт удахгүй нээгдэнэ</h2><p>Бид шалгалтын бичлэгийг бэлтгэж байна. Бэлэн болмогц та энэ шалгалтыг өгч болно. Таны ахиц хадгалагдсан.</p>' +
+      return card(el, '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Шалгалт удахгүй нээгдэнэ</h2><p>Бид шалгалтын бичлэгийг бэлтгэж байна. Бичлэг бэлэн болсны дараа та энэ шалгалтыг өгч болно. Таны ахиц хадгалагдсан.</p>' +
         (rm ? '<p>Тэр хооронд ' + esc(ztC4Ref(rm)) + ' хичээлээ давтаж, өдрийн давтлагаа хийгээрэй.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(rm.id) + '">' + esc(ztC4Ref(rm)) + ' хичээлийг давтах</button>' +
           '<button type="button" class="l2-wide" data-a="review">Өдрийн давтлага</button>' : '<p>Тэр хооронд өдрийн давтлагаа хийгээрэй.</p><button type="button" class="l2-primary l2-wide" data-a="review">Өдрийн давтлага</button>') +
         '<button type="button" class="l2-wide" data-a="home">' + T.home + '</button></div>');

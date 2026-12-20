@@ -367,7 +367,7 @@
     function viewIntro() {
       O.full(false);
       show('intro', head() + modelBox() + (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
-        '<p class="ztr-ins">Бэлэн болмогц «Бичлэг хийх» товчийг дараарай. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
+        '<p class="ztr-ins">Бэлэн болсон үедээ «Бичлэг хийх» товчийг дараарай. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
         ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + ' товчийг дараарай.</p>' +
         '<button type="button" class="ztr-rec" data-z="start" data-focus>Бичлэг хийх</button>' +
         '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn);
