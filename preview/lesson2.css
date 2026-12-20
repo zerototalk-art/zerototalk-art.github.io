@@ -785,3 +785,8 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 /* эзэн 03:30: сонсох боломжтой англи үгийн эргэн тойронд тасархай хүрээгүй (iOS товчны хүрээ) — зөвхөн доогуур цэгэн зураас */
 #l2 .l2-tts { border: 0 !important; border-bottom: 2px dotted var(--blue, #1F6FEB) !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; outline: none; -webkit-appearance: none; appearance: none; }
 #l2 .l2-tts:focus-visible { outline: 2px solid var(--blue, #1F6FEB); outline-offset: 2px; }
+/* ChatGPT 03:43: утсан дээр жижиг бичиг, товчийг томруулах */
+#l2 .l2-wmn, #l2 .ux-exmn, #l2 .l2-when, #l2 .l2-hint, #l2 .l2-pinstr, #l2 .ux-sub, #l2 .l2-fb { font-size: max(15px, 1em); }
+#l2 .l2-opt { font-size: 16px; }
+#l2 .l2-play { min-height: 44px; min-width: 44px; }
+#l2 .ux-verdict { font-weight: 600; }
