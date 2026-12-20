@@ -4,8 +4,8 @@
  "code": "★",
  "unit": 0,
  "kind": "try",
- "title": "Сөүлийн дэлгүүрт: Энэ хэд вэ?",
- "goal": "Энэ хичээлд та эд зүйлийг зааж, үнийг нь англиар хэрхэн асуухыг, ганц, олон тооны ялгааг сурна.",
+ "title": "Улаанбаатарт жуулчинтай таарвал",
+ "goal": "Энэ хичээлд та гадаад жуулчинд англиар туслах, зам заах энгийн хэллэгүүдийг сонсож, өөрөө хэлж сурна.",
  "login": false,
  "voices": {
   "N": {
@@ -17,15 +17,10 @@
    "gender": "F",
    "label": "Туул"
   },
-  "Nomin": {
-   "lang": "en-GB",
-   "gender": "F",
-   "label": "Номин"
-  },
-  "Seller": {
+  "Mark": {
    "lang": "en-US",
    "gender": "M",
-   "label": "Худалдагч"
+   "label": "Жуулчин Марк"
   },
   "You": {
    "lang": "en-GB",
@@ -36,259 +31,246 @@
  "new": {
   "words": [
    {
-    "en": "mug",
-    "mn": "аяга (бариултай)",
-    "stress": "mug",
-    "approx": "маг",
-    "say": "mug",
-    "aid": "u0_0.new.65"
+    "en": "straight",
+    "mn": "чигээрээ",
+    "stress": "straight",
+    "approx": "стрэйт",
+    "say": "straight",
+    "aid": "u0_0.ub_new.06"
    },
    {
-    "en": "postcard",
-    "mn": "ил захидал",
-    "stress": "**post**card",
-    "approx": "ПОУСТ-каад",
-    "say": "postcard",
-    "aid": "u0_0.new.66"
+    "en": "left",
+    "mn": "зүүн тийш",
+    "stress": "left",
+    "approx": "лэфт",
+    "say": "left",
+    "aid": "u0_0.ub_new.07"
    },
    {
-    "en": "socks",
-    "mn": "оймс",
-    "stress": "socks",
-    "approx": "сокс",
-    "say": "socks",
-    "aid": "u0_0.new.67"
+    "en": "right",
+    "mn": "баруун тийш",
+    "stress": "right",
+    "approx": "райт",
+    "say": "right",
+    "aid": "u0_0.ub_new.08"
    },
    {
-    "en": "fan",
-    "mn": "дэвүүр",
-    "stress": "fan",
-    "approx": "фэн",
-    "say": "fan",
-    "aid": "u0_0.new.68"
+    "en": "near",
+    "mn": "ойрхон",
+    "stress": "near",
+    "approx": "ниэ",
+    "say": "near",
+    "aid": "u0_0.ub_new.09"
    },
    {
-    "en": "umbrella",
-    "mn": "шүхэр",
-    "stress": "um**brel**la",
-    "approx": "ам-БРЭ-лэ",
-    "say": "umbrella",
-    "aid": "u0_0.new.69"
-   },
-   {
-    "en": "expensive",
-    "mn": "үнэтэй",
-    "stress": "ex**pen**sive",
-    "approx": "ик-СПЭН-сив",
-    "say": "expensive",
-    "aid": "u0_0.new.70"
+    "en": "on foot",
+    "mn": "явганаар",
+    "stress": "on **foot**",
+    "approx": "он ФУТ",
+    "say": "on foot",
+    "aid": "u0_0.ub_new.10"
    }
   ],
   "phrases": [
    {
-    "en": "How much is this? — It's 10,000 won.",
-    "mn": "Энэ хэд вэ? — 10 000 вон.",
+    "en": "Can I help you?",
+    "mn": "Юугаар туслах вэ?",
+    "say": "Can I help you?",
+    "aid": "u0_0.ub_new.01"
+   },
+   {
+    "en": "It's near here.",
+    "mn": "Ойрхон байгаа.",
+    "say": "It's near here.",
+    "aid": "u0_0.ub_new.02"
+   },
+   {
+    "en": "Go straight.",
+    "mn": "Чигээрээ яв.",
+    "say": "Go straight.",
+    "aid": "u0_0.ub_new.03"
+   },
+   {
+    "en": "Turn left. / Turn right.",
+    "mn": "Зүүн тийш эргэ. / Баруун тийш эргэ.",
     "say": [
-     "How much is this?",
-     "It's ten thousand won."
+     "Turn left.",
+     "Turn right."
     ],
-    "aid": "u0_0.new.60"
+    "aid": "u0_0.ub_new.04"
    },
    {
-    "en": "How much are these? — They're 6,000 won.",
-    "mn": "Эдгээр хэд вэ? — 6 000 вон.",
-    "say": [
-     "How much are these?",
-     "They're six thousand won."
-    ],
-    "aid": "u0_0.new.61"
-   },
-   {
-    "en": "How much is that umbrella? / How much are those postcards?",
-    "mn": "Тэр шүхэр хэд вэ? / Тэдгээр ил захидал хэд вэ?",
-    "say": [
-     "How much is that umbrella?",
-     "How much are those postcards?"
-    ],
-    "aid": "u0_0.new.62"
-   },
-   {
-    "en": "That's expensive!",
-    "mn": "Үнэтэй юм!",
-    "say": "That's expensive!",
-    "aid": "u0_0.new.63"
-   },
-   {
-    "en": "These socks and that umbrella, please.",
-    "mn": "Эдгээр оймс, тэр шүхрийг авъя.",
-    "say": "These socks and that umbrella, please.",
-    "aid": "u0_0.new.64"
+    "en": "You're welcome!",
+    "mn": "Зүгээр зүгээр!",
+    "say": "You're welcome!",
+    "aid": "u0_0.ub_new.05"
    }
   ],
   "grammar": [
-   "Заах төлөөний үг: this, that (нэг), these, those (олон); ойр, хол",
-   "This is… / That is… · These are… / Those are…; How much is this? / How much are these? — It's… / They're…",
-   "these, those + нэр үгийн олон тоо (these mugs); хос оймс = socks (олон тоо)"
+   "Захирах өгүүлбэр (зам заах): Go straight. Turn left. Turn right.",
+   "It's near here. — Ойрхон байгаа."
   ],
   "closed": [
-   "won — вон (Солонгосын мөнгөн тэмдэгт)"
+   "State Department Store — Их дэлгүүр"
   ],
   "recognition": [
-   "Can I help you? — Юугаар туслах вэ?",
-   "That's 18,000 won. — Нийт 18 000 вон."
+   "Excuse me! — Уучлаарай! (анхаарал татах)",
+   "Where is …? — … хаана байдаг вэ?"
   ]
  },
  "srs": [
   {
-   "mn": "Энэ хэд вэ? (гартаа барьсан нэг зүйл)",
-   "en": "How much is this?"
+   "mn": "Юугаар туслах вэ?",
+   "en": "Can I help you?"
   },
   {
-   "mn": "Эдгээр хэд вэ? (гартаа барьсан олон зүйл)",
-   "en": "How much are these?"
+   "mn": "Ойрхон байгаа.",
+   "en": "It's near here."
   },
   {
-   "mn": "Тэр шүхэр хэд вэ? (цаана, нэг)",
-   "en": "How much is that umbrella?"
+   "mn": "Чигээрээ яв.",
+   "en": "Go straight."
   },
   {
-   "mn": "Тэдгээр ил захидал хэд вэ? (цаана, олон)",
-   "en": "How much are those postcards?"
+   "mn": "Зүүн тийш эргэ.",
+   "en": "Turn left."
   },
   {
-   "mn": "Үнэтэй юм!",
-   "en": "That's expensive!"
-  },
-  {
-   "mn": "Эдгээр бол оймс.",
-   "en": "These are socks."
+   "mn": "Зүгээр зүгээр! (баярлалаа гэхэд)",
+   "en": "You're welcome!"
   }
  ],
  "canDo": [
-  "Ойр, хол, ганц, олон зүйлийг англиар хэрхэн заахыг сурна: **this**, **that**, **these**, **those**.",
-  "**How much is this?**, **How much are these?** гэж үнэ хэрхэн асууж, хариултыг нь ойлгохыг сурна.",
-  "**this**, **these** хоёрыг хэрхэн ялгаж дуудахыг сурна."
+  "Гадаад хүнд **Can I help you?** гэж тусламж санал болгохыг сурна.",
+  "**Go straight.**, **Turn left.**, **Turn right.** гэж зам заахыг сурна.",
+  "Хиймэл оюунтай жуулчинтай бодитоор ярилцаж үзнэ."
  ],
  "endTitle": "Туршилтын хичээл дууслаа",
  "result": {
   "title": "Таны дүн",
   "none": "Энэ удаад дүнтэй асуултад хариулаагүй байна.",
   "practised": [
-   "**this**, **that**, **these**, **those**: ойр, хол, ганц, олон зүйлийг зааж хэлэх",
-   "**How much is…?**, **How much are…?** гэж үнэ асуух, **It's…**, **They're…** гэсэн хариултыг сонсох",
-   "**this**, **these** хоёрын богино, урт эгшгийг ялгах",
-   "Худалдагчтай богино яриа: үнэ асуух, дахин хэлүүлэх, худалдаж авах"
+   "Гадаад хүнд **Can I help you?** гэж тусламж санал болгох",
+   "**Go straight.**, **Turn left.**, **Turn right.**, **It's near here.** гэж зам заах",
+   "Жуулчны асуултыг сонсож ойлгох",
+   "Жуулчинтай англиар бүтэн яриа өрнүүлэх"
   ],
   "scale": "Эхний оролдлогоор 80%-иас дээш бол сайн. Түүнээс доош бол доорх хэллэгүүдийг дахин давтаарай.",
-  "note": "Нэг удаагийн хичээлээр дүрэм бүрэн тогтдоггүй. Доорх хэллэгүүдийг дагаж хэлээд, хэдэн өдөр давтаарай.",
+  "note": "Та сая англиар бүтэн яриа өрнүүллээ. Доорх хэллэгүүдийг дагаж хэлээд, хэдэн өдөр давтаарай.",
   "hw": {
-   "title": "Гэрийн даалгавар (сонголттой, 5 минут)",
-   "text": "Гэртээ байгаа аяга, оймс, шүхрийг ойр, хол тавиад зааж англиар чангаар хэлээрэй: **this mug**, **these socks**, **that umbrella**, **those mugs**. Дараа нь зүйл бүрийн үнийг **How much is this mug?**, **How much are these socks?** гэх мэтээр асууж хэлээрэй."
+   "title": "Гэрийн даалгавар (сонголттой, 3 минут)",
+   "text": "Гэрээсээ хамгийн ойрын дэлгүүр хүртэлх замаа англиар чангаар хэлээрэй: **Go straight.**, **Turn left.**, **Turn right.**, **It's near here.**"
   }
  },
  "ruleCard": {
-  "title": "Дүрэм нэг дор: this, that, these, those",
+  "title": "Зам заах хэллэг нэг дор",
   "head": [
    "",
-   "Ойр",
-   "Хол"
+   "Англиар",
+   "Монголоор"
   ],
   "rows": [
    [
-    "Нэг",
-    "**this** (энэ)",
-    "**that** (тэр)"
+    "Тусламж санал болгох",
+    "**Can I help you?**",
+    "Юугаар туслах вэ?"
    ],
    [
-    "Олон",
-    "**these** (эдгээр)",
-    "**those** (тэдгээр)"
+    "Ойр байна",
+    "**It's near here.**",
+    "Ойрхон байгаа."
+   ],
+   [
+    "Чигээрээ",
+    "**Go straight.**",
+    "Чигээрээ яв."
+   ],
+   [
+    "Зүүн",
+    "**Turn left.**",
+    "Зүүн тийш эргэ."
+   ],
+   [
+    "Баруун",
+    "**Turn right.**",
+    "Баруун тийш эргэ."
    ]
   ],
   "notes": [
-   "Нэг бол **is**, олон бол **are** гэнэ: **This is** a mug. **These are** mugs.",
-   "Олон бол нэр үгэнд ихэвчлэн **-s** залгана: **these mugs**. Хос оймсыг **socks** гэж олон тоогоор хэлнэ: **these socks**.",
-   "**this** гэдэг үгийн эгшиг богино, **these** гэдгийнх урт."
+   "Зам заахдаа өгүүлбэрийг үйл үгээр эхлүүлнэ: **Go**…, **Turn**… Энэ нь эелдэг хэлбэр, «you» гэж хэлэх шаардлагагүй.",
+   "**Thank you!** гэвэл **You're welcome!** гэж хариулна."
   ]
  },
  "canSayTitle": "Дагаад хэлээрэй",
  "canSay": [
   {
-   "en": "How much are these socks?",
-   "mn": "Эдгээр оймс хэд вэ?",
-   "say": "How much are these socks?",
-   "aid": "u0_0.say.01"
+   "en": "Hi! Can I help you?",
+   "mn": "Сайн байна уу! Юугаар туслах вэ?",
+   "say": "Hi! Can I help you?",
+   "aid": "u0_0.ub_say.01"
   },
   {
-   "en": "How much is that umbrella?",
-   "mn": "Тэр шүхэр хэд вэ?",
-   "say": "How much is that umbrella?",
-   "aid": "u0_0.say.02"
+   "en": "It's near here. Go straight.",
+   "mn": "Ойрхон байгаа. Чигээрээ яв.",
+   "say": "It's near here. Go straight.",
+   "aid": "u0_0.ub_say.02"
   },
   {
-   "en": "Sorry? Can you repeat that, please?",
-   "mn": "Уучлаарай, дахиад хэлж өгөхгүй юү?",
-   "say": "Sorry? Can you repeat that, please?",
-   "aid": "u0_0.say.03"
+   "en": "Then turn left at the bank.",
+   "mn": "Тэгээд банкны дэргэдээс зүүн тийш эргэ.",
+   "say": "Then turn left at the bank.",
+   "aid": "u0_0.ub_say.03"
   },
   {
-   "en": "That's expensive!",
-   "mn": "Үнэтэй юм!",
-   "note": "**That's** = **That is**: үнийг бүхэлд нь хэлж байгаа тул **is**.",
-   "say": "That's expensive!",
-   "aid": "u0_0.say.04"
-  },
-  {
-   "en": "These socks and that umbrella, please.",
-   "mn": "Эдгээр оймс, тэр шүхрийг авъя.",
-   "say": "These socks and that umbrella, please.",
-   "aid": "u0_0.say.05"
+   "en": "You're welcome!",
+   "mn": "Зүгээр зүгээр!",
+   "say": "You're welcome!",
+   "aid": "u0_0.ub_say.04"
   }
  ],
  "canHearTitle": "Сонсоод юу гэж байгааг ойлгоорой",
  "canHear": [
   {
-   "en": "They're six thousand won.",
-   "mn": "6 000 вон. (олон зүйлийн үнэ)",
-   "say": "They're six thousand won.",
-   "aid": "u0_0.hear.01"
+   "en": "Excuse me! Where is the State Department Store?",
+   "mn": "Уучлаарай! Их дэлгүүр хаана байдаг вэ?",
+   "say": "Excuse me! Where is the State Department Store?",
+   "aid": "u0_0.ub_hear.01"
   },
   {
-   "en": "It's fifteen thousand won.",
-   "mn": "15 000 вон. (нэг зүйлийн үнэ)",
-   "say": "It's fifteen thousand won.",
-   "aid": "u0_0.hear.02"
+   "en": "Left or right?",
+   "mn": "Зүүн үү, баруун уу?",
+   "say": "Left or right?",
+   "aid": "u0_0.ub_hear.02"
   },
   {
-   "en": "That's eighteen thousand won.",
-   "mn": "Нийт 18 000 вон.",
-   "say": "That's eighteen thousand won.",
-   "aid": "u0_0.hear.03"
+   "en": "It's about five minutes on foot.",
+   "mn": "Явганаар 5 минут орчим.",
+   "say": "It's about five minutes on foot.",
+   "aid": "u0_0.ub_hear.03"
   }
  ],
  "compare": {
   "first": "try_first",
   "last": "try_last",
-  "text": "Ижил асуултыг хоёр удаа бичлэг хийсэн: эхнийх нь жишээ ярианы дараа, сүүлийнх нь дасгалын дараа. Хоёуланг нь дараалан сонсож харьцуулаарай.",
+  "text": "Ижил хэллэгийг хоёр удаа бичлэг хийсэн: эхнийх нь яриа сонссоны дараа, сүүлийнх нь жуулчинтай ярилцахдаа. Хоёуланг нь дараалан сонсож харьцуулаарай.",
   "missing": "Эхний бичлэг тань хадгалагдаагүй байна. Сая хийсэн бичлэгээ загвартай харьцуулж сонсоорой."
  },
  "steps": [
   {
-   "id": "s1",
+   "id": "s21",
    "type": "model",
-   "title": "Сөүлийн дэлгүүрт: Энэ хэд вэ?",
-   "sub": "this, that, these, those",
+   "title": "Улаанбаатарт жуулчинтай таарвал",
+   "sub": "Can I help you? · Go straight · Turn left",
    "min": 1,
    "role": "intro",
    "auto": "start",
-   "method": "Халаалт: дуу шалгаж, нөхцөлийг нэг мөрөөр танилцуулна (худалдагч мэндэлнэ). Бичлэг, даалгавар байхгүй: дүрмийн тайлбар шууд дараа нь (§0.18).",
+   "method": "Халаалт: дуу шалгаж, нөхцөлийг нэг мөрөөр танилцуулна. Сүхбаатарын талбай дээр гадаад жуулчин танаас тусламж хүснэ.",
    "start": "▶ Эхлэх",
-   "art": "shop",
    "karaoke": [],
-   "instr": "Дэлгүүрт эд зүйлийг зааж, үнийг нь асууж сураарай. Ойрын, холын, ганц, олон зүйлийг англиар хэрхэн хэлдгийг мэдээрэй.",
-   "who": "Seller",
-   "text": "Hi! Can I help you?",
-   "mn": "Сайн байна уу! Юугаар туслах вэ?",
+   "instr": "Та Сүхбаатарын талбай дээр явж байтал гадаад жуулчин танаас тусламж хүслээ. Энэ хичээлээр түүнд англиар зам заагаарай.",
+   "who": "Mark",
+   "text": "Excuse me! Can you help me?",
+   "mn": "Уучлаарай! Надад тусалж чадах уу?",
    "soundCheck": {
     "q": "Дуу сонсогдож байна уу?",
     "yes": "Тийм, эхэлье",
@@ -298,1042 +280,118 @@
    "howto": [
     "Дуу өөрөө эхэлнэ. Нэвтрэх, төлөх шаардлагагүй."
    ],
-   "say": "Hi! Can I help you?",
-   "aid": "u0_0.s1.01"
+   "say": "Excuse me! Can you help me?",
+   "aid": "u0_0.s21.01"
   },
   {
-   "id": "s11",
-   "type": "grammar",
-   "skill": "grammar",
-   "title": "Дүрэм: Заах төлөөний үг: **this**, **that**, **these**, **those**",
-   "min": 3,
-   "method": "Дүрмийг тоглоомоос өмнө багш шиг тодорхой тайлбарлана (эзэн 2026-12-06): ойр/хол × нэг/олон, is/are, олон тооны -s, It's/They're, this/these дуудлага. Догол мөр бүр нэг санаа, жишээ бүрийг дарж сонсоно. Дараагийн алхамд тоглоомоор ойлгосноо шалгана.",
-   "instr": "Тайлбарыг уншаарай. Тод бичсэн англи үг, хүснэгтийн жишээг дарж сонсоорой. Дараа нь дасгал ажиллаж ойлгосноо шалгана.",
-   "explain": [
-    "Заах төлөөний үг (demonstrative pronoun) юмыг зааж, ойр, хол, ганц, олон байгааг нь ялгана. Гартаа барьсан, ойрхон ганц зүйлийг **this** гэнэ: **this mug** (энэ аяга). Ойрхон олон зүйлийг **these** гэнэ: **these mugs** (эдгээр аяга).",
-    "Холын ганц зүйлийг **that** гэнэ: **that mug** (тэр аяга). Холын олон зүйлийг **those** гэнэ: **those mugs** (тэдгээр аяга). Товчхондоо: ойр бол **this**, **these**, хол бол **that**, **those**.",
-    "Заах төлөөний үгийн дараа **to be** үйл үг тоогоороо зохицно: ганц тоонд **is**, олон тоонд **are**: **This is** a mug. **These are** mugs. Үнэ асуухдаа ч мөн адил. Ганц шүхэр: **How much is that umbrella?** (Тэр шүхэр хэд вэ?) Олон оймс: **How much are these socks?** (Эдгээр оймс хэд вэ?)",
-    "Үнийг хэлэхдээ юмыг дахин нэрлэлгүй биеийн төлөөний үгээр орлуулна: ганц зүйлийг **It's…**, олон зүйлийг **They're…** гэнэ. Ганц шүхэр: **It's fifteen thousand won.** (15 000 вон) Олон оймс: **They're six thousand won.** (6 000 вон)",
-    "Нэр үгийн олон тоо: ихэнх нэр үгэнд **-s** залгана. **mug** → **mugs**, **postcard** → **postcards**. Заах төлөөний үгийн (**these**, **those**) ард нэр үг олон тоогоор орно. Оймс хос байдаг тул **socks** гэж олон тоогоор хэлж, **these socks** гэнэ. Олон тооны бусад дүрмийг (**-es** гэх мэт) 8-р хичээлд дэлгэрэнгүй үзнэ.",
-    "**this** гэдэг үгийн эгшиг богино, **these** гэдэг үгийн эгшиг урт. Мөн **this** гэдэг үг «с» авиагаар, **these** гэдэг үг «з» авиагаар төгсдөг. Хоёр үгийн эхний **th** авиаг хэлний үзүүрээ дээд шүдэндээ хүргээд, хоолойгоо чичируулж дуудна («д», «з» биш). **this**, **these** гэдгийг дарж сонсоод ялгаарай."
-   ],
-   "table": {
-    "head": [
-     "Байрлал, тоо",
-     "Үг",
-     "Жишээ",
-     "Утга"
-    ],
-    "rows": [
-     [
-      "ойр · ганц тоо",
-      "**this**",
-      "this mug",
-      "энэ аяга"
-     ],
-     [
-      "ойр · олон тоо",
-      "**these**",
-      "these mugs",
-      "эдгээр аяга"
-     ],
-     [
-      "хол · ганц тоо",
-      "**that**",
-      "that mug",
-      "тэр аяга"
-     ],
-     [
-      "хол · олон тоо",
-      "**those**",
-      "those mugs",
-      "тэдгээр аяга"
-     ]
-    ]
-   },
-   "see": [
-    {
-     "to": "g:g12",
-     "label": "Дүрмийн сан: заах төлөөний үг"
-    },
-    {
-     "to": "g:g01",
-     "label": "Дүрмийн сан: to be үйл үг: am, is, are"
-    },
-    {
-     "to": "g:g03",
-     "label": "Дүрмийн сан: нэр үгийн олон тоо"
-    }
-   ],
-   "watch": [
-    {
-     "bad": "How much is these socks?",
-     "good": "How much are these socks?",
-     "note": "Олон тооны нэр үгтэй (**these socks**) **are** гэнэ."
-    },
-    {
-     "bad": "How much are this mugs?",
-     "good": "How much are these mugs?",
-     "note": "Ойрын олон зүйлд **this** биш, **these** гэнэ."
-    },
-    {
-     "bad": "How much are those postcard?",
-     "good": "How much are those postcards?",
-     "note": "Заах төлөөний үгийн (**these**, **those**) ард нэр үг олон тоогоор (**-s**) орно."
-    }
-   ]
-  },
-  {
-   "id": "s4",
-   "type": "play",
-   "skill": "grammar",
-   "title": "Дүрмээ тоглож шалгаарай",
-   "min": 4,
-   "auto": "next",
-   "method": "Тайлбарын дараа ойлгосноо тоглож шалгана (§0.18 2; эзэн 2026-12-06). Дөрвөн хэсэг бүр нэг дүрмийг шалгана: ойр/хол × нэг/олон, is/are, -s, this/these дуудлага. Суралцагч өөрөө дарж, шууд дуу, хариу авна.",
-   "instr": "Доорх тоглоомыг тоглож, тайлбарласан дүрмээ шалгаарай.",
-   "games": [
-    {
-     "kind": "toggle",
-     "kick": "1 · Ойр, хол · Нэг, олон",
-     "lead": "Ойр, хол, ганц, олон зүйлийг|**this**, **that**, **these**, **those**|гэж заана.",
-     "task": "👇 Аягыг ойртуулж, холдуулж, тоог нь өөрчлөөд үзээрэй. 4 үгийг бүгдийг нь олоорой!",
-     "near": "ойр",
-     "far": "хол",
-     "me": "🙋‍♀️",
-     "icon": "☕",
-     "btn": {
-      "near": "👈 Ойр",
-      "far": "Хол 👉",
-      "one": "Нэг",
-      "many": "Олон"
-     },
-     "who": "You",
-     "cells": [
-      {
-       "w": "this",
-       "near": true,
-       "many": false,
-       "cap": "нэг · ойр",
-       "aid": "u0_0.s3.03",
-       "say": "this mug",
-       "who": "You",
-       "clipText": "this mug"
-      },
-      {
-       "w": "that",
-       "near": false,
-       "many": false,
-       "cap": "нэг · хол",
-       "aid": "u0_0.s3.04",
-       "say": "that mug",
-       "who": "You",
-       "clipText": "that mug"
-      },
-      {
-       "w": "these",
-       "near": true,
-       "many": true,
-       "cap": "олон · ойр",
-       "aid": "u0_0.s3.05",
-       "say": "these mugs",
-       "who": "You",
-       "clipText": "these mugs"
-      },
-      {
-       "w": "those",
-       "near": false,
-       "many": true,
-       "cap": "олон · хол",
-       "aid": "u0_0.s3.06",
-       "say": "those mugs",
-       "who": "You",
-       "clipText": "those mugs"
-      }
-     ],
-     "done": "🎉 Ойр: **this** → **these**. Хол: **that** → **those**."
-    },
-    {
-     "kind": "choose",
-     "kick": "2 · Үнэ асуух",
-     "lead": "Үнэ асуухдаа|**is**|нэг зүйлд,|**are**|олон зүйлд.",
-     "task": "👇 Зургийг хараад зөв үгийг сонгоорой.",
-     "frame": "How much {gap} {dem}?",
-     "opts": [
-      "is",
-      "are"
-     ],
-     "who": "N",
-     "rounds": [
-      {
-       "pic": "🧦🧦",
-       "dem": "these socks",
-       "a": "are",
-       "aid": "u0_0.s2.02",
-       "say": "How much are these socks?",
-       "who": "N",
-       "clipText": "How much are these socks?"
-      },
-      {
-       "pic": "☂️",
-       "dem": "that umbrella",
-       "a": "is",
-       "aid": "u0_0.say.02",
-       "say": "How much is that umbrella?",
-       "who": "Nomin",
-       "clipText": "How much is that umbrella?"
-      },
-      {
-       "pic": "✉️✉️✉️",
-       "dem": "those postcards",
-       "a": "are",
-       "aid": "u0_0.s8.44",
-       "say": "How much are those postcards?",
-       "who": "Tuul",
-       "clipText": "How much are those postcards?"
-      },
-      {
-       "pic": "🪭",
-       "dem": "that fan",
-       "a": "is",
-       "aid": "u0_0.s8.38",
-       "say": "How much is that fan?",
-       "who": "Tuul",
-       "clipText": "How much is that fan?"
-      }
-     ],
-     "ok": {
-      "is": "✅ Ганц тоо тул **is**",
-      "are": "✅ Олон тоо тул **are**"
-     },
-     "hint": {
-      "is": "🙂 Зургийг хараарай: **ганц** байна",
-      "are": "🙂 Зургийг хараарай: **олон** байна"
-     },
-     "done": "🎉 Ганц тоонд **is**, олон тоонд **are**."
-    },
-    {
-     "kind": "plural",
-     "kick": "3 · Олон тоо",
-     "lead": "Нэр үгийн олон тоонд|**-s**|залгана.",
-     "task": "👇 Ногоон **s** товчийг дарж үгийг засаарай.",
-     "dem": "these",
-     "add": "s",
-     "who": "You",
-     "rounds": [
-      {
-       "pic": "☕☕☕",
-       "noun": "mug",
-       "aid": "u0_0.s3.05",
-       "say": "these mugs",
-       "who": "You",
-       "clipText": "these mugs"
-      },
-      {
-       "pic": "🧦🧦🧦",
-       "noun": "sock",
-       "aid": "u0_0.s3.07",
-       "say": "these socks",
-       "who": "You",
-       "clipText": "these socks"
-      },
-      {
-       "pic": "✉️✉️✉️",
-       "noun": "postcard",
-       "aid": "u0_0.s3.11",
-       "say": "these postcards",
-       "who": "You",
-       "clipText": "these postcards"
-      }
-     ],
-     "done": "🎉 Олон бол нэр үгэнд **s** залгана: **mugs, socks, postcards**."
-    },
-    {
-     "kind": "length",
-     "kick": "4 · Дуудлага",
-     "lead": "|**this**|богино,|**these**|урт эгшигтэй.",
-     "task": "👇 Үг бүр дээр дарж сонсоод уртыг нь хараарай.",
-     "who": "N",
-     "bars": [
-      {
-       "w": "this",
-       "len": 30,
-       "aid": "u0_0.s5.16",
-       "say": "this",
-       "who": "Seller",
-       "clipText": "this"
-      },
-      {
-       "w": "these",
-       "len": 78,
-       "aid": "u0_0.s5.15",
-       "say": "these",
-       "who": "N",
-       "clipText": "these"
-      }
-     ],
-     "quizTask": "🎧 Одоо сонсоод аль нь болохыг олоорой:",
-     "quiz": [
-      "these",
-      "this",
-      "these"
-     ],
-     "again": "🎧 Дахин…",
-     "wrong": "🙂 Дахин сонсоорой: урт уу, богино уу?",
-     "done": "🎉 **these** урт (олон), **this** богино (нэг). Одоо энэ дүрмээ Сөүлийн дэлгүүрт хэрэглэж үзье."
-    }
-   ]
-  },
-  {
-   "id": "s3",
-   "type": "shop",
-   "mode": "explore",
-   "skill": "vocabulary",
-   "title": "Дэлгүүрийн лангуу",
-   "min": 1,
-   "auto": "explore",
-   "method": "Тайлбарлаж, тоглож шалгасан дүрмээ дэлгүүрийн бодит нөхцөлд хэрэглэнэ. Шинэ үг (mug, socks, fan, postcards, umbrella) дүрмийн дараа ирнэ. Эд зүйлийг ойртуулж, холдуулж, нэгийг хоёр болгоход англи үг шууд өөрчлөгдөнө.",
-   "instr": "Сая үзсэн дүрмээ одоо дэлгүүрт хэрэглэж үзье. Эд зүйл бүрийг дараад сонсоорой. Дараа нь нэгийг нь ойртуулж эсвэл холдуулаад, англи үг хэрхэн өөрчлөгдөхийг анзаараарай.",
-   "scene": "Та Сөүлийн Инсадон гудамжны бэлэг дурсгалын дэлгүүрт байна. Лангуу таны өмнө, тавиур цаана байна. Та өөрөө зааж хэлнэ: таны гарт ойр бол this.",
-   "who": "You",
-   "rows": {
-    "near": "Ойр · лангуун дээр",
-    "far": "Хол · тавиур дээр"
-   },
-   "coach": {
-    "item": "mug",
-    "after": 8,
-    "msg": "Одоо нэгийг нь өөрөө зөөгөөрэй."
-   },
-   "valveSec": 60,
-   "goal": {
-    "tapAll": true,
-    "moves": 2,
-    "count": 1
-   },
-   "items": [
-    {
-     "id": "mug",
-     "en": "mug",
-     "pl": "mugs",
-     "mn": "аяга",
-     "many": false,
-     "pos": "near",
-     "icon": "mug",
-     "countToggle": true,
-     "forms": {
-      "near": {
-       "en": "this mug",
-       "say": "this mug",
-       "who": "You",
-       "aid": "u0_0.s3.03"
-      },
-      "far": {
-       "en": "that mug",
-       "say": "that mug",
-       "who": "You",
-       "aid": "u0_0.s3.04"
-      },
-      "nearMany": {
-       "en": "these mugs",
-       "say": "these mugs",
-       "who": "You",
-       "aid": "u0_0.s3.05"
-      },
-      "farMany": {
-       "en": "those mugs",
-       "say": "those mugs",
-       "who": "You",
-       "aid": "u0_0.s3.06"
-      }
-     }
-    },
-    {
-     "id": "socks",
-     "en": "socks",
-     "mn": "оймс",
-     "many": true,
-     "pos": "near",
-     "icon": "socks",
-     "forms": {
-      "near": {
-       "en": "these socks",
-       "say": "these socks",
-       "who": "You",
-       "aid": "u0_0.s3.07"
-      },
-      "far": {
-       "en": "those socks",
-       "say": "those socks",
-       "who": "You",
-       "aid": "u0_0.s3.08"
-      }
-     }
-    },
-    {
-     "id": "fan",
-     "en": "fan",
-     "mn": "дэвүүр",
-     "many": false,
-     "pos": "far",
-     "icon": "fan",
-     "forms": {
-      "near": {
-       "en": "this fan",
-       "say": "this fan",
-       "who": "You",
-       "aid": "u0_0.s3.09"
-      },
-      "far": {
-       "en": "that fan",
-       "say": "that fan",
-       "who": "You",
-       "aid": "u0_0.s3.10"
-      }
-     }
-    },
-    {
-     "id": "postcards",
-     "en": "postcards",
-     "mn": "ил захидал",
-     "many": true,
-     "pos": "far",
-     "icon": "postcards",
-     "forms": {
-      "near": {
-       "en": "these postcards",
-       "say": "these postcards",
-       "who": "You",
-       "aid": "u0_0.s3.11"
-      },
-      "far": {
-       "en": "those postcards",
-       "say": "those postcards",
-       "who": "You",
-       "aid": "u0_0.s3.12"
-      }
-     }
-    },
-    {
-     "id": "umbrella",
-     "en": "umbrella",
-     "mn": "шүхэр",
-     "many": false,
-     "pos": "far",
-     "icon": "umbrella",
-     "forms": {
-      "near": {
-       "en": "this umbrella",
-       "say": "this umbrella",
-       "who": "You",
-       "aid": "u0_0.s3.13"
-      },
-      "far": {
-       "en": "that umbrella",
-       "say": "that umbrella",
-       "who": "You",
-       "aid": "u0_0.s3.14"
-      }
-     }
-    }
-   ],
-   "done": "Сайн байна! Ойр бол **this**, **these**, хол бол **that**, **those** гэнэ. Нэг бол **this**, **that**, олон бол **these**, **those** гэнэ. Одоо эдгээр үгийг жишээ ярианд сонсъё."
-  },
-  {
-   "id": "s12",
+   "id": "s22",
    "type": "dialogue",
    "skill": "listening",
-   "title": "Жишээ яриа: Номин дэлгүүрт",
+   "title": "Жишээ яриа: Туул жуулчинд тусална",
    "min": 2,
    "pause": true,
-   "method": "Дүрэм, шинэ үгийг бодит ярианд хэрэглэж буйгаар нь сонсгоно: ойр нэг аяга (this), хол олон ил захидал (those), is, are. Эхлээд бичвэргүй сонсоод ойлгосноо шалгана, дараа нь бичвэртэй сонсоно.",
-   "scene": "Номин бэлэг дурсгалын дэлгүүрт байна. Гартаа нэг аяга барьж байна. Цаана, тавиур дээр ил захидлууд байна.",
+   "method": "Бодит нөхцөлийн богино яриаг эхлээд бичвэргүй сонсож гол санааг ойлгоно, дараа нь бичвэртэй сонсож хэллэгүүдийг танина.",
+   "scene": "Сүхбаатарын талбай. Жуулчин Марк Их дэлгүүр хайж байна. Туул түүнд тусална.",
    "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
    "lines": [
     {
-     "who": "Seller",
-     "en": "Hi! Can I help you?",
-     "mn": "Сайн байна уу! Юугаар туслах вэ?",
-     "say": "Hi! Can I help you?",
-     "aid": "u0_0.s10.49"
+     "who": "Mark",
+     "en": "Excuse me! Where is the State Department Store?",
+     "mn": "Уучлаарай! Их дэлгүүр хаана байдаг вэ?",
+     "say": "Excuse me! Where is the State Department Store?",
+     "aid": "u0_0.s22.02"
     },
     {
-     "who": "Nomin",
-     "en": "Yes, please. How much is this mug?",
-     "mn": "Тийм ээ. Энэ аяга хэд вэ?",
-     "say": "Yes, please. How much is this mug?",
-     "aid": "u0_0.s12.02"
+     "who": "Tuul",
+     "en": "It's near here. Go straight.",
+     "mn": "Ойрхон байгаа. Чигээрээ яваарай.",
+     "say": "It's near here. Go straight.",
+     "aid": "u0_0.s22.03"
     },
     {
-     "who": "Seller",
-     "en": "It's nine thousand won.",
-     "mn": "9 000 вон.",
-     "say": "It's nine thousand won.",
-     "aid": "u0_0.s12.03"
+     "who": "Tuul",
+     "en": "Then turn left at the bank.",
+     "mn": "Тэгээд банкны дэргэдээс зүүн тийш эргээрэй.",
+     "say": "Then turn left at the bank.",
+     "aid": "u0_0.s22.04"
     },
     {
-     "who": "Nomin",
-     "en": "And how much are those postcards?",
-     "mn": "Харин тэдгээр ил захидал хэд вэ?",
-     "say": "And how much are those postcards?",
-     "aid": "u0_0.s12.04"
+     "who": "Mark",
+     "en": "Go straight, then turn left?",
+     "mn": "Чигээрээ яваад, зүүн тийш эргэх үү?",
+     "say": "Go straight, then turn left?",
+     "aid": "u0_0.s22.05"
     },
     {
-     "who": "Seller",
-     "en": "They're two thousand won.",
-     "mn": "2 000 вон.",
-     "say": "They're two thousand won.",
-     "aid": "u0_0.s12.05"
+     "who": "Tuul",
+     "en": "Yes! It's about five minutes on foot.",
+     "mn": "Тийм ээ! Явганаар 5 минут орчим.",
+     "say": "Yes! It's about five minutes on foot.",
+     "aid": "u0_0.s22.06"
     },
     {
-     "who": "Nomin",
-     "en": "OK. This mug and two postcards, please.",
-     "mn": "За. Энэ аяга, хоёр ил захидал авъя.",
-     "say": "OK. This mug and two postcards, please.",
-     "aid": "u0_0.s12.06"
+     "who": "Mark",
+     "en": "Thank you so much!",
+     "mn": "Маш их баярлалаа!",
+     "say": "Thank you so much!",
+     "aid": "u0_0.s22.07"
     },
     {
-     "who": "Seller",
-     "en": "That's thirteen thousand won. Thank you!",
-     "mn": "Нийт 13 000 вон. Баярлалаа!",
-     "say": "That's thirteen thousand won. Thank you!",
-     "aid": "u0_0.s12.07"
+     "who": "Tuul",
+     "en": "You're welcome. Enjoy Ulaanbaatar!",
+     "mn": "Зүгээр зүгээр. Улаанбаатарт сайхан аялаарай!",
+     "say": "You're welcome. Enjoy Ulaanbaatar!",
+     "aid": "u0_0.s22.08"
     }
    ],
    "gist": [
     {
      "k": "mcq",
      "skill": "listening",
-     "q": "Аяга хэд вэ?",
+     "q": "Их дэлгүүр хүртэл хэр хол вэ?",
      "opts": [
-      "9 000 вон",
-      "2 000 вон",
-      "13 000 вон"
+      "Явганаар 5 минут",
+      "Явганаар 15 минут",
+      "Машинаар 5 минут"
      ],
-     "a": "9 000 вон",
+     "a": "Явганаар 5 минут",
      "lines": [
-      1,
-      2
+      4
      ],
-     "why": "**It's nine thousand won.** — аяга 9 000 вон. 13 000 вон бол аяга, хоёр ил захидлын нийт үнэ."
+     "why": "**It's about five minutes on foot.** — явганаар 5 минут орчим. **on foot** = явганаар."
     },
     {
      "k": "mcq",
-     "skill": "grammar",
-     "q": "Номин ил захидлын үнийг асуухдаа яагаад **those** гэв?",
+     "skill": "listening",
+     "q": "Хаана зүүн тийш эргэх вэ?",
      "opts": [
-      "Ил захидлууд хол, олон байгаа тул",
-      "Ил захидал гартаа байгаа тул",
-      "Ганц ил захидал байгаа тул"
+      "Банкны дэргэд",
+      "Музейн дэргэд",
+      "Талбайн голд"
      ],
-     "a": "Ил захидлууд хол, олон байгаа тул",
+     "a": "Банкны дэргэд",
      "lines": [
-      3
+      2
      ],
-     "why": "Хол, олон зүйлийг **those** гэнэ. Ойр олон бол **these**, хол нэг бол **that**."
+     "why": "**Then turn left at the bank.** — тэгээд банкны дэргэдээс зүүн тийш эргэ."
     }
    ],
-   "after": "Одоо бичвэртэй нь сонсоорой. Мөр бүрийг дарж сонсоод дагаж хэлээрэй.",
+   "after": "Одоо бичвэртэй нь сонсоорой. Туулын мөр бүрийг дарж сонсоод дагаж хэлээрэй.",
    "skills": [
-    "listening",
-    "grammar"
+    "listening"
    ]
   },
   {
-   "id": "s2",
-   "type": "record",
-   "skill": "speaking",
-   "title": "Өөрөө оролдоод үзээрэй",
-   "min": 1,
-   "auto": "record",
-   "method": "Дүрэм, жишээ ярианы дараах анхны өөрийн өгүүлбэр: загваргүйгээр (жишээ яриа аяга, ил захидлын тухай байсан тул энд дүрмээ шинэ зүйлд хэрэглэнэ). Хичээлийн төгсгөлд ижил асуултыг дахин бичиж харьцуулна.",
-   "instr": "Та Сөүлийн дэлгүүрт гартаа хос оймс барьж байна. Үнийг нь англиар асууж үзээрэй.",
-   "permission": "Дараагийн цонхонд утас тань микрофон ашиглах зөвшөөрөл асууна. «Allow» буюу «Зөвшөөрөх» товчийг дараарай.",
-   "example": {
-    "mn": "Жишээ нь цаана өлгөөтэй нэг шүхрийн үнийг ингэж асууна:",
-    "en": "How much is that umbrella?"
-   },
-   "hint": {
-    "btn": "💡 Сануулга",
-    "btn2": "💡 Бүтэн өгүүлбэрийг харах",
-    "steps": [
-     "How much … these …?",
-     "How much are these socks?"
-    ],
-    "stepsMn": [
-     "",
-     "Эдгээр оймс ямар үнэтэй гэж асуу."
-    ]
-   },
-   "hideModel": true,
-   "noScore": true,
-   "skip": "Мэдэхгүй байна, алгасах",
-   "afterMsg": "Сайн байна! Одоо дасгалаар бататгая.",
-   "model": "How much are these socks?",
-   "aiTask": "The student holds a pair of socks in a shop and asks the price. This is the learner's first own attempt, right after the rule explanation and a model dialogue about a mug and postcards (no model sentence shown). Target: How much are these (socks)? Accept any understandable attempt (How much? / How much is this? / How much are these?). If they use this/is with the socks, give one kind Mongolian tip about these/are. Give one tip only. No score talk. You see a speech-to-text transcript: do not judge pronunciation.",
-   "need": [
-    [
-     "how much",
-     "price"
-    ]
-   ],
-   "needShow": [
-    "How much are these socks?"
-   ],
-   "maxSec": 10,
-   "grade": "ai",
-   "tag": "try_first",
-   "skills": [
-    "speaking"
-   ],
-   "modelSay": "How much are these socks?",
-   "aid": "u0_0.s2.02"
-  },
-  {
-   "id": "s5",
+   "id": "s23",
    "type": "exercise",
-   "skill": "pronunciation",
-   "title": "this, these хоёрыг ялгах",
+   "skill": "listening",
+   "title": "Зам заахыг сонсож ойлгох",
    "min": 2,
    "auto": "next",
    "oneByOne": true,
    "shuffle": true,
-   "method": "Богино, урт эгшгийг чихээр ялгуулна: ялгаж сонсож чадвал ялгаж хэлж чадна. Дараагийн алхам үүнийг шаардана.",
-   "instr": "Сонсоод аль үг болохыг дараарай.",
-   "parts": [
-    {
-     "instr": "Эгшиг богино бол **this**, урт бол **these**. Өөр өөр хүний хоолойг сонсоод ялгаарай.",
-     "items": [
-      {
-       "k": "mcq",
-       "style": "pair",
-       "say": "these",
-       "q": "Туул юу гэв?",
-       "opts": [
-        "this",
-        "these"
-       ],
-       "a": "these",
-       "why": "**these** гэдэг үгийн эгшиг урт.",
-       "skill": "pronunciation",
-       "aid": "u0_0.s5.15"
-      },
-      {
-       "k": "mcq",
-       "style": "pair",
-       "who": "Seller",
-       "say": "this",
-       "q": "Худалдагч юу гэв?",
-       "opts": [
-        "this",
-        "these"
-       ],
-       "a": "this",
-       "why": "**this** гэдэг үгийн эгшиг богино.",
-       "skill": "pronunciation",
-       "aid": "u0_0.s5.16"
-      },
-      {
-       "k": "mcq",
-       "style": "pair",
-       "who": "Nomin",
-       "say": "this",
-       "q": "Номин юу гэв?",
-       "opts": [
-        "this",
-        "these"
-       ],
-       "a": "this",
-       "why": "Эрэгтэй, эмэгтэй хэн ч хэлсэн **this** богино сонсогдоно.",
-       "skill": "pronunciation",
-       "aid": "u0_0.s5.17"
-      },
-      {
-       "k": "mcq",
-       "style": "pair",
-       "who": "Seller",
-       "say": "these",
-       "q": "Худалдагч юу гэв?",
-       "opts": [
-        "this",
-        "these"
-       ],
-       "a": "these",
-       "why": "**these** гэдэг үгийн эгшиг урт: «зииз».",
-       "skill": "pronunciation",
-       "aid": "u0_0.s5.18"
-      },
-      {
-       "k": "mcq",
-       "style": "pair",
-       "who": "Nomin",
-       "say": "these",
-       "q": "Номин юу гэв?",
-       "opts": [
-        "this",
-        "these"
-       ],
-       "a": "these",
-       "why": "Урт эгшиг: **these**. Богино бол **this**.",
-       "skill": "pronunciation",
-       "aid": "u0_0.s5.19"
-      }
-     ]
-    }
-   ],
-   "skills": [
-    "pronunciation"
-   ]
-  },
-  {
-   "id": "s6",
-   "type": "shop",
-   "mode": "find",
-   "skill": "listening",
-   "title": "Аль нь вэ?",
-   "min": 1,
-   "auto": "next",
-   "shuffle": true,
-   "method": "Ганц нэр үг (аяга) ойр ч, хол ч, нэг ч, олон ч байна. Тиймээс нэр үгээр таахгүй, this, that, these, those гэдгийг л сонсож олно.",
-   "instr": "Сонсоод тохирох аягыг дараарай. Ойр, хол, нэг, олныг анхаараарай.",
-   "who": "Tuul",
-   "items": [
-    {
-     "id": "mug_near",
-     "en": "mug",
-     "mn": "аяга",
-     "many": false,
-     "pos": "near",
-     "icon": "mug",
-     "forms": {
-      "near": {
-       "en": "this mug",
-       "say": "this mug",
-       "who": "Tuul",
-       "aid": "u0_0.s6.20"
-      },
-      "far": {
-       "en": "that mug",
-       "say": "that mug",
-       "who": "Tuul",
-       "aid": "u0_0.s6.21"
-      }
-     }
-    },
-    {
-     "id": "mugs_near",
-     "en": "mugs",
-     "mn": "аяганууд",
-     "many": true,
-     "pos": "near",
-     "icon": "mugs",
-     "forms": {
-      "near": {
-       "en": "these mugs",
-       "say": "these mugs",
-       "who": "Tuul",
-       "aid": "u0_0.s6.22"
-      },
-      "far": {
-       "en": "those mugs",
-       "say": "those mugs",
-       "who": "Tuul",
-       "aid": "u0_0.s6.23"
-      }
-     }
-    },
-    {
-     "id": "mug_far",
-     "en": "mug",
-     "mn": "аяга",
-     "many": false,
-     "pos": "far",
-     "icon": "mug",
-     "forms": {
-      "near": {
-       "en": "this mug",
-       "say": "this mug",
-       "who": "Tuul",
-       "aid": "u0_0.s6.24"
-      },
-      "far": {
-       "en": "that mug",
-       "say": "that mug",
-       "who": "Tuul",
-       "aid": "u0_0.s6.25"
-      }
-     }
-    },
-    {
-     "id": "mugs_far",
-     "en": "mugs",
-     "mn": "аяганууд",
-     "many": true,
-     "pos": "far",
-     "icon": "mugs",
-     "forms": {
-      "near": {
-       "en": "these mugs",
-       "say": "these mugs",
-       "who": "Tuul",
-       "aid": "u0_0.s6.26"
-      },
-      "far": {
-       "en": "those mugs",
-       "say": "those mugs",
-       "who": "Tuul",
-       "aid": "u0_0.s6.27"
-      }
-     }
-    }
-   ],
-   "rounds": [
-    {
-     "say": "those mugs",
-     "target": "mugs_far",
-     "why": "Хол, олон зүйлийг **those** гэнэ.",
-     "aid": "u0_0.s6.28"
-    },
-    {
-     "say": "this mug",
-     "target": "mug_near",
-     "why": "Ойр, ганц зүйлийг **this** гэнэ.",
-     "aid": "u0_0.s6.29"
-    },
-    {
-     "say": "that mug",
-     "target": "mug_far",
-     "why": "Хол, ганц зүйлийг **that** гэнэ.",
-     "aid": "u0_0.s6.30"
-    },
-    {
-     "say": "these mugs",
-     "target": "mugs_near",
-     "why": "Ойр, олон зүйлийг **these** гэнэ.",
-     "aid": "u0_0.s6.31"
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "type": "fixit",
-   "skill": "grammar",
-   "title": "Үнийн шошгыг засаарай",
-   "min": 1,
-   "auto": "next",
-   "method": "Алдааг өөрөө олуулна: шошго эд зүйл дээрээ (ойр, хол, ганц, олон нь харагдана) байгаа тул ганц л зөв засвар бий.",
-   "instr": "Үнийн шошго бүрт нэг алдаа бий. Буруу үгийг дараад зөв үгийг сонгоорой.",
-   "items": [
-    {
-     "text": "These is 5,000 won.",
-     "wrong": "is",
-     "opts": [
-      "are",
-      "be"
-     ],
-     "fix": "are",
-     "right": "These are 5,000 won.",
-     "img": "socks",
-     "pos": "near",
-     "many": true,
-     "say": "These are five thousand won.",
-     "why": "**these** — олон тоо тул **are** гэнэ.",
-     "aid": "u0_0.s7.33"
-    },
-    {
-     "text": "This postcards are 2,000 won.",
-     "wrong": "This",
-     "opts": [
-      "These",
-      "Those"
-     ],
-     "fix": "These",
-     "right": "These postcards are 2,000 won.",
-     "img": "postcards",
-     "pos": "near",
-     "many": true,
-     "say": "These postcards are two thousand won.",
-     "why": "Ил захидлууд ойр, олон тул **these** гэнэ.",
-     "aid": "u0_0.s7.34"
-    },
-    {
-     "text": "Those umbrella is 12,000 won.",
-     "wrong": "Those",
-     "opts": [
-      "That",
-      "This"
-     ],
-     "fix": "That",
-     "right": "That umbrella is 12,000 won.",
-     "img": "umbrella",
-     "pos": "far",
-     "many": false,
-     "say": "That umbrella is twelve thousand won.",
-     "why": "Шүхэр ганц, хол байгаа тул **that** гэнэ.",
-     "aid": "u0_0.s7.35"
-    }
-   ]
-  },
-  {
-   "id": "s8",
-   "type": "shop",
-   "mode": "ask",
-   "skill": "speaking",
-   "title": "Зааж асуугаарай",
-   "min": 1,
-   "auto": "ask",
-   "method": "Дүрмээ чөлөөт ярианаас өмнө хяналттай хэлүүлнэ: зүйл гэрэлтэнэ, суралцагч үнийг нь асууна, утас яриаг нь таньж шалгана.",
-   "instr": "Гэрэлтсэн зүйлийн үнийг англиар асуугаарай. Буруу бол Туул загвараа хэлнэ, та дахин хэлээрэй.",
-   "who": "Tuul",
-   "items": [
-    {
-     "id": "fan",
-     "en": "fan",
-     "mn": "дэвүүр",
-     "many": false,
-     "pos": "far",
-     "icon": "fan",
-     "model": "How much is that fan?",
-     "need": [
-      [
-       "how much is that"
-      ],
-      [
-       "fan"
-      ]
-     ],
-     "forms": {
-      "near": {
-       "en": "this fan",
-       "say": "this fan",
-       "who": "Tuul",
-       "aid": "u0_0.s8.36"
-      },
-      "far": {
-       "en": "that fan",
-       "say": "that fan",
-       "who": "Tuul",
-       "aid": "u0_0.s8.37"
-      }
-     },
-     "ask": {
-      "en": "How much is that fan?",
-      "say": "How much is that fan?",
-      "who": "Tuul",
-      "aid": "u0_0.s8.38"
-     }
-    },
-    {
-     "id": "socks",
-     "en": "socks",
-     "mn": "оймс",
-     "many": true,
-     "pos": "near",
-     "icon": "socks",
-     "model": "How much are these socks?",
-     "need": [
-      [
-       "how much are these"
-      ],
-      [
-       "socks"
-      ]
-     ],
-     "forms": {
-      "near": {
-       "en": "these socks",
-       "say": "these socks",
-       "who": "Tuul",
-       "aid": "u0_0.s8.39"
-      },
-      "far": {
-       "en": "those socks",
-       "say": "those socks",
-       "who": "Tuul",
-       "aid": "u0_0.s8.40"
-      }
-     },
-     "ask": {
-      "en": "How much are these socks?",
-      "say": "How much are these socks?",
-      "who": "Tuul",
-      "aid": "u0_0.s8.41"
-     }
-    },
-    {
-     "id": "postcards",
-     "en": "postcards",
-     "mn": "ил захидал",
-     "many": true,
-     "pos": "far",
-     "icon": "postcards",
-     "model": "How much are those postcards?",
-     "need": [
-      [
-       "how much are those"
-      ],
-      [
-       "postcard"
-      ]
-     ],
-     "forms": {
-      "near": {
-       "en": "these postcards",
-       "say": "these postcards",
-       "who": "Tuul",
-       "aid": "u0_0.s8.42"
-      },
-      "far": {
-       "en": "those postcards",
-       "say": "those postcards",
-       "who": "Tuul",
-       "aid": "u0_0.s8.43"
-      }
-     },
-     "ask": {
-      "en": "How much are those postcards?",
-      "say": "How much are those postcards?",
-      "who": "Tuul",
-      "aid": "u0_0.s8.44"
-     }
-    }
-   ],
-   "sayCheck": {
-    "model": "this · these",
-    "need": [
-     [
-      "this"
-     ],
-     [
-      "these"
-     ]
-    ],
-    "lines": [
-     {
-      "en": "this",
-      "say": "this",
-      "who": "Tuul",
-      "aid": "u0_0.s8.45"
-     },
-     {
-      "en": "these",
-      "say": "these",
-      "who": "Tuul",
-      "aid": "u0_0.s8.46"
-     }
-    ]
-   }
-  },
-  {
-   "id": "s9",
-   "type": "exercise",
-   "skill": "listening",
-   "title": "Үнийг сонсох",
-   "min": 2,
-   "auto": "next",
-   "oneByOne": true,
-   "method": "Үнэ сонсох нь дэлгүүрт хамгийн хэрэгтэй сонсох чадвар. Хоёр дахь асуулт нь хариултын It's, They're гэдэг үгээр нэг, олныг сонсуулна.",
-   "instr": "Худалдагчийг сонсоод зөв хариултыг дараарай.",
+   "method": "Зам заах гол хэллэгүүдийг чихээр таниулна: сонсож ойлгосон хэллэгээ дараагийн алхмуудад өөрөө хэлнэ.",
+   "instr": "Туулыг сонсоод зөв хариултыг дараарай.",
    "parts": [
     {
      "instr": "",
@@ -1342,171 +400,244 @@
        "k": "mcq",
        "style": "tags",
        "sayVoices": [
-        "Nomin",
-        "Seller"
+        "Tuul"
        ],
-       "say": [
-        "How much are these socks?",
-        "They're six thousand won."
-       ],
-       "q": "Оймс хэд вэ?",
+       "say": "Turn left.",
+       "q": "Хаашаа эргэх вэ?",
        "opts": [
-        "6 000 вон",
-        "9 000 вон",
-        "2 000 вон"
+        "⬅️ Зүүн тийш",
+        "➡️ Баруун тийш",
+        "⬆️ Чигээрээ"
        ],
-       "a": "6 000 вон",
-       "why": "**six thousand** = 6 000. **nine thousand** (9 000) бол аяганы, **two thousand** (2 000) бол ил захидлын үнэ.",
+       "a": "⬅️ Зүүн тийш",
+       "why": "**left** = зүүн. **right** = баруун.",
        "skill": "listening",
-       "aid": "u0_0.s9.47"
+       "aid": "u0_0.s23.09"
       },
       {
-       "skill": "grammar",
        "k": "mcq",
        "style": "tags",
        "sayVoices": [
-        "Seller"
+        "Tuul"
        ],
-       "say": "They're eight thousand won.",
-       "q": "Худалдагч аль зүйлийн үнийг хэлэв?",
+       "say": "Turn right.",
+       "q": "Хаашаа эргэх вэ?",
        "opts": [
-        "Оймс",
-        "Дэвүүр"
+        "⬅️ Зүүн тийш",
+        "➡️ Баруун тийш",
+        "⬆️ Чигээрээ"
        ],
-       "a": "Оймс",
-       "why": "**They're** — олон тоо: оймс. Ганц дэвүүрийг **It's** гэнэ.",
-       "aid": "u0_0.s9.48"
+       "a": "➡️ Баруун тийш",
+       "why": "**right** = баруун. **left** = зүүн.",
+       "skill": "listening",
+       "aid": "u0_0.s23.10"
+      },
+      {
+       "k": "mcq",
+       "style": "tags",
+       "sayVoices": [
+        "Tuul"
+       ],
+       "say": "Go straight.",
+       "q": "Хаашаа явах вэ?",
+       "opts": [
+        "⬅️ Зүүн тийш",
+        "➡️ Баруун тийш",
+        "⬆️ Чигээрээ"
+       ],
+       "a": "⬆️ Чигээрээ",
+       "why": "**Go straight.** = чигээрээ яв.",
+       "skill": "listening",
+       "aid": "u0_0.ub_new.03"
+      },
+      {
+       "k": "mcq",
+       "style": "tags",
+       "sayVoices": [
+        "Tuul"
+       ],
+       "say": "It's near here.",
+       "q": "Газар хол уу, ойр уу?",
+       "opts": [
+        "Ойрхон",
+        "Хол"
+       ],
+       "a": "Ойрхон",
+       "why": "**near** = ойрхон. Хол бол **far** гэнэ.",
+       "skill": "listening",
+       "aid": "u0_0.ub_new.02"
       }
      ]
     }
    ],
    "skills": [
-    "listening",
-    "grammar"
+    "listening"
    ]
   },
   {
-   "id": "s10",
+   "id": "s24",
+   "type": "record",
+   "skill": "speaking",
+   "title": "Өөрөө хэлээд үзээрэй",
+   "min": 1,
+   "auto": "record",
+   "method": "Яриа, сонсох дасгалын дараах анхны өөрийн өгүүлбэр. Хичээлийн төгсгөлд ижил хэллэгийг дахин бичиж харьцуулна.",
+   "instr": "Талбай дээр газрын зураг барьсан жуулчин төөрсөн бололтой харагдаж байна. Түүнд «Юугаар туслах вэ?» гэж англиар хэлээрэй.",
+   "permission": "Дараагийн цонхонд утас тань микрофон ашиглах зөвшөөрөл асууна. «Allow» буюу «Зөвшөөрөх» товчийг дараарай.",
+   "example": {
+    "mn": "Жуулчин эхлээд танаас ингэж асуусан:",
+    "en": "Excuse me! Can you help me?"
+   },
+   "hint": {
+    "btn": "💡 Сануулга",
+    "btn2": "💡 Бүтэн өгүүлбэрийг харах",
+    "steps": [
+     "Can I … you?",
+     "Can I help you?"
+    ],
+    "stepsMn": [
+     "",
+     "«Би танд тусалж болох уу?» гэж асуу."
+    ]
+   },
+   "hideModel": true,
+   "noScore": true,
+   "skip": "Мэдэхгүй байна, алгасах",
+   "afterMsg": "Сайн байна! Одоо жуулчинтай ярилцъя.",
+   "model": "Can I help you?",
+   "aiTask": "A lost tourist in Ulaanbaatar. The learner offers help in English for the first time (absolute beginner, no model sentence shown). Target: Can I help you? Accept any understandable offer of help (Can I help? / Do you need help? / May I help you?). Give one short kind tip in Mongolian. No score talk. You see a speech-to-text transcript: do not judge pronunciation.",
+   "need": [
+    [
+     "help"
+    ]
+   ],
+   "needShow": [
+    "Can I help you?"
+   ],
+   "maxSec": 10,
+   "grade": "ai",
+   "tag": "try_first",
+   "skills": [
+    "speaking"
+   ],
+   "modelSay": "Can I help you?",
+   "aid": "u0_0.ub_new.01"
+  },
+  {
+   "id": "s25",
    "type": "roleplay",
    "skill": "speaking",
-   "title": "Үнэ асууж, наймаалцах",
+   "title": "Жуулчинд зам заах",
    "min": 4,
    "auto": "roleplay",
-   "method": "Бодит дэлгүүрийн яриа: хоёр зүйлийн үнэ асууж, үнэтэй гэж хэлээд, худалдаж авна. Хиймэл оюун дүрмийг тань сонсоно.",
-   "scene": "Та найздаа бэлэг авах гэж байна. Гартаа хос оймс барьж байна. Цаана нэг шүхэр өлгөөтэй байна.",
-   "instr": "Монгол сануулгыг уншаад худалдагчтай англиар ярилцаарай.",
+   "method": "Бодит яриа: тусламж санал болгож, зам зааж, дахин тайлбарлаж, баярлалаа гэхэд хариулна. Хиймэл оюун яриаг тань сонсож монголоор зөвлөнө.",
+   "scene": "Жуулчин Марк Их дэлгүүр хайж байна. Их дэлгүүр ойрхон: чигээрээ яваад банкны дэргэдээс зүүн тийш эргэнэ.",
+   "instr": "Монгол сануулгыг уншаад Марктай англиар ярилцаарай.",
    "learner": "You",
    "lines": [
     {
-     "who": "Seller",
-     "en": "Hi! Can I help you?",
-     "mn": "Сайн байна уу! Юугаар туслах вэ?",
-     "say": "Hi! Can I help you?",
-     "aid": "u0_0.s10.49"
+     "who": "Mark",
+     "en": "Excuse me!",
+     "mn": "Уучлаарай!",
+     "say": "Excuse me!",
+     "aid": "u0_0.s25.14"
     },
     {
      "who": "You",
      "you": true,
      "grade": "ai",
      "tag": "try_last",
-     "en": "How much are these socks?",
-     "mn": "Гартаа барьсан оймсныхоо үнийг англиар асуугаарай: **How much are these socks?**",
+     "en": "Hi! Can I help you?",
+     "mn": "Жуулчинд юугаар туслахыг англиар асуугаарай.",
      "need": [
       [
-       "how much"
-      ],
-      [
-       "are these",
-       "are those"
+       "help"
       ]
      ],
-     "aiTask": "Student asks the price of socks in their hand. Target: How much are these (socks)? Accept 'How much are these?' without the noun. 'How much is this?' = understandable: accept, give one Mongolian tip about these/are. You see a speech-to-text transcript: do not judge pronunciation; if the transcript is grammatical, do not invent a this/these error.",
-     "say": "How much are these socks?",
-     "aid": "u0_0.s10.50"
+     "aiTask": "The learner offers help to a tourist. Target: (Hi!) Can I help you? Accept any understandable offer of help. Give one short Mongolian tip only if it is not understandable. You see a speech-to-text transcript: do not judge pronunciation.",
+     "say": "Hi! Can I help you?",
+     "aid": "u0_0.s25.15"
     },
     {
-     "who": "Seller",
-     "en": "They're six thousand won.",
-     "mn": "6 000 вон.",
-     "say": "They're six thousand won.",
-     "aid": "u0_0.s10.51"
-    },
-    {
-     "who": "You",
-     "you": true,
-     "en": "And how much is that umbrella?",
-     "mn": "Цаана өлгөөтэй шүхрийн үнийг асуугаарай.",
-     "say": "And how much is that umbrella?",
-     "aid": "u0_0.s10.52"
-    },
-    {
-     "who": "Seller",
-     "en": "That umbrella? It's fifteen thousand won.",
-     "mn": "Тэр шүхэр үү? 15 000 вон.",
-     "rate": "fast",
-     "say": "That umbrella? It's fifteen thousand won.",
-     "aid": "u0_0.s10.53"
+     "who": "Mark",
+     "en": "Yes, please! Where is the State Department Store?",
+     "mn": "Тийм ээ! Их дэлгүүр хаана байдаг вэ?",
+     "say": "Yes, please! Where is the State Department Store?",
+     "aid": "u0_0.s25.16"
     },
     {
      "who": "You",
      "you": true,
      "showEn": true,
-     "en": "Sorry? Can you repeat that, please?",
-     "mn": "Худалдагч хурдан ярилаа. Дахин хэлж өгөхийг хүсээрэй.",
-     "say": "Sorry? Can you repeat that, please?",
-     "aid": "u0_0.s10.54"
+     "en": "It's near here. Go straight.",
+     "mn": "Ойрхон, чигээрээ яв гэж хэлээрэй.",
+     "say": "It's near here. Go straight.",
+     "aid": "u0_0.s25.17"
     },
     {
-     "who": "Seller",
-     "en": "It's fifteen thousand won.",
-     "mn": "15 000 вон.",
-     "rate": "slow",
-     "say": "It's fifteen thousand won.",
-     "aid": "u0_0.s10.55"
-    },
-    {
-     "who": "You",
-     "you": true,
-     "showEn": true,
-     "en": "That's expensive!",
-     "mn": "Үнэтэй байна гэж хэлээрэй.",
-     "say": "That's expensive!",
-     "aid": "u0_0.s10.56"
-    },
-    {
-     "who": "Seller",
-     "en": "OK. Twelve thousand won.",
-     "mn": "За. 12 000 вон.",
-     "say": "OK. Twelve thousand won.",
-     "aid": "u0_0.s10.57"
+     "who": "Mark",
+     "en": "Go straight. OK. And then?",
+     "mn": "Чигээрээ. За. Тэгээд?",
+     "say": "Go straight. OK. And then?",
+     "aid": "u0_0.s25.18"
     },
     {
      "who": "You",
      "you": true,
      "grade": "ai",
-     "en": "OK. These socks and that umbrella, please.",
-     "mn": "Оймс, шүхэр хоёуланг нь авъя гэж хэлээрэй.",
+     "en": "Then turn left at the bank.",
+     "mn": "Банкны дэргэдээс зүүн тийш эргэ гэж хэлээрэй.",
      "need": [
       [
-       "these socks",
-       "these"
+       "left"
       ],
       [
-       "that umbrella",
-       "that one",
-       "the umbrella"
+       "bank"
       ]
      ],
-     "aiTask": "Student buys both items: the socks in their hand and the umbrella far away. Accept 'I'll take…', 'Can I have…', 'These socks and that umbrella, please.' Give one Mongolian tip if they say 'this socks' or 'those umbrella'. You see a speech-to-text transcript: do not judge pronunciation; if the transcript is grammatical, do not invent a this/these error.",
-     "say": "OK. These socks and that umbrella, please.",
-     "aid": "u0_0.s10.58"
+     "aiTask": "The learner tells the tourist to turn left at the bank. Target: (Then) turn left at the bank. Accept 'Turn left at the bank', 'At the bank, turn left', 'Go left at the bank'. If they say right instead of left, give one kind Mongolian tip (left = зүүн). You see a speech-to-text transcript: do not judge pronunciation.",
+     "say": "Then turn left at the bank.",
+     "aid": "u0_0.s25.19"
     },
     {
-     "who": "Seller",
-     "en": "That's eighteen thousand won. Thank you!",
-     "mn": "Нийт 18 000 вон. Баярлалаа!",
-     "say": "That's eighteen thousand won. Thank you!",
-     "aid": "u0_0.s10.59"
+     "who": "Mark",
+     "en": "Sorry? Left or right?",
+     "mn": "Уучлаарай? Зүүн үү, баруун уу?",
+     "rate": "fast",
+     "say": "Sorry? Left or right?",
+     "aid": "u0_0.s25.20"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "showEn": true,
+     "en": "Left. Turn left.",
+     "mn": "Зүүн тийш гэдгийг дахин хэлээрэй.",
+     "say": "Left. Turn left.",
+     "aid": "u0_0.s25.21"
+    },
+    {
+     "who": "Mark",
+     "en": "Great! Thank you so much!",
+     "mn": "Гоё! Маш их баярлалаа!",
+     "say": "Great! Thank you so much!",
+     "aid": "u0_0.s25.22"
+    },
+    {
+     "who": "You",
+     "you": true,
+     "showEn": true,
+     "en": "You're welcome!",
+     "mn": "«Зүгээр зүгээр» гэж хариулаарай.",
+     "say": "You're welcome!",
+     "aid": "u0_0.s25.23"
+    },
+    {
+     "who": "Mark",
+     "en": "Have a nice day!",
+     "mn": "Сайхан өдөр өнгөрүүлээрэй!",
+     "say": "Have a nice day!",
+     "aid": "u0_0.s25.24"
     }
    ],
    "passes": [
@@ -1514,34 +645,27 @@
      "showText": false
     }
    ],
-   "aiTask": "Shop role-play with light haggling: the student asks the price of socks in their hand and of an umbrella far away, asks the seller to repeat, says it is expensive, then buys both. Check this/that/these/those, is/are agreement and plural -s. Accept contractions and 'Pardon?', 'Can you say that again?' for the repeat turn. You see a speech-to-text transcript: do not judge pronunciation; if the transcript is grammatical, do not invent a this/these error. Feedback in Mongolian.",
+   "aiTask": "Street role-play in Ulaanbaatar: the learner (absolute beginner) offers help to a tourist, gives directions (it's near here, go straight, turn left at the bank), repeats 'left', and answers 'Thank you' with 'You're welcome'. Accept short, understandable answers. You see a speech-to-text transcript: do not judge pronunciation. Feedback in Mongolian, kind and short.",
    "need": [
     [
-     "how much are these"
+     "help"
     ],
     [
-     "how much is that"
+     "near",
+     "straight"
     ],
     [
-     "repeat",
-     "again",
-     "sorry",
-     "pardon"
+     "left"
     ],
     [
-     "expensive"
-    ],
-    [
-     "these socks",
-     "that umbrella"
+     "welcome"
     ]
    ],
    "needShow": [
-    "How much are these socks?",
-    "How much is that umbrella?",
-    "Sorry? Can you repeat that, please?",
-    "That's expensive!",
-    "These socks and that umbrella, please."
+    "Hi! Can I help you?",
+    "It's near here. Go straight.",
+    "Then turn left at the bank.",
+    "You're welcome!"
    ],
    "grade": "self",
    "skills": [
@@ -1553,16 +677,15 @@
  "homework": null,
  "next": {
   "title": "Дараагийн алхам: түвшингээ мэдэх",
-  "text": "Үнэгүй түвшин тогтоох сорил өгөөд англи хэлний түвшингээ мэдээрэй. Англи хэлийг дөнгөж эхэлж байгаа бол 4 минут орчим болно. Дараа нь бид танд тохирох сургалтыг санал болгоно.",
+  "text": "Үнэгүй түвшин тогтоох сорил өгөөд англи хэлний түвшингээ мэдээрэй. Дараа нь бид танд тохирох шатыг санал болгоно.",
   "btn": "Түвшингээ мэдэх",
   "href": "place.html?src=try",
   "alt": "Би англи хэлээ эхнээс нь сурна",
   "altHref": "place.html?src=try&lvl=1",
   "again": "Хичээлийг дахин үзэх",
-  "share": "Би англиар дэлгүүрт үнэ асуух үнэгүй туршилтын хичээл үзлээ. Та ч бас туршаад үзээрэй:"
+  "share": "Би англиар гадаад жуулчинд зам заах үнэгүй туршилтын хичээл үзлээ. Та ч бас туршаад үзээрэй:"
  },
  "price": {
-  "ifNoU7": "u7_1",
   "short": "Zero to Talk — насан туршийн эрх: 39 900₮, нэг удаа төлнө. Бүх хичээл, хэсэг насан туршдаа нээгдэнэ.",
   "card": [
    "**Zero to Talk — насан туршийн эрх: 39 900₮**",
@@ -1585,7 +708,6 @@
    "Утасныхаа нүүр дэлгэцэнд суулгаж, шууд нээгээд ашиглах боломжтой.",
    "Найзаа урина: найз тань 3 000₮ хямд авч, 3 найз авбал танд 1 эрх бэлэглэнэ.",
    "Нэг удаа төлбөр төлөөд насан туршдаа Zero to Talk-тай хамт байж суралцана.",
-   "{IF_NO_U7}Энэ туршилтын хичээл Анхан шатны 7-р бүлгийнх. 7-р бүлгийг удахгүй нийтэлнэ.",
    "Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.",
    "**Яаж төлөх вэ?**",
    "{PAY_CLOSED}Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа ингэж төлнө:",
@@ -1601,620 +723,296 @@
   ],
   "notify": "Төлбөрийн хэсэг нээгдэхэд надад мэдэгдээрэй"
  },
- "devNote": "Сургалтын цорын ганц үнэгүй хичээл; агуулга нь 30-р хичээл. Өөр хичээл дуусгах, нэвтрэх шаардлагагүй. Хиймэл оюуны үнэлгээ гурван удаа (aiSteps: s2 алхам, s10 алхмын хоёр ээлж): нэвтрээгүй хүнд тусдаа төсөвтэй ажиллана (review/try_server_patch.py).",
+ "devNote": "Сургалтын үнэгүй туршилтын хичээл (2026-12-20 шинэ: «Улаанбаатарт жуулчинтай таарвал»). Нэвтрэх шаардлагагүй. Хиймэл оюуны үнэлгээ гурван удаа (aiSteps: s24, s25.1, s25.5): нэвтрээгүй хүнд тусдаа төсөвтэй ажиллана.",
  "aiSteps": [
-  "s2",
-  "s10.1",
-  "s10.9"
+  "s24",
+  "s25.1",
+  "s25.5"
  ],
- "minutes": 23,
+ "minutes": 10,
  "audio": [
   {
-   "id": "u0_0.s1.01",
-   "voice": "Seller",
-   "say": "Hi! Can I help you?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s2.02",
+   "id": "u0_0.ub_new.01",
    "voice": "N",
-   "say": "How much are these socks?",
+   "say": "Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s3.03",
-   "voice": "You",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.04",
-   "voice": "You",
-   "say": "that mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.05",
-   "voice": "You",
-   "say": "these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.06",
-   "voice": "You",
-   "say": "those mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.07",
-   "voice": "You",
-   "say": "these socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.08",
-   "voice": "You",
-   "say": "those socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.09",
-   "voice": "You",
-   "say": "this fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.10",
-   "voice": "You",
-   "say": "that fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.11",
-   "voice": "You",
-   "say": "these postcards",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.12",
-   "voice": "You",
-   "say": "those postcards",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.13",
-   "voice": "You",
-   "say": "this umbrella",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s3.14",
-   "voice": "You",
-   "say": "that umbrella",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s5.15",
+   "id": "u0_0.ub_new.02",
    "voice": "N",
-   "say": "these",
+   "say": "It's near here.",
    "rate": "normal",
-   "slow": true
+   "slow": true,
+   "segVoices": [
+    "Tuul"
+   ],
+   "gapMs": 600
   },
   {
-   "id": "u0_0.s5.16",
-   "voice": "Seller",
-   "say": "this",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s5.17",
-   "voice": "Nomin",
-   "say": "this",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s5.18",
-   "voice": "Seller",
-   "say": "these",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s5.19",
-   "voice": "Nomin",
-   "say": "these",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.20",
-   "voice": "Tuul",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.21",
-   "voice": "Tuul",
-   "say": "that mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.22",
-   "voice": "Tuul",
-   "say": "these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.23",
-   "voice": "Tuul",
-   "say": "those mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.24",
-   "voice": "Tuul",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.25",
-   "voice": "Tuul",
-   "say": "that mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.26",
-   "voice": "Tuul",
-   "say": "these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.27",
-   "voice": "Tuul",
-   "say": "those mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.28",
-   "voice": "Tuul",
-   "say": "those mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.29",
-   "voice": "Tuul",
-   "say": "this mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.30",
-   "voice": "Tuul",
-   "say": "that mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.31",
-   "voice": "Tuul",
-   "say": "these mugs",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s6.32",
-   "voice": "Tuul",
-   "say": "that mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s7.33",
+   "id": "u0_0.ub_new.03",
    "voice": "N",
-   "say": "These are five thousand won.",
+   "say": "Go straight.",
    "rate": "normal",
-   "slow": true
+   "slow": true,
+   "segVoices": [
+    "Tuul"
+   ],
+   "gapMs": 600
   },
   {
-   "id": "u0_0.s7.34",
-   "voice": "N",
-   "say": "These postcards are two thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s7.35",
-   "voice": "N",
-   "say": "That umbrella is twelve thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.36",
-   "voice": "Tuul",
-   "say": "this fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.37",
-   "voice": "Tuul",
-   "say": "that fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.38",
-   "voice": "Tuul",
-   "say": "How much is that fan?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.39",
-   "voice": "Tuul",
-   "say": "these socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.40",
-   "voice": "Tuul",
-   "say": "those socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.41",
-   "voice": "Tuul",
-   "say": "How much are these socks?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.42",
-   "voice": "Tuul",
-   "say": "these postcards",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.43",
-   "voice": "Tuul",
-   "say": "those postcards",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.44",
-   "voice": "Tuul",
-   "say": "How much are those postcards?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.45",
-   "voice": "Tuul",
-   "say": "this",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s8.46",
-   "voice": "Tuul",
-   "say": "these",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s9.47",
+   "id": "u0_0.ub_new.04",
    "voice": "N",
    "say": [
-    "How much are these socks?",
-    "They're six thousand won."
+    "Turn left.",
+    "Turn right."
    ],
    "rate": "normal",
-   "slow": true,
-   "segVoices": [
-    "Nomin",
-    "Seller"
-   ],
-   "gapMs": 600
+   "slow": true
   },
   {
-   "id": "u0_0.s9.48",
+   "id": "u0_0.ub_new.05",
    "voice": "N",
-   "say": "They're eight thousand won.",
+   "say": "You're welcome!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub_new.06",
+   "voice": "N",
+   "say": "straight",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub_new.07",
+   "voice": "N",
+   "say": "left",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub_new.08",
+   "voice": "N",
+   "say": "right",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub_new.09",
+   "voice": "N",
+   "say": "near",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.ub_new.10",
+   "voice": "N",
+   "say": "on foot",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s21.01",
+   "voice": "Mark",
+   "say": "Excuse me! Can you help me?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.02",
+   "voice": "Mark",
+   "say": "Excuse me! Where is the State Department Store?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.03",
+   "voice": "Tuul",
+   "say": "It's near here. Go straight.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.04",
+   "voice": "Tuul",
+   "say": "Then turn left at the bank.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.05",
+   "voice": "Mark",
+   "say": "Go straight, then turn left?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.06",
+   "voice": "Tuul",
+   "say": "Yes! It's about five minutes on foot.",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.07",
+   "voice": "Mark",
+   "say": "Thank you so much!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s22.08",
+   "voice": "Tuul",
+   "say": "You're welcome. Enjoy Ulaanbaatar!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s23.09",
+   "voice": "N",
+   "say": "Turn left.",
    "rate": "normal",
    "slow": true,
    "segVoices": [
-    "Seller"
+    "Tuul"
    ],
    "gapMs": 600
   },
   {
-   "id": "u0_0.s10.49",
-   "voice": "Seller",
+   "id": "u0_0.s23.10",
+   "voice": "N",
+   "say": "Turn right.",
+   "rate": "normal",
+   "slow": true,
+   "segVoices": [
+    "Tuul"
+   ],
+   "gapMs": 600
+  },
+  {
+   "id": "u0_0.s25.14",
+   "voice": "Mark",
+   "say": "Excuse me!",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s25.15",
+   "voice": "You",
    "say": "Hi! Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.50",
+   "id": "u0_0.s25.16",
+   "voice": "Mark",
+   "say": "Yes, please! Where is the State Department Store?",
+   "rate": "normal",
+   "slow": true
+  },
+  {
+   "id": "u0_0.s25.17",
    "voice": "You",
-   "say": "How much are these socks?",
+   "say": "It's near here. Go straight.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.51",
-   "voice": "Seller",
-   "say": "They're six thousand won.",
+   "id": "u0_0.s25.18",
+   "voice": "Mark",
+   "say": "Go straight. OK. And then?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.52",
+   "id": "u0_0.s25.19",
    "voice": "You",
-   "say": "And how much is that umbrella?",
+   "say": "Then turn left at the bank.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.53",
-   "voice": "Seller",
-   "say": "That umbrella? It's fifteen thousand won.",
+   "id": "u0_0.s25.20",
+   "voice": "Mark",
+   "say": "Sorry? Left or right?",
    "rate": "fast",
    "slow": true
   },
   {
-   "id": "u0_0.s10.54",
+   "id": "u0_0.s25.21",
    "voice": "You",
-   "say": "Sorry? Can you repeat that, please?",
+   "say": "Left. Turn left.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.55",
-   "voice": "Seller",
-   "say": "It's fifteen thousand won.",
-   "rate": "slow",
+   "id": "u0_0.s25.22",
+   "voice": "Mark",
+   "say": "Great! Thank you so much!",
+   "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.56",
+   "id": "u0_0.s25.23",
    "voice": "You",
-   "say": "That's expensive!",
+   "say": "You're welcome!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.57",
-   "voice": "Seller",
-   "say": "OK. Twelve thousand won.",
+   "id": "u0_0.s25.24",
+   "voice": "Mark",
+   "say": "Have a nice day!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.58",
-   "voice": "You",
-   "say": "OK. These socks and that umbrella, please.",
+   "id": "u0_0.ub_say.01",
+   "voice": "Tuul",
+   "say": "Hi! Can I help you?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.s10.59",
-   "voice": "Seller",
-   "say": "That's eighteen thousand won. Thank you!",
+   "id": "u0_0.ub_say.02",
+   "voice": "Tuul",
+   "say": "It's near here. Go straight.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.60",
-   "voice": "N",
-   "say": [
-    "How much is this?",
-    "It's ten thousand won."
-   ],
+   "id": "u0_0.ub_say.03",
+   "voice": "Tuul",
+   "say": "Then turn left at the bank.",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.61",
-   "voice": "N",
-   "say": [
-    "How much are these?",
-    "They're six thousand won."
-   ],
+   "id": "u0_0.ub_say.04",
+   "voice": "Tuul",
+   "say": "You're welcome!",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.62",
-   "voice": "N",
-   "say": [
-    "How much is that umbrella?",
-    "How much are those postcards?"
-   ],
+   "id": "u0_0.ub_hear.01",
+   "voice": "Mark",
+   "say": "Excuse me! Where is the State Department Store?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.63",
-   "voice": "N",
-   "say": "That's expensive!",
+   "id": "u0_0.ub_hear.02",
+   "voice": "Mark",
+   "say": "Left or right?",
    "rate": "normal",
    "slow": true
   },
   {
-   "id": "u0_0.new.64",
-   "voice": "N",
-   "say": "These socks and that umbrella, please.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.65",
-   "voice": "N",
-   "say": "mug",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.66",
-   "voice": "N",
-   "say": "postcard",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.67",
-   "voice": "N",
-   "say": "socks",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.68",
-   "voice": "N",
-   "say": "fan",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.69",
-   "voice": "N",
-   "say": "umbrella",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.new.70",
-   "voice": "N",
-   "say": "expensive",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.02",
-   "voice": "Nomin",
-   "say": "Yes, please. How much is this mug?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.03",
-   "voice": "Seller",
-   "say": "It's nine thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.04",
-   "voice": "Nomin",
-   "say": "And how much are those postcards?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.05",
-   "voice": "Seller",
-   "say": "They're two thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.06",
-   "voice": "Nomin",
-   "say": "OK. This mug and two postcards, please.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.s12.07",
-   "voice": "Seller",
-   "say": "That's thirteen thousand won. Thank you!",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.say.01",
-   "voice": "Nomin",
-   "say": "How much are these socks?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.say.02",
-   "voice": "Nomin",
-   "say": "How much is that umbrella?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.say.03",
-   "voice": "Nomin",
-   "say": "Sorry? Can you repeat that, please?",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.say.04",
-   "voice": "Nomin",
-   "say": "That's expensive!",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.say.05",
-   "voice": "Nomin",
-   "say": "These socks and that umbrella, please.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.hear.01",
-   "voice": "Seller",
-   "say": "They're six thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.hear.02",
-   "voice": "Seller",
-   "say": "It's fifteen thousand won.",
-   "rate": "normal",
-   "slow": true
-  },
-  {
-   "id": "u0_0.hear.03",
-   "voice": "Seller",
-   "say": "That's eighteen thousand won.",
+   "id": "u0_0.ub_hear.03",
+   "voice": "Mark",
+   "say": "It's about five minutes on foot.",
    "rate": "normal",
    "slow": true
   }

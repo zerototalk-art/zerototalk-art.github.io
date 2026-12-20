@@ -100,7 +100,7 @@
     try { global.localStorage.setItem(KEY, JSON.stringify({ s: n, t: Date.now() })); } catch (e) {}
     var cv = card(n, b), url = cv ? cv.toDataURL('image/png') : '';
     var placeFirst = n === 5;
-    var tryA = '<a class="l2-btna l2-wide' + (placeFirst ? '' : ' l2-primary') + '" href="lesson2.html?src=quick#u0_0">Үнэгүй туршилтын хичээл үзэх</a><p class="wp-val">Бүртгүүлэхгүй · дэлгүүрт англиар үнэ асууж сурна</p>';
+    var tryA = '<a class="l2-btna l2-wide' + (placeFirst ? '' : ' l2-primary') + '" href="lesson2.html?src=quick#u0_0">Үнэгүй туршилтын хичээл үзэх</a><p class="wp-val">Бүртгүүлэхгүй · жуулчинд англиар зам зааж сурна</p>';
     var plA = '<a class="l2-btna l2-wide' + (placeFirst ? ' l2-primary' : '') + '" href="place.html?src=quick">Түвшин тогтоох сорил өгөх</a><p class="wp-val">4–12 минут · аль шатнаас эхлэхээ мэднэ</p>';
     var h = '<div class="l2-card wp-qr"><h1>Зөв хариулт: ' + n + ' / 5</h1>' +
       (f != null ? '<p class="wp-friend">' + (n > f ? 'Та найзаасаа илүү оноо авлаа.' : n === f ? 'Та найзтайгаа тэнцлээ.' : 'Найз тань энэ удаад илүү оноо авсан.') + ' (Найз: ' + f + ' / 5)</p>' : '') +
