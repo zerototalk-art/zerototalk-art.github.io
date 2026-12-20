@@ -167,3 +167,22 @@ html body.zt-v2 .tk-b{font-size:16px}
   html body.zt-v2 main h2{font-size:20px!important}
   html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:16.5px!important}
 }
+/* v2.6 (эзэн 21:18 «дизайнаа янзлаач»): Хиймэл оюунтай ярилцах — сэдвүүд компьютер дээр 3, таблет дээр 2 багана, авсаархан карт */
+html body.zt-v2 .tk-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){html body.zt-v2 .tk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){html body.zt-v2 .tk-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body.zt-v2 .tk-list>.tk-card{margin:0!important;padding:16px!important;border-radius:14px!important;display:flex;flex-direction:column;gap:6px}
+html body.zt-v2 .tk-list>.tk-card h3{font-size:17px!important;margin:0!important}
+html body.zt-v2 .tk-list>.tk-card p{margin:0!important;font-size:15px}
+html body.zt-v2 .tk-list>.tk-card>:last-child{margin-top:auto!important}
+html body.zt-v2 .tk-list>.dv2t-more{grid-column:1/-1;list-style:none;display:flex;justify-content:center}
+html body.zt-v2 .tk-list>.dv2t-more>button{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid #1677E8;background:#fff;color:#1677E8;font-weight:700;font-size:15px;cursor:pointer}
+/* v2.6b: Сангууд (дүрэм, сонсох, уншлага) — утсан дээр 2 багана, авсаархан карт; дуудлагын хүснэгт 2 багана */
+@media (max-width:640px){
+  html body.zt-v2 .zl-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html body.zt-v2 .zl-list>*{margin:0!important;padding:12px!important;min-width:0}
+  html body.zt-v2 .zl-list .zl-t,html body.zt-v2 .zl-list b{font-size:15px!important;line-height:1.3!important}
+  html body.zt-v2 .zl-list .zl-mn,html body.zt-v2 .zl-list small{font-size:13.5px!important}
+  html body.zt-v2 .zl-ipal{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important}
+  html body.zt-v2 .zl-ipal>li{margin:0!important;min-width:0}
+}
