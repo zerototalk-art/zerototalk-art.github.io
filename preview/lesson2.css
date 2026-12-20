@@ -782,3 +782,6 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2.ux-notts .ux-ttsnote { display: none !important; }
 #l2.ux-notts .l2-step:has(.l2-play.ux-tts) .ux-ttsnote2 { display: block; }
 #l2 .ux-ttsnote2 { display: none; font-size: 13px; color: #5A6072; margin: 18px 0 0; }
+/* эзэн 03:30: сонсох боломжтой англи үгийн эргэн тойронд тасархай хүрээгүй (iOS товчны хүрээ) — зөвхөн доогуур цэгэн зураас */
+#l2 .l2-tts { border: 0 !important; border-bottom: 2px dotted var(--blue, #1F6FEB) !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; outline: none; -webkit-appearance: none; appearance: none; }
+#l2 .l2-tts:focus-visible { outline: 2px solid var(--blue, #1F6FEB); outline-offset: 2px; }
