@@ -770,3 +770,15 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2 .ux-mis p { margin: 2px 0; }
 #l2 .ux-misq { font-size: 14px; color: #5A6072; }
 #l2 .ux-mis .ux-ok { color: var(--ok, #1E7B3A); } #l2 .ux-mis .ux-bad { color: #B42318; }
+/* ===== эзний 03:04 засвар ===== */
+/* Компьютерт том зураг бичвэрийг доош түлхэхгүй */
+#l2 .l2-fig .l2-photo.big, #l2 .l2-fig img { width: auto; max-width: 100%; max-height: 220px; margin: 0 auto; object-fit: contain; }
+#l2 .l2-fig { text-align: center; }
+@media (min-width: 700px) { #l2 .l2-qimg img { max-height: 380px; width: auto; max-width: 100%; display: block; margin: 0 auto; } }
+/* «Дуу сонсогдохгүй байна уу?» зөвлөгөө зөвхөн «Тусламж»-д (давхар гарахгүй) */
+#l2:not(.ux-help) .lf2-nosnd { display: none; }
+/* Төхөөрөмж англи дуу хоолойгүй бол бичлэггүй ▶ товчийг нууна */
+#l2.ux-notts .l2-play.ux-tts, #l2.ux-notts .ux-explay { display: none; }
+#l2.ux-notts .ux-ttsnote { display: none !important; }
+#l2.ux-notts .l2-step:has(.l2-play.ux-tts) .ux-ttsnote2 { display: block; }
+#l2 .ux-ttsnote2 { display: none; font-size: 13px; color: #5A6072; margin: 18px 0 0; }

@@ -51,6 +51,7 @@
     var p = parent(); if (!p) return;
     if (p.act) return p.act();
     var s = stack(), target = norm(p.href), prev = s.length > 1 ? s[s.length - 2] : null;
+    if (prev && /lesson2\.html#u/.test(prev) && file() !== 'lesson2.html' && g.history.length > 1) { g.history.back(); return; }   /* ux1: хичээл рүү буцах */
     if (prev && prev === target && g.history.length > 1) { g.history.back(); return; }
     if (p.same && norm(p.href).split('#')[0] === norm(g.location.href).split('#')[0]) {
       var nh = p.href.indexOf('#') >= 0 ? p.href.slice(p.href.indexOf('#')) : '';

@@ -6,6 +6,19 @@
   var HELP = '<p><b>Дуу сонсогдохгүй байна уу?</b> Утасныхаа дууг чангалж, дуугүй горимыг унтраагаарай. Чихэвч зүүсэн бол зөв залгасан эсэхийг шалгаарай.</p>' +
     '<p><b>Удаан сонсох</b> бол дээд талын «🐢 Удаан» товчийг дараарай.</p>' +
     '<p><b>Ойлгомжгүй зүйл байвал</b> доорх «Ойлгомжгүй байна уу?» товчоор бидэнд бичээрэй.</p>';
+  // Төхөөрөмж англи дуу хоолойгоор унших боломжтой эсэх (бичлэггүй дуу энэ замаар уншигдана)
+  var TTS = null;
+  function ttsCheck() {
+    try {
+      var ss = global.speechSynthesis;
+      if (!ss || !global.SpeechSynthesisUtterance) { TTS = false; return; }
+      var v = ss.getVoices() || [];
+      if (v.length) TTS = v.some(function (x) { return /^en/i.test(x.lang || ''); });
+    } catch (e) { TTS = false; }
+  }
+  ttsCheck();
+  try { if (global.speechSynthesis && global.speechSynthesis.addEventListener) global.speechSynthesis.addEventListener('voiceschanged', function () { ttsCheck(); try { fix(); } catch (e) {} }); } catch (e) {}
+  setTimeout(function () { if (TTS === null) { ttsCheck(); if (TTS === null) TTS = !!global.speechSynthesis; } try { fix(); } catch (e) {} }, 2500);
   function fix() {
     var root = doc.getElementById('l2'); if (!root) return;
     var top = root.querySelector('.l2-top');
@@ -32,6 +45,12 @@
     if (res) { var fbk = res.querySelector('.hf'); if (fbk && fbk.nextElementSibling) res.appendChild(fbk); }
     // Бичлэггүй дууны тайлбар (ux1.css зөвхөн ийм товчтой алхамд харуулна)
     var sec = root.querySelector('#l2-body');
+    if (sec && !sec.querySelector('.ux-ttsnote2')) {
+      var n2 = doc.createElement('p'); n2.className = 'ux-ttsnote2';
+      n2.textContent = 'Зарим шинэ үг, жишээний дуу удахгүй нэмэгдэнэ.';
+      sec.appendChild(n2);
+    }
+    if (TTS === false) root.classList.add('ux-notts');
     if (sec && !sec.querySelector('.ux-ttsnote')) {
       var n = doc.createElement('p'); n.className = 'ux-ttsnote';
       n.textContent = 'Тасархай хүрээтэй ▶ товчны дууг одоогоор таны утас, компьютерын дуу хоолойгоор уншиж байна. Бичсэн дуу удахгүй нэмэгдэнэ.';
