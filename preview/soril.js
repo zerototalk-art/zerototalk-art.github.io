@@ -100,7 +100,7 @@
   function intro(lvl, total, owner) {
     return card([
       el('h1', { class: 'l2-h', text: 'Бүтэн сорил: ' + LV[lvl].name + ' (' + LV[lvl].cefr + ')' }),
-      el('p', { class: 'l2-note', html: 'Энэ бол унших, сонсох, бичих хэсэгтэй хуучин бүтэн сорил. Дүрэм, үгийн хэрэглээгээ шалгах бол <a href="#?lvl=' + (lvl === 'A2' || lvl === 'B1' ? lvl : 'A1') + '">Дүрмийн сорил</a> руу очоорой.' }),   // audit #5
+      el('p', { class: 'l2-note', html: 'Энэ бол унших, сонсох, бичих хэсэгтэй хуучин бүтэн сорил. Дүрэм, үгийн хэрэглээгээ шалгах бол <a href="#?lvl=' + (lvl === 'A2' || lvl === 'B1' || lvl === 'B2' ? lvl : 'A1') + '">Дүрмийн сорил</a> руу очоорой.' }),   // audit #5
       el('p', { text: 'Англи хэлээ бүтэн сорилоор шалгаж, алдаанаасаа суралцаарай.' }),
       el('ul', { class: 'sr-ul' }, [
         el('li', { text: 'Бүтэн сорил бүр дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй. Нийт 45 минут орчим. Ярих дадлагыг «Хиймэл оюунтай ярилцах» хэсгээр хийнэ. Хэсэг хооронд завсарлаж болно.' }),
@@ -342,6 +342,7 @@
     });
   }
   function keep() { if (A) set('soril:' + A.attId, { ans: A.ans, wr: A.wr, done: A.done, plays: A.plays, seq: A.seq, recs: A.recs }); }
+  function pmin(id) { var x = A && A.parts && A.parts[id]; return x && x.min ? Number(x.min) : PARTS.filter(function (q) { return q.id === id; })[0].min; }   // B2-SOR: шатны хугацаа
   function partDone(p) {
     if (p === 'wr') return words(A.wr) > 0;
     if (p === 'sp') return (A.tasks.sp || []).every(function (t) { return A.recs[t.id] && A.recs[t.id] !== 'fail'; });
@@ -357,9 +358,9 @@
     var list = el('div', { class: 'sr-parts' });
     PARTS.forEach(function (p) {
       var d = partDone(p.id);
-      var b = el('button', { type: 'button', class: 'sr-part' + (d ? ' done' : '') }, [el('span', { text: p.mn + ' · ' + p.min + ' минут' }), el('span', { class: 'sr-st', text: d ? 'Хийсэн' : A.ps[p.id] ? 'Эхэлсэн' : 'Хийгээгүй' })]);
+      var b = el('button', { type: 'button', class: 'sr-part' + (d ? ' done' : '') }, [el('span', { text: p.mn + ' · ' + pmin(p.id) + ' минут' }), el('span', { class: 'sr-st', text: d ? 'Хийсэн' : A.ps[p.id] ? 'Эхэлсэн' : 'Хийгээгүй' })]);
       b.addEventListener('click', function () {   // hash-аар: утасны «Буцах» товч хэсгүүд рүү буцаана (sb_mn_ux 12)
-        if (!A.ps[p.id] && !partDone(p.id) && !global.confirm(p.mn + ': ' + partInfo(p.id) + p.min + ' минут. Эхлүүлсний дараа хугацаа зогсохгүй. Эхлэх үү?')) return;
+        if (!A.ps[p.id] && !partDone(p.id) && !global.confirm(p.mn + ': ' + partInfo(p.id) + pmin(p.id) + ' минут. Эхлүүлсний дараа хугацаа зогсохгүй. Эхлэх үү?')) return;
         go('part-' + p.id);
       });
       list.appendChild(b);
@@ -367,7 +368,7 @@
     var all = PARTS.every(function (p) { return partDone(p.id); });
     shell([card([
       el('h1', { class: 'l2-h', text: A.num + '-р бүтэн сорил' + (A.n > 1 ? ' (дахин өгч байна)' : '') }),
-      el('p', { text: '4 хэсэг, нийт 45 минут орчим. Хэсэг хооронд завсарлаж болно. Хэсэг бүрийг эхлүүлэхэд цаг нь эхэлнэ.' }),
+      el('p', { text: '4 хэсэг, нийт ' + PARTS.reduce(function (t, q) { return t + pmin(q.id); }, 0) + ' минут орчим. Хэсэг хооронд завсарлаж болно. Хэсэг бүрийг эхлүүлэхэд цаг нь эхэлнэ.' }),
       A.ai ? el('p', { class: 'l2-mute', text: 'Бичих хэсгийг хиймэл оюун шалгаж санал өгнө.' }) : el('p', { class: 'l2-note', text: 'Энэ удаа бичих хэсгийг хиймэл оюун шалгахгүй. Илгээсний дараа жишээ хариулттай харьцуулж өөрөө шалгаарай.' }),
       list,
       el('button', { type: 'button', class: 'l2-primary l2-wide', text: 'Бүтэн сорилоо илгээх', on: { click: function () {
@@ -392,7 +393,7 @@
   function timerBar(p) {
     var cnt = el('span', { class: 'sr-cnt' });
     var bar = el('div', { class: 'sr-timer', role: 'timer', 'aria-live': 'off' }, [el('span', { text: PMN[p] }), cnt, el('span', { text: '…' })]);
-    var limit = PARTS.filter(function (x) { return x.id === p; })[0].min * 60000, warned = false;
+    var limit = pmin(p) * 60000, warned = false;
     var draw = function () {
       if (/^(gv|rd|ls)$/.test(p)) cnt.textContent = answered(p);
       if (!A.ps[p]) return;
@@ -410,7 +411,7 @@
     return bar;
   }
   function overNote(p) {
-    var limit = PARTS.filter(function (x) { return x.id === p; })[0].min * 60000;
+    var limit = pmin(p) * 60000;
     return A.ps[p] && Date.now() + A.off > A.ps[p] + limit ? el('p', { class: 'l2-note sr-over', text: 'Энэ хэсгийн хугацаа дууссан. Хариултаа илгээж болно, гэхдээ «Хугацаа дууссаны дараа илгээсэн» гэж тэмдэглэнэ.' }) : null;
   }
   function finishBtn(p) {
@@ -604,9 +605,9 @@
     var right = r.items.filter(function (it) { return it.ok; });
     if (right.length) { var more = btn('Зөв хариулсан асуултыг харах (' + right.length + ')', function () { right.forEach(function (it) { rev.insertBefore(addRev(it), more); }); more.parentNode.removeChild(more); }); rev.appendChild(more); }
     kids.push(rev);
-    var fpct = r.ov != null ? r.ov : null, fln = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат' }[r.lvl] || '';   // B1-SOR: Бүтэн сорилын дүнг хуваалцах
+    var fpct = r.ov != null ? r.ov : null, fln = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' }[r.lvl] || '';   // B1-SOR: Бүтэн сорилын дүнг хуваалцах
     if (fpct != null) shPrep('Бүтэн сорил · ' + fln, Math.round(fpct) + '%', 'Дүрэм, унших, сонсох, бичих');
-    kids.push(card([link('Нүүр хуудас руу буцах', '#full?lvl=' + r.lvl, true), link('Өмнөх дүнгүүд', '#history?lvl=' + r.lvl), link('Бие даан хийх', '#practice?lvl=' + r.lvl)].concat(fpct != null ? [shBtn('Би Zero to Talk-ийн Бүтэн сорилд (' + fln + ') ' + Math.round(fpct) + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + (r.lvl === 'B1' || r.lvl === 'A2' ? r.lvl : 'A1'))] : [])));
+    kids.push(card([link('Нүүр хуудас руу буцах', '#full?lvl=' + r.lvl, true), link('Өмнөх дүнгүүд', '#history?lvl=' + r.lvl), link('Бие даан хийх', '#practice?lvl=' + r.lvl)].concat(fpct != null ? [shBtn('Би Zero to Talk-ийн Бүтэн сорилд (' + fln + ') ' + Math.round(fpct) + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + (r.lvl === 'B2' || r.lvl === 'B1' || r.lvl === 'A2' ? r.lvl : 'A1'))] : [])));
     shell(kids);
     if (r.ai === 'pending') {
       var tries = 0;
@@ -726,7 +727,7 @@
      gvp «Бие даан хийх» (дүрмүүд) · gvp?pt=<цэг> 15 асуулт. Түлхүүр клиентэд хэзээ ч ирэхгүй: бүх шалгалтыг сервер хийнэ.
      Бичвэр: GT (засах горимын id sgv.*; review/v2_soril_talk_texts.json, эзний засвар давамгайлна). ---------- */
   var GT = {"sgv.h1": "Дүрмийн сорил", "sgv.lead": "Хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.how.h": "Сорил хэрхэн явагдах вэ?", "sgv.how.what": "Юуг шалгах вэ: англи хэлний дүрэм, үгийн хэрэглээ. Хариултаа сонгох, хоосон зайд үг бичих, үгсийг зөв дараалалд оруулах гэсэн 3 төрлийн асуулттай.", "sgv.how.n": "Нэг сорил {n} асуулттай, {m} минут орчим үргэлжилнэ. Асуултыг 5-аар нь хуудаслаж харуулна.", "sgv.how.new": "Оролдлого бүр шинэ хувилбар: асуултыг 300 гаруй асуултын сангаас тухай бүр шинээр сугална. Таны өмнө хараагүй асуулт түрүүлж гарна.", "sgv.how.stages": "3 шат ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.how.gate": "Шатандаа {p}% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. Нээсэн шатаа хэдэн ч удаа дахин өгч болно.", "sgv.how.res": "Дүн: илгээмэгц асуулт бүр дээр таны хариулт зөв (✓) эсвэл буруу (✗) гэж гарна. Тэнцэхээсээ өмнө алдсан асуултад зөв хариултыг хэлэлгүйгээр зөвлөмж өгнө. Тухайн шатанд {p}% авсны дараа зөв хариулт, «Яагаад?» тайлбар нээгдэнэ.", "sgv.how.prac": "Бие даан хийх: Дүрмийн сангийн дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.how.free": "Үнэгүй: 1-р сорилыг нэг удаа бүтэн өгч үзнэ. Дахин өгөх, 2, 3-р сорил, Холимог сорил, Бие даан хийх хэсэг насан туршийн эрхэнд багтана.", "sgv.how.mist": "Алдсан асуулт тань «Миний булан» дахь «Давтах зүйл» хэсэгт нэмэгдэнэ.", "sgv.how.full": "Унших, сонсох, бичих хэсэгтэй өмнөх бүтэн сорил «Бүтэн сорил» нэрээр доор хэвээр байна.", "sgv.official": "Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.", "sgv.full.h": "Бүтэн сорил (унших, сонсох, бичихтэй)", "sgv.full.p": "Дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил. Өмнөх дүн, түүх тань хэвээр хадгалагдана.", "sgv.full.btn": "Бүтэн сорил руу орох", "sgv.stages.h": "Шатууд", "sgv.st.best": "Шилдэг дүн: {p}% · {n} оролдлого", "sgv.st.passed": "Тэнцсэн", "sgv.st.low": "{p}%-иас доош", "sgv.st.todo": "Өгөөгүй", "sgv.cont": "Үргэлжлүүлэх", "sgv.again": "Дахин өгөх (шинэ асуултаар)", "sgv.start": "Эхлүүлэх", "sgv.locked": "{prev}д {p}% авбал нээгдэнэ", "sgv.freeused": "Үнэгүй оролдлогоо ашигласан. Дахин өгөх нь эрхэнд багтана.", "sgv.lifeonly": "Насан туршийн эрхэнд багтана.", "sgv.free1": "Нэвтэрвэл нэг удаа үнэгүй өгнө.", "sgv.free.left": "Танд 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.free.used": "Та үнэгүй оролдлогоо ашигласан. Насан туршийн эрх авбал бүх шатыг хязгааргүй, оролдлого бүрт шинэ асуулттай өгнө.", "sgv.buy": "Эрх авах — 39 900₮", "sgv.paysoon": "Төлбөрийн хэсэг удахгүй нээгдэнэ.", "sgv.hist": "Өмнөх дүнгүүд", "sgv.hist.none": "Та одоогоор Дүрмийн сорил өгөөгүй байна.", "sgv.hist.first": "Анх өгсөн", "sgv.prac.h": "Бие даан хийх", "sgv.prac.p": "Дүрмээ сонгоод {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана. Тэнцсэн шатныхаа асуултад зөв хариулт, «Яагаад?» тайлбар, бусад асуултад зөвлөмж гарна.", "sgv.prac.btn": "Дүрэм сонгох", "sgv.prac.g": "Дүрмийн сангийн дүрмүүд", "sgv.prac.x": "Бусад дүрэм", "sgv.prac.v": "Үгийн хэрэглээ", "sgv.prac.t": "Бие даан хийх: {t}", "sgv.prac.all": "Бүгдийг зөв хариуллаа!", "sgv.prac.end": "Алдсан асуултынхаа тайлбарыг дахин уншаад, дахин хийгээрэй.", "sgv.prac.more": "Дахин хийх", "sgv.prac.list": "Өөр дүрэм сонгох", "sgv.prac.check": "Шалгах", "sgv.prac.checking": "Шалгаж байна…", "sgv.prac.empty": "Та хариулаагүй байна. Шалгах уу?", "sgv.prac.ok": "Зөв!", "sgv.prac.no": "Буруу", "sgv.prac.lockednote": "Зөв хариулт тухайн шатанд тэнцсэний дараа нээгдэнэ.", "sgv.prac.nextq": "Дараагийн асуулт", "sgv.prac.sum": "Дүнгээ харах", "sgv.login.h": "Эхлэхийн тулд Google бүртгэлээрээ нэвтэрнэ үү", "sgv.login.p": "Нэвтэрвэл 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө. Таны дүн бүртгэлд тань хадгалагдана.", "sgv.soon": "Дүрмийн сорил удахгүй нээгдэнэ. Нээгдэхэд манай Фэйсбүүк хуудсанд зарлана.", "sgv.confirm.next": "Эхлүүлсэн оролдлогыг тань хадгалсан хариултаар нь «дуусгаагүй» гэж дүгнэнэ. Шинийг эхлүүлэх үү?", "sgv.wait": "Асуултыг бэлтгэж байна…", "sgv.gate.h": "Энэ шат хараахан нээгдээгүй", "sgv.free.h": "Үнэгүй оролдлого дууссан", "sgv.err.h": "Сорил эхлүүлж чадсангүй", "sgv.retry": "Дахин оролдох", "sgv.back": "Дүрмийн сорил руу буцах", "sgv.run.q": "Асуулт {a}–{b} / {n}", "sgv.run.done": "Хариулсан: {k}/{n}", "sgv.run.over": "Хугацаа дууссан", "sgv.run.overnote": "Хугацаа дууслаа. Хариултаа шалгаад илгээгээрэй. Дүн тань тоологдох бөгөөд «хугацаа хэтэрсэн» гэж тэмдэглэнэ.", "sgv.run.again": "(дахин)", "sgv.run.prev": "‹ Өмнөх", "sgv.run.next": "Дараах ›", "sgv.run.send": "Сорилоо илгээх", "sgv.run.keep": "Хариулт тань энэ төхөөрөмжид хадгалагдана. Хуудсаа хаасан ч дараа нь үргэлжлүүлж болно.", "sgv.confirm.miss": "{k} асуултад хариулаагүй байна. Хариулаагүй асуулт буруу тооцогдоно. Илгээх үү?", "sgv.confirm.send": "Илгээсний дараа хариултаа өөрчлөх боломжгүй. Илгээх үү?", "sgv.sending": "Илгээж байна…", "sgv.err.send": "Илгээж чадсангүй", "sgv.err.sendp": "Хариулт тань энэ төхөөрөмжид хадгалагдсан. Дахин илгээгээрэй.", "sgv.resend": "Дахин илгээх", "sgv.back.run": "Асуулт руу буцах", "sgv.res.h": "{s}ын дүн", "sgv.res.nth": "{n} дахь оролдлого", "sgv.res.unfin": "дуусгаагүй", "sgv.res.big": "Дүн: {p}% ({r}/{n})", "sgv.res.pass": "Баяр хүргэе! Та тэнцлээ. {next} нээгдлээ.", "sgv.res.passlast": "Баяр хүргэе! Та тэнцлээ.", "sgv.res.fail": "Дараагийн шат нээгдэхэд {p}% хэрэгтэй. Зөвлөмжийг уншаад дахин өгөөрэй. Дахин өгөхөд шинэ асуулт гарна.", "sgv.res.late": "Хугацаа хэтэрсний дараа илгээсэн.", "sgv.res.pts": "Дүрэм тус бүрээр", "sgv.res.lib": "Дүрмийн сангаас дахин унших", "sgv.res.q": "Асуултууд", "sgv.res.wrong": "Алдсан асуулт: {k}. Асуулт дээр дарж тайлбарыг уншаарай.", "sgv.res.allok": "Та бүх асуултад зөв хариуллаа!", "sgv.res.locked": "Зөв хариулт, «Яагаад?» тайлбар {s}д {p}% ба түүнээс дээш авсны дараа нээгдэнэ. Одоогоор алдсан асуултад зөвлөмж гарна.", "sgv.res.locked2": "Таны тэнцсэн шатны асуултад зөв хариулт, «Яагаад?» тайлбар гарлаа. Бусад асуултынх тухайн шатанд {p}% авсны дараа нээгдэнэ.", "sgv.res.next": "Дараагийн шат: {next}", "sgv.a2.h1": "Дүрмийн сорил: Суурь шат (A2)", "sgv.a2.lead": "Суурь шатны хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.a2.how.stages": "Суурь шатны 3 сорил ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.a2.how.prac": "Бие даан хийх: Суурь шатны дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.a2.free.left": "Танд Суурь шатны 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.a2.prac.g": "Суурь шатны дүрмүүд", "sgv.a2.soon": "Суурь шатны Дүрмийн сорил хичээлүүдтэйгээ хамт нээгдэнэ.", "sgv.a2.full.p": "Суурь шатны дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил. Өмнөх дүн, түүх тань хэвээр хадгалагдана.", "sgv.a2.back": "Суурь шатны Дүрмийн сорил руу буцах", "sgv.lv.h": "Аль шатны сорил өгөх вэ?", "sgv.lv.a1": "Анхан шат (A1)", "sgv.lv.a2": "Суурь шат (A2)", "_stages": [{"id": "s1", "name": "1-р сорил", "range": "Хичээл 1–20"}, {"id": "s2", "name": "2-р сорил", "range": "Хичээл 1–38"}, {"id": "s3", "name": "3-р сорил", "range": "Хичээл 1–56"}, {"id": "mix", "name": "Холимог сорил", "range": "Хичээл 1–56, бүх дүрэм холимог"}]};   /*GTX*/
-  function gk(k) { var a = (GL === 'A2' || GL === 'B1') && /^sgv\./.test(k) ? 'sgv.' + GL.toLowerCase() + '.' + k.slice(4) : ''; return a && GT[a] != null ? a : k; }   // B1-SOR: Дунд шатны бичвэр sgv.b1.*   // S-SOR A2: Суурь шатны бичвэр (засах горимд өөрийн id)
+  function gk(k) { var a = (GL === 'A2' || GL === 'B1' || GL === 'B2') && /^sgv\./.test(k) ? 'sgv.' + GL.toLowerCase() + '.' + k.slice(4) : ''; return a && GT[a] != null ? a : k; }   // B1-SOR: Дунд шатны бичвэр sgv.b1.*   // S-SOR A2: Суурь шатны бичвэр (засах горимд өөрийн id)
   function gt(k, o) { k = gk(k); var s = GT[k] != null ? String(GT[k]) : k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
   function zb(tag, k, o, cls) { var a = { 'data-zb': gk(k), text: gt(k, o) }; if (o) a['data-zbt'] = GT[gk(k)]; if (cls) a['class'] = cls; return el(tag, a); }
   var G = null, GX = null, gvTick = null;   // G: серверийн 'me'; GX: явагдаж буй оролдлого
@@ -736,18 +737,20 @@
   (function () { var A = {"sgv.a2.h1": "Дүрмийн сорил: Суурь шат (A2)", "sgv.a2.lead": "Суурь шатны хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.a2.how.stages": "Суурь шатны 3 сорил ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.a2.how.prac": "Бие даан хийх: Суурь шатны дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.a2.free.left": "Танд Суурь шатны 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.a2.prac.g": "Суурь шатны дүрмүүд", "sgv.a2.soon": "Суурь шатны Дүрмийн сорил хичээлүүдтэйгээ хамт нээгдэнэ.", "sgv.a2.full.p": "Суурь шатны дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил. Өмнөх дүн, түүх тань хэвээр хадгалагдана.", "sgv.a2.back": "Суурь шатны Дүрмийн сорил руу буцах", "sgv.lv.h": "Аль шатны сорил өгөх вэ?", "sgv.lv.a1": "Анхан шат (A1)", "sgv.lv.a2": "Суурь шат (A2)"}; Object.keys(A).forEach(function (k) { if (GT[k] == null) GT[k] = A[k]; }); GT._stagesA2 = [{"id": "s1", "name": "1-р сорил", "range": "Суурь шат, Хичээл 1–20"}, {"id": "s2", "name": "2-р сорил", "range": "Суурь шат, Хичээл 1–38"}, {"id": "s3", "name": "3-р сорил", "range": "Суурь шат, Хичээл 1–56"}, {"id": "mix", "name": "Холимог сорил", "range": "Суурь шат, Хичээл 1–56, бүх дүрэм холимог"}]; })();
   function gvLv() {
     var q = params(), l = q.q.lvl;
-    if (l === 'A1' || l === 'A2' || l === 'B1') { GL = l; set('sgv:lvl', l); }   // B1-SOR
+    if (l === 'A1' || l === 'A2' || l === 'B1' || l === 'B2') { GL = l; set('sgv:lvl', l); }   // B1-SOR; B2-SOR
     else if (q.page === '') { GL = 'A1'; set('sgv:lvl', 'A1'); }
-    else { var sl = get('sgv:lvl', null); GL = sl === 'A2' || sl === 'B1' ? sl : GL; }   // B1-SOR
+    else { var sl = get('sgv:lvl', null); GL = sl === 'A2' || sl === 'B1' || sl === 'B2' ? sl : GL; }   // B1-SOR; B2-SOR
     return GL;
   }
   (function () { var B = {"sgv.b1.h1": "Дүрмийн сорил: Дунд шат (B1)", "sgv.b1.lead": "Дунд шатны хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.b1.how.stages": "Дунд шатны 3 сорил ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.b1.how.prac": "Бие даан хийх: Дунд шатны дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.b1.free.left": "Танд Дунд шатны 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.b1.prac.g": "Дунд шатны дүрмүүд", "sgv.b1.soon": "Дунд шатны Дүрмийн сорил хичээлүүдтэйгээ хамт нээгдэнэ.", "sgv.b1.full.p": "Дунд шатны дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил.", "sgv.b1.back": "Дунд шатны Дүрмийн сорил руу буцах", "sgv.lv.b1": "Дунд шат (B1)"}; Object.keys(B).forEach(function (k) { if (GT[k] == null) GT[k] = B[k]; }); GT._stagesB1 = [{"id": "s1", "name": "1-р сорил", "range": "Дунд шат, Хичээл 1–20"}, {"id": "s2", "name": "2-р сорил", "range": "Дунд шат, Хичээл 1–38"}, {"id": "s3", "name": "3-р сорил", "range": "Дунд шат, Хичээл 1–56"}, {"id": "mix", "name": "Холимог сорил", "range": "Дунд шат, Хичээл 1–56, бүх дүрэм холимог"}]; })();   // B1-SOR
+  (function () { var B = {"sgv.b2.h1": "Дүрмийн сорил: Ахисан шат (B2)", "sgv.b2.lead": "Ахисан шатны хичээлээр үзсэн дүрэм, үгийн хэрэглээгээ шалгах сорил. Хэр сайн эзэмшсэнээ мэдэж, алдаагаа монгол тайлбартай засна.", "sgv.b2.how.stages": "Ахисан шатны 3 сорил ба Холимог сорил: 1-р сорил (Хичээл 1–20), 2-р сорил (Хичээл 1–38), 3-р сорил (Хичээл 1–56), дараа нь бүх дүрмийг холисон Холимог сорил.", "sgv.b2.how.prac": "Бие даан хийх: Ахисан шатны дүрэм тус бүрээр {n} асуулт хийнэ. Хариулт бүрийг тэр дор нь шалгана.", "sgv.b2.free.left": "Танд Ахисан шатны 1-р сорилыг нэг удаа үнэгүй бүтэн өгөх боломж байна.", "sgv.b2.prac.g": "Ахисан шатны дүрмүүд", "sgv.b2.soon": "Ахисан шатны Дүрмийн сорил хичээлүүдтэйгээ хамт нээгдэнэ.", "sgv.b2.full.p": "Ахисан шатны дүрэм ба үгийн сан, унших, сонсох, бичих гэсэн 4 хэсэгтэй бүтэн сорил.", "sgv.b2.back": "Ахисан шатны Дүрмийн сорил руу буцах", "sgv.lv.b2": "Ахисан шат (B2)"}; Object.keys(B).forEach(function (k) { if (GT[k] == null) GT[k] = B[k]; }); GT._stagesB2 = [{"id": "s1", "name": "1-р сорил", "range": "Ахисан шат, Хичээл 1–20"}, {"id": "s2", "name": "2-р сорил", "range": "Ахисан шат, Хичээл 1–38"}, {"id": "s3", "name": "3-р сорил", "range": "Ахисан шат, Хичээл 1–56"}, {"id": "mix", "name": "Холимог сорил", "range": "Ахисан шат, Хичээл 1–56, бүх дүрэм холимог"}]; })();   // B2-SOR
   function gvQ() { return GL === 'A1' ? '' : '?lvl=' + GL; }   // B1-SOR   // A1 холбоос өмнөх шигээ
   function gvLvCard(r) {   // шат сонгох: Суурь шат сервер нээлттэй гэсэн үед (эзэн / A2_OPEN) эсвэл одоо Суурь шат дээр байхад
     var b1o = (r && r.levels && r.levels.B1 && r.levels.B1.open) || GL === 'B1';   // B1-SOR
-    if (!((r && r.levels && r.levels.A2 && r.levels.A2.open) || GL === 'A2' || b1o)) return null;
+    var b2o = (r && r.levels && r.levels.B2 && r.levels.B2.open) || GL === 'B2';   // B2-SOR
+    if (!((r && r.levels && r.levels.A2 && r.levels.A2.open) || GL === 'A2' || b1o || b2o)) return null;
     return card([el('h2', { 'data-zb': gk('sgv.lv.h'), text: gt('sgv.lv.h') }), el('div', { 'class': 'l2-row sgv-lv' }, [
-      link(gt('sgv.lv.a1'), '#?lvl=A1', GL === 'A1'), link(gt('sgv.lv.a2'), '#?lvl=A2', GL === 'A2')].concat(b1o ? [link(gt('sgv.lv.b1'), '#?lvl=B1', GL === 'B1')] : []))], 'l2-soft sgv-lvcard');
+      link(gt('sgv.lv.a1'), '#?lvl=A1', GL === 'A1'), link(gt('sgv.lv.a2'), '#?lvl=A2', GL === 'A2')].concat(b1o ? [link(gt('sgv.lv.b1'), '#?lvl=B1', GL === 'B1')] : [], b2o ? [link(gt('sgv.lv.b2'), '#?lvl=B2', GL === 'B2')] : []))], 'l2-soft sgv-lvcard');
   }
   function api2(op, data, ms) {
     if (!C.API_URL) return Promise.resolve({ ok: false, error: 'noapi', message: 'Тохиргоо дутуу байна. Бидэнд мэдэгдээрэй.' });
@@ -794,7 +797,7 @@
     var hot = null;
     if (r) (r.stages || []).forEach(function (s) { if (!hot && s.open && !s.passed && (life || (s.id === 's1' && freeLeft))) hot = s.id; });
     if (prog) hot = prog.stage;
-    var stages = r ? r.stages : ((GL === 'B1' ? GT._stagesB1 : GL === 'A2' ? GT._stagesA2 : GT._stages) || []);   // B1-SOR
+    var stages = r ? r.stages : ((GL === 'B2' ? GT._stagesB2 : GL === 'B1' ? GT._stagesB1 : GL === 'A2' ? GT._stagesA2 : GT._stages) || []);   // B1-SOR; B2-SOR
     stages.forEach(function (s, i) {
       var row = el('div', { 'class': 'sr-hist sgv-stage', 'data-stage': s.id });
       row.appendChild(el('b', { 'class': 'sgv-sn', text: s.name }));
@@ -875,7 +878,7 @@
   function gvAnswered(v) { return v != null && v !== '' && !(Array.isArray(v) && !v.length); }
   function gvSave() { if (!GX) return Promise.resolve(); GX.seq++; gvKeep(); return api2('save', { attId: GX.attId, ans: GX.ans, seq: GX.seq }, 20000); }
   function gvRun() {
-    if (!GX) { var cur = get('sgv:cur', null); if (cur) { if (cur.lvl === 'A2' || cur.lvl === 'A1' || cur.lvl === 'B1') GL = cur.lvl; return gvStart(cur.stage, false); } return go(''); }
+    if (!GX) { var cur = get('sgv:cur', null); if (cur) { if (cur.lvl === 'A2' || cur.lvl === 'A1' || cur.lvl === 'B1' || cur.lvl === 'B2') GL = cur.lvl; return gvStart(cur.stage, false); } return go(''); }
     if (gvTick) { clearInterval(gvTick); gvTick = null; }
     var per = 5, pages = Math.ceil(GX.items.length / per), pg = Math.min(GX.page, pages - 1), from = pg * per, to = Math.min(GX.items.length, from + per);
     var cnt = el('span', { 'class': 'sr-cnt' }), clock = el('span', { text: '…' });
@@ -928,6 +931,7 @@
       if (it.ok) global.ZTTMistakes.ok({ id: id }); else global.ZTTMistakes.add({ id: id, en: q, mn: '', source: 'soril', lessonId: '' });   // асуулт л (зөв хариултгүй)
     } catch (e) {}
   }
+  /* B2-SOR (2026-12-20): Ахисан шат (B2) — sgv.b2.*, шат сонгох картад B2 (нээлттэй үед), Бүтэн сорилын хэсгийн хугацаа серверийн parts-аас (B2 15/25/20/25). */
   /* B1-SOR «Дүнгээ хуваалцах»: зургийг урьдчилан бэлдэж (place.js-тэй ижил), ZTTShare (share.js) эсвэл утасны хуваалцах цонхоор. */
   var SHB = null;
   function shPrep(t1, big, t2) {
@@ -952,7 +956,7 @@
     }, 'l2-wide sgv-share');
   }
   function gvShow(r) {
-    if (r && (r.lvl === 'A1' || r.lvl === 'A2' || r.lvl === 'B1')) { GL = r.lvl; set('sgv:lvl', GL); }   // S-SOR A2: оролдлогын шат
+    if (r && (r.lvl === 'A1' || r.lvl === 'A2' || r.lvl === 'B1' || r.lvl === 'B2')) { GL = r.lvl; set('sgv:lvl', GL); }   // S-SOR A2: оролдлогын шат
     var pass = r.pass || 80, kids = [];
     var top = card([el('h1', { 'class': 'l2-h', text: gt('sgv.res.h', { s: r.name }) }),
       el('p', { 'class': 'l2-mute', text: r.range + (r.date ? ' · ' + r.date : '') + (r.n > 1 ? ' · ' + gt('sgv.res.nth', { n: r.n }) : '') + (r.status === 'unfinished' ? ' · ' + gt('sgv.res.unfin') : '') }),
@@ -987,7 +991,7 @@
     if (r.passed && r.next && r.next.open) act.appendChild(btn(gt('sgv.res.next', { next: r.next.name }), function () { gvStart(r.next.id, false); }, 'l2-primary l2-wide'));
     if (r.life) act.appendChild(btn(gt('sgv.again'), function () { gvStart(r.stage, false); }, (r.passed && r.next && r.next.open ? '' : 'l2-primary ') + 'l2-wide'));
     else { act.appendChild(zb('p', 'sgv.free.used', null, 'l2-note')); act.appendChild(gvBuy(true)); }
-    var lvn = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат' }[GL] || '';   // B1-SOR: хуваалцах — тухайн шатны 1-р (үнэгүй) сорил руу
+    var lvn = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' }[GL] || '';   // B1-SOR: хуваалцах — тухайн шатны 1-р (үнэгүй) сорил руу
     shPrep('Дүрмийн сорил · ' + lvn, r.pct + '%', r.name || '');
     act.appendChild(shBtn('Би Zero to Talk-ийн Дүрмийн сорилд (' + lvn + ') ' + r.pct + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + GL));
     act.appendChild(link(gt('sgv.back'), '#?lvl=' + GL));

@@ -30,9 +30,9 @@
   function lesson(id, P, MB) {
     P = P || ls('ztt:l2:prog', {}) || {}; MB = MB || mistakesBy();
     var m = (IX && IX[id]) || {}, done = !!(P.done && P.done[id]), res = P.res && P.res[id], hw = P.hw && P.hw[id], pos = P.pos && P.pos[id];
-    var ex = /^(a2_|b1_)?d(\d+)_exam/.exec(id);   // b1_site v1: шатны дугаар (Суурь 10 + N, Дунд 20 + N; a2_site/b1_site namespacing)
+    var ex = /^(a2_|b1_|b2_)?d(\d+)_exam/.exec(id);   // b2_site v1: Ахисан 30 + N   // b1_site v1: шатны дугаар (Суурь 10 + N, Дунд 20 + N; a2_site/b1_site namespacing)
     if (ex) {
-      var X = P.exams && (P.exams[(ex[1] === 'b1_' ? 20 : ex[1] === 'a2_' ? 10 : 0) + Number(ex[2])] || P.exams[id]);
+      var X = P.exams && (P.exams[(ex[1] === 'b2_' ? 30 : ex[1] === 'b1_' ? 20 : ex[1] === 'a2_' ? 10 : 0) + Number(ex[2])] || P.exams[id]);
       if (X && X.passed) return { s: 'done' };
       if (X && X.att && X.att.length) return { s: 'warn', why: t('st.why.exam') };
       return { s: done ? 'done' : 'todo' };

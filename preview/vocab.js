@@ -133,6 +133,7 @@
       (storeOk ? '' : '<p class="vc-mb">' + esc(C.no_store) + '</p>') + '</div>';
     D.stages.forEach(function (sg) {
       var list = SETS.filter(function (s) { return s.stage === sg.id; });
+      if (!list.length && sg.id === 'adv' && !B2OK) return;   // vocab_b2 v1: хаалттай Ахисан шатны мөр харагдахгүй
       if (!list.length) { h += '<h3 class="vc-st">' + esc(sg.mn) + (sg.cefr ? ' <small>' + esc(sg.cefr) + '</small>' : '') + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
       h += '<h3 class="vc-st">' + esc(sg.mn) + ' <small>' + esc(sg.cefr + ' · ' + C.stage_note) + '</small></h3><div class="vc-grid">';
       list.forEach(function (s, i) {
@@ -592,7 +593,19 @@
     return fetch('lessons2/b1_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { B1OK = !!(x && x.open === true); lsSet('ztt:vocab:b1', B1OK); },
       function () { B1OK = lsGet('ztt:vocab:b1') === true; });
   }
-  function stageOk(s) { return !!s && (s.stage === 'a2' ? A2OK : s.stage === 'mid' ? B1OK : true); }
+  /* vocab_b2 v1: Ахисан шат (stage adv) — эзэмшигч (a2Owner, серверийн b2_u20_9 тэмдэг) эсвэл lessons2/b2_index.json open:true. Хаалттай үед мөр огт харагдахгүй. */
+  var B2OK = false;
+  function b2Owner() {
+    if (a2Owner()) return true;
+    try { var pv = JSON.parse(g.localStorage.getItem('ztt:l2:prog') || 'null'); if (pv && pv.srv && Array.isArray(pv.srv.unlocked) && pv.srv.unlocked.indexOf('b2_u20_9') >= 0) return true; } catch (e) {}
+    return false;
+  }
+  function b2Check() {
+    if (b2Owner()) { B2OK = true; return Promise.resolve(); }
+    return fetch('lessons2/b2_index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { B2OK = !!(x && x.open === true); lsSet('ztt:vocab:b2', B2OK); },
+      function () { B2OK = lsGet('ztt:vocab:b2') === true; });
+  }
+  function stageOk(s) { return !!s && (s.stage === 'a2' ? A2OK : s.stage === 'mid' ? B1OK : s.stage === 'adv' ? B2OK : true); }
   /* ---------- Ачаалах ---------- */
   function start(d) {
     D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
@@ -657,7 +670,7 @@
     root = doc.getElementById('vocab'); if (!root) return;
     st = load();
     var c = lsGet('ztt:vocab:data');
-    a2Check().then(b1Check).then(function () { return fetch('vocab.json', { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {   // vocab_a2
+    a2Check().then(b1Check).then(b2Check).then(function () { return fetch('vocab.json', { cache: 'no-cache' }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {   // vocab_a2
       lsSet('ztt:vocab:data', d); start(d);
     }, function () { if (c) start(c); else root.innerHTML = '<p class="vc-note">' + esc((c && c.copy && c.copy.offline) || 'Интернэт холболтоо шалгаад хуудсаа дахин ачаалаарай.') + '</p>'; });
     g.addEventListener('hashchange', function () {
