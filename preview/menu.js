@@ -12,14 +12,14 @@
   var ITEMS = DESK;
   var ALL = DESK;
   var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
-    '.zt-mbar .zt-mlogo{flex:1;min-width:0;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:800 17px/1.2 Montserrat,system-ui,sans-serif;color:#0B635D}' +
+    '.zt-mbar .zt-mlogo{flex:1;min-width:0;display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:800 17px/1.2 Montserrat,system-ui,sans-serif;color:#1D4ED8}' +
     '.zt-mbar .zt-mlogo svg{flex:none;margin-right:8px}.zt-mbar .zt-mfill{flex:1}' +
-    '.zt-mbtn,.zt-dbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;margin-left:8px;border:1px solid #DDD4C5;border-radius:12px;background:#fff;color:#0B635D;font:700 15px/1 Montserrat,system-ui,sans-serif;cursor:pointer;flex:none;white-space:nowrap}' +
+    '.zt-mbtn,.zt-dbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;margin-left:8px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#1D4ED8;font:700 15px/1 Montserrat,system-ui,sans-serif;cursor:pointer;flex:none;white-space:nowrap}' +
     '.zt-mbtn:focus-visible,.zt-dbtn:focus-visible,.zt-menu a:focus-visible{outline:3px solid #C2410C;outline-offset:2px}' +
-    '.zt-menu{position:fixed;z-index:60;top:56px;right:8px;left:8px;max-width:360px;margin-left:auto;background:#fff;border:1px solid #DDD4C5;border-radius:16px;box-shadow:0 12px 32px rgba(30,33,64,.18);padding:6px;box-sizing:border-box}' +
+    '.zt-menu{position:fixed;z-index:60;top:56px;right:8px;left:8px;max-width:360px;margin-left:auto;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 12px 32px rgba(30,33,64,.18);padding:6px;box-sizing:border-box}' +
     '.zt-menu[hidden]{display:none}.zt-menu ul{list-style:none;margin:0;padding:0}' +
     '.zt-menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;color:#1E2140;font:700 17px/1.2 Montserrat,system-ui,sans-serif}' +
-    '.zt-menu a:hover,.zt-menu a[aria-current="page"]{background:#E3F2EF;color:#0B635D}' +
+    '.zt-menu a:hover,.zt-menu a[aria-current="page"]{background:#EFF4FF;color:#1D4ED8}' +
     '@media (prefers-color-scheme:dark) and (max-width:0px){.zt-mbtn,.zt-dbtn{background:#141E38;color:#9DB8FF;border-color:#2A3756}.zt-menu{background:#141E38;border-color:#2A3756}.zt-menu a{color:#EEF2FF}.zt-menu a:hover,.zt-menu a[aria-current="page"]{background:#1E2B4D;color:#9DB8FF}.zt-mbar .zt-mlogo{color:#9DB8FF}}' +
     '.lp-hdr .lp-logo,.lp-hdr .lp-in,.zt-phd .zt-phd-go{white-space:nowrap}.lp-hdr .lp-in{margin-left:auto}' +
     '@media (max-width:419px){.lp-hdr .lp-logo{font-size:17px}.lp-hdr .lp-logo svg{width:34px;height:31px;margin-right:8px}}' +
@@ -28,14 +28,14 @@
     '@media (min-width:960px){.zt-mbtn,.zt-mbar{display:none!important}.zt-menu:not(.zt-dopen){display:none!important}.zt-menu.zt-dopen{left:auto;width:320px}' +
     /* Компьютерийн дээд мөр — ztt-ds.css-гүй хуудсанд ч ижил харагдана (утга нь ztt-ds.css-ийнхтэй ижил) */
     '.ds-bar,.ds-bar *{box-sizing:border-box}' +
-    '.ds-bar{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E4DCCE;box-shadow:0 1px 2px rgba(30,33,64,.08);max-width:none}' +
+    '.ds-bar{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E2E8F0;box-shadow:0 1px 2px rgba(30,33,64,.08);max-width:none}' +
     '.ds-bar .ds-bar-in{max-width:1440px;margin:0 auto;min-height:68px;display:flex;align-items:center;padding:0 24px;gap:16px;flex-wrap:nowrap}' +
-    '.ds-bar .ds-logo{display:flex;align-items:center;gap:10px;min-height:48px;flex:none;text-decoration:none;color:#0B635D;font:800 20px Montserrat,system-ui,sans-serif;white-space:nowrap;border-radius:12px}' +
+    '.ds-bar .ds-logo{display:flex;align-items:center;gap:10px;min-height:48px;flex:none;text-decoration:none;color:#1D4ED8;font:800 20px Montserrat,system-ui,sans-serif;white-space:nowrap;border-radius:12px}' +
     '.ds-bar .ds-nav{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden;padding:4px}' +
     '.ds-bar .ds-nav a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 12px;border-radius:999px;color:#1E2140;text-decoration:none;font:600 15px Montserrat,system-ui,sans-serif;white-space:nowrap}' +
-    '.ds-bar .ds-nav a:hover{background:#EEF7F5;color:#0B635D}.ds-bar .ds-nav a[aria-current="page"]{background:#CFEAE5;color:#0B635D;font-weight:700}' +
+    '.ds-bar .ds-nav a:hover{background:#EFF4FF;color:#1D4ED8}.ds-bar .ds-nav a[aria-current="page"]{background:#DBE6FE;color:#1D4ED8;font-weight:700}' +
     '.ds-bar .ds-nav a[hidden]{display:none}' +
-    '.ds-bar .ds-bar-cta{margin-left:auto;flex:none;display:inline-flex;align-items:center;align-self:center;height:auto;min-height:44px;padding:10px 18px;border-radius:14px;background:#0E7A72;border:1px solid #0E7A72;color:#fff;font:700 16px/1.25 Montserrat,system-ui,sans-serif;text-decoration:none;white-space:nowrap}' +
+    '.ds-bar .ds-bar-cta{margin-left:auto;flex:none;display:inline-flex;align-items:center;align-self:center;height:auto;min-height:44px;padding:10px 18px;border-radius:14px;background:#2563EB;border:1px solid #2563EB;color:#fff;font:700 16px/1.25 Montserrat,system-ui,sans-serif;text-decoration:none;white-space:nowrap}' +
     '.ds-bar .ds-bar-cta .zt-cs{display:none}' +
     '.ds-bar.zt-f1 .ds-bar-in{gap:10px;padding:0 16px}.ds-bar.zt-f1 .ds-nav{gap:2px}.ds-bar.zt-f1 .ds-nav a{padding:8px 7px;font-size:14px}' +
     '.ds-bar.zt-f2 .ds-logo span{display:none}' +
@@ -44,7 +44,7 @@
     '.ds-bar.zt-f5 .zt-dbtn{display:inline-flex;margin-left:auto}' +
     'body.zt-dbar .zt-ownlogo{display:none!important}' +
     '@media (prefers-color-scheme:dark) and (max-width:0px){.ds-bar{background:#141E38;border-color:#2B3858}.ds-bar .ds-logo{color:#9DBBFF}.ds-bar .ds-nav a{color:#EEF2FF}.ds-bar .ds-nav a:hover{background:#1B2A52;color:#9DBBFF}.ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
-    '/* owner_layout v1: 2 мөр — лого, нэр, уриа / 10 зүйлтэй нэг мөр цэс */html body .ds-bar .ds-logo{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:10px;row-gap:0;align-items:center;line-height:1.15}html body .ds-bar .ds-logo svg{grid-row:1/3}html body .ds-bar .ds-logo span{grid-column:2;align-self:end}html body .ds-bar .ds-logo span{font-size:22px;display:block!important}html body .ds-bar .ds-slogan{grid-column:2;align-self:start;display:block;font:600 14px/1.25 Montserrat,system-ui,sans-serif;color:#4E4F66;white-space:nowrap}html body .ds-bar .ds-bar-in{flex-wrap:wrap;row-gap:2px;min-height:0;padding:8px 24px 0}html body .ds-bar .ds-bar-cta{display:none!important}html body .ds-bar .ds-nav{flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:6px;overflow:visible;padding:6px 0 10px;min-width:0}html body .ds-bar .ds-nav a{flex:1 1 auto;min-width:min-content;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:normal;hyphens:none;min-height:52px;padding:6px 8px;border:1px solid #E4DCCE;border-radius:12px;font:600 14px/1.2 Montserrat,system-ui,sans-serif;color:#1E2140;background:#fff}html body .ds-bar .ds-nav a:hover{border-color:#0E7A72;background:#EEF7F5;color:#0B635D}html body .ds-bar .ds-nav a[aria-current="page"]{border-color:#0E7A72;background:#CFEAE5;color:#0B635D;font-weight:800}html body .ds-bar{position:relative}@media (min-width:1200px){html body .ds-bar .ds-nav a{font-size:15px}}@media (max-width:1099px){html body .ds-bar .ds-nav{gap:4px}html body .ds-bar .ds-nav a{font-size:13px;padding:4px 5px}html body .ds-bar .ds-bar-in{padding:8px 16px 0}}@media (prefers-color-scheme:dark) and (max-width:0px){html body .ds-bar .ds-slogan{color:#B8C3DC}html body .ds-bar .ds-nav a{background:#141E38;border-color:#2A3756;color:#EEF2FF}html body .ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
+    '/* owner_layout v1: 2 мөр — лого, нэр, уриа / 10 зүйлтэй нэг мөр цэс */html body .ds-bar .ds-logo{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:10px;row-gap:0;align-items:center;line-height:1.15}html body .ds-bar .ds-logo svg{grid-row:1/3}html body .ds-bar .ds-logo span{grid-column:2;align-self:end}html body .ds-bar .ds-logo span{font-size:22px;display:block!important}html body .ds-bar .ds-slogan{grid-column:2;align-self:start;display:block;font:600 14px/1.25 Montserrat,system-ui,sans-serif;color:#4E4F66;white-space:nowrap}html body .ds-bar .ds-bar-in{flex-wrap:wrap;row-gap:2px;min-height:0;padding:8px 24px 0}html body .ds-bar .ds-bar-cta{display:none!important}html body .ds-bar .ds-nav{flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:6px;overflow:visible;padding:6px 0 10px;min-width:0}html body .ds-bar .ds-nav a{flex:1 1 auto;min-width:min-content;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:normal;hyphens:none;min-height:52px;padding:6px 8px;border:1px solid #E2E8F0;border-radius:12px;font:600 14px/1.2 Montserrat,system-ui,sans-serif;color:#1E2140;background:#fff}html body .ds-bar .ds-nav a:hover{border-color:#2563EB;background:#EFF4FF;color:#1D4ED8}html body .ds-bar .ds-nav a[aria-current="page"]{border-color:#2563EB;background:#DBE6FE;color:#1D4ED8;font-weight:800}html body .ds-bar{position:relative}@media (min-width:1200px){html body .ds-bar .ds-nav a{font-size:15px}}@media (max-width:1099px){html body .ds-bar .ds-nav{gap:4px}html body .ds-bar .ds-nav a{font-size:13px;padding:4px 5px}html body .ds-bar .ds-bar-in{padding:8px 16px 0}}@media (prefers-color-scheme:dark) and (max-width:0px){html body .ds-bar .ds-slogan{color:#B8C3DC}html body .ds-bar .ds-nav a{background:#141E38;border-color:#2A3756;color:#EEF2FF}html body .ds-bar .ds-nav a[aria-current="page"]{background:#22346A;color:#9DBBFF}}' +
     '}';
   var LOGO = '<svg width="36" height="33" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
   var DLOGO = LOGO.replace('width="36" height="33"', 'width="40" height="36"');
@@ -60,6 +60,15 @@
       return '<a href="' + x[0] + '"' + (x[2] ? ' class="zt-mcta"' : '') + (on ? ' aria-current="page"' : '') + '>' + esc(x[1]) + '</a>';   // libs v1
     });
   }
+  // design v2: компьютерийн цэс — 6 үндсэн + «Бусад хэсгүүд» (нүүр хуудас hv3-тай адил)
+  var DMAIN = ['./', 'lesson2.html', 'soril.html', 'talk.html', 'learn.html#vocab', 'member.html'];
+  function dnavHtml(cur) {
+    var all = links(DESK, cur), main = [], more = [], on = false, mem = '';
+    for (var i = 0; i < DESK.length; i++) { var x = DESK[i]; if (x[0] === 'member.html') { mem = all[i]; continue; } if (DMAIN.indexOf(x[0]) >= 0) main.push(all[i]); else { more.push(all[i]); if (/aria-current/.test(all[i])) on = true; } }
+    return main.join('') + '<details class="zt-more' + (on ? ' zt-on' : '') + '"><summary>Бусад хэсгүүд</summary><div class="zt-moremenu">' + more.join('').replace(/ class="zt-mcta"/g, '') + '</div></details>' + mem;
+  }
+  doc.addEventListener('click', function (e) { var d = doc.querySelectorAll('.zt-more[open]'); for (var i = 0; i < d.length; i++) if (!d[i].contains(e.target)) d[i].open = false; });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = doc.querySelectorAll('.zt-more[open]'); for (var i = 0; i < d.length; i++) d[i].open = false; } });
   function init() {
     if (doc.getElementById('zt-mbtn')) return;
     var st = doc.createElement('style'); st.id = 'zt-menu-css'; st.textContent = CSS; doc.head.appendChild(st);
@@ -87,7 +96,9 @@
       for (var o = 0; o < own.length; o++) own[o].className += ' zt-ownlogo';
     }
     var dnav = bar.querySelector('.ds-nav');
-    if (dnav) { dnav.innerHTML = links(DESK, cur).join(''); if (!/zt-n13/.test(dnav.className)) dnav.className += ' zt-n13'; }   // libs v1: 2 мөр
+    doc.body.className += ' zt-v2';
+    if (dnav) { dnav.innerHTML = dnavHtml(cur); dnav.className = dnav.className.replace(/\s*zt-n13/g, ''); }   // design v2: нэг мөр + «Бусад хэсгүүд»
+    if (bar.querySelector('.ds-bar-in') && !bar.querySelector('.zt-login')) { var lg = doc.createElement('a'); lg.className = 'zt-login'; lg.href = 'member.html'; lg.textContent = 'Нэвтрэх'; bar.querySelector('.ds-bar-in').insertBefore(lg, bar.querySelector('.ds-bar-in .zt-dbtn')); }
     var cta = bar.querySelector('.ds-bar-cta');
     if (cta && !cta.querySelector('.zt-cl')) {
       var t = cta.textContent;
@@ -169,7 +180,7 @@
     fit();
     g.addEventListener('resize', refit);
     g.addEventListener('hashchange', function () { cur = here(); phoneList = '<ul>' + links(ITEMS, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>';
-      deskList = '<ul>' + links(ALL, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>'; if (dnav) { dnav.innerHTML = links(DESK, cur).join(''); fit(); } });
+      deskList = '<ul>' + links(ALL, cur).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>'; if (dnav) { dnav.innerHTML = dnavHtml(cur); fit(); } });
     g.addEventListener('load', fit);
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(fit);
 

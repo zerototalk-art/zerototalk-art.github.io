@@ -191,7 +191,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var cv = h('canvas', 'gm-confetti'); cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
       var W = window.innerWidth || 360, H = window.innerHeight || 640, dpr = Math.min(3, window.devicePixelRatio || 1), t0 = nowMs();
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); var x = cv.getContext('2d'); if (x.setTransform) x.setTransform(dpr, 0, 0, dpr, 0, 0);   // DPR 2–3 дээр бүдэг биш (game2_fe N7)
-      var cols = ['#0E7A72', '#FF5A36', '#2E7D32', '#F59E0B', '#9DBBFF'], ps = [];
+      var cols = ['#2563EB', '#FF5A36', '#2E7D32', '#F59E0B', '#9DBBFF'], ps = [];
       for (var i = 0; i < 90; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * 0.4, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 6, c: cols[i % cols.length], r: Math.random() * 6 });
       var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
       (function step() {
@@ -1628,7 +1628,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function card(g) {
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1080; var x = c.getContext('2d');
     var F = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    x.fillStyle = '#0E7A72'; x.fillRect(0, 0, 1080, 1080);
+    x.fillStyle = '#2563EB'; x.fillRect(0, 0, 1080, 1080);
     x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
     x.font = '800 64px ' + F; x.fillText('Zero to Talk', 540, 170, 980);
     x.font = '700 52px ' + F; x.fillText(C.MODE_NAME[g.kind], 540, 280, 980);

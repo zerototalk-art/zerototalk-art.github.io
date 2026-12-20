@@ -68,8 +68,8 @@
   function num(s) { var m = /(\d+)/.exec(s || ''); return m ? +m[1] : 0; }
   function ring(x, n) {
     var r = 30, c = 2 * Math.PI * r, f = n ? Math.max(0, Math.min(1, x / n)) : 0;
-    return '<svg class="ux-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="#EFE8DC" stroke-width="8"/>' +
-      (f > 0 ? '<circle cx="38" cy="38" r="' + r + '" fill="none" stroke="#0E7A72" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 38 38)"/>' : '') + '</svg>' +
+    return '<svg class="ux-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="#EEF2F7" stroke-width="8"/>' +
+      (f > 0 ? '<circle cx="38" cy="38" r="' + r + '" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 38 38)"/>' : '') + '</svg>' +
       '<span class="ux-ringt"><span><b>' + x + '</b>/' + n + '</span><small>' + esc(t('ux.mb.ringu')) + '</small></span>';
   }
   function summary() {

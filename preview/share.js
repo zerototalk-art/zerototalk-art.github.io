@@ -44,10 +44,10 @@
       '.zt-share-box{background:#fff;color:#1E2140;border-radius:24px;max-width:420px;width:100%;padding:18px;box-sizing:border-box;font:16px/1.45 Montserrat,system-ui,sans-serif;box-shadow:0 18px 48px rgba(11,18,36,.3)}' +
       '.zt-share-h{font-size:20px;font-weight:800;margin:0 0 4px;outline:none}.zt-share-u{margin:0 0 12px;color:#55566E;font-size:13px;word-break:break-all}' +
       '.zt-share-l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}' +
-      '.zt-share-l a,.zt-share-l button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(11,99,93,.4);background:#fff;color:#0B635D;font:700 16px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:left}' +
-      '.zt-share-l a:hover,.zt-share-l button:hover{border-color:#0B635D;background:#E3F2EF}.zt-share-l .zt-sh-fb{background:#0E7A72;border-color:#0E7A72;color:#fff}' +
+      '.zt-share-l a,.zt-share-l button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(11,99,93,.4);background:#fff;color:#1D4ED8;font:700 16px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:left}' +
+      '.zt-share-l a:hover,.zt-share-l button:hover{border-color:#1D4ED8;background:#EFF4FF}.zt-share-l .zt-sh-fb{background:#2563EB;border-color:#2563EB;color:#fff}' +
       '.zt-share-l svg{width:22px;height:22px;flex:none}.zt-share-x{width:100%;min-height:44px;border:0;background:none;color:#55566E;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
-      '.zt-share-l a:focus-visible,.zt-share-l button:focus-visible,.zt-share-x:focus-visible{outline:3px solid #0B635D;outline-offset:2px}' +
+      '.zt-share-l a:focus-visible,.zt-share-l button:focus-visible,.zt-share-x:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
       '.zt-share-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;margin:0;background:#1E2140;color:#fff;padding:10px 16px;border-radius:12px;font:600 15px Montserrat,system-ui,sans-serif;max-width:90vw}';
     doc.head.appendChild(s);
   }

@@ -1,9 +1,9 @@
 /* «Сорил дадлага» (soril.html) — lesson2.css-ийн нэмэлт. Утас түрүүлж, 680px багана. iOS 14: flex gap, :has() хэрэглээгүй. */
-html,body{margin:0;background:#FAF6EF}
+html,body{margin:0;background:#F8FAFC}
 @media (prefers-color-scheme:dark) and (max-width:0px){html,body{background:#0B1224}}
 .wrap2{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .hdr{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;padding:6px 0}
-.hdr a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:#0B635D;font:800 19px Montserrat,system-ui,sans-serif}
+.hdr a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:#1D4ED8;font:800 19px Montserrat,system-ui,sans-serif}
 .hdr a svg{margin-right:10px}
 .hdr .sr-tag{font:600 15px Montserrat,system-ui,sans-serif;color:#55566E}
 @media (prefers-color-scheme:dark) and (max-width:0px){.hdr a{color:#9DBBFF}.hdr .sr-tag{color:#B4BED6}}

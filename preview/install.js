@@ -52,10 +52,10 @@
     return b;
   }
   var PIC_SHARE = '<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" rx="12" fill="#F3EEE4"/><rect x="10" y="52" width="100" height="20" rx="6" fill="#fff"/>' +
-    '<g fill="none" stroke="#0B635D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24h-4v22h28V24h-4"/><path d="M60 8v26M52 16l8-8 8 8"/></g>' +
+    '<g fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24h-4v22h28V24h-4"/><path d="M60 8v26M52 16l8-8 8 8"/></g>' +
     '<circle cx="60" cy="62" r="7" fill="#F4B43C"/></svg>';
   var PIC_ADD = '<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" rx="12" fill="#F3EEE4"/><rect x="10" y="14" width="100" height="22" rx="6" fill="#fff"/><rect x="10" y="44" width="100" height="22" rx="6" fill="#fff" stroke="#F4B43C" stroke-width="3"/>' +
-    '<rect x="18" y="49" width="12" height="12" rx="3" fill="none" stroke="#0B635D" stroke-width="2.5"/><path d="M24 52v6M21 55h6" stroke="#0B635D" stroke-width="2.5" stroke-linecap="round"/><rect x="36" y="52" width="56" height="6" rx="3" fill="#1E2140" opacity=".75"/><rect x="18" y="22" width="60" height="6" rx="3" fill="#8A8799"/></svg>';
+    '<rect x="18" y="49" width="12" height="12" rx="3" fill="none" stroke="#1D4ED8" stroke-width="2.5"/><path d="M24 52v6M21 55h6" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/><rect x="36" y="52" width="56" height="6" rx="3" fill="#1E2140" opacity=".75"/><rect x="18" y="22" width="60" height="6" rx="3" fill="#8A8799"/></svg>';
   function iosGuide() {
     var ol = el('ol', 'zt-inst-pics');
     [[PIC_SHARE, t('ux.inst.ios.1')], [PIC_ADD, t('ux.inst.ios.2')]].forEach(function (s) {
@@ -112,8 +112,8 @@
         '.zt-inst-pics li{counter-increment:zi;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}' +
         '.zt-inst-pics li .zt-inst-tx:before{content:counter(zi) ". "}.zt-inst-pic svg{display:block;width:100%;height:auto}' +
         '.zt-inst-note{margin:0 0 12px;color:#55566E;font-size:14px}.zt-inst-iab{margin:0 0 12px}' +
-        '.zt-inst-x{width:100%;min-height:48px;border:0;border-radius:14px;background:#0E7A72;color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
-        '.zt-inst-x:focus-visible{outline:3px solid #0B635D;outline-offset:2px}' +
+        '.zt-inst-x{width:100%;min-height:48px;border:0;border-radius:14px;background:#2563EB;color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
+        '.zt-inst-x:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
         '[data-install].zt-inst-done{opacity:1;background:#EAF5E4!important;color:#2E7D32!important;border-color:#2E7D32!important;cursor:default}' +
         '[data-install].zt-inst-done:before{content:"✓ "}';
       doc.head.appendChild(s);

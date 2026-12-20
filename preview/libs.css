@@ -7,7 +7,7 @@ html body .ol-three>#ol-try,html body .ol-three>#ol-place{background:linear-grad
 html body .l2 a.zt-cta,html body .l2 a.zt-cta.l2-primary,html body .l2 button[data-zb="lessons.top.outbtn"],html body #cb-b1 a.mb-btn[href="place.html"]{
   background:var(--v-alt,#F4B43C)!important;border:1px solid #E0A020!important;color:var(--v-ink,#1E2140)!important;font-weight:800!important}
 html body .l2 a.zt-cta:hover,html body .l2 button[data-zb="lessons.top.outbtn"]:hover,html body #cb-b1 a.mb-btn[href="place.html"]:hover{background:#FFC75A!important;border-color:#C98A12!important;color:var(--v-ink,#1E2140)!important}
-html body .l2 a.zt-cta:focus-visible{outline:3px solid var(--v-focus,#0B635D)!important;outline-offset:3px}
+html body .l2 a.zt-cta:focus-visible{outline:3px solid var(--v-focus,#1D4ED8)!important;outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   html body .l2 a.zt-cta,html body .l2 button[data-zb="lessons.top.outbtn"]{animation:ztCta 2s ease-out .6s 4}
   html body .l2 a.zt-cta:hover{animation:ztCta 2s ease-out 0s 1}
@@ -114,7 +114,7 @@ a.zl-item:focus-visible{outline:3px solid var(--v-focus);outline-offset:2px}
 @media (min-width:960px){.zl-vlist{grid-template-columns:1fr 1fr}}
 .zl-vid{margin:0!important;min-width:0}
 .zl-vid h3{margin:0 0 6px}
-.zl-yt{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#EFE8DC;margin:8px 0 0}
+.zl-yt{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#EEF2F7;margin:8px 0 0}
 .zl-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .zl-yt-note,.zl-vsrc{color:var(--v-mute);font-size:14px;margin:0 0 10px}
 /* Миний булан */
@@ -161,7 +161,7 @@ html body.l2 button.zl-ipab{border:0!important;background:none!important;padding
 .zs-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;font-size:14px}
 .zs-b{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font:700 13px/1.5 var(--v-font,Montserrat,system-ui,sans-serif);border:1px solid transparent;white-space:normal}
 .zs-b.zs-done{background:var(--v-okbg,#EAF5E4);color:var(--v-ok,#2E7D32);border-color:#B9DDB4}
-.zs-b.zs-todo{background:#F3EEE6;color:var(--v-mute,#55566E);border-color:var(--v-line,#E4DCCE)}
+.zs-b.zs-todo{background:#F3EEE6;color:var(--v-mute,#55566E);border-color:var(--v-line,#E2E8F0)}
 .zs-b.zs-warn{background:var(--v-alt-50,#FFF1D6);color:var(--v-alt-ink,#7A4300);border-color:var(--v-alt,#F4B43C)}
 .zs-why{font-weight:600}
 .zl-item .zs-b,.l2-lit .zs-b,.cb-un .zs-b,.wp-lt .zs-b,.mb-hist li .zs-b,.vc-set .zs-b,.sr-hist .zs-b{margin-top:4px}
@@ -170,7 +170,7 @@ html body.l2 button.zl-ipab{border:0!important;background:none!important;padding
 .l2-lit>.zs-b{align-self:flex-start}
 html body .l2 .zs-done.l2-li,html body .zs-done.zl-item,html body .cb-units>li.zs-done,html body .vc-set.zs-done,html body .sr-hist.zs-done,html body .wp-lh.zs-done{box-shadow:inset 4px 0 0 var(--v-ok,#2E7D32)}
 html body .l2 .zs-warn.l2-li,html body .zs-warn.zl-item,html body .cb-units>li.zs-warn,html body .vc-set.zs-warn,html body .sr-hist.zs-warn,html body .wp-lh.zs-warn{box-shadow:inset 4px 0 0 var(--v-alt,#F4B43C);background-color:#FFFBF2}
-html body .zs-todo.zl-item,html body .l2 .zs-todo.l2-li{box-shadow:inset 4px 0 0 var(--v-line,#E4DCCE)}
+html body .zs-todo.zl-item,html body .l2 .zs-todo.l2-li{box-shadow:inset 4px 0 0 var(--v-line,#E2E8F0)}
 .cb-units>li.zs-done,.cb-units>li.zs-warn{padding-left:10px;border-radius:8px}
 /* ============ 6. Landing «Хэрхэн ашиглах вэ?», «Хэрхэн бүртгүүлэх вэ?» ============ */
 .zl-how{margin:8px 0 18px}

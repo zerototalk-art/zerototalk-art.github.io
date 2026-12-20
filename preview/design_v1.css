@@ -1,26 +1,26 @@
 /* Zero to Talk — design v1 (эзэн 2026-12-12 19:46). Нэг өнгөний давхарга, нэг гарчгийн шат. review/design_v1_plan.md
    Бүх хуудсанд <head>-ийн ХАМГИЙН СҮҮЛД холбогдоно (review/design_v1_patch.py). Бүтэц, бичвэр, үйлдэл өөрчлөхгүй — зөвхөн харагдах байдал.
-   Өнгө: Шөнө #1E2140 (бичиг) · Оюу #0E7A72 (үндсэн товч) · Оюу гүн #0B635D (холбоос) · Алт #F4B43C (онцлох, бичигт биш) · Шүрэн #C4431F (ярих, тоглох) · Эсгий #FAF6EF (дэвсгэр).
+   Өнгө: Шөнө #1E2140 (бичиг) · Оюу #2563EB (үндсэн товч) · Оюу гүн #1D4ED8 (холбоос) · Алт #F4B43C (онцлох, бичигт биш) · Шүрэн #C4431F (ярих, тоглох) · Эсгий #F8FAFC (дэвсгэр).
    Брэндийн цэнхэр #2563EB зөвхөн лого ба «Zero to Talk» нэрэнд. */
 
 /* ============ 1. Token ============ */
 :root{
   color-scheme:light;
-  --v-ink:#1E2140;--v-mute:#55566E;--v-line:#E4DCCE;--v-line-2:#EFE8DC;--v-ctl:#8A8799;
-  --v-bg:#FAF6EF;--v-card:#FFFFFF;
-  --v-oyu:#0E7A72;--v-oyu-ink:#0B635D;--v-oyu-deep:#084C47;--v-oyu-50:#E3F2EF;--v-oyu-100:#CFEAE5;
+  --v-ink:#1E2140;--v-mute:#55566E;--v-line:#E2E8F0;--v-line-2:#EEF2F7;--v-ctl:#8A8799;
+  --v-bg:#F8FAFC;--v-card:#FFFFFF;
+  --v-oyu:#2563EB;--v-oyu-ink:#1D4ED8;--v-oyu-deep:#1E3A8A;--v-oyu-50:#EFF4FF;--v-oyu-100:#DBE6FE;
   --v-alt:#F4B43C;--v-alt-50:#FFF1D6;--v-alt-ink:#7A4300;
   --v-shuren:#C4431F;--v-shuren-ink:#A63A17;--v-shuren-50:#FDEBE4;
   --v-ok:#2E7D32;--v-okbg:#EAF5E4;--v-bad:#B42318;--v-badbg:#FDECEA;
   --v-brand:#2563EB;
-  --v-focus:#0B635D;
+  --v-focus:#1D4ED8;
   --v-font:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
   --v-h1:36px;--v-h2:24px;--v-h3:19px;--v-gl:15px;--v-lead:17px;
   --v-r-card:18px;--v-r-btn:14px;
   --v-shadow:0 1px 2px rgba(30,33,64,.05);
-  --v-sash:linear-gradient(90deg,#0E7A72 0,#0E7A72 33.4%,#F4B43C 33.4%,#F4B43C 66.7%,#C4431F 66.7%,#C4431F 100%);
+  --v-sash:linear-gradient(90deg,#2563EB 0,#2563EB 33.4%,#F4B43C 33.4%,#F4B43C 66.7%,#C4431F 66.7%,#C4431F 100%);
   /* ztt-ds.css */
-  --ds-blue:var(--v-oyu);--ds-blue-ink:var(--v-oyu-ink);--ds-blue-hi:#12867D;--ds-sky-50:var(--v-oyu-50);--ds-sky-100:var(--v-oyu-100);
+  --ds-blue:var(--v-oyu);--ds-blue-ink:var(--v-oyu-ink);--ds-blue-hi:#3B82F6;--ds-sky-50:var(--v-oyu-50);--ds-sky-100:var(--v-oyu-100);
   --ds-coral:#E8603C;--ds-coral-ink:var(--v-shuren-ink);--ds-coral-50:var(--v-shuren-50);--ds-coral-btn:var(--v-shuren);
   --ds-sun:var(--v-alt);--ds-sun-ink:var(--v-alt-ink);--ds-sun-50:var(--v-alt-50);
   --ds-mint:#5BAF5F;--ds-mint-ink:var(--v-ok);--ds-mint-50:var(--v-okbg);

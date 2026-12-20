@@ -11,12 +11,12 @@
      цэнхэр = үйлдэл, холбоос; нар = шагнал, «Удахгүй», онцлох; гаа = зөв хариулт, ахиц; улбар шар = эрч хүч, бага хугацаа.
      АНХААР: --ds-sun (1,6:1) ба --ds-mint (2,6:1)-ийг цагаан дээр БИЧВЭРТ хэрэглэхгүй: дэвсгэр, хүрээ, дүрсэнд л.
      Бичвэрт -ink хувилбарыг (--ds-sun-ink, --ds-mint-ink) хэрэглэнэ. Цагаан бичигтэй улбар шар товчинд --ds-coral-btn (4,77:1). */
-  --ds-blue:#0E7A72;--ds-blue-ink:#0B635D;--ds-blue-hi:#12867D;
-  --ds-sky-50:#EEF7F5;--ds-sky-100:#CFEAE5;
+  --ds-blue:#2563EB;--ds-blue-ink:#1D4ED8;--ds-blue-hi:#3B82F6;
+  --ds-sky-50:#EFF4FF;--ds-sky-100:#DBE6FE;
   --ds-coral:#FF5A36;--ds-coral-ink:#B8321A;--ds-coral-50:#FFEDE6;--ds-coral-btn:#D23C1A;
   --ds-sun:#F4B43C;--ds-sun-ink:#7A4A00;--ds-sun-50:#FFF5D6;
   --ds-mint:#5BAF5F;--ds-mint-ink:#2E7D32;--ds-mint-50:#EAF5E4;
-  --ds-bg:#FAF6EF;--ds-card:#FFFFFF;--ds-ink:#1E2140;--ds-mute:#55566E;--ds-line:#E4DCCE;--ds-ctl:#8A8799;--ds-focus:#C2410C;
+  --ds-bg:#F8FAFC;--ds-card:#FFFFFF;--ds-ink:#1E2140;--ds-mute:#55566E;--ds-line:#E2E8F0;--ds-ctl:#8A8799;--ds-focus:#C2410C;
   /* Бичиг: Montserrat; 1,25 харьцаатай шат */
   --ds-font:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
   --ds-t-sm:14px;--ds-t-base:16px;--ds-t-md:18px;--ds-t-lg:20px;--ds-t-xl:25px;--ds-t-2xl:31px;--ds-t-3xl:39px;--ds-t-4xl:49px;
@@ -51,7 +51,7 @@
   background:var(--ds-card);color:var(--ds-blue-ink);font:700 var(--ds-t-base)/1.25 var(--ds-font);text-decoration:none;white-space:nowrap;
   transition:background var(--ds-d1),transform var(--ds-d1),box-shadow var(--ds-d2)}
 .ds-btn-pri{background:var(--ds-blue);border-color:var(--ds-blue);color:#fff}
-.ds-btn-pri:hover{background:#0B635D;border-color:#0B635D;box-shadow:var(--ds-e2)}
+.ds-btn-pri:hover{background:#1D4ED8;border-color:#1D4ED8;box-shadow:var(--ds-e2)}
 .ds-btn:focus-visible,.ds-nav a:focus-visible,.ds-logo:focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px}
 /* Facebook доторх хөтчийн сануулга (хичээл, суралцах булан; нүүр хуудасны #lp-fb-тэй ижил) */
 .ds-inapp{background:#FFF4E5;color:#1E2140;border-radius:12px;padding:8px 12px;margin:4px 0 10px;font:15px/1.45 var(--ds-font)}
@@ -162,7 +162,7 @@
   .pg-home .l2 .lp-how .lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:20px}
   .pg-home .l2 .lp-how .lp-steps li{padding:68px 24px 24px;margin:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--ds-r-lg);font-size:16px;line-height:1.5}
   .pg-home .l2 .lp-how .lp-steps b{margin-bottom:6px;font-size:17px;line-height:1.35}
-  .pg-home .l2 .lp-how .lp-steps li::before{left:24px;top:22px;width:36px;height:36px;border-radius:var(--ds-r-tile);font-size:17px;background:#fff;color:#0B635D}
+  .pg-home .l2 .lp-how .lp-steps li::before{left:24px;top:22px;width:36px;height:36px;border-radius:var(--ds-r-tile);font-size:17px;background:#fff;color:#1D4ED8}
   .pg-home .l2 .lp-how .lp-steps li:nth-child(2)::before{background:#FFEDE6;color:#B8321A}
   .pg-home .l2 .lp-how .lp-steps li:nth-child(3)::before{background:#F4B43C;color:#1E2140}
   .pg-home .l2 .lp-how .lp-steps li:nth-child(4)::before{background:#EAF5E4;color:#2E7D32}

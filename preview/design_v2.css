@@ -1,0 +1,40 @@
+/* Zero to Talk — design v2 (эзэн 2026-12-20 15:47: «агуулгыг өөрчлөхгүй, харагдах байдлыг ойлгомжтой болго»).
+   Шинэ нүүр хуудастай (hv3.css) нэг өнгө: үндсэн цэнхэр #2563EB, гүн #1E3A8A, дэвсгэр #F8FAFC. design_v1.css-ийн ДАРАА холбогдоно.
+   Бүтэц, бичвэр, товч, холбоос өөрчлөхгүй — зөвхөн өнгө, үсэг, цэсний харагдац. review/skin_v2/ */
+:root{
+  --v-ink:#0F1B33;--v-mute:#475569;--v-line:#E2E8F0;--v-line-2:#EEF2F7;--v-ctl:#94A3B8;
+  --v-bg:#F8FAFC;--v-card:#FFFFFF;
+  --v-oyu:#2563EB;--v-oyu-ink:#1D4ED8;--v-oyu-deep:#1E3A8A;--v-oyu-50:#EFF4FF;--v-oyu-100:#DBE6FE;
+  --v-focus:#1D4ED8;
+  --v-shadow:0 1px 2px rgba(15,27,51,.05),0 6px 18px rgba(37,99,235,.06);
+  --v-sash:linear-gradient(90deg,#2563EB,#2563EB);
+  --v-font:Inter,Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+}
+body{font-family:Inter,Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.l2 h1,.l2 h2{font-family:Montserrat,Inter,system-ui,sans-serif}
+
+/* ---- компьютерийн дээд цэс: нүүр хуудастай адил нэг мөр + «Бусад хэсгүүд» ---- */
+html body.zt-v2 .ds-bar{background:rgba(255,255,255,.97);border-bottom:1px solid #E2E8F0;box-shadow:none}
+html body.zt-v2 .ds-bar .ds-bar-in{flex-wrap:nowrap;max-width:1320px;min-height:68px;padding:0 20px;gap:14px}
+html body.zt-v2 .ds-bar .ds-logo{display:flex!important;gap:10px;font:800 20px Montserrat,system-ui,sans-serif;color:#2563EB}
+html body.zt-v2 .ds-bar .ds-logo span{font-size:20px}
+html body.zt-v2 .ds-bar .ds-slogan{display:none!important}
+html body.zt-v2 .ds-bar .ds-nav{flex:1 1 auto;flex-wrap:nowrap;gap:0;padding:0;justify-content:center;overflow:visible;min-width:0}
+html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{flex:none;min-width:0;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:#0F1B33;font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer;list-style:none}
+html body.zt-v2 .ds-bar .ds-nav>a:hover,html body.zt-v2 .ds-bar .zt-more>summary:hover{color:#2563EB;background:transparent}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#2563EB;background:transparent;box-shadow:inset 0 -3px 0 #2563EB;font-weight:700}
+html body.zt-v2 .ds-bar .zt-more{position:relative}
+html body.zt-v2 .ds-bar .zt-more>summary::-webkit-details-marker{display:none}
+html body.zt-v2 .ds-bar .zt-more>summary::after{content:"";width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+html body.zt-v2 .ds-bar .zt-more.zt-on>summary{color:#2563EB;box-shadow:inset 0 -3px 0 #2563EB}
+html body.zt-v2 .ds-bar .zt-moremenu{position:absolute;top:calc(100% + 6px);right:0;min-width:240px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 12px 32px rgba(15,27,51,.14);padding:6px;z-index:60}
+html body.zt-v2 .ds-bar .zt-moremenu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#0F1B33;font:500 15.5px/1.2 Inter,system-ui,sans-serif;justify-content:flex-start;text-decoration:none;white-space:nowrap}
+html body.zt-v2 .ds-bar .zt-moremenu a:hover,html body.zt-v2 .ds-bar .zt-moremenu a[aria-current="page"]{background:#EFF4FF;color:#1D4ED8}
+html body.zt-v2 .ds-bar .zt-login{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#2563EB;color:#fff;text-decoration:none;font:700 15.5px/1 Inter,system-ui,sans-serif}
+html body.zt-v2 .ds-bar .zt-login:hover{background:#1D4ED8}
+@media (max-width:1279px){html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{padding:0 7px;font-size:14px}}
+@media (min-width:960px) and (max-width:1139px){html body.zt-v2 .ds-bar .ds-nav>a[href="./"]{display:none}html body.zt-v2 .ds-bar .ds-logo span{display:none!important}}
+html body.zt-v2 .ds-bar .ds-logo{align-items:center}
+html body.zt-v2 .ds-bar .ds-logo span,html body.zt-v2 .ds-bar .ds-logo svg{align-self:center!important}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{background:transparent!important;color:#2563EB!important;box-shadow:inset 0 -3px 0 #2563EB!important;border:0!important}
+html body.zt-v2 .ds-bar .ds-nav>a{border:0!important;background:transparent!important}

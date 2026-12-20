@@ -938,7 +938,7 @@
     SHB = null;
     try {
       var c = document.createElement('canvas'); c.width = c.height = 1080; var x = c.getContext('2d'), F = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-      x.fillStyle = '#0E7A72'; x.fillRect(0, 0, 1080, 1080); x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
+      x.fillStyle = '#2563EB'; x.fillRect(0, 0, 1080, 1080); x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
       x.font = '600 56px ' + F; x.fillText(t1, 540, 330, 960);
       x.font = '800 220px ' + F; x.fillText(big, 540, 600, 980);
       x.font = '600 48px ' + F; x.fillText(t2, 540, 730, 980);

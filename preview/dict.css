@@ -1,18 +1,18 @@
 /* Zero to Talk — «Толь бичиг» (dict.css v1). lesson2.css / learn.html-ийн өнгө; товч ≥ 48px, бичвэр ≥ 16px. */
-.dc{background:var(--card,#fff);border:1px solid var(--line,#E4DCCE);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.dc{background:var(--card,#fff);border:1px solid var(--line,#E2E8F0);border-radius:18px;padding:14px 16px;margin:0 0 14px}
 .dc-h{font-size:20px;margin:0 0 6px}.dc-p{margin:0 0 10px;color:var(--mute,#55566E)}
 .dc-lbl{display:block;font-weight:700;margin:0 0 4px}
 .dc-q{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--ctl,#8A8799);padding:8px 12px;font:inherit;font-size:17px}
 .dc-q:focus-visible,.dc-it button:focus-visible{outline:3px solid var(--focus,#C2410C);outline-offset:2px}
 .dc-n{margin:8px 0;color:var(--mute,#55566E);font-size:15px}
 .dc-ul{list-style:none;padding:0;margin:0}
-.dc-it{border-bottom:1px solid var(--line,#E4DCCE)}
+.dc-it{border-bottom:1px solid var(--line,#E2E8F0)}
 .dc-hd{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;min-height:48px;background:none;border:0;padding:8px 2px;font:inherit;font-size:16px;text-align:left;cursor:pointer;color:var(--ink,#1E2140)}
 .dc-hd b{font-weight:800}.dc-hd span{color:var(--mute,#55566E);text-align:right}
 .dc-bd{padding:4px 2px 12px}
 .dc-acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .dc-acts button,.dc-add{min-height:44px;border-radius:12px;border:1px solid var(--ctl,#8A8799);background:var(--card,#fff);color:var(--ink,#1E2140);font:inherit;font-size:15px;font-weight:700;padding:6px 12px;cursor:pointer}
-.dc-add{background:var(--blue,#0E7A72);border-color:var(--blue,#0E7A72);color:#fff}.dc-add[disabled]{background:var(--soft,#E3F2EF);color:var(--blue-ink,#0B635D);border-color:var(--soft,#E3F2EF);cursor:default}
-.dc-ex{margin:0 0 8px}.dc-exmn{color:var(--mute,#55566E)}.dc-ls{font-size:15px;margin:0 0 8px}.dc-ls a{color:var(--blue-ink,#0B635D);font-weight:600}
+.dc-add{background:var(--blue,#2563EB);border-color:var(--blue,#2563EB);color:#fff}.dc-add[disabled]{background:var(--soft,#EFF4FF);color:var(--blue-ink,#1D4ED8);border-color:var(--soft,#EFF4FF);cursor:default}
+.dc-ex{margin:0 0 8px}.dc-exmn{color:var(--mute,#55566E)}.dc-ls{font-size:15px;margin:0 0 8px}.dc-ls a{color:var(--blue-ink,#1D4ED8);font-weight:600}
 .dc-more{padding:8px 2px;color:var(--mute,#55566E);font-size:15px}
 .dc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
