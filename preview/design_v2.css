@@ -147,3 +147,23 @@ html body.zt-v2 .l2-prog{height:7px!important;border-radius:7px!important}
 body.zt-v2 .zl-text p{font-size:16px;line-height:1.6}
 body.zt-v2 .zl-text .zl-ptr{font-size:14px}
 body.zt-v2 .tk-b{padding:12px 14px;font-size:14px;line-height:1.5}
+/* v2.5 (эзэн 20:21 «бичиг нь арай жижиг болчихжээ»): бүх үсгийг 1–2px томруулав */
+html body.zt-v2{font-size:16px}
+html body.zt-v2 main p,html body.zt-v2 main li{font-size:16px;line-height:1.6}
+html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:28px!important}
+html body.zt-v2 main h2{font-size:21px!important}
+html body.zt-v2 main h3{font-size:18px!important}
+html body.zt-v2 .ol-about{font-size:16px!important}
+html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){font-size:16px!important;min-height:46px}
+html body.zt-v2 main :is(input[type="text"],input[type="search"],input[type="email"],textarea,select){font-size:16px!important}
+html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:16px!important}
+html body.zt-v2 .l2-list>.l2-unith{font-size:18px!important}
+html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{font-size:15px}
+html body.zt-v2 .zl-text p{font-size:18px;line-height:1.65}
+html body.zt-v2 .tk-b{font-size:16px}
+@media (max-width:640px){
+  html body.zt-v2,html body.zt-v2 main p,html body.zt-v2 main li{font-size:17px}
+  html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:26px!important}
+  html body.zt-v2 main h2{font-size:20px!important}
+  html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:16.5px!important}
+}
