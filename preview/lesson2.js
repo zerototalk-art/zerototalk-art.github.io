@@ -3355,7 +3355,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         if (it.predict) { s.pv = v; s.ok = true; s.done = true; afterAnswer(key); return; }   /* ux1: таамаглал — оноогүй */
         if (!R.exam && it.k === 'mcq' && uxChk(it) && !b.hasAttribute('data-ux-go')) { s.sel = v; refresh(key, '[data-a="mcheck"]'); return; }   /* ux1: сонгоод «Шалгах» */
         if (v === it.a) { s.ok = true; s.done = true; }
-        else { s.wrong.push(v); s.tries++; if (s.tries >= maxTries()) { s.reveal = true; s.done = true; } }
+        else { s.wrong.push(v); s.tries++; if (s.tries >= maxTries() || (!R.exam && it.k === 'mcq')) { s.reveal = true; s.done = true; } }   /* ux1 (эзэн 05:10): сонголттой асуултад алдвал зөв хариулт тайлбартайгаа шууд гарна */
         if (s.done) afterAnswer(key); else { if (R.onAnswer) R.onAnswer(key, it, s); refresh(key, '.l2-opt:not([disabled])'); }
       },
       check: function (b) { checkItem(b.getAttribute('data-k')); },
