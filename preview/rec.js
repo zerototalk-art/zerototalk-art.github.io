@@ -775,7 +775,7 @@
     return new Promise(function (ok) {
       setTimeout(function () {
         if (mode === 'queued') return ok({ ok: true, queued: true, id: 'MOCK-1', mock: true, message: MSG.queued });
-        ok({ ok: true, queued: false, mock: true, result: { score: 78, fluency: 70, heard: (rec && rec.transcript) || 'Hello, I am Bold. I am teacher.',
+        ok({ ok: true, queued: false, mock: true, result: { score: 78, fluency: 70, corrected: 'Hello, I am Bold. I am a teacher.', heard: (rec && rec.transcript) || 'Hello, I am Bold. I am teacher.',
           pronunciation_notes: ['«teacher» үгийн «ch» авиаг «ч» гэж тод хэлээрэй.'],
           grammar_advice: ['«I am teacher» биш «I am a teacher» гэж хэлнэ. Мэргэжлийн өмнө «a» тавьдаг.'],
           feedback_mn: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцууллаа. Мэргэжлээ хэлэхдээ a гэдэг үгийг бүү мартаарай.' } });
@@ -820,6 +820,7 @@
       (zero ? '' : '<div class="ztr-score">Оноо: ' + esc(r.score) + ' / 100</div>' +
         '<p class="ztr-ins">Саадгүй ярих: ' + esc(r.fluency) + ' / 100</p>') +
       (r.heard ? '<p class="ztr-mute">Хиймэл оюун таны яриаг ингэж сонслоо:</p><p lang="en">«' + esc(r.heard) + '»</p>' : '') +
+      (r.corrected && r.heard && String(r.corrected).replace(/[^a-z0-9]/gi, '').toLowerCase() !== String(r.heard).replace(/[^a-z0-9]/gi, '').toLowerCase() ? '<p class="ztr-mute">Зөв хувилбар:</p><p lang="en"><b>«' + esc(r.corrected) + '»</b></p>' : '') +   /* speak_fix_v1 */
       (r.pronunciation_notes && r.pronunciation_notes.length ? '<b>Дуудлага</b><ul>' + li(r.pronunciation_notes) + '</ul>' : '') +
       (r.grammar_advice && r.grammar_advice.length ? '<b>Дүрмийн зөвлөгөө</b><ul>' + li(r.grammar_advice) + '</ul>' : '') + '</div>';
   }

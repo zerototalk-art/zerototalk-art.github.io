@@ -5,7 +5,7 @@
  "unit": 0,
  "kind": "try",
  "title": "Зам асуух, заах",
- "goal": "Энэ хичээлд та газар хаана байгааг англиар хэрхэн эелдгээр асууж, энгийн замыг заахыг сурна.",
+ "goal": "Энэ хичээлд та газар хаана байгааг англиар хэрхэн эелдгээр асууж, замыг энгийнээр заахыг сурна.",
  "login": false,
  "voices": {
   "N": {
@@ -39,7 +39,13 @@
     "stress": "left",
     "approx": "лэфт",
     "say": "left",
-    "aid": "u5_3.new.46"
+    "aid": "u5_3.new.46",
+    "ex": [
+     {
+      "en": "Turn left at the bank.",
+      "mn": "Банкны дэргэдээс зүүн тийш эргээрэй."
+     }
+    ]
    },
    {
     "en": "right",
@@ -47,7 +53,13 @@
     "stress": "right",
     "approx": "райт",
     "say": "right",
-    "aid": "u5_3.new.47"
+    "aid": "u5_3.new.47",
+    "ex": [
+     {
+      "en": "The museum is on the right.",
+      "mn": "Музей баруун талд байгаа."
+     }
+    ]
    },
    {
     "en": "far",
@@ -55,7 +67,85 @@
     "stress": "far",
     "approx": "фаа",
     "say": "far",
-    "aid": "u5_3.new.48"
+    "aid": "u5_3.new.48",
+    "ex": [
+     {
+      "en": "Is the park far?",
+      "mn": "Цэцэрлэгт хүрээлэн хол уу?"
+     }
+    ]
+   },
+   {
+    "en": "next to",
+    "mn": "хажууд",
+    "approx": "нэкст ту",
+    "ex": [
+     {
+      "en": "It's next to the bank.",
+      "mn": "Банкны хажууд байгаа."
+     }
+    ],
+    "say": "next to"
+   },
+   {
+    "en": "opposite",
+    "mn": "эсрэг талд",
+    "approx": "ОП-э-зит",
+    "ex": [
+     {
+      "en": "It's opposite the park.",
+      "mn": "Цэцэрлэгт хүрээлэнгийн эсрэг талд байгаа."
+     }
+    ],
+    "say": "opposite"
+   },
+   {
+    "en": "museum",
+    "mn": "музей",
+    "approx": "мьюу-ЗИЙ-эм",
+    "say": "museum"
+   },
+   {
+    "en": "bank",
+    "mn": "банк",
+    "approx": "бэнк",
+    "say": "bank"
+   },
+   {
+    "en": "park",
+    "mn": "цэцэрлэгт хүрээлэн",
+    "approx": "паак",
+    "say": "park"
+   },
+   {
+    "en": "bus stop",
+    "mn": "автобусны буудал",
+    "approx": "БАС-стоп",
+    "say": "bus stop"
+   },
+   {
+    "en": "school",
+    "mn": "сургууль",
+    "approx": "скуул",
+    "say": "school",
+    "ex": [
+     {
+      "en": "It's next to the school.",
+      "mn": "Сургуулийн хажууд байгаа."
+     }
+    ]
+   },
+   {
+    "en": "near",
+    "mn": "ойрхон",
+    "approx": "ниэ",
+    "say": "near",
+    "ex": [
+     {
+      "en": "It's near here.",
+      "mn": "Ойрхон байгаа."
+     }
+    ]
    }
   ],
   "phrases": [
@@ -64,13 +154,37 @@
     "mn": "Уучлаарай, музей хаана байдаг вэ?",
     "when": "Танихгүй хүнээс ямар нэг зүйл асуухдаа эхлээд **Excuse me** гэнэ.",
     "say": "Excuse me, where's the museum?",
-    "aid": "u5_3.new.39"
+    "aid": "u5_3.new.39",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Excuse me, where's the park?",
+      "mn": "Уучлаарай, цэцэрлэгт хүрээлэн хаана байдаг вэ?"
+     },
+     {
+      "who": "B",
+      "en": "Go straight on. It's on the left.",
+      "mn": "Чигээрээ яваарай. Зүүн талд байгаа."
+     }
+    ]
    },
    {
     "en": "Go straight on.",
     "mn": "Чигээрээ яваарай.",
     "say": "Go straight on.",
-    "aid": "u5_3.new.40"
+    "aid": "u5_3.new.40",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Excuse me, where's the bank?",
+      "mn": "Уучлаарай, банк хаана байдаг вэ?"
+     },
+     {
+      "who": "B",
+      "en": "Go straight on. It's on the right.",
+      "mn": "Чигээрээ яваарай. Баруун талд байгаа."
+     }
+    ]
    },
    {
     "en": "Turn left. / Turn right.",
@@ -79,7 +193,19 @@
      "Turn left.",
      "Turn right."
     ],
-    "aid": "u5_3.new.41"
+    "aid": "u5_3.new.41",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Where's the park?",
+      "mn": "Цэцэрлэгт хүрээлэн хаана байдаг вэ?"
+     },
+     {
+      "who": "B",
+      "en": "Turn right. It's on the left.",
+      "mn": "Баруун тийш эргээрэй. Зүүн талд байгаа."
+     }
+    ]
    },
    {
     "en": "It's on the left. / It's on the right.",
@@ -88,7 +214,19 @@
      "It's on the left.",
      "It's on the right."
     ],
-    "aid": "u5_3.new.42"
+    "aid": "u5_3.new.42",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Where's the school?",
+      "mn": "Сургууль хаана байдаг вэ?"
+     },
+     {
+      "who": "B",
+      "en": "Turn left. It's on the right.",
+      "mn": "Зүүн тийш эргээрэй. Баруун талд байгаа."
+     }
+    ]
    },
    {
     "en": "It's next to the bank. / It's opposite the park.",
@@ -97,7 +235,19 @@
      "It's next to the bank.",
      "It's opposite the park."
     ],
-    "aid": "u5_3.new.43"
+    "aid": "u5_3.new.43",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Where's the bus stop?",
+      "mn": "Автобусны буудал хаана байдаг вэ?"
+     },
+     {
+      "who": "B",
+      "en": "It's opposite the museum.",
+      "mn": "Музейн эсрэг талд байгаа."
+     }
+    ]
    },
    {
     "en": "Is it far? — No, it isn't.",
@@ -106,38 +256,93 @@
      "Is it far?",
      "No, it isn't."
     ],
-    "aid": "u5_3.new.44"
+    "aid": "u5_3.new.44",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Is the museum far?",
+      "mn": "Музей хол уу?"
+     },
+     {
+      "who": "B",
+      "en": "No, it isn't. It's next to the park.",
+      "mn": "Хол биш. Цэцэрлэгт хүрээлэнгийн хажууд байгаа."
+     }
+    ]
    },
    {
     "en": "Don't turn left. Turn right.",
     "mn": "Зүүн тийш битгий эргээрэй. Баруун тийш эргээрэй.",
     "when": "Үгүйсгэх захирах өгүүлбэр: **Don't** + үйл үгийн анхны хэлбэр. «Битгий …» гэсэн утгатай.",
     "say": "Don't turn left. Turn right.",
-    "aid": "u5_3.new.x01"
+    "aid": "u5_3.new.x01",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Turn left here?",
+      "mn": "Энд зүүн тийш эргэх үү?"
+     },
+     {
+      "who": "B",
+      "en": "No. Don't turn left. Turn right.",
+      "mn": "Үгүй. Зүүн тийш битгий эргээрэй. Баруун тийш эргээрэй."
+     }
+    ]
    },
    {
     "en": "Thanks a lot! — You're welcome.",
     "mn": "Их баярлалаа! — Зүгээр ээ.",
-    "when": "Хүн танд баярлалаа гэхэд **You're welcome.** гэж хариулна.",
+    "when": "Хэн нэгэн танд «Баярлалаа» гэхэд **You're welcome.** гэж хариулна.",
     "say": [
      "Thanks a lot!",
      "You're welcome."
     ],
-    "aid": "u5_3.new.45"
+    "aid": "u5_3.new.45",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Thanks a lot!",
+      "mn": "Их баярлалаа!"
+     },
+     {
+      "who": "B",
+      "en": "You're welcome. Have a nice day!",
+      "mn": "Зүгээр ээ. Өдрийг сайхан өнгөрүүлээрэй!"
+     }
+    ]
+   },
+   {
+    "en": "Sorry? Can you speak more slowly, please?",
+    "mn": "Уучлаарай, юу гэнээ? Арай удаан ярьж өгөхгүй юү?",
+    "when": "Ойлгоогүй бол ингэж асууна.",
+    "say": "Sorry? Can you speak more slowly, please?",
+    "aid": "u5_3.s7.26",
+    "ex": [
+     {
+      "who": "A",
+      "en": "Go straight on, turn left, and it's on the right.",
+      "mn": "Чигээрээ яваад зүүн тийш эргэхэд баруун талд байгаа."
+     },
+     {
+      "who": "B",
+      "en": "Sorry? Can you speak more slowly, please?",
+      "mn": "Уучлаарай, юу гэнээ? Арай удаан ярьж өгөхгүй юү?"
+     }
+    ]
    }
   ],
   "grammar": [
-   "Захирах хэлбэрийн өгүүлбэр үйл үгийн анхны хэлбэрээр эхэлнэ (Go straight on. Turn left.) — бэлэн хэллэг",
+   "Захирах өгүүлбэр үйл үгийн анхны хэлбэрээр эхэлнэ (Go straight on. Turn left.).",
    "next to, opposite + the + газар (It's next to the bank.)",
    "Хийхгүй байхыг хэлэх: Don't + үйл үг (Don't turn left.)"
   ],
   "closed": [],
   "recognition": [
-   "Have a nice day! — Өдрийг сайхан өнгөрүүлээрэй! (5-р хичээлд үзсэн)",
-   "Can I help you? — Танд юугаар туслах вэ? (8-р хичээл, 22-р хичээлд үзсэн)",
-   "right — зөв (Is that right?, 9-р хичээлд үзсэн)",
-   "light, long, wrong, glass, grass, fly, fry — гэрэл, урт, буруу, шил, өвс, нисэх, шарах (дуудлагын хос үг)",
-   "Can you speak more slowly, please? — Арай удаан ярьж өгөхгүй юү? (5-р хичээлд үзсэн)"
+   "Have a nice day! — Өдрийг сайхан өнгөрүүлээрэй!",
+   "Can I help you? — Танд юугаар туслах вэ?",
+   "right — зөв",
+   "light, long, wrong, fly, fry — гэрэл, урт, буруу, нисэх, шарах (дуудлагын хос үг)",
+   "Can you speak more slowly, please? — Арай удаан ярьж өгөхгүй юү?"
   ]
  },
  "srs": [
@@ -194,7 +399,7 @@
  ],
  "canDo": [
   "**Excuse me, where's the…?** гэж газар хаана байгааг хэрхэн эелдгээр асуухыг сурна.",
-  "Энгийн замыг англиар хэрхэн заахыг сурна: **Go straight on.**, **Turn left.**, **It's on the right.**",
+  "Замыг англиар энгийнээр хэрхэн заахыг сурна: **Go straight on.**, **Turn left.**, **It's on the right.**",
   "**next to**, **opposite** гэсэн үгээр газрын байршлыг хэрхэн хэлэхийг сурна.",
   "**Don't turn left.** гэж юу хийхгүй байхыг хэрхэн хэлэхийг сурна.",
   "**left**, **right** гэдэг үгийн **l**, **r** авиаг хэрхэн ялгаж хэлэхийг сурна."
@@ -202,10 +407,25 @@
  "steps": [
   {
    "id": "s2",
+   "type": "vocab",
+   "skill": "vocabulary",
+   "title": "Шинэ үг: газар, чиглэл",
+   "min": 2,
+   "pause": true,
+   "method": "Гол хэллэг, хэзээ хэрэглэхийг эхэнд нь сурна. Дараа нь ярианд хэрэглэж буйгаар нь сонсоно.",
+   "instr": "Үг бүрийг дарж сонсоод дагаж хэлээрэй. «Жишээ харах» дээр дарж өгүүлбэрт хэрхэн орохыг хараарай. Бүгдийг үзээд «Дараах» товчийг дараарай.",
+   "useNew": true,
+   "notes": [],
+   "errors": [],
+   "auto": "off",
+   "newPhrases": false
+  },
+  {
+   "id": "s8",
    "type": "phrases",
    "skill": "vocabulary",
    "title": "Гол хэллэг: зам асуух, заах",
-   "min": 2,
+   "min": 3,
    "pause": true,
    "see": [
     {
@@ -214,27 +434,26 @@
     },
     {
      "to": "g:g13",
-     "label": "Дүрмийн сан: байрын угтвар үг (next to, opposite…)"
+     "label": "Дүрмийн сан: байршлын угтвар үг (next to, opposite…)"
     }
    ],
    "method": "Гол хэллэг, хэзээ хэрэглэхийг эхэнд нь сурна. Дараа нь ярианд хэрэглэж буйгаар нь сонсоно.",
-   "instr": "Энэ хичээл Анхан шатны сургалтын 5-р бүлгээс авсан бэлэн хичээл. Хэллэг бүрийг дарж сонсоод дагаж хэлээрэй. Хэзээ хэрэглэхийг хараарай. Бүгдийг үзээд «Дараах» товчийг дараарай.",
+   "instr": "Хэллэг бүрийг дарж сонсоод дагаж хэлээрэй. «Жишээ харах» дээр дарж хэрхэн хэрэглэхийг хараарай.",
    "useNew": true,
    "notes": [
-    "**Go straight on.**, **Turn left.** гэх мэт зам заах өгүүлбэр бол захирах өгүүлбэр (imperative): үйл үгийн анхны хэлбэрээр эхэлнэ, өгүүлэгч (**you**) ордоггүй.",
-    "**right** гэдэг үг «баруун», «зөв» гэсэн хоёр утгатай: It's on the **right**. Is that **right**?",
-    "Үгүйсгэх захирах өгүүлбэр: **Don't** + үйл үгийн анхны хэлбэр. **Don't turn left.** **Don't go straight on.** **Don't** бол **Do not** гэсэн үгийн товчилсон хэлбэр. «Битгий …» гэхэд **Not**, **No** биш, **Don't** хэрэглэнэ: **Don't be late.** (Битгий хоцроорой.)"
+    "**Go straight on.**, **Turn left.** гэх мэт зам заах өгүүлбэр бол захирах өгүүлбэр (imperative): үйл үгийн анхны хэлбэрээр эхэлнэ, **you** гэдэг үг ордоггүй.",
+    "Үгүйсгэх захирах өгүүлбэр: **Don't** + үйл үгийн анхны хэлбэр. **Don't turn left.** **Don't go straight on.** **Don't** бол **Do not** гэсэн үгийн товчилсон хэлбэр. «Битгий …» гэхэд **Not**, **No** биш, **Don't** хэрэглэнэ."
    ],
    "errors": [
     {
-     "mn": "**next to**, **opposite** бол байрын угтвар үг (preposition): газрын нэрийн өмнө орно.",
+     "mn": "**next to**, **opposite** бол байршлын угтвар үг (preposition): газрын нэрийн өмнө орно.",
      "wrong": "It's the bank next to.",
      "right": "It's next to the bank.",
      "say": "It's next to the bank.",
      "aid": "u5_3.s2.06"
     },
     {
-     "mn": "**on the right**, **on the left** гэхэд **the** гэдэг үгийг орхихгүй.",
+     "mn": "**on the right**, **on the left** гэхэд **the** гэдэг үгийг орхиж болохгүй.",
      "wrong": "It's on right.",
      "right": "It's on the right.",
      "fold": true,
@@ -250,18 +469,18 @@
      "aid": "u5_3.s2.x01"
     }
    ],
-   "auto": "off"
+   "newWords": "none"
   },
   {
    "id": "s3",
    "type": "context",
    "skill": "vocabulary",
-   "title": "Нөхцөл",
+   "title": "Нөхцөл байдал",
    "min": 1,
    "method": "Таамаглал: сонсохын өмнө нөхцөлөөс юу асуухыг бодуулна. Гурван сонголт бүгд бодитой, хариуг ярианаас мэднэ.",
    "scene": "Эмма Улаанбаатарт буцаж ирлээ. Тэр музей үзэх гэж байна. Банкинд ажилладаг Ганаа ажилдаа явж байна. Эмма гудамжинд түүнд хандлаа.",
-   "img": "ub_street_map",
-   "instr": "Нөхцөлийг уншаад таамаглаарай.",
+   "img": "ub_map5v_plain",
+   "instr": "Нөхцөл байдлыг уншаад таамаглаарай. Таамаглал оноонд орохгүй.",
    "items": [
     {
      "k": "mcq",
@@ -284,7 +503,6 @@
    "title": "Яриа сонсох",
    "min": 3,
    "method": "Сая сурсан хэллэгийг бодит ярианд сонсоно: замыг чихээр ойлгох нь энэ хичээлийн гол чадвар.",
-   "scene": "Сонсохын өмнө хараарай: **next to** — хажууд; **opposite** — эсрэг талд; **far** — хол.",
    "instr": "Эхлээд бичвэргүй сонсоод асуултад хариулаарай.",
    "lines": [
     {
@@ -375,7 +593,7 @@
      "skill": "listening"
     }
    ],
-   "after": "Одоо бичвэртэй нь дахин сонсож, Ганаа замыг хэрхэн зааж байгааг анзаараарай. Монгол утгыг «Утга» товчоор хараарай.",
+   "after": "Одоо бичвэртэй нь дахин сонсож, Ганаа замыг хэрхэн зааж байгааг анзаараарай. Монгол утгыг «Монгол орчуулга» товчийг дарж хараарай.",
    "skills": [
     "listening"
    ]
@@ -433,7 +651,7 @@
      "items": [
       {
        "k": "gap",
-       "text": "Excuse ___, where's the pharmacy? — It's ___ to the school.",
+       "text": "Excuse ___, where's the bus stop? — It's ___ to the school.",
        "a": [
         [
          "me"
@@ -442,11 +660,11 @@
          "next"
         ]
        ],
-       "hint": "Уучлаарай, эмийн сан хаана байдаг вэ? — Сургуулийн хажууд.",
-       "full": "Excuse me, where's the pharmacy? — It's next to the school.",
+       "hint": "Уучлаарай, автобусны буудал хаана байдаг вэ? — Сургуулийн хажууд.",
+       "full": "Excuse me, where's the bus stop? — It's next to the school.",
        "skill": "grammar",
        "say": [
-        "Excuse me, where's the pharmacy?",
+        "Excuse me, where's the bus stop?",
         "It's next to the school."
        ],
        "aid": "u5_3.s5.18",
@@ -465,11 +683,11 @@
        "say": "Don't go straight on. Turn right at the school.",
        "q": "Энэ хүн юу хий гэж хэлэв?",
        "opts": [
-        "🏫 сургууль дээр ➡️ баруун тийш эргэ",
+        "🏫 сургуулийн дэргэдээс ➡️ баруун тийш эргэ",
         "⬆️ чигээрээ яв",
-        "🏫 сургууль дээр ⬅️ зүүн тийш эргэ"
+        "🏫 сургуулийн дэргэдээс ⬅️ зүүн тийш эргэ"
        ],
-       "a": "🏫 сургууль дээр ➡️ баруун тийш эргэ",
+       "a": "🏫 сургуулийн дэргэдээс ➡️ баруун тийш эргэ",
        "why": "**Don't go straight on.** — чигээрээ битгий яв. **Turn right** — баруун тийш эргэ.",
        "skill": "listening",
        "aid": "u5_3.s5.x01",
@@ -495,7 +713,7 @@
      ]
     },
     {
-     "instr": "Найз тань автобусны буудал хайж байна. Жинхэнэ эсвэл зохиомол замаа чангаар заагаарай.",
+     "instr": "Найз тань автобусны буудал хайж байна. Түүнд замыг англиар чангаар заагаарай. Хаалтан доторх үгийг өөрийн хүссэнээр сольж болно.",
      "items": [
       {
        "skill": "speaking",
@@ -523,15 +741,78 @@
    ]
   },
   {
+   "id": "s9",
+   "type": "exercise",
+   "skill": "vocabulary",
+   "title": "Газрын зураг: зам заах",
+   "min": 3,
+   "method": "Газрын зураг дээр замаа олоод, зөв англи өгүүлбэрийг сонгоно (go straight on, turn left/right, on the left/right, next to, opposite).",
+   "instr": "Газрын зураг дээр 📍 бол таны байгаа газар. **?** тэмдэгтэй газар руу хэрхэн очихыг зөв хэлсэн өгүүлбэрийг сонгоорой.",
+   "parts": [
+    {
+     "items": [
+      {
+       "k": "mcq",
+       "skill": "vocabulary",
+       "img": "ub_map5v_museum_q",
+       "imgDone": "ub_map5v_museum_a",
+       "q": "Та 📍 дээр зогсож байна. Музей руу хэрхэн очих вэ?",
+       "opts": [
+        "Go straight on and turn left. It's on the right, next to the bank.",
+        "Go straight on and turn right. It's on the left.",
+        "Turn left. It's opposite the park."
+       ],
+       "a": "Go straight on and turn left. It's on the right, next to the bank.",
+       "why": "**Go straight on** — чигээрээ яв, **turn left** — зүүн тийш эргэ. Музей **баруун талд**, банкны **хажууд** (**next to**) байна.",
+       "sayDone": "Go straight on and turn left. It's on the right, next to the bank."
+      },
+      {
+       "k": "mcq",
+       "skill": "vocabulary",
+       "img": "ub_map5v_park_q",
+       "imgDone": "ub_map5v_park_a",
+       "q": "Та 📍 дээр зогсож байна. Цэцэрлэгт хүрээлэн руу хэрхэн очих вэ?",
+       "opts": [
+        "Go straight on and turn right. It's on the left.",
+        "Go straight on and turn right. It's on the right.",
+        "Go straight on and turn left. It's on the right."
+       ],
+       "a": "Go straight on and turn right. It's on the right.",
+       "why": "**Turn right** — баруун тийш эргэ. Цэцэрлэгт хүрээлэн **баруун талд** байна. Зүүн талд нь сургууль байна.",
+       "sayDone": "Go straight on and turn right. It's on the right."
+      },
+      {
+       "k": "mcq",
+       "skill": "vocabulary",
+       "img": "ub_map5v_bus_q",
+       "imgDone": "ub_map5v_bus_a",
+       "q": "Та 📍 дээр зогсож байна. Автобусны буудал руу хэрхэн очих вэ?",
+       "opts": [
+        "Go straight on and turn left. It's on the left, next to the museum.",
+        "Go straight on and turn left. It's on the left, opposite the museum.",
+        "Go straight on and turn right. It's opposite the school."
+       ],
+       "a": "Go straight on and turn left. It's on the left, opposite the museum.",
+       "why": "Зүүн тийш эргэхэд автобусны буудал **зүүн талд**, музейн **эсрэг талд** (**opposite**) байна. Гудамжны нөгөө талд байгаа тул **next to** биш.",
+       "sayDone": "Go straight on and turn left. It's on the left, opposite the museum."
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "vocabulary"
+   ]
+  },
+  {
    "id": "s6",
    "type": "pron",
    "skill": "pronunciation",
    "title": "Дуудлага: l ба r (left, right)",
    "min": 2,
    "method": "Хос үг (M7, 5 тойрог): l, r авиагаар л ялгаатай үгсийг чихээр ялгана. Дараа нь зам заах өгүүлбэрийг дагаж хэлнэ.",
-   "instr": "Сонсоод зөв хариултыг сонгоорой. Дараа нь дагаж хэлж, бичлэг хийгээрэй.",
+   "instr": "Тайлбарыг уншаад үгсийг сонсоорой. Дараа нь аль үг болохыг сонгоод, дагаж хэлж бичлэг хийгээрэй.",
    "explain": [
-    "Англи **r** авиаг хэлэхэд хэлний үзүүр тагнайд хүрэхгүй, чичрэхгүй: **right**. **l** авиаг хэлэхэд хэлний үзүүр дээд шүдний ард хүрнэ: **left**."
+    "Англи **r** авиаг хэлэхэд хэлний үзүүр хаана ч хүрэхгүй: **right** (баруун). **l** авиаг хэлэхэд хэлний үзүүр дээд шүдний ард хүрнэ: **light** (гэрэл), **left** (зүүн)."
    ],
    "parts": [
     {
@@ -547,7 +828,7 @@
         "light — гэрэл"
        ],
        "a": "right — баруун",
-       "why": "**r** авиаг хэлэхэд хэлний үзүүр хаана ч хүрэхгүй.",
+       "why": "**right** (баруун) — **r** авиа: хэлний үзүүр хүрэхгүй.",
        "skill": "pronunciation",
        "aid": "u5_3.s6.19"
       },
@@ -560,7 +841,7 @@
         "light — гэрэл"
        ],
        "a": "light — гэрэл",
-       "why": "**l** авиаг хэлэхэд хэлний үзүүр дээд шүдний ард хүрнэ.",
+       "why": "**light** (гэрэл) — **l** авиа: хэлний үзүүр дээд шүдний ард хүрнэ.",
        "skill": "pronunciation",
        "aid": "u5_3.s6.20"
       },
@@ -574,7 +855,8 @@
        ],
        "a": "wrong — буруу",
        "skill": "pronunciation",
-       "aid": "u5_3.s6.21"
+       "aid": "u5_3.s6.21",
+       "why": "**wrong** (буруу) — **r** авиатай. **long** (урт) нь **l** авиатай."
       },
       {
        "k": "mcq",
@@ -586,7 +868,8 @@
        ],
        "a": "fry — шарах",
        "skill": "pronunciation",
-       "aid": "u5_3.s6.22"
+       "aid": "u5_3.s6.22",
+       "why": "**fry** (шарах) — **r** авиатай. **fly** (нисэх) нь **l** авиатай."
       }
      ]
     }
@@ -604,6 +887,26 @@
    },
    "skills": [
     "pronunciation"
+   ],
+   "listen": [
+    {
+     "en": "right",
+     "mn": "баруун",
+     "say": "right",
+     "aid": "u5_3.s6.19"
+    },
+    {
+     "en": "light",
+     "mn": "гэрэл",
+     "say": "light",
+     "aid": "u5_3.s6.20"
+    },
+    {
+     "en": "left",
+     "mn": "зүүн",
+     "say": "left",
+     "aid": "u5_3.new.46"
+    }
    ]
   },
   {
@@ -614,7 +917,7 @@
    "min": 6,
    "method": "Хиймэл оюуны үнэлгээтэй дүрд тоглолт (M11): ярианаас өөр нөхцөл. Хүн хурдан ярина — та удаан ярихыг хүсээд, замаа давтаж шалгана.",
    "scene": "Та Лондонд аялж байна. Та нэг газар хайж байна. Гудамжинд нэг эрэгтэйгээс зам асууна.",
-   "instr": "Та өөрийнхөө дүрд тоглоорой. Эхлээд та асуугаарай. Эрэгтэй хүн хариулах бүрд та дахин ярьж, бичлэг хийгээрэй. Эхний удаа бичвэрийг хараад, хоёр дахь удаа бичвэргүй хэлээрэй.",
+   "instr": "Эхлээд та асуугаарай. Эрэгтэй хүн хариулсны дараа ээлжээрээ ярьж, бичлэг хийгээрэй.",
    "learner": "You",
    "lines": [
     {
@@ -623,7 +926,7 @@
      "grade": "ai",
      "free": true,
      "en": "Excuse me, where's the museum?",
-     "mn": "Хайж буй газраа эелдгээр асуугаарай: музей, банк, галт тэрэгний буудал гэх мэт.",
+     "mn": "Хайж буй газраа эелдгээр асуугаарай: музей, банк, цэцэрлэгт хүрээлэн, автобусны буудал гэх мэт.",
      "say": "Excuse me, where's the museum?",
      "aid": "u5_3.s7.24"
     },
@@ -632,7 +935,7 @@
      "unexpected": true,
      "rate": "fast",
      "en": "Go straight on, turn left, and it's on the right, opposite the bank.",
-     "mn": "Чигээрээ яваад зүүн тийш эргэ, баруун талд, банкны эсрэг талд. (Хурдан ярьж байна.)",
+     "mn": "Чигээрээ яваад зүүн тийш эргэхэд баруун талд, банкны эсрэг талд байгаа. (Хурдан ярьж байна.)",
      "say": "Go straight on, turn left, and it's on the right, opposite the bank.",
      "aid": "u5_3.s7.25"
     },
@@ -648,7 +951,7 @@
      "who": "Man",
      "rate": "slow",
      "en": "Go straight on. Turn left. It's on the right.",
-     "mn": "Чигээрээ яв. Зүүн тийш эргэ. Баруун талд байгаа.",
+     "mn": "Чигээрээ яваарай. Зүүн тийш эргээрэй. Баруун талд байгаа.",
      "say": "Go straight on. Turn left. It's on the right.",
      "aid": "u5_3.s7.27"
     },
@@ -665,7 +968,7 @@
     {
      "who": "Man",
      "en": "No, it isn't. It's near here.",
-     "mn": "Хол биш. Ойрхон.",
+     "mn": "Хол биш. Ойрхон байгаа.",
      "say": "No, it isn't. It's near here.",
      "aid": "u5_3.s7.29"
     },
@@ -673,10 +976,9 @@
      "who": "You",
      "you": true,
      "free": true,
-     "en": "Thank you very much! Have a nice day!",
-     "mn": "Баярласнаа хэлээд, сайхан өдөр хүсээрэй.",
-     "say": "Thank you very much! Have a nice day!",
-     "aid": "u5_3.s7.30"
+     "en": "Thanks a lot!",
+     "mn": "Баярласнаа хэлээрэй.",
+     "say": "Thanks a lot!"
     },
     {
      "who": "Man",
@@ -1150,7 +1452,7 @@
  "endTitle": "Туршилтын хичээл дууслаа",
  "result": {
   "title": "Таны дүн",
-  "none": "Энэ удаад дүнтэй асуултад хариулаагүй байна.",
+  "none": "Энэ удаа оноо тооцох асуултад хариулаагүй байна.",
   "practised": [
    "**Excuse me, where's the…?** гэж газар хаана байгааг эелдгээр асуух",
    "**Go straight on.**, **Turn left.**, **Turn right.** гэж зам заах",
@@ -1158,7 +1460,7 @@
    "**left**, **right** гэдэг үгийн **l**, **r** авиаг ялгах",
    "Замын яриа: асуух, дахин хэлүүлэх, талархах"
   ],
-  "scale": "Эхний оролдлогоор 80%-иас дээш бол сайн. Түүнээс доош бол доорх хэллэгүүдийг дахин давтаарай.",
+  "scale": "Эхний оролдлогоор 80%-иас дээш авсан бол сайн байна. Түүнээс бага бол доорх хэллэгүүдийг давтаарай.",
   "note": "Нэг удаагийн хичээлээр бүгд тогтдоггүй. Доорх хэллэгүүдийг дагаж хэлээд, хэдэн өдөр давтаарай.",
   "hw": {
    "title": "Гэрийн даалгавар (сонголттой, 5 минут)",
@@ -1194,7 +1496,7 @@
     "Зүүн / баруун талд байгаа."
    ],
    [
-    "Хажууд, эсрэг",
+    "Хажууд, эсрэг талд",
     "**next to** / **opposite**",
     "хажууд / эсрэг талд"
    ],
@@ -1225,7 +1527,7 @@
   },
   {
    "en": "Sorry? Can you speak more slowly, please?",
-   "mn": "Уучлаарай? Арай удаан ярьж өгөхгүй юу?",
+   "mn": "Уучлаарай, юу гэнээ? Арай удаан ярьж өгөхгүй юү?",
    "say": "Sorry? Can you speak more slowly, please?",
    "aid": "u5_3.s7.26"
   },

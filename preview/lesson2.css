@@ -690,3 +690,83 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 
 /* grammar_see v1 */
 .l2-see{margin:14px 0;padding:12px 14px;border-radius:12px;background:#F2F6FF;border:1px solid #C9D6F2}.l2-see h3{margin:0 0 6px;font-size:1rem}.l2-see ul{margin:0;padding-left:1.1em}.l2-see li{margin:4px 0}.l2-see-a{font-weight:600}
+
+/* ux1_v1 — хичээлийн дэлгэцийн нэгдсэн стандарт (review/ux1/ux1_patch.py) */
+#l2 .l2-top .l2-auto, #l2 .l2-top .l2-pz, #l2 .l2-othint, #l2 .l2-step .l2-ltitle, #l2 .l2-pausept { display: none !important; }
+#l2:not(.ux-help) .l2-step .lf2-ns, #l2:not(.ux-help) .l2-step .hf-step { display: none !important; }
+#l2 .l2-step > .l2-stepno { display: none !important; }
+#l2 > .l2-pname { font-weight: 600; }
+#l2 .ux-cdn { display: block; margin: 10px 0; }
+#l2 .ux-helpbtn { margin-left: auto; font-size: 14px; min-height: 36px; padding: 6px 12px; border-radius: 10px; }
+#l2 .ux-helpbtn[aria-pressed="true"] { background: #eef4ff; border-color: #1a73e8; }
+#l2 .ux-helppanel { margin: 8px 0 12px; padding: 12px 14px; border: 1px solid #c9dafc; background: #f4f8ff; border-radius: 12px; font-size: 15px; line-height: 1.55; }
+#l2 .ux-helppanel p { margin: 0 0 6px; } #l2 .ux-helppanel p:last-child { margin: 0; }
+#l2 .l2-top .l2-speed .l2-spl { font-size: 14px; }
+#l2:has(.l2-step[data-type="recall"]) > .l2-pname::after { content: " · Өмнөхөө сэргээн саная"; }
+#l2:has(.l2-step[data-type="phrases"]) > .l2-pname::after { content: " · Шинэ хэллэг суръя"; }
+#l2:has(.l2-step[data-type="vocab"]) > .l2-pname::after { content: " · Шинэ үг суръя"; }
+#l2:has(.l2-step[data-type="grammar"]) > .l2-pname::after { content: " · Дүрмээ ойлгоё"; }
+#l2:has(.l2-step[data-type="dialogue"]) > .l2-pname::after { content: " · Яриаг сонсоё"; }
+#l2:has(.l2-step[data-type="read"]) > .l2-pname::after { content: " · Уншиж ойлгоё"; }
+#l2:has(.l2-step[data-type="context"]) > .l2-pname::after { content: " · Нөхцөл байдал"; }
+#l2:has(.l2-step[data-type="model"]) > .l2-pname::after { content: " · Жишээг сонсоё"; }
+#l2:has(.l2-step[data-type="exercise"]) > .l2-pname::after { content: " · Мэдлэгээ бататгая"; }
+#l2:has(.l2-step[data-type="pron"]) > .l2-pname::after { content: " · Дуудлагаа сайжруулъя"; }
+#l2:has(.l2-step[data-type="record"]) > .l2-pname::after { content: " · Өөрөө ярьж үзье"; }
+#l2:has(.l2-step[data-type="prepare"]) > .l2-pname::after { content: " · Яриандаа бэлдье"; }
+#l2:has(.l2-step[data-type="task"]) > .l2-pname::after { content: " · Даалгавар"; }
+#l2:has(.l2-step[data-type="write"]) > .l2-pname::after { content: " · Өөрөө бичиж үзье"; }
+#l2:has(.l2-step[data-type="roleplay"]) > .l2-pname::after { content: " · Харилцан ярилцаж үзье"; }
+#l2:has(.l2-step[data-type="result"]) > .l2-pname::after { content: " · Хичээлийн дүн"; }
+#l2:has(.l2-step[data-type="repeat"]) > .l2-pname::after { content: " · Нэмэлт үг"; }
+#l2:has(.l2-step[data-type="numbers"]) > .l2-pname::after { content: " · Тоо суръя"; }
+#l2:has(.l2-step[data-type="shop"]) > .l2-pname::after { content: " · Дэлгүүрт"; }
+#l2:has(.l2-step[data-type="fixit"]) > .l2-pname::after { content: " · Алдааг засъя"; }
+#l2:has(.l2-step[data-type="play"]) > .l2-pname::after { content: " · Тоглож шалгая"; }
+#l2:has(.l2-step[data-type="alphabet"]) > .l2-pname::after { content: " · Цагаан толгой"; }
+#l2 .ux-ex { margin: 6px 0 2px; } #l2 .ux-ex[open] { padding: 8px 10px; border-left: 3px solid #c9dafc; background: #f7f9fe; }
+#l2 .ux-exh { margin: 0; font-size: 14px; font-weight: 600; color: #1a73e8; cursor: pointer; list-style: none; }
+#l2 .ux-exh::-webkit-details-marker { display: none; } #l2 .ux-exh::before { content: '▸ '; } #l2 details[open] > .ux-exh::before { content: '▾ '; } #l2 details[open] > .ux-exh { margin-bottom: 6px; }
+#l2 .ux-exl { margin: 0 0 6px; line-height: 1.5; } #l2 .ux-exl:last-child { margin-bottom: 0; }
+#l2 .ux-exmn { display: block; }
+#l2 .ux-explay { width: 32px; height: 32px; min-height: 32px; padding: 0; vertical-align: middle; }
+#l2 div.l2-line { display: flex; flex-wrap: nowrap; align-items: flex-start; width: auto; } #l2 div.l2-line > .l2-lt { flex: 1 1 auto; min-width: 0; } #l2 div.l2-line > .l2-play { flex: 0 0 auto; margin-left: 8px; }
+/* ===== ux1 2-р шат (ChatGPT 5В үнэлгээ 2026-12-21) ===== */
+/* Хичээлийн нэр бүтнээрээ, товчнуудтай давхцахгүй (2-р мөрөнд) */
+#l2 .l2-top { flex-wrap: wrap; }
+#l2 .l2-top .l2-tt { order: 9; flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; margin: 8px 0 0; font-size: 17px; line-height: 1.35; }
+#l2 .l2-top .l2-tt .l2-ttl { display: inline; }
+#l2 .l2-top .l2-speed { margin-left: auto; }
+/* Нэг дэлгэцэд нэг асуулт (ярианы ерөнхий асуулт, жишээ алхмаас бусад) */
+#l2 .l2-step:not([data-type="dialogue"]):not([data-type="model"]):has(.l2-item.l2-cur) .l2-item:not(.l2-cur) { display: none; }
+#l2 .l2-step:not([data-type="dialogue"]):not([data-type="model"]):has(.l2-item.l2-cur) .l2-part:not(:has(.l2-item.l2-cur)) { display: none; }
+#l2 .l2-otgo { display: block; width: 100%; margin-top: 14px; }
+/* Сонгоод «Шалгах» */
+#l2 .l2-opt.ux-sel { border-color: var(--blue, #1F6FEB); background: #EAF2FF; box-shadow: inset 0 0 0 2px var(--blue, #1F6FEB); }
+#l2 .l2-opt.ux-pred { border-color: var(--blue, #1F6FEB); background: #EAF2FF; opacity: 1; }
+#l2 .ux-check { display: block; width: 100%; margin-top: 12px; }
+#l2 .ux-check[disabled] { opacity: .45; cursor: default; }
+#l2 .ux-predfb { color: var(--ink, #1E2140); font-weight: 600; }
+/* Нөхцөл байдлын зураг: таамаглалын дараа гарна */
+#l2 .l2-step[data-type="context"]:has(.l2-item[data-open]) .l2-fig { display: none; }
+/* Дуудлага: «Дагаж хэлэх» асуултын дараа */
+#l2 .l2-step[data-type="pron"]:has(.l2-item[data-open]) .ux-shadow { display: none; }
+#l2 .ux-listen h3, #l2 .ux-shadow h3 { margin-top: 0; }
+/* Асуултын газрын зураг */
+#l2 .l2-qimg img { width: 100%; height: auto; border-radius: 12px; }
+/* Дүнгийн дэлгэц */
+#l2 .ux-cnt { list-style: none; padding: 0; margin: 8px 0; }
+#l2 .ux-cnt li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line, #E3E6EE); }
+#l2 .ux-cnt .ux-ok { color: var(--ok, #1E7B3A); } #l2 .ux-cnt .ux-bad { color: #B42318; } #l2 .ux-cnt .ux-skip { color: #5A6072; }
+#l2 .ux-sub { font-size: 14px; color: #5A6072; }
+#l2 .ux-res h4 { margin: 18px 0 4px; font-size: 16px; }
+/* Бичлэг хараахан бэлэн биш дуу (төхөөрөмжийн дуу хоолой) */
+#l2 .l2-play.ux-tts, #l2 .ux-explay { border-style: dashed; }
+#l2 .ux-ttsnote { display: none; font-size: 13px; color: #5A6072; margin: 18px 0 0; }
+#l2 .l2-step:has(.l2-play.ux-tts:not([hidden]), .ux-explay) .ux-ttsnote { display: block; }
+#l2 .ux-saydone { margin-top: 8px; }
+#l2 .ux-mis { list-style: none; padding: 0; margin: 8px 0; }
+#l2 .ux-mis li { padding: 8px 0; border-bottom: 1px solid var(--line, #E3E6EE); }
+#l2 .ux-mis p { margin: 2px 0; }
+#l2 .ux-misq { font-size: 14px; color: #5A6072; }
+#l2 .ux-mis .ux-ok { color: var(--ok, #1E7B3A); } #l2 .ux-mis .ux-bad { color: #B42318; }
