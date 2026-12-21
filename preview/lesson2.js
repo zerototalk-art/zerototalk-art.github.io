@@ -5850,7 +5850,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           if (!x[1]) continue;
           var ans = x[1] - k, pct = ans ? Math.round(100 * x[0] / ans) : null;
           if (pct != null && pct < 80 && (!low || pct < low.p)) low = { i: i, p: pct };
-          rows += '<li class="ux-sk"><span>' + ['🎧', '📖', '🧩', '🗣'][i] + ' ' + NM[i] + '</span><span class="ux-bar"><i style="width:' + (pct || 0) + '%"></i></span><b>' + x[0] + '/' + x[1] + (k ? ' · ' + k + ' хариулаагүй' : '') + '</b></li>';
+          rows += '<li class="ux-sk"><span>' + ['🎧', '📖', '🧩', '🗣'][i] + ' ' + NM[i] + '</span><span class="ux-bar"><i style="width:' + (pct || 0) + '%"></i></span><b>' + (ans ? x[0] + '/' + ans + ' зөв' : 'Хариулаагүй') + (ans && k ? ' · ' + k + ' хариулаагүй' : '') + '</b></li>';   /* ux1: зөвхөн хариулсан асуултаар */
         }
         if (n) {
           var pc = Math.round(100 * ok / n);
@@ -5859,9 +5859,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             : '<div class="ux-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '%"><b>' + pc + '%</b></div>' +
             '<p class="hf-score"><b>' + n + ' асуултаас ' + ok + ' нь эхний оролдлогоор зөв.</b></p>') +
             '<p class="hf-scale ux-verdict">' + (n - sp === 0 ? 'Энэ удаа асуултад хариулаагүй байна.' : pc >= 80 ? 'Сайн байна! 80%-иас дээш авлаа.' : '80%-д хүрвэл сайн. Доорх «Алдаагаа засъя» хэсгийг үзээд давтаарай.') + '</p>' +
-            '<ul class="ux-cnt"><li><span class="ux-ok">Эхний оролдлогоор зөв</span><b>' + ok + '</b></li>' +
-            '<li><span class="ux-bad">Алдаатай (дахин оролдсон)</span><b>' + (n - ok - sp) + '</b></li>' +
-            '<li><span class="ux-skip">Хариулаагүй</span><b>' + sp + '</b></li></ul>' +
+            '<ul class="ux-cnt"><li><span class="ux-ok">✓ Эхний оролдлогоор зөв</span><b>' + ok + '</b></li>' +
+            '<li><span class="ux-bad">✕ Алдаатай</span><b>' + (n - ok - sp) + '</b></li>' +
+            '<li><span class="ux-skip">– Хариулаагүй (буруу биш)</span><b>' + sp + '</b></li></ul>' +
             '<p class="ux-sub">Хариулаагүй асуултыг буруу гэж тооцохгүй, тусад нь харуулна.</p>' +
             '<h4>Чадвар тус бүрээр</h4><ul class="ux-cnt">' + rows + '</ul>';
         } else h += '<p>' + fmt(c.none || '') + '</p>';
