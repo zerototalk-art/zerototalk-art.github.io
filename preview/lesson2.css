@@ -877,3 +877,6 @@ html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 #l2 .ux-stp { margin: 0 0 10px; font-size: 16px; }
 #l2 .ux-part { border-left: 4px solid #e0a100; background: #fff8e6; }
 #l2 .ux-part h3 { margin-top: 0; }
+/* эзэн 14:49 (компьютер): үгийн мөр нарийн — жишээг доод мөрөнд, бичвэр өргөн */
+html body #l2 div.l2-line:has(> .ux-ex) { flex-wrap: wrap !important; }
+html body #l2 div.l2-line > .ux-ex { flex: 1 1 100% !important; order: 9; max-width: none; }
