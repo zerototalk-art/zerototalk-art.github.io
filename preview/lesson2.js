@@ -1961,7 +1961,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!x || !x.ex || !x.ex.length) return '';
       return '<details class="ux-ex"><summary class="ux-exh">Жишээ харах</summary>' + x.ex.map(function (e) {
         return '<p class="ux-exl">' + (e.who ? '<b class="ux-who">' + esc(e.who) + ':</b> ' : '') + '<span lang="en">' + rich(e.en) + '</span> ' +
-          '<button type="button" class="l2-play ux-explay" data-a="tts" data-t="' + esc(e.en) + '" aria-label="Сонсох: ' + esc(e.en) + '"><span aria-hidden="true">▶</span></button>' +
+          (e.aid && player.hasFile(e.aid) ? playBtn({ en: e.en, say: e.en, aid: e.aid }, e.who === 'B' ? 'B' : 'N', '', 'ux-explay') :
+          '<button type="button" class="l2-play ux-explay" data-a="tts" data-t="' + esc(e.en) + '" aria-label="Сонсох: ' + esc(e.en) + '"><span aria-hidden="true">▶</span></button>') +
           (e.mn ? '<span class="l2-wmn ux-exmn">' + esc(e.mn) + '</span>' : '') + '</p>';
       }).join('') + '</details>';
     }
