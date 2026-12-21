@@ -2072,7 +2072,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var box = doc.getElementById('l2cmp-' + s.id); if (!box) return;
       var st = S(s.id), last = null; Object.keys(st.res).forEach(function (k) { if (st.res[k] && st.res[k].url) last = st.res[k]; });
       R.cmpUrl = R.cmpUrl || {};
-      var got = R.cmpUrl[s.compare.with] != null ? Promise.resolve(null) : recdb.get(s.compare.with);
+      var got = R.cmpUrl[s.compare.with] != null ? Promise.resolve(null) : recdb.get(s.compare.with).then(function (r) { return (r && r.blob) || !s.compare.alt ? r : recdb.get(s.compare.alt); });
       got.then(function (first) {
         if (!doc.getElementById('l2cmp-' + s.id)) return;
         if (R.cmpUrl[s.compare.with] == null) R.cmpUrl[s.compare.with] = first && first.blob ? blobUrl(first.blob) : '';
