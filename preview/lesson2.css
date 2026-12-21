@@ -848,3 +848,15 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2 > .l2-pname { font-size: 16px; font-weight: 700; color: var(--ink, #1E2140); background: #EAF2FF; display: inline-block; padding: 4px 12px; border-radius: 999px; margin: 8px 0 4px; }
 #l2 .ux-introimg { background: #E8F1E2; border-radius: 14px; }
 #l2 .ux-introimg img { object-fit: contain !important; max-height: 240px; width: 100%; height: auto; }
+/* эзэн 09:34: танилцуулга компьютерт дэлгэц дүүрэн — зураг зүүн, тайлбар баруун */
+#l2 .ux-intro { width: 100%; box-sizing: border-box; }
+@media (min-width: 900px) {
+  #l2 .ux-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; padding: 28px; }
+  #l2 .ux-intro > .ux-introimg { grid-column: 1; grid-row: 1 / span 9; }
+  #l2 .ux-intro > :not(.ux-introimg) { grid-column: 2; }
+  #l2 .ux-introimg img { max-height: 460px; }
+  #l2 .ux-intro .ux-kick { margin-top: 0; justify-self: start; }
+  #l2 .ux-introgo { justify-self: start; min-width: 280px; }
+}
+html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
+#l2 > .ux-intro { grid-column: 1 / -1; max-width: none !important; }
