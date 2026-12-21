@@ -863,3 +863,5 @@ html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 /* ChatGPT 09:46: ярианы ерөнхий асуултууд нэг нэгээр (эхний хариулаагүй асуулт л харагдана; хариулсан нь тайлбартайгаа үлдэнэ) */
 #l2 .l2-step[data-type="dialogue"] .l2-item[data-open] ~ .l2-item[data-open] { display: none; }
 #l2 .ux-ring0 b { color: #8A90A2; }
+#l2 .l2-you .l2-mic { border-radius: 50% !important; width: 96px !important; height: 96px !important; min-width: 96px; padding: 0 !important; background: var(--blue, #1F6FEB) !important; border: 0 !important; color: #fff; }
+#l2 .l2-you .l2-mic.l2-rec, #l2 .l2-you .l2-mic[aria-pressed="true"] { background: #D92D20 !important; }

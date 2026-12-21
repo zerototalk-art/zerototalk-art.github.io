@@ -4653,7 +4653,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!p.short) return '';
       var card = t7PayF((p.card || []).map(function (t) { if (/^\{IF_NO_U7\}/.test(t)) return u7 ? '' : t.replace(/^\{IF_NO_U7\}/, ''); return t; }).filter(String));
       return '<div class="l2-card l2-price ux-pay"><div class="ux-crown" aria-hidden="true">👑</div><h3>Бүх хичээлд нэвтрэх эрх</h3>' +   /* ux1 */
-        '<ul class="ux-check">' + ['Бүх хичээл (A1–B2)', 'Сорил, шалгалт', 'Хиймэл оюуны ярианы үнэлгээ', 'Үгийн сан, дүрэм, тоглоом'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="ux-check">' + ['Бүх хичээл (A1–B2)', 'Сорил, шалгалт', 'Хиймэл оюуны ярианы үнэлгээ (өдөрт 30 хүртэл бичлэг)', 'Үгийн сан, дүрэм, тоглоом'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '<p>' + fmt(sub(p.short)) + '</p>' +
         (card.length ? '<details class="l2-exmp"><summary>Дэлгэрэнгүй</summary>' + card.map(sub).filter(String).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + '</details>' : '') +
         (opts.payLive ? '<button type="button" class="l2-wide" data-a="pay">' + esc((p.buttons || [])[0] || 'Төлбөр төлөх') + '</button>' :
