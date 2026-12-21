@@ -880,3 +880,4 @@ html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 /* эзэн 14:49 (компьютер): үгийн мөр нарийн — жишээг доод мөрөнд, бичвэр өргөн */
 html body #l2 div.l2-line:has(> .ux-ex) { flex-wrap: wrap !important; }
 html body #l2 div.l2-line > .ux-ex { flex: 1 1 100% !important; order: 9; max-width: none; }
+#l2 .ux-talk .l2-btnlink { display: block; text-align: center; padding: 12px 16px; border: 1px solid var(--blue, #1F6FEB); border-radius: 12px; color: var(--blue, #1F6FEB); font-weight: 700; text-decoration: none; }

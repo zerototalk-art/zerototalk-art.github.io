@@ -2794,6 +2794,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var uxSee = [], uxSeen = {};   /* REP4 §19.3 */
       R.steps.forEach(function (x) { (x.see || []).forEach(function (y) { if (y && /^g:/.test(y.to) && !uxSeen[y.to]) { uxSeen[y.to] = 1; uxSee.push(y); } }); });
       if (uxSee.length) h += seeHtml(uxSee.slice(0, 4)).replace('Холбоотой: дэлгэрэнгүй үзэх', 'Энэ хичээлийн дүрмийг давтах (Дүрмийн сан)');
+      if (R.L.talk && R.L.talk.id) h += '<div class="l2-card ux-talk"><h3>Хиймэл оюунтай ярилцах</h3><p>' + (R.L.talk.t ? '«' + esc(R.L.talk.t) + '» сэдвээр' : 'Энэ хичээлийн хэллэг, дүрмээр') + ' англиар ярилцаж, алдаагаа монгол тайлбартай засуулаарай.</p>' +
+        '<a class="l2-wide l2-btnlink" href="talk.html#scene=' + esc(R.L.talk.id) + '">Энэ сэдвээр ярилцах</a></div>';   /* REP4 §9 */
       if (added) h += '<p class="l2-note">Алдсан асуултын ' + added + ' хэллэгийг өнөөдрийн давтлагад нэмлээ.</p>';
       if (s.scope === 'unit' && INDEX) {
         var rows = (INDEX.lessons || []).filter(function (m) { return m.unit === R.L.unit && !xKind(m); }).map(function (m) {
