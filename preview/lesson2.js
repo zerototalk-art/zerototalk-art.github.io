@@ -435,11 +435,17 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function band(p) { if (p == null) return ''; for (var i = 0; i < BANDS.length; i++) if (p >= BANDS[i][0]) return BANDS[i][1]; return BANDS[2][1]; }
 
   function emptySk() { return [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]; }
+  function ansOf(r, i) { var x = r.sk[i] || [0, 0], s = i < 4 && r.sp ? r.sp[i] || 0 : 0; return [x[0], Math.max(0, x[1] - s)]; }   /* REP4: алгассан нь хуваарьт орохгүй */
+  function partOf(r) {   /* REP4: хариулсан < 50% → «Дутуу» */
+    if (!r || !r.sk || !r.sp) return false; var n = 0, s = 0;
+    for (var i = 0; i < 4; i++) { n += (r.sk[i] || [0, 0])[1]; s += r.sp[i] || 0; }
+    return n >= 4 && (n - s) * 2 < n;
+  }
   function itemPct(x) { return x && x[1] ? Math.round(100 * x[0] / x[1]) : null; }
   // Чадварын хувь. Дуудлага: асуулт + хиймэл оюуны оноо (нэг оноо = 3 асуулт). Ярих: хиймэл оюуны дундаж.
   function pct(r, i) {
     if (!r || !r.sk) return null;
-    var x = r.sk[i] || [0, 0];
+    var x = i < 4 ? ansOf(r, i) : r.sk[i] || [0, 0];
     if (i === 4) return x[1] ? Math.round(x[0] / x[1]) : null;
     if (i === 3) {
       var k = r.pa && r.pa[1] ? r.pa[1] : 0;
@@ -452,7 +458,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   // Нотолгооны хэмжээ: асуултын тоо, хиймэл оюуны оноо бүр 3 асуулттай тэнцүү
   function evN(r, i) {
     if (!r || !r.sk) return 0;
-    var x = r.sk[i] || [0, 0], k = i === 3 && r.pa ? r.pa[1] || 0 : 0;
+    var x = i < 4 ? ansOf(r, i) : r.sk[i] || [0, 0], k = i === 3 && r.pa ? r.pa[1] || 0 : 0;
     return i === 4 ? AI_W * x[1] : x[1] + AI_W * k;
   }
   function aiIn(r, i) { return !!(r && r.sk && (i === 4 ? r.sk[4][1] : i === 3 && r.pa && r.pa[1])); }
@@ -464,9 +470,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   }
   // Нийт дүн: зөвхөн асуулт (сонсох, шинэ үг, дүрэм, дуудлага). Жин = асуултын тоо (6 хүртэл).
   function overall(r) {
-    if (!r || !r.sk) return null;
+    if (!r || !r.sk || partOf(r)) return null;
     var s = 0, w = 0;
-    for (var i = 0; i < 4; i++) { var x = r.sk[i] || [0, 0]; if (!x[1]) continue; var k = Math.min(6, x[1]); s += k * 100 * x[0] / x[1]; w += k; }
+    for (var i = 0; i < 4; i++) { var x = ansOf(r, i); if (!x[1]) continue; var k = Math.min(6, x[1]); s += k * 100 * x[0] / x[1]; w += k; }
     return w ? Math.round(s / w) : null;
   }
   // Илүү анхаарах чадвар: 80%-иас доош, асуулт 3-аас цөөнгүй (хиймэл оюуны ярих оноо 2-оос цөөнгүй). Хамгийн бага нь эхэндээ.
@@ -494,6 +500,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     Object.keys(units || {}).forEach(function (sid) {
       for (var si = 0; si < 4; si++) {
         var miss = (units[sid][si] || 0) - (seen[sid] ? seen[sid][si] : 0);
+        r.stN = r.stN || {}; r.stN[sid] = (r.stN[sid] || 0) + (units[sid][si] || 0);
+        if (miss > 0) { r.spS = r.spS || {}; r.spS[sid] = (r.spS[sid] || 0) + miss; }
         if (miss > 0) { r.sk[si][1] += miss; r.sp[si] += miss; var m = r.ms[sid] || (r.ms[sid] = [0, 0, 0, 0, 0]); m[si] += miss; }
       }
     });
@@ -517,7 +525,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var acc = { sk: emptySk(), pa: [0, 0] };
     var add = function (r) {
       if (!r || !r.sk) return;
-      for (var i = 0; i < 5; i++) { acc.sk[i][0] += (r.sk[i][0] || 0); acc.sk[i][1] += (r.sk[i][1] || 0); }
+      for (var i = 0; i < 5; i++) { acc.sk[i][0] += (r.sk[i][0] || 0); acc.sk[i][1] += Math.max(0, (r.sk[i][1] || 0) - (i < 4 && r.sp ? r.sp[i] || 0 : 0)); }
       if (r.pa) { acc.pa[0] += (r.pa[0] || 0); acc.pa[1] += (r.pa[1] || 0); }
     };
     var ls = Object.keys(res || {}).map(function (k) { return res[k]; }).filter(function (r) { return r && r.sk; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); }).slice(0, 10);
@@ -659,7 +667,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   }
 
   global.ZTTL2_ASSESS = { SK: SK, SKN: SKN, SKG: SKG, LEVELS: LEVELS, SS_TXT: SS_TXT, TEST_DAYS: TEST_DAYS, TEST_SEC: TEST_SEC, TEST_N: TEST_N, TEST_MIN_POOL: TEST_MIN_POOL, PCT_N: PCT_N, WEAK_N: WEAK_N,
-    emptySk: emptySk, pct: pct, pcts: pcts, evN: evN, show: show, band: band, overall: overall, weakest: weakest, fromAtt: fromAtt, skipped: skipped, profile: profile, countable: countable,
+    emptySk: emptySk, pct: pct, pcts: pcts, evN: evN, show: show, band: band, overall: overall, partOf: partOf, weakest: weakest, fromAtt: fromAtt, skipped: skipped, profile: profile, countable: countable,
     mean: mean, level: level, streak: streak, week: week, monday: monday, dateMn: dateMn, wday: wday, genTest: genTest, ringSvg: ringSvg, radarSvg: radarSvg, lineSvg: lineSvg, levelIx: levelIx };
 })(window);
 /* ================= Хөдөлгүүр ================= */
@@ -2391,7 +2399,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var L = R.L, id = R.lid, hw = L.homework, nx = nextOf(id), after = L.after || null;
       R.kind = 'end'; R.pl = [];
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }   // дахин ачаалахад нүүр хуудас
-      var head = hw ? 'Баяр хүргэе! ' + ztC4Ref(L) + ' хичээлийн хэсэг дууслаа.' + (payLocked(nx) ? ' Гэрийн даалгавраа илгээгээрэй. Хиймэл оюун алдааг тань монголоор тайлбарлана.' : hw.paid ? ' Гэрийн даалгавраа илгээгээд 1-р бүлгийн ахицаа хараарай.' : nx ? ' Гэрийн даалгавраа илгээхэд ' + ztC4Ref(nx) + ' ' + noun(nx) + ' нээгдэнэ.' : '') : 'Баяр хүргэе! ' + ztC4Ref(L) + ' хичээл дууслаа.';
+      var uxPr = P.res[id] && (P.res[id].last || P.res[id]), uxPart = !!(uxPr && A.partOf(uxPr)) && R.lid === id && A.partOf(A.fromAtt(P.att[id], unitsOf(L)));   /* REP4 */
+      var head = uxPart ? ztC4Ref(L) + ' хичээлийн алхмууд дууслаа, гэхдээ ихэнх асуултаа алгассан тул дүн гарсангүй. Алгассан асуултаа хийвэл дүн тань гарна.' : hw ? 'Баяр хүргэе! ' + ztC4Ref(L) + ' хичээлийн хэсэг дууслаа.' + (payLocked(nx) ? ' Гэрийн даалгавраа илгээгээрэй. Хиймэл оюун алдааг тань монголоор тайлбарлана.' : hw.paid ? ' Гэрийн даалгавраа илгээгээд 1-р бүлгийн ахицаа хараарай.' : nx ? ' Гэрийн даалгавраа илгээхэд ' + ztC4Ref(nx) + ' ' + noun(nx) + ' нээгдэнэ.' : '') : 'Баяр хүргэе! ' + ztC4Ref(L) + ' хичээл дууслаа.';
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + esc(head) + '</h2>' +
         (L.endNote && L.endNoteShow ? '<p>' + fmt(L.endNote) + '</p>' : '') +
         ((L.srs || []).length ? '<p>Энэ хичээлийн ' + L.srs.length + ' үг, хэллэг өдрийн давтлагад нэмэгдлээ. Маргаашнаас өдөр бүр 5 минут давтаарай.</p>' : '') +
@@ -2755,13 +2764,21 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     STEP.result = function (s) {
       if (R.exam && X) return X.result(s);   // шалгалтын дүн: хэсэг тус бүрээр, тэнцсэн эсэх (exam2.js)
       var r = A.fromAtt(P.att[R.lid], unitsOf(R.L)), added = commitMistakes(R.lid), c = nOk(r), sk = A.skipped(r), prev = P.res[R.lid], h = '';
-      if (r.ov == null && !r.sk[4][1]) {
+      var uxSt = R.steps.filter(function (x) { return x.type !== 'result' && x.type !== 'setup'; }), uxSkipSt = uxSt.filter(function (x) { return r.stN && r.stN[x.id] && r.spS && r.spS[x.id] >= r.stN[x.id]; });
+      h += '<p class="ux-stp"><b>Хийсэн алхам: ' + (uxSt.length - uxSkipSt.length) + ' / ' + uxSt.length + '</b>' + (uxSkipSt.length ? ' · ' + uxSkipSt.length + ' алхмын асуултыг бүгдийг алгассан' : '') + '</p>';   /* REP4 */
+      if (A.partOf(r)) {   /* REP4: ихэнхийг алгассан → «Дутуу» */
+        var cN = nOk(r), uxFirst = -1;
+        R.steps.forEach(function (x, j) { if (uxFirst < 0 && r.spS && r.spS[x.id]) uxFirst = j; });
+        h += '<div class="l2-card ux-part"><h3>Хичээл дутуу байна</h3><p>' + (cN.n - sk ? cN.n + ' асуултаас ' + (cN.n - sk) + ' асуултад л хариулсан, ' + sk + ' асуултыг алгассан. ' : cN.n + ' асуултын алинд нь ч хариулаагүй байна. ') +
+          'Ихэнх асуултаа алгассан тул дүн тооцоогүй. Алгассан асуултыг буруу гэж тооцохгүй.</p><p>Алгассан асуултаа хийвэл дүн тань гарна.</p>' +
+          (uxFirst >= 0 ? '<button type="button" class="l2-primary l2-wide" data-a="redo" data-i="' + uxFirst + '">Алгассан асуултаа хийх</button>' : '') + '</div>';
+      } else if (r.ov == null && !r.sk[4][1]) {
         h += '<div class="l2-card"><p>Энэ хичээлд дүн гаргах асуулт байхгүй эсвэл та хариулаагүй. Дараагийн хичээлээ үргэлжлүүлээрэй.</p></div>';
       } else {
         h += '<div class="l2-card l2-resc"><div class="l2-resh"><span class="l2-big2">' + (r.ov == null ? '—' : r.ov + '%') + '</span><span><b>Нийт дүн</b><br>' +
-          (c.n ? c.n + ' асуултаас ' + (c.ok ? c.ok + ' нь эхний оролдлогоор зөв байлаа.' : 'эхний оролдлогоор зөв хариулт гараагүй.') : 'Энэ удаа асуултад хариулаагүй.') + '</span></div>' +
+          (c.n ? (c.n - sk) + ' хариулсан асуултаас ' + (c.ok ? c.ok + ' нь эхний оролдлогоор зөв байлаа.' : 'эхний оролдлогоор зөв хариулт гараагүй.') : 'Энэ удаа асуултад хариулаагүй.') + '</span></div>' +
           (r.ov != null ? '<p>' + esc(cheer(r.ov)) + '</p>' : '') +
-          (sk ? '<p class="l2-mute">Та ' + sk + ' асуултыг алгассан. Алгассан асуултыг зөвд тооцоогүй.</p>' : '') +
+          (sk ? '<p class="l2-mute">Та ' + sk + ' асуултыг алгассан. Алгассан асуултыг буруу гэж тооцохгүй, дүнд оруулаагүй.</p>' : '') +
           barsHtml(r) + '<p class="l2-mute">Нийт дүнд зөвхөн асуултын хариулт орно. Ярих чадварыг тусад нь харуулна. ' + BAND_NOTE + '</p></div>';
       }
       if (prev && prev.ov != null) h += '<p class="l2-note">Та энэ хичээлийг өмнө нь дуусгасан. «Миний ахиц» хэсэгт анхны оролдлогын дүн (' + prev.ov + '%) хадгалагдана.</p>';
@@ -2774,6 +2791,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           (idx >= 0 ? fmt(reco.replace('{t}', plain(R.steps[idx].title))) : 'Өдрийн давтлагаа өдөр бүр хийгээрэй.') + '</p>' +
           (idx >= 0 ? '<button type="button" class="l2-wide" data-a="redo" data-i="' + idx + '">' + nw((idx + 1) + '-р алхмыг дахин хийх') + '</button>' : '') + '</div>';
       } else if (r.ov != null) h += '<div class="l2-card l2-next"><h3>Дараа нь</h3><p>Дүнтэй бүх чадвар 80% ба түүнээс дээш байна. Сайн байна! Дараагийн хичээлээ үргэлжлүүлээрэй.</p></div>';
+      var uxSee = [], uxSeen = {};   /* REP4 §19.3 */
+      R.steps.forEach(function (x) { (x.see || []).forEach(function (y) { if (y && /^g:/.test(y.to) && !uxSeen[y.to]) { uxSeen[y.to] = 1; uxSee.push(y); } }); });
+      if (uxSee.length) h += seeHtml(uxSee.slice(0, 4)).replace('Холбоотой: дэлгэрэнгүй үзэх', 'Энэ хичээлийн дүрмийг давтах (Дүрмийн сан)');
       if (added) h += '<p class="l2-note">Алдсан асуултын ' + added + ' хэллэгийг өнөөдрийн давтлагад нэмлээ.</p>';
       if (s.scope === 'unit' && INDEX) {
         var rows = (INDEX.lessons || []).filter(function (m) { return m.unit === R.L.unit && !xKind(m); }).map(function (m) {
@@ -3267,7 +3287,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           var m = meta(id); if (!m) return '';
           var uh = m.unit !== c4u && m.kind !== 'exam' ? '<h3 class="l2-unith">' + esc(ztC4Unit(m)) + '</h3>' : ''; if (m.kind !== 'exam') c4u = m.unit;
           var open = isOpen(id), done = lessonComplete(id), p = P.pos[id];
-          var sub = (open || done) && exSub(m) ? exSub(m) : done ? '✓ Дууссан' : !open ? '🔒 ' + lockReason(id) : P.done[id] && m.hasHw ? 'Гэрийн даалгавар үлдсэн' : p && p.i > 0 && !p.fin ? (p.i + 1) + '-р алхамд зогссон' : (m.minutes || 15) + ' минут';
+          var sub = (open || done) && exSub(m) ? exSub(m) : done ? (P.res[id] && P.res[id].ov == null && A.partOf(P.res[id]) ? '⚠ Дутуу: алгассан асуулттай' : '✓ Дууссан') : !open ? '🔒 ' + lockReason(id) : P.done[id] && m.hasHw ? 'Гэрийн даалгавар үлдсэн' : p && p.i > 0 && !p.fin ? (p.i + 1) + '-р алхамд зогссон' : (m.minutes || 15) + ' минут';
           var cur = id === olc && !done;   // owner_layout v1: одоогийн хичээл
           return uh + '<button type="button" class="l2-li' + (done ? ' done' : '') + (open ? '' : ' lock') + (cur ? ' cur' : '') + '" data-a="open" data-l="' + esc(id) + '"' + (open ? '' : ' aria-disabled="true"') + (cur ? ' aria-current="step"' : '') + ' aria-label="' + esc(ztC4Lab(m) + '. ' + m.title + (cur ? '. ' + olT('list.cur') : '')) + '">' +
             '<span class="l2-code" aria-hidden="true">' + esc(m.no || ztC4Lab(m)) + '</span><span class="l2-lit"><b>' + esc(m.title) + '</b><small>' + esc((cur ? olT('list.cur') + ' · ' : '') + (ztC4Tag(m) ? ztC4Tag(m) + ' · ' : '') + sub) + '</small></span></button>' +

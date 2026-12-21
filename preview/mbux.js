@@ -87,6 +87,10 @@
       '<li data-zb="ux.mb.week" data-zbt="' + esc(t('ux.mb.week')) + '" class="ux-f-w">' + esc(t('ux.mb.week', { n: wk })) + '</li>' +
       (sk ? '<li data-zb="ux.mb.streak" data-zbt="' + esc(t('ux.mb.streak')) + '" class="ux-f-s">' + esc(t('ux.mb.streak', { n: sk })) + '</li>' : '<li data-zb="ux.mb.streak0" class="ux-f-s">' + esc(t('ux.mb.streak0')) + '</li>') +
       '</ul></div>';
+    var uxTok = null; try { uxTok = g.localStorage.getItem('ztt:token'); } catch (e) {}   /* model5v §19.4 */
+    if (!uxTok && !rl.done) h = '<div class="ux-guest" style="padding:4px 2px;line-height:1.5"><p><b>Та одоогоор нэвтрээгүй байна.</b></p><p>Хичээл үзвэл ахиц тань энэ төхөөрөмжид хадгалагдана. ' +
+      'Google бүртгэлээрээ нэвтэрвэл ахиц тань бүх төхөөрөмж дээр хадгалагдаж, хиймэл оюун ярианы бичлэгийг тань шалгана.</p>' +
+      '<p><a class="mb-btn" href="lesson2.html#u0_0">Туршилтын хичээлээс эхлэх</a></p></div>';
     var top = $('.ux-sumtop', sum);
     if (!top) { top = doc.createElement('div'); top.className = 'ux-sumtop'; sum.insertBefore(top, sum.firstChild); }
     if (top.getAttribute('data-h') !== h) { top.innerHTML = h; top.setAttribute('data-h', h); }

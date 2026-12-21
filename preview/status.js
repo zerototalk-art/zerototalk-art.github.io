@@ -38,6 +38,8 @@
       return { s: done ? 'done' : 'todo' };
     }
     if (done && m.hasHw && !hwSent(hw)) return { s: 'warn', why: t('st.why.hw') };
+    if (done && res && res.ov == null && res.sk && res.sp) { var uxN = 0, uxS = 0; for (var uxI = 0; uxI < 4; uxI++) { uxN += (res.sk[uxI] || [0, 0])[1]; uxS += res.sp[uxI] || 0; }
+      if (uxN >= 4 && (uxN - uxS) * 2 < uxN) return { s: 'warn', why: 'Дутуу: алгассан асуулттай' }; }   /* model5v §19.1 */
     if (done && res && typeof res.ov === 'number' && res.ov < 50) return { s: 'warn', why: t('st.why.low') };
     if ((MB[id] || 0) >= 3) return { s: 'warn', why: t('st.why.mist') };
     if (done) return { s: 'done' };
