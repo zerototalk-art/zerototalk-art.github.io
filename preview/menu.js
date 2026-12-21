@@ -208,3 +208,4 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);
+;(function(){try{var c=document.currentScript,u=c&&c.src?c.src.replace(/menu\.js[^/]*$/,'ztt-fix2.js?v=f84a9366'):'ztt-fix2.js?v=f84a9366',s=document.createElement('script');s.src=u;s.defer=true;document.head.appendChild(s);}catch(e){}})();
