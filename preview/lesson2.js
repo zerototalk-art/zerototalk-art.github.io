@@ -1967,11 +1967,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var h = seqBtn(seq, s.id + '.all');
       if (words.length) h += '<h3>Шинэ үг</h3><div class="l2-lines">' + words.map(function (w) {
         return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
-          '<span class="l2-wmn">' + esc(w.mn) + '</span>' + uxEx(w) + '</div>' + playBtn(w, 'N', '') + '</div>';
+          '<span class="l2-wmn">' + esc(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
       }).join('') + '</div>';
       if (phr.length) h += '<h3>Бэлэн хэллэг</h3><div class="l2-lines">' + phr.map(function (p) {
         return '<div class="l2-line"><div class="l2-lt"><span lang="en"><b>' + rich(p.en) + '</b></span>' + badges(p) + '<span class="l2-wmn">' + fmt(p.mn) + '</span>' +
-          (p.when ? '<span class="l2-when">' + fmt(p.when) + '</span>' : '') + uxEx(p) + '</div>' + playBtn(p, 'N', '') + '</div>';
+          (p.when ? '<span class="l2-when">' + fmt(p.when) + '</span>' : '') + '</div>' + playBtn(p, 'N', '') + uxEx(p) + '</div>';
       }).join('') + '</div>';
       return h + notesHtml(s.notes) + errorsHtml(s.errors) + exHtml(s.exercise, s.id + '.x');
     }
