@@ -865,3 +865,8 @@ html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 #l2 .ux-ring0 b { color: #8A90A2; }
 #l2 .l2-you .l2-mic { border-radius: 50% !important; width: 96px !important; height: 96px !important; min-width: 96px; padding: 0 !important; background: var(--blue, #1F6FEB) !important; border: 0 !important; color: #fff; }
 #l2 .l2-you .l2-mic.l2-rec, #l2 .l2-you .l2-mic[aria-pressed="true"] { background: #D92D20 !important; }
+/* эзэн 10:42: компьютерт «🎤 Бичлэг хийх» бичиг давхар гарч байсан — зөвхөн дугуй микрофон + «Дарж ярь» */
+#l2 .l2-you .l2-mic { font-size: 0 !important; line-height: 0 !important; color: transparent !important; overflow: visible; }
+#l2 .l2-you .l2-mic::before { font-size: 40px !important; line-height: 96px !important; color: #fff; }
+#l2 .l2-you .l2-mic::after { line-height: 1.2 !important; }
+#l2 .l2-you { max-width: 560px; margin-left: auto; margin-right: auto; }
