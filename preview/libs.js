@@ -529,7 +529,8 @@
     var about = doc.querySelector('.ol-about');
     if (KIND === 'g') {
       var id = hashArg('g'), f = id && byId(items, id);
-      if (f && !locked(idxIn(items, f.it)) && lvOpen(lvOf(f.it)) && !f.it.soon) { node = gItem(f.it); h = node.querySelector('h2'); } else node = gList(items);
+      var uxTry = false; try { uxTry = ['g11', 'g13'].indexOf(id) >= 0 && /lesson2\.html#u0_0/.test(g.sessionStorage.getItem('ztt_bk') || ''); } catch (e) {}   /* ux1: туршилтын хичээлийн дүрмийн карт */
+      if (f && (uxTry || !locked(idxIn(items, f.it))) && lvOpen(lvOf(f.it)) && !f.it.soon) { node = gItem(f.it); h = node.querySelector('h2'); } else node = gList(items);
     } else if (KIND === 'r') {
       var rid = hashArg('r'), rf = rid && byId(items, rid);
       if (rf && !rf.it.soon) {

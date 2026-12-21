@@ -524,6 +524,16 @@
      "say": "Don't turn left here.",
      "aid": "u5_3.s2.x01"
     }
+   ],
+   "see": [
+    {
+     "to": "g:g11",
+     "label": "Дүрмийн сан: захирах өгүүлбэр (Turn left. Don't…)"
+    },
+    {
+     "to": "g:g13",
+     "label": "Дүрмийн сан: байршлын угтвар үг (next to, opposite…)"
+    }
    ]
   },
   {

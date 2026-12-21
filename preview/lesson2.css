@@ -844,3 +844,7 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 #l2 .ux-pay { text-align: left; }
 #l2 .ux-pay .ux-crown { font-size: 40px; text-align: center; }
 #l2 .ux-pay h3 { text-align: center; font-size: 22px; margin: 4px 0 10px; }
+/* эзэн 09:24: алхмын мэдээлэл тод харагдах; танилцуулгын зураг бүтнээрээ */
+#l2 > .l2-pname { font-size: 16px; font-weight: 700; color: var(--ink, #1E2140); background: #EAF2FF; display: inline-block; padding: 4px 12px; border-radius: 999px; margin: 8px 0 4px; }
+#l2 .ux-introimg { background: #E8F1E2; border-radius: 14px; }
+#l2 .ux-introimg img { object-fit: contain !important; max-height: 240px; width: 100%; height: auto; }
