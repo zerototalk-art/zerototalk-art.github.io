@@ -860,3 +860,6 @@ html.lf2-ptr .l2 input:focus,html.lf2-ptr .l2 textarea:focus{outline:none;border
 }
 html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 #l2 > .ux-intro { grid-column: 1 / -1; max-width: none !important; }
+/* ChatGPT 09:46: ярианы ерөнхий асуултууд нэг нэгээр (эхний хариулаагүй асуулт л харагдана; хариулсан нь тайлбартайгаа үлдэнэ) */
+#l2 .l2-step[data-type="dialogue"] .l2-item[data-open] ~ .l2-item[data-open] { display: none; }
+#l2 .ux-ring0 b { color: #8A90A2; }

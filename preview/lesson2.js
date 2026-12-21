@@ -5854,8 +5854,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         }
         if (n) {
           var pc = Math.round(100 * ok / n);
-          h += '<div class="ux-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '%"><b>' + pc + '%</b></div>' +
-            '<p class="hf-score"><b>' + n + ' асуултаас ' + ok + ' нь эхний оролдлогоор зөв.</b></p>' +
+          var none0 = n - sp === 0;   /* ux1: огт хариулаагүй бол 0% биш «Үнэлэх боломжгүй» */
+          h += (none0 ? '<div class="ux-ring ux-ring0" style="--p:0" role="img" aria-label="Үнэлэх боломжгүй"><b>—</b></div><p class="hf-score"><b>Үнэлэх боломжгүй: ' + n + ' асуултад хариулаагүй байна.</b></p>'
+            : '<div class="ux-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '%"><b>' + pc + '%</b></div>' +
+            '<p class="hf-score"><b>' + n + ' асуултаас ' + ok + ' нь эхний оролдлогоор зөв.</b></p>') +
             '<p class="hf-scale ux-verdict">' + (n - sp === 0 ? 'Энэ удаа асуултад хариулаагүй байна.' : pc >= 80 ? 'Сайн байна! 80%-иас дээш авлаа.' : '80%-д хүрвэл сайн. Доорх «Алдаагаа засъя» хэсгийг үзээд давтаарай.') + '</p>' +
             '<ul class="ux-cnt"><li><span class="ux-ok">Эхний оролдлогоор зөв</span><b>' + ok + '</b></li>' +
             '<li><span class="ux-bad">Алдаатай (дахин оролдсон)</span><b>' + (n - ok - sp) + '</b></li>' +

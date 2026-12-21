@@ -390,7 +390,7 @@
       show('rec', head(!!modelText) + modelBox() +
         '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Бичлэг хийж байна.</b> Англиар чанга, тод яриарай.</p>' +
         '<div class="ztr-time" id="ztr-t" aria-live="off">0:00 / ' + mmss(maxSec) + '</div><div class="ztr-bar"><i id="ztr-b"></i></div>' +
-        '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.' + (autoStop ? '<span id="ztr-as" hidden> Ярьж дуусмагц бичлэг өөрөө зогсоно.</span>' : '') + '</p>' +
+        '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.' + (autoStop ? '<span id="ztr-as" hidden> Ярьж дуусаад «Дууслаа» товчийг дарна. Дарахгүй бол таныг чимээгүй болоход бичлэг өөрөө зогсоно.</span>' : '') + '</p>' +
         '<p class="ztr-ins" id="ztr-w" aria-live="polite"></p>' +
         (S.sr ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньж байна:</p><p id="ztr-tr" lang="en"></p>' : '') +
         '<button type="button" class="ztr-pri" data-z="stop" data-focus>' + (autoStop ? '<span aria-hidden="true">■</span> Дууслаа' : 'Зогсоох') + '</button>');
