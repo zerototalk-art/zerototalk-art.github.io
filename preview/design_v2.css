@@ -210,3 +210,13 @@ html body.zt-v2 .vc-grid>.zs-legend{grid-column:1/-1;flex-wrap:wrap}
   html body.zt-v2 .zt-split>.zt-side .tk-login{margin-top:14px}
   html body.zt-v2 main.tk-main{max-width:1240px!important}
 }
+
+/* ===== ux1 layout (эзэн 2026-12-21 08:23): компьютерт бүх хэсгийн өргөн нэг стандарт — нүүр хуудастай ижил (1320px) ===== */
+@media (min-width: 1040px) {
+  html body.zt-v2 main, html body.zt-v2 main.zl-main, html body.zt-v2 main.tk-main, html body.zt-v2.pg-member main#app, html body.zt-v2.pg-member main, html body.zt-v2 main:has(#ux-mb), html body.zt-v2 main:has(#ol-list) { max-width: 1320px !important; width: 100% !important; box-sizing: border-box; margin-left: auto !important; margin-right: auto !important; }
+  html body.zt-v2 main#pl > .l2-card { max-width: none; }
+  /* Хичээлийн алхам: утасных шиг нарийн биш, гэхдээ уншихад тохиромжтой */
+  html body.zt-v2 main#l2.l2-ot { max-width: 1040px !important; }
+}
+/* Асуултын зураг (газрын зураг): харьцаа алдагдахгүй, том */
+#l2 .l2-qimg img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 520px !important; display: block; margin: 0 auto; object-fit: contain; }
