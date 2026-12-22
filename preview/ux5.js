@@ -39,6 +39,21 @@
       var bd = doc.createElement('div'); bd.className = 'zt-fold-body'; d.appendChild(bd);
       ex.insertBefore(d, ps[2]); for (var i = 2; i < ps.length; i++) bd.appendChild(ps[i]);
     });
+    // ux6: дүрмийн хүснэгт 5-аас олон мөртэй бол эхний 4 мөр, бусад нь «+ Бусад хэлбэр (N)» дотор (тэр алхамдаа нээгдэнэ)
+    if (sec.querySelector('.l2-explain')) each(sec, 'table.l2-table', function (tb) {
+      if (tb.getAttribute('data-ux6')) return; tb.setAttribute('data-ux6', '1');
+      var rows = tb.querySelectorAll('tbody > tr'); if (rows.length <= 5) return;
+      for (var i = 4; i < rows.length; i++) rows[i].style.display = 'none';
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'l2-link ux6-more'; b.textContent = '+ Бусад хэлбэр (' + (rows.length - 4) + ')';
+      b.addEventListener('click', function () { var open = b.getAttribute('aria-expanded') === 'true'; for (var j = 4; j < rows.length; j++) rows[j].style.display = open ? 'none' : ''; b.setAttribute('aria-expanded', open ? 'false' : 'true'); b.textContent = (open ? '+ Бусад хэлбэр (' : '− Хураах (') + (rows.length - 4) + ')'; });
+      b.setAttribute('aria-expanded', 'false');
+      var wrap = tb.closest ? (tb.closest('.l2-tw') || tb) : tb; wrap.parentNode.insertBefore(b, wrap.nextSibling);
+    });
+    // ux6: дүнгийн дэлгэц — гэрийн даалгавартай, дутуу биш бол «Дуусгах» нь дараагийн алхмыг хэлнэ
+    if (!sec.querySelector('.ux-part')) each(sec, '.l2-card > h3', function (h) {
+      if (h.textContent !== 'Гэрийн даалгавар') return;
+      each(root, '.l2-nav [data-a="next"]', function (b) { if (b.textContent === 'Дуусгах') b.textContent = 'Дуусгаад гэрийн даалгавар руу'; });
+    });
     // Тоглоомын давхар толгой
     if (sec.querySelector('.gp-sumh')) { each(sec, '.gp-cta', hide); each(sec, '.pl-kick', hide); }
     // Нэг алхамд нэг «Сонсох»: яриа (playall) ба дүрд тоглолт (rp-start)-д тоолуурын товчийг нуух
