@@ -175,7 +175,15 @@
         'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон) гэснийг асаагаарай.',
         RELOAD,
         'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app» гэснийг сонгоорой.'] };
-      return { msg: no, steps: ['Хаягийн мөрний зүүн талын тэмдгийг дараад микрофоныг зөвшөөрөөрэй.', RELOAD] };
+      var mac = /Mac/.test((global.navigator && global.navigator.platform) || ''), sys = /system/i.test(String((err && err.message) || ''));   /* mic_desk_v1 */
+      var osStep = mac ? 'Компьютерийн тохиргоо: System Settings → Privacy & Security → Microphone хэсэгт хөтчөө (Chrome) асаагаарай. Дараа нь хөтчөө хаагаад дахин нээгээрэй.'
+        : 'Компьютерийн тохиргоо: Settings → Privacy & security → Microphone хэсэгт «Microphone access» ба «Let desktop apps access your microphone»-ыг асаагаарай. Дараа нь хөтчөө хаагаад дахин нээгээрэй.';
+      if (sys) return { msg: 'Компьютерийн тохиргоо хөтчид микрофон ашиглахыг хориглосон байна.', steps: [osStep, RELOAD] };
+      return { msg: no, steps: [
+        'Хаягийн мөрний зүүн талын тэмдгийг (ⓘ эсвэл тохиргооны дүрс) дараарай.',
+        '«Микрофон» (Microphone) гэснийг «Зөвшөөрөх» (Allow) болгоорой. Асуултыг хэд хэдэн удаа хаасан бол хөтөч дахин асуухгүй тул эндээс өөрөө зөвшөөрнө.',
+        RELOAD,
+        'Тэгээд ч ажиллахгүй бол: ' + osStep] };
     }
     if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError')
       return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоорой.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоорой.', steps: [] };
