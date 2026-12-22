@@ -1974,7 +1974,12 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       else if (s.newWords === 'none') words = [];
       var seq = words.concat(phr).map(function (w) { return { o: pobj(w, 'N') }; });
       var h = seqBtn(seq, s.id + '.all');
-      if (words.length) h += '<h3>Шинэ үг</h3><div class="l2-lines">' + words.map(function (w) {
+      var uxRg = words.filter(function (w) { return w.recog; }); if (uxRg.length) words = words.filter(function (w) { return !w.recog; });   /* fix4 Б */
+      var uxRgH = uxRg.length ? '<h3>Таньж мэдэхэд хангалттай</h3><p class="l2-when">Эдгээр үгийг уншиж, сонсоод ойлгоход л хангалттай. Цээжлэх шаардлагагүй.</p><div class="l2-lines">' + uxRg.map(function (w) {
+        return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
+          '<span class="l2-wmn">' + esc(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
+      }).join('') + '</div>' : '';
+      if (words.length) h += '<h3>' + (uxRg.length ? 'Цээжлэх үг' : 'Шинэ үг') + '</h3><div class="l2-lines">' + words.map(function (w) {
         return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
           '<span class="l2-wmn">' + esc(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
       }).join('') + '</div>';
@@ -1982,7 +1987,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         return '<div class="l2-line"><div class="l2-lt"><span lang="en"><b>' + rich(p.en) + '</b></span>' + badges(p) + '<span class="l2-wmn">' + fmt(p.mn) + '</span>' +
           (p.when ? '<span class="l2-when">' + fmt(p.when) + '</span>' : '') + '</div>' + playBtn(p, 'N', '') + uxEx(p) + '</div>';
       }).join('') + '</div>';
-      return h + notesHtml(s.notes) + errorsHtml(s.errors) + exHtml(s.exercise, s.id + '.x');
+      return h + (typeof uxRgH === 'string' ? uxRgH : '') + notesHtml(s.notes) + errorsHtml(s.errors) + exHtml(s.exercise, s.id + '.x');
     }
     function canDoFor(s) {
       if (s.scope !== 'unit' || !INDEX) return R.L.canDo || [];
