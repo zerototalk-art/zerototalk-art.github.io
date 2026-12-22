@@ -487,7 +487,7 @@ button:disabled{opacity:.6;cursor:default}
       var k = c.id === 'all' ? items.length : items.filter(function (it) { return it.cat === c.id; }).length;
       return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (st.cat === c.id) + '">' + esc(c.mn) + ' · ' + k + '</button>';
     }).join('');
-    var lv = [['all', 'Бүх түвшин']].concat(['A0', 'A1', 'A2'].map(function (x) { return [x, D.levels[x]]; }));
+    var lv = [['all', 'Бүх түвшин']].concat(['A0', 'A1', 'A2', 'B1', 'B2'].map(function (x) { return [x, D.levels[x]]; }));
     document.getElementById('lvls').innerHTML = lv.map(function (x) { return '<button type="button" data-lv="' + x[0] + '" aria-pressed="' + (st.lv === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('');
   }
   function openItem(id, scroll) {
