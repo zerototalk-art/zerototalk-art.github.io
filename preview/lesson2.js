@@ -84,6 +84,29 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function looseApos(x) { return x.replace(/'/g, '').replace(/\b([a-z]+) (s|m|re)\b/gi, '$1$2'); }
   // → 'cyr' | true | 'apos' (зөвхөн ' дутуу) | 'typo' (5+ үсэгтэй нэг үгэнд нэг үсгийн алдаа) | false
   // strict: үсэглэх даалгавар (letterTiles) — үсгийн алдааг зөвд тооцохгүй
+  /* fix4 E: товчлолыг үг бүрээр задлах — 'd, 's хоёрдмол утгатай тул хувилбар бүрийг үүсгэнэ */
+  function uxTok(w) {
+    var m;
+    if (w === "can't" || w === 'cannot') return ['cannot', 'can not'];
+    if (w === "won't") return ['will not']; if (w === "shan't") return ['shall not']; if (w === "i'm") return ['i am'];
+    if ((m = /^(\w+)n't$/.exec(w))) return [m[1] + ' not'];
+    if ((m = /^(\w+)'re$/.exec(w))) return [m[1] + ' are'];
+    if ((m = /^(\w+)'ve$/.exec(w))) return [m[1] + ' have'];
+    if ((m = /^(\w+)'ll$/.exec(w))) return [m[1] + ' will'];
+    if ((m = /^(i|you|we|they|he|she|it|there|that|who)'d$/.exec(w))) return [m[1] + ' would', m[1] + ' had'];
+    if ((m = /^(he|she|it|there|that|what|who|where|here|how)'s$/.exec(w))) return [m[1] + ' is', m[1] + ' has'];
+    if (w === "let's") return ['let us'];
+    return [w];
+  }
+  function uxContr(s) {
+    var out = [''];
+    String(s || '').split(' ').forEach(function (w) {
+      var alts = uxTok(w), nx = [];
+      out.forEach(function (x) { alts.forEach(function (a) { if (nx.length < 32) nx.push(x ? x + ' ' + a : a); }); });
+      out = nx;
+    });
+    return out;
+  }
   function typedOk(val, answers, cs, strict) {
     if (hasCyr(val)) return 'cyr';
     // Тоо, үнэ: 3000 = 3,000 = 3 000 = 3.000 = 3000₮ = 3000 tugriks (u3_ux S4, u3_engine_needs 7)
@@ -98,6 +121,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (strict || cs) return false;   // case: true — том, жижиг үсгийг шалгаж буй даалгавар
     var lv = looseApos(v);
     if (list.some(function (a) { return looseApos(a) === lv; })) return 'apos';
+    var uxCv = uxContr(v); if (list.some(function (a) { return uxContr(a).some(function (x) { return uxCv.indexOf(x) >= 0; }); })) return true;   /* fix4 E */
     var vw = lv.split(' ');
     var near = list.some(function (a) {
       var aw = looseApos(a).split(' '), typos = 0;
