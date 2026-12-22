@@ -16,7 +16,7 @@
       var b = doc.createElement('button'); b.type = 'button'; old.appendChild(b);
       b.addEventListener('click', function () { ul.setAttribute('data-dv2t', ul.getAttribute('data-dv2t') === 'open' ? '' : 'open'); apply(ul); });
     }
-    var tx = open ? 'Хураах' : 'Бүгдийг харах (' + items.length + ')'; if (old.firstChild.textContent !== tx) old.firstChild.textContent = tx;
+    var tx = open ? 'Хураах' : 'Бүх сэдвийг харах (' + items.length + ')';   /* site7 */ if (old.firstChild.textContent !== tx) old.firstChild.textContent = tx;
     if (ul.lastChild !== old) ul.appendChild(old);
   }
   function split() {

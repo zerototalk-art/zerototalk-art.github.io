@@ -72,7 +72,7 @@
     var list = doc.querySelector('.l2-list');
     if (list) {
       var lis = list.querySelectorAll('.l2-li[data-l]');
-      for (var i = 0; i < lis.length; i++) { var s0 = lesson(lis[i].getAttribute('data-l'), P, MB); if (s0.s === 'todo' && lis[i].classList.contains('lock')) s0 = { s: '' }; mark(lis[i], s0, { host: '.l2-lit', noDoneBadge: true }); }   // 🔒 түгжээтэйд «Үзээгүй» тавихгүй
+      for (var i = 0; i < lis.length; i++) { var s0 = lesson(lis[i].getAttribute('data-l'), P, MB); if (s0.s === 'todo' && (lis[i].classList.contains('lock') || lis[i].classList.contains('cur'))) s0 = { s: '' };   /* site7: одоогийн мөрөнд ч */ mark(lis[i], s0, { host: '.l2-lit', noDoneBadge: true }); }   // 🔒 түгжээтэйд «Үзээгүй» тавихгүй
       if (lis.length) addLegend(list, list.getAttribute('data-lockn'));
     }
     // Миний булан: бүлгийн мөр, үзсэн хичээлүүд

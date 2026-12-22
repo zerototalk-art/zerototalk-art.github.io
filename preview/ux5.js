@@ -25,6 +25,9 @@
     if (sec.querySelector('.l2-recalls')) { each(sec, '.l2-unit', hide); each(sec, '.l2-goal', hide); }
     // «Асуулт 1 / 5» байхад картын «1.» дугаар давхар
     each(sec, '.l2-mnq', function (q) { if (!q.getAttribute('data-ux5')) { var tx = q.firstChild; if (tx && tx.nodeType === 3 && /^\d+\.\s/.test(tx.nodeValue)) tx.nodeValue = tx.nodeValue.replace(/^\d+\.\s/, ''); q.setAttribute('data-ux5', '1'); } });
+    // ux9: «(хүсвэл)» гэсэн сонголтот жагсаалтад монгол орчуулга шууд харагдана (мөр бүрийг дарах шаардлагагүй)
+    var hh = sec.querySelector('h2') || root.querySelector('.l2-h');
+    if (hh && /\(хүсвэл\)/.test(hh.textContent)) each(sec, 'details.l2-mean', function (d) { if (!d.getAttribute('data-ux9')) { d.open = true; d.setAttribute('data-ux9', '1'); } });
     // Хичээлийн дундаас гаргадаг холбоос: зөвхөн дүнгийн дэлгэцэд
     each(sec, 'aside.l2-see', function (a) { var h = a.querySelector('h3'); if (h && /^Холбоотой/.test(h.textContent)) hide(a); });
     // «⚠️ Анхаар» байвал эвхэгдсэн давхар алдааны хэсэг

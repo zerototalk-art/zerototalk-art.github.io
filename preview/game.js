@@ -469,7 +469,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function ctaVal(k, n) { return CTA[k] ? CTA[k][1](n) : ''; }
   var CH_NOUN = { race: 'үгсээр', match: 'үгсээр', spell: 'үгсээр', listen: 'үгсээр', sent: 'өгүүлбэрүүдээр', quiz: 'асуултуудаар' };
   // Шат ахих тусам нээгдэх хувилбар (design S7)
-  var UNLOCK = { match: [3, 'Зэрэг 3 болоход нээгдэнэ: сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Зэрэг 5 болоход нээгдэнэ: зөвхөн дуудлага төстэй үгсээс сонгоно.'] };
+  var UNLOCK = { match: [3, 'Нэмэлт тойрог: зэрэг 3 болоход нээгдэнэ — сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Хүнд хувилбар: зэрэг 5 болоход нээгдэнэ — зөвхөн дуудлага төстэй үгсээс сонгоно.'] };   // site7: тоглоом бүхэлдээ биш, нэмэлт хэсэг л түгжээтэй
   function lv() { return C.level(num(sget('xp', 0))).lv; }
   function appMn() { var a = appName(); return ({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[a] || a; }   // дэлгэцэнд монголоор (stat-д латинаар)
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }

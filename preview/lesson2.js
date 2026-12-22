@@ -1,8 +1,10 @@
 /* ux1_v1 */
 /* core4 (2026-12-06): суралцагчид «Хичээл N», «N-р шалгалт», «Бүлэг N: нэр» (A/Б/В/Г/Д код дотооддоо). */
 function ztC4Lab(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && (m.exam.label || m.exam.n)) || String(m.code || '').replace(/\D/g, '')) + '-р шалгалт'; if (m.kind === 'try' || m.code === '\u2605') return 'Туршилтын хичээл'; return m.no ? 'Хичээл ' + m.no : String(m.code || ''); }
-function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && (m.exam.label || m.exam.n)) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return m.no ? m.no + '-р' : String(m.code || ''); }
-function ztC4Short(m) { return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }
+function ztC4Ref(m) { if (!m) return ''; if (m.kind === 'exam') return ((m.exam && (m.exam.label || m.exam.n)) || String(m.code || '').replace(/\D/g, '')) + '-р'; if (m.kind === 'try' || m.code === '\u2605') return 'туршилтын'; return (m.kind === 'review' || /(?:^|_)u\d+_\d+$/.test(m.id || '')) ? ztU7Ref(m) : m.no ? m.no + '-р' : String(m.code || ''); }   // fix10
+function ztC4Short(m) { var r = /(?:^|_)u(\d+)_(\d+)$/.exec((m && m.id) || ''), d = /(?:^|_)d(\d)$/.exec((m && m.id) || ''); if (m && m.kind !== 'exam' && r) return r[1] + '.' + r[2]; if (m && m.kind === 'review' && d) return 'Д' + d[1]; return m && m.no && m.kind !== 'exam' ? String(m.no) : ztC4Lab(m); }   // fix10: «2.1» = Бүлэг 2, 1-р хичээл
+function ztU7(m) { if (!m) return ''; if (m.kind === 'try') return 'Туршилтын хичээл'; if (m.kind === 'exam') return m.title || ''; if (m.kind === 'review') return 'Бүлэг ' + m.unit + ', давтлагын хичээл'; var r = /(?:^|_)u(\d+)_(\d+)$/.exec(m.id || ''); return r ? 'Бүлэг ' + r[1] + ', ' + r[2] + '-р хичээл' : 'Бүлэг ' + m.unit; }   // site7: «Бүлэг U, N-р хичээл»
+function ztU7Ref(m) { if (!m) return ''; if (m.kind === 'try' || m.kind === 'exam') return ztC4Ref(m); return m.kind === 'review' ? 'Бүлэг ' + m.unit + ', давтлагын' : ztU7(m).replace(/ хичээл$/, ''); }   // site7
 function ztC4Unit(m) { return m && m.unit != null ? 'Бүлэг ' + m.unit + (m.unitName ? ': ' + m.unitName : '') : ''; }
 function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : ''; }
 /* Zero to Talk — хичээлийн шинэ хөдөлгүүр (ZTTL2) v1.1. Хичээлийн бүтэц: ztt-lesson/2 (content2/SCHEMA.md).
@@ -2903,7 +2905,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var x = best || doneT; if (!x) return null;
       var m = meta(x.lid), n = Number(String(x.sid).replace(/\D/g, '')) || 1, L = LESSONS[x.lid], st = null;
       if (L && L.steps) L.steps.forEach(function (s) { if (s.id === x.sid) st = s; });
-      var tx = (si === 3 && st && !hasShadow(st) ? PLAN_PICK : PLAN[si]).replace('{c}', ztC4Ref(m)).replace('{n}', n);
+      var tx = (si === 3 && st && !hasShadow(st) ? PLAN_PICK : PLAN[si]).replace('{c}', ztU7Ref(m)).replace('{n}', n);
       return { t: tx, a: 'open', l: x.lid, s: x.sid, b: n + '-р алхмыг нээх', min: PLAN_MIN[si], done: !best };
     }
     function dailyPlan(pf) {
@@ -2919,9 +2921,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var nu = nextUp();
       if (nu) {
         var m = meta(nu.id), p = P.pos[nu.id];
-        if (nu.kind === 'hw') out.push({ t: 'Гэрийн даалгавар (10 минут): ' + ztC4Lab(m) + ' «' + m.title + '» хичээлийн гэрийн даалгавраа илгээгээрэй.', a: 'hw', l: nu.id, b: 'Гэрийн даалгавар хийх', min: 10 });
-        else if (p && p.i > 0 && !p.fin) out.push({ t: 'Хичээл: ' + ztC4Lab(m) + ' «' + m.title + '» хичээлийн ' + (p.i + 1) + '-р алхмаас үргэлжлүүлээрэй.', a: 'open', l: nu.id, b: 'Үргэлжлүүлэх', min: Math.max(5, Math.round((m.minutes || 15) / 2)) });
-        else out.push({ t: 'Шинэ хичээл (' + (m.minutes || 15) + ' минут): ' + ztC4Lab(m) + ' «' + m.title + '» хичээлийг үзээрэй.', a: 'open', l: nu.id, b: 'Хичээлийг эхлэх', min: m.minutes || 15 });
+        if (nu.kind === 'hw') out.push({ t: 'Гэрийн даалгавар (10 минут): ' + ztU7(m) + ' — ' + m.title + (/[.?!…]$/.test(m.title || '') ? ' ' : '. ') + 'Гэрийн даалгавраа илгээгээрэй.', a: 'hw', l: nu.id, b: 'Гэрийн даалгавар хийх', min: 10 });
+        else if (p && p.i > 0 && !p.fin) out.push({ t: 'Хичээл: ' + ztU7(m) + ' — ' + m.title + (/[.?!…]$/.test(m.title || '') ? ' ' : '. ') + (p.i + 1) + '-р алхмаас үргэлжлүүлээрэй.', a: 'open', l: nu.id, b: 'Үргэлжлүүлэх', min: Math.max(5, Math.round((m.minutes || 15) / 2)) });
+        else out.push({ t: 'Шинэ хичээл (' + (m.minutes || 15) + ' минут): ' + ztU7(m) + ' — ' + m.title + (/[.?!…]$/.test(m.title || '') ? '' : '.'), a: 'open', l: nu.id, b: 'Хичээлийг эхлэх', min: m.minutes || 15 });
       }
       return { tasks: out, weak: w, min: out.reduce(function (s, x) { return s + (x.done ? 0 : x.min || 0); }, 0) };
     }
@@ -3264,7 +3266,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     function ux6Name(m) {   // site6a (ux_a 4, 11): «Бүлэг 0, 1-р хичээл» — Миний булан, нүүртэй ижил
       if (!m) return ''; if (m.kind === 'try') return olT('top.try'); if (m.kind === 'exam') return ztC4Lab(m);
-      return 'Бүлэг ' + m.unit + (m.no ? ', ' + m.no + '-р хичээл' : '');
+      return ztU7(m);   // site7: id-аас (u1_1 → Бүлэг 1, 1-р хичээл)
     }
     function olCur(nu, tid) {
       if (nu) return nu.id;
@@ -3285,7 +3287,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         h += olL('p', 'top.out', null, 'ol-out') + '<div class="ol-btns">' +
           (tid ? '<button type="button" class="l2-primary" data-a="open" data-l="' + esc(tid) + '" data-zb="lessons.top.outbtn">' + olRich(olT('top.outbtn')) + '</button>' : '') +
           (tdone ? '<a class="l2-btna" href="place.html?src=home" data-a="trycta">Түвшин тогтоох сорил</a>' : '') +
-          '<button type="button" data-a="ol-pick" data-zb="lessons.top.pick">' + olRich(olT('top.pick')) + '</button></div>' +
+          '<button type="button" data-a="ol-pick">Бүх хичээлийг харах</button></div>' +   // site7
           '<p class="ol-morep"><a href="member.html" class="ol-more">Google-ээр нэвтрэх</a></p>';   // site6a (ux_a 8)
         if (x) h += olL('p', 'top.done', { x: x, n: n, l: ux6l, r: ux6r }, 'ol-prog') + '<div class="ol-bar" role="img" aria-label="' + esc(olT('top.done', { x: x, n: n, l: ux6l, r: ux6r })) + '"><span style="width:' + Math.round(x * 100 / n) + '%"></span></div>';
         return h + '</section>';
@@ -3328,14 +3330,17 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         h += '<h2 class="ol-list-h" id="ol-list" tabindex="-1" data-zb="lessons.list.h">' + olRich(olT('list.h')) + '</h2>';
         var ux6lk = '';   // site6a (ux_a 8): 🔒 тэмдэглэгээ
         try { if (order().some(function (id) { return !!meta(id) && !isOpen(id) && !lessonComplete(id); })) ux6lk = ' data-lockn="' + esc(paid() ? 'Өмнөх хичээлээ дуусгахад нээгдэнэ' : 'Эрх авбал нээгдэнэ') + '"'; } catch (e) { ux6lk = ''; }
-        h += '<div class="l2-list"' + ux6lk + '>' + order().map(function (id) {
+        var s7t = '';   // site7 (10): нэвтрээгүй зочинд жагсаалтын эхэнд үнэгүй туршилтын хичээл
+        try { var s7m = tid && meta(tid); if (s7m && !user().token && !paid()) s7t = '<button type="button" class="l2-li s7-try' + (P.done[tid] ? ' done' : '') + '" data-a="open" data-l="' + esc(tid) + '" aria-label="' + esc('Үнэгүй туршилтын хичээл. ' + s7m.title) + '">' +
+          '<span class="l2-code" aria-hidden="true">★</span><span class="l2-lit"><b>' + esc(s7m.title) + '</b><small>' + esc('Үнэгүй туршилтын хичээл · ' + (P.done[tid] ? '✓ Дууссан' : (s7m.minutes || 18) + ' минут')) + '</small></span></button>'; } catch (e) { s7t = ''; }
+        h += '<div class="l2-list"' + ux6lk + '>' + s7t + order().map(function (id) {
           var m = meta(id); if (!m) return '';
           var uh = m.unit !== c4u && m.kind !== 'exam' ? '<h3 class="l2-unith">' + esc(ztC4Unit(m)) + '</h3>' : ''; if (m.kind !== 'exam') c4u = m.unit;
           var open = isOpen(id), done = lessonComplete(id), p = P.pos[id];
           var sub = (open || done) && exSub(m) ? exSub(m) : done ? (P.res[id] && P.res[id].ov == null && A.partOf(P.res[id]) ? '⚠ Дутуу: алгассан асуулттай' : '✓ Дууссан') : !open ? '🔒 ' + lockReason(id) : P.done[id] && m.hasHw ? 'Гэрийн даалгавар үлдсэн' : p && p.i > 0 && !p.fin ? (p.i + 1) + '-р алхамд зогссон' : (m.minutes || 15) + ' минут';
           var cur = id === olc && !done;   // owner_layout v1: одоогийн хичээл
-          return uh + '<button type="button" class="l2-li' + (done ? ' done' : '') + (open ? '' : ' lock') + (cur ? ' cur' : '') + '" data-a="open" data-l="' + esc(id) + '"' + (open ? '' : ' aria-disabled="true"') + (cur ? ' aria-current="step"' : '') + ' aria-label="' + esc(ztC4Lab(m) + '. ' + m.title + (cur ? '. ' + olT('list.cur') : '')) + '">' +
-            '<span class="l2-code" aria-hidden="true">' + esc(m.no || ztC4Lab(m)) + '</span><span class="l2-lit"><b>' + esc(m.title) + '</b><small>' + esc((cur ? olT('list.cur') + ' · ' : '') + (ztC4Tag(m) ? ztC4Tag(m) + ' · ' : '') + sub) + '</small></span></button>' +
+          return uh + '<button type="button" class="l2-li' + (done ? ' done' : '') + (open ? '' : ' lock') + (cur ? ' cur' : '') + '" data-a="open" data-l="' + esc(id) + '"' + (open ? '' : ' aria-disabled="true"') + (cur ? ' aria-current="step"' : '') + ' aria-label="' + esc(ztC4Lab(m) + '. ' + m.title + (cur ? '. ' + ((p && p.i > 0) || P.done[id] ? olT('list.cur') : 'Дараагийн хичээл') : '')) + '">' +
+            '<span class="l2-code" aria-hidden="true">' + esc(ztC4Short(m)) + '</span><span class="l2-lit"><b>' + esc(m.title) + '</b><small>' + esc((cur ? ((p && p.i > 0) || P.done[id] ? olT('list.cur') : 'Дараагийн хичээл') + ' · ' : '') + (ztC4Tag(m) ? ztC4Tag(m) + ' · ' : '') + sub) + '</small></span></button>' +
             (m.kind === 'review' && m.review && m.review.exam && !meta(m.review.exam) ? olPlanRow('📝', (m.review.label || m.review.n) + '-р шалгалт · ' + String(m.title).replace(/^Давтлагын хичээл \((.*)\)$/, '$1'), olT('role.exam'), m.review.exam) : '');   // a2_site v1: Анхан шатны шалгалт түгжээтэй
         }).join('') + '</div>';
         if (!paid() && INDEX.price) h += priceCard(INDEX.price, 'show', '');

@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var TX = {"ux.mb.stage": "Шат: {s}", "ux.mb.week": "Энэ 7 хоногт: {n} хичээл", "ux.mb.streak": "Тасралтгүй: {n} өдөр", "ux.mb.streak0": "Өнөөдөр нэг хичээл үзээд өдөр бүр суралцаж эхлээрэй.", "ux.mb.ring": "{x}/{n} хичээл", "ux.mb.plan.h": "Өнөөдрийн төлөвлөгөө", "ux.mb.plan.none": "Өнөөдрийн ажлаа бүгдийг хийлээ. Маргааш уулзъя!", "ux.mb.s.skill": "Чадвар", "ux.mb.s.chart": "Ахицын график ба сорилууд", "ux.mb.s.lessons": "Хичээлийн ахиц", "ux.mb.s.review": "Давтах зүйл", "ux.mb.s.vocab": "Үгийн сан ба бусад сан", "ux.mb.s.acct": "Эрх ба найз урих", "ux.inst.btn": "Утсандаа суулгах", "ux.mb.ringu": "хичээл"};
+  var TX = {"ux.mb.stage": "Шат: {s}", "ux.mb.week": "Энэ 7 хоногт: {n} хичээл", "ux.mb.streak": "Тасралтгүй: {n} өдөр", "ux.mb.streak0": "Өнөөдөр нэг хичээл үзээд өдөр бүр суралцаж эхлээрэй.", "ux.mb.ring": "{x}/{n} хичээл, давтлага дууссан", "ux.mb.plan.h": "Өнөөдрийн төлөвлөгөө", "ux.mb.plan.none": "Өнөөдрийн ажлаа бүгдийг хийлээ. Маргааш уулзъя!", "ux.mb.s.skill": "Чадвар", "ux.mb.s.chart": "Ахицын график ба сорилууд", "ux.mb.s.lessons": "Хичээлийн ахиц", "ux.mb.s.review": "Давтах зүйл", "ux.mb.s.vocab": "Үгийн сан ба бусад сан", "ux.mb.s.acct": "Эрх ба найз урих", "ux.inst.btn": "Утсандаа суулгах", "ux.mb.ringu": "хичээл, давтлага"};
   function t(id, v) { var s = TX[id] != null ? String(TX[id]) : id; return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : m; }) : s; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function $(s, r) { return (r || doc).querySelector(s); }

@@ -281,7 +281,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     // «Миний булан» (эзэн 2026-12-06): нэг газар — эрх, түвшин, ахиц, түүх, батламж, урилга
     var LIX = null;   // lessons2/index.json: хичээлийн код, гарчиг
-    function lname(id) { var m = LIX && LIX[id]; return m ? (m.code && m.code !== '★' ? ztC4Lab(m) + ' · ' : '') + m.title : id; }
+    function ztU7(m) { if (!m) return ''; if (m.kind === 'try') return 'Туршилтын хичээл'; if (m.kind === 'exam') return m.title || ''; if (m.kind === 'review') return 'Бүлэг ' + m.unit + ', давтлагын хичээл'; var r = /(?:^|_)u(\d+)_(\d+)$/.exec(m.id || ''); return r ? 'Бүлэг ' + r[1] + ', ' + r[2] + '-р хичээл' : 'Бүлэг ' + m.unit; }   // site7
+    function lname(id) { var m = LIX && LIX[id]; return m ? (m.kind === 'try' || m.kind === 'exam' || m.code === '★' ? m.title : ztU7(m) + ' — ' + m.title) : id; }
     function bar(pct, label) { return el('div', { class: 'mb-bar', role: 'img', 'aria-label': label }, [el('span', { style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' })]); }
     function day(t) { var d = new Date(Number(t) + 8 * 36e5); return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10).replace(/-/g, '.'); }
     var LVN = { A1: 'Анхан шат (A1)', A2: 'Суурь шат (A2)', B1: 'Дунд шат (B1)', B2: 'Ахисан шат (B2)' };   // core4: CONTENT_RULES §5
