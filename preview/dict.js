@@ -41,8 +41,8 @@
   }
   function draw() {
     var v = q.value, ids = search(v), c = D.copy;
-    if (!norm(v)) { list.innerHTML = ''; root.querySelector('.dc-n').textContent = c.hint.replace('{n}', D.e.length); return; }
-    root.querySelector('.dc-n').textContent = ids.length ? c.found.replace('{n}', ids.length) : c.none;
+    if (!norm(v)) { list.innerHTML = ''; root.querySelector('.dc-n').textContent = c.hint.replace('{n}', nf(D.e.length)); return; }
+    root.querySelector('.dc-n').textContent = ids.length ? c.found.replace('{n}', nf(ids.length)) : c.none;   // site6b
     list.innerHTML = ids.slice(0, LIM).map(row).join('') + (ids.length > LIM ? '<li class="dc-more">' + esc(c.more.replace('{n}', ids.length - LIM)) + '</li>' : '');
   }
   function open(btn) {
@@ -52,8 +52,11 @@
     detail(i, box); box.hidden = false; btn.setAttribute('aria-expanded', 'true');
     play(D.e[i].aid, D.e[i].say || D.e[i].en);
   }
+  function nf(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }   // site6b 2 722
+  var SUG = ['hello', 'thank you', 'how much', 'family', 'work', 'today'];
   function click(e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || !root.contains(b)) return;
+    if (b.classList.contains('dc-sg')) { q.value = b.getAttribute('data-q'); draw(); try { q.focus(); } catch (x) {} return; }   // site6b
     if (b.classList.contains('dc-hd')) return open(b);
     var i = +b.getAttribute('data-i'), x = D.e[i], a = b.getAttribute('data-a'); if (!x) return;
     if (a === 'say') play(x.aid, x.say || x.en);
@@ -66,8 +69,10 @@
   }
   function start(d) {
     D = d; var c = d.copy;
+    try { if (!doc.getElementById('s6b-dict')) { var st = doc.createElement('style'); st.id = 's6b-dict'; st.textContent = '.dc-sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}.dc-sgl{font-size:15px;color:#5B6478;margin-right:2px}.dc-sug .dc-sg{min-height:44px;padding:8px 14px;border:1px solid #C9D6F2;border-radius:999px;background:#fff;color:#1D4ED8;font:600 16px Montserrat,system-ui,sans-serif;cursor:pointer}.dc-sug .dc-sg:hover{background:#EFF4FF}'; (doc.head || doc.documentElement).appendChild(st); } } catch (x) {}   // site6b
     root.innerHTML = '<h2 id="dc-h" class="dc-h">' + esc(c.h) + '</h2><p class="dc-p">' + esc(c.p) + '</p>' +
       '<label class="dc-lbl" for="dc-q">' + esc(c.label) + '</label><input id="dc-q" class="dc-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(c.ph) + '">' +
+      '<div class="dc-sug" role="group" aria-label="Жишээ хайлт"><span class="dc-sgl">Жишээ нь:</span>' + SUG.map(function (w) { return '<button type="button" class="dc-sg" lang="en" data-q="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' +   // site6b
       '<p class="dc-n" aria-live="polite"></p><p class="dc-live sr" role="status" aria-live="polite"></p><ul class="dc-ul" role="list"></ul>';
     list = root.querySelector('.dc-ul'); q = root.querySelector('#dc-q');
     var t = null; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(draw, 120); });

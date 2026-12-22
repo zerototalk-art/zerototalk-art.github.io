@@ -33,9 +33,9 @@
     var f = file(), h = hash();
     if (f === 'index.html' || f === 'index_v2.html' || f === 'landing.html') return null;
     if (f === 'lesson2.html') return h && !/^\/?$/.test(h) ? { href: 'lesson2.html', same: 1 } : { href: './' };
-    if (f === 'soril.html') { var sp = sorilParent(h); return sp ? { href: 'soril.html' + sp, same: 1 } : { href: './' }; }
+    if (f === 'soril.html') { var sp = sorilParent(h); return sp ? { href: 'soril.html' + sp, same: 1 } : { href: 'learn.html' }; }   // site6b булан → «Бүх хэсэг»
     if (/^(grammar|reading|listening)\.html$/.test(f) && /^[grl]=/.test(h)) return { href: f, same: 1 };
-    if (f === 'learn.html') return h && !/^(vocab|dict)/.test(h) && !/^\/?$/.test(h) ? { href: 'learn.html', same: 1 } : { href: './' };   // #topics … → «Бүх хэсэг»
+    if (f === 'learn.html') return h && !/^\/?$/.test(h) ? { href: 'learn.html', same: 1 } : { href: './' };   // site6b Үгийн сан, Толь бичиг → «Бүх хэсэг»; Нүүр зөвхөн learn.html-ийн эцэг   // #topics … → «Бүх хэсэг»
     if (f === 'game.html' && g.history.state && g.history.state.gm) return { act: function () { g.history.back(); } };
     if (f === 'talk.html') {
       var tk = doc.getElementById('tk');
@@ -44,6 +44,7 @@
         try { g.scrollTo(0, 0); } catch (e) {}
       } };
     }
+    if (/^(talk|game|grammar|reading|listening)\.html$/.test(f)) return { href: 'learn.html' };   // site6b
     return { href: './' };
   }
   function go(e) {

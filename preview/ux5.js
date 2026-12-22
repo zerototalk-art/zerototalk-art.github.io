@@ -35,7 +35,7 @@
       var ps = []; for (var c = ex.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === 'P') ps.push(c);
       if (ps.length < 4) return;
       var d = doc.createElement('details'); d.className = 'zt-fold ux5-fold';
-      var sm = doc.createElement('summary'); sm.textContent = 'Дэлгэрэнгүй тайлбар (' + (ps.length - 2) + ')'; d.appendChild(sm);
+      var sm = doc.createElement('summary'); sm.textContent = 'Дэлгэрэнгүй тайлбар'; d.appendChild(sm);
       var bd = doc.createElement('div'); bd.className = 'zt-fold-body'; d.appendChild(bd);
       ex.insertBefore(d, ps[2]); for (var i = 2; i < ps.length; i++) bd.appendChild(ps[i]);
     });
@@ -44,8 +44,8 @@
       if (tb.getAttribute('data-ux6')) return; tb.setAttribute('data-ux6', '1');
       var rows = tb.querySelectorAll('tbody > tr'); if (rows.length <= 5) return;
       for (var i = 4; i < rows.length; i++) rows[i].style.display = 'none';
-      var b = doc.createElement('button'); b.type = 'button'; b.className = 'l2-link ux6-more'; b.textContent = '+ Бусад хэлбэр (' + (rows.length - 4) + ')';
-      b.addEventListener('click', function () { var open = b.getAttribute('aria-expanded') === 'true'; for (var j = 4; j < rows.length; j++) rows[j].style.display = open ? 'none' : ''; b.setAttribute('aria-expanded', open ? 'false' : 'true'); b.textContent = (open ? '+ Бусад хэлбэр (' : '− Хураах (') + (rows.length - 4) + ')'; });
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'l2-link ux6-more'; b.textContent = 'Хүснэгтийн бусад ' + (rows.length - 4) + ' мөрийг харах';
+      b.addEventListener('click', function () { var open = b.getAttribute('aria-expanded') === 'true'; for (var j = 4; j < rows.length; j++) rows[j].style.display = open ? 'none' : ''; b.setAttribute('aria-expanded', open ? 'false' : 'true'); b.textContent = open ? 'Хүснэгтийн бусад ' + (rows.length - 4) + ' мөрийг харах' : 'Хүснэгтийг хураах'; });
       b.setAttribute('aria-expanded', 'false');
       var wrap = tb.closest ? (tb.closest('.l2-tw') || tb) : tb; wrap.parentNode.insertBefore(b, wrap.nextSibling);
     });
@@ -53,6 +53,21 @@
     if (!sec.querySelector('.ux-part')) each(sec, '.l2-card > h3', function (h) {
       if (h.textContent !== 'Гэрийн даалгавар') return;
       each(root, '.l2-nav [data-a="next"]', function (b) { if (b.textContent === 'Дуусгах') b.textContent = 'Дуусгаад гэрийн даалгавар руу'; });
+    });
+    // ux7: сонсох асуулт — «▶ Сонсох» асуултын дээр, нэртэй
+    each(sec, '.l2-item', function (it) {
+      if (it.getAttribute('data-ux7')) return;
+      var q = it.querySelector(':scope > .l2-q'), pl = it.querySelector(':scope > .l2-play');
+      if (q && pl) { it.insertBefore(pl, q); pl.classList.add('ux5-play'); if (!/\S/.test(pl.textContent.replace(/[▶\s]/g, ''))) pl.innerHTML = '<span aria-hidden="true">▶</span> Сонсох'; }
+      it.setAttribute('data-ux7', '1');
+    });
+    // ux7: дасгалын алхмын урт дүрмийн сануулга (давтлагын хичээл) → «💡 Дүрмийн сануулга» эвхмэл, сүүлийн үйлдэл харагдана
+    if (sec.querySelector('.l2-part, .l2-ex')) each(sec, ':scope > .l2-instr', function (ins) {
+      if (ins.getAttribute('data-ux7') || ins.textContent.length < 220) return; ins.setAttribute('data-ux7', '1');
+      var m = /^([\s\S]*[.!?»)](?:<\/b>)?)\s+([^.!?<]*[.!?])\s*$/.exec(ins.innerHTML); if (!m) return;
+      var d = doc.createElement('details'); d.className = 'zt-fold ux7-rule';
+      d.innerHTML = '<summary>💡 Дүрмийн сануулга</summary><div class="zt-fold-body"><p>' + m[1] + '</p></div>';
+      ins.innerHTML = m[2]; ins.parentNode.insertBefore(d, ins);
     });
     // Тоглоомын давхар толгой
     if (sec.querySelector('.gp-sumh')) { each(sec, '.gp-cta', hide); each(sec, '.pl-kick', hide); }

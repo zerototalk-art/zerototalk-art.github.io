@@ -10,7 +10,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var TX = {"st.done": "Дууссан", "st.todo": "Үзээгүй", "st.warn": "Анхаарах", "st.legendL": "Төлөвийн тайлбар", "st.why.hw": "Гэрийн даалгавар илгээгээгүй", "st.why.low": "Дүн 50%-иас доош", "st.why.mist": "Алдаа олон", "st.why.exam": "Шалгалтад тэнцээгүй", "st.why.due": "Давтах хугацаа нь өнгөрсөн үг бий", "st.why.unfin": "Дуусгаагүй", "st.why.soril": "80%-иас доош", "st.why.quiz": "Алдсан асуулттай"};
+  var TX = {"st.done": "Дууссан", "st.todo": "Үзээгүй", "st.warn": "Давтах хэрэгтэй", "st.legendL": "Төлөвийн тайлбар", "st.why.hw": "Гэрийн даалгавар илгээгээгүй", "st.why.low": "Дүн 50%-иас доош", "st.why.mist": "Алдаа олон", "st.why.exam": "Шалгалтад тэнцээгүй", "st.why.due": "Давтах хугацаа нь өнгөрсөн үг бий", "st.why.unfin": "Дуусгаагүй", "st.why.soril": "80%-иас доош", "st.why.quiz": "Алдсан асуулттай"};
   function t(id) { return TX[id] != null ? String(TX[id]) : id; }
   function ls(k, d) { try { var v = g.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -60,10 +60,10 @@
     var host = (opt && opt.host && el.querySelector(opt.host)) || el;
     host.insertAdjacentHTML('beforeend', badge(st.s, st.why));
   }
-  function legend() {
-    return '<p class="zs-legend" aria-label="' + esc(t('st.legendL')) + '">' + badge('done') + badge('todo') + badge('warn') + '</p>';
+  function legend(lk) {   // site6a (ux_a 8): lk = «🔒 …» тайлбар
+    return '<p class="zs-legend" aria-label="' + esc(t('st.legendL')) + '">' + badge('done') + badge('todo') + badge('warn') + (lk ? '<span class="zs-b zs-lock"><span aria-hidden="true">🔒</span> ' + esc(lk) + '</span>' : '') + '</p>';
   }
-  function addLegend(before) { if (!before || !before.parentNode || (before.previousElementSibling && before.previousElementSibling.classList.contains('zs-legend'))) return; before.insertAdjacentHTML('beforebegin', legend()); }
+  function addLegend(before, lk) { if (!before || !before.parentNode || (before.previousElementSibling && before.previousElementSibling.classList.contains('zs-legend'))) return; before.insertAdjacentHTML('beforebegin', legend(lk)); }
 
   /* ---------- хуудас бүрийн жагсаалт ---------- */
   function run() {
@@ -73,7 +73,7 @@
     if (list) {
       var lis = list.querySelectorAll('.l2-li[data-l]');
       for (var i = 0; i < lis.length; i++) { var s0 = lesson(lis[i].getAttribute('data-l'), P, MB); if (s0.s === 'todo' && lis[i].classList.contains('lock')) s0 = { s: '' }; mark(lis[i], s0, { host: '.l2-lit', noDoneBadge: true }); }   // 🔒 түгжээтэйд «Үзээгүй» тавихгүй
-      if (lis.length) addLegend(list);
+      if (lis.length) addLegend(list, list.getAttribute('data-lockn'));
     }
     // Миний булан: бүлгийн мөр, үзсэн хичээлүүд
     var us = doc.querySelectorAll('.cb-units > li[data-ids]');

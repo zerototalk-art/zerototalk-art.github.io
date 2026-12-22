@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var TX = {"ux.mb.stage": "Шат: {s}", "ux.mb.week": "Энэ 7 хоногт: {n} хичээл", "ux.mb.streak": "Тасралтгүй: {n} өдөр", "ux.mb.streak0": "Өнөөдөр хичээллэвэл тасралтгүй өдөр эхэлнэ", "ux.mb.ring": "{x}/{n} хичээл", "ux.mb.plan.h": "Өнөөдрийн төлөвлөгөө", "ux.mb.plan.none": "Өнөөдрийн ажлаа бүгдийг хийлээ. Маргааш уулзъя!", "ux.mb.s.skill": "Чадвар", "ux.mb.s.chart": "Ахицын график ба сорилууд", "ux.mb.s.lessons": "Хичээлийн ахиц", "ux.mb.s.review": "Давтах зүйл", "ux.mb.s.vocab": "Үгийн сан ба сангууд", "ux.mb.s.acct": "Эрх ба найз урих", "ux.inst.btn": "Утсандаа суулгах", "ux.mb.ringu": "хичээл"};
+  var TX = {"ux.mb.stage": "Шат: {s}", "ux.mb.week": "Энэ 7 хоногт: {n} хичээл", "ux.mb.streak": "Тасралтгүй: {n} өдөр", "ux.mb.streak0": "Өнөөдөр нэг хичээл үзээд өдөр бүр суралцаж эхлээрэй.", "ux.mb.ring": "{x}/{n} хичээл", "ux.mb.plan.h": "Өнөөдрийн төлөвлөгөө", "ux.mb.plan.none": "Өнөөдрийн ажлаа бүгдийг хийлээ. Маргааш уулзъя!", "ux.mb.s.skill": "Чадвар", "ux.mb.s.chart": "Ахицын график ба сорилууд", "ux.mb.s.lessons": "Хичээлийн ахиц", "ux.mb.s.review": "Давтах зүйл", "ux.mb.s.vocab": "Үгийн сан ба бусад сан", "ux.mb.s.acct": "Эрх ба найз урих", "ux.inst.btn": "Утсандаа суулгах", "ux.mb.ringu": "хичээл"};
   function t(id, v) { var s = TX[id] != null ? String(TX[id]) : id; return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : m; }) : s; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function $(s, r) { return (r || doc).querySelector(s); }
@@ -88,17 +88,55 @@
       (sk ? '<li data-zb="ux.mb.streak" data-zbt="' + esc(t('ux.mb.streak')) + '" class="ux-f-s">' + esc(t('ux.mb.streak', { n: sk })) + '</li>' : '<li data-zb="ux.mb.streak0" class="ux-f-s">' + esc(t('ux.mb.streak0')) + '</li>') +
       '</ul></div>';
     var uxTok = null; try { uxTok = g.localStorage.getItem('ztt:token'); } catch (e) {}   /* model5v §19.4 */
-    if (!uxTok && !rl.done) h = '<div class="ux-guest" style="padding:4px 2px;line-height:1.5"><p><b>Та одоогоор нэвтрээгүй байна.</b></p><p>Хичээл үзвэл ахиц тань энэ төхөөрөмжид хадгалагдана. ' +
-      'Google бүртгэлээрээ нэвтэрвэл ахиц тань бүх төхөөрөмж дээр хадгалагдаж, хиймэл оюун ярианы бичлэгийг тань шалгана.</p>' +
-      '<p><a class="mb-btn" href="lesson2.html#u0_0">Туршилтын хичээлээс эхлэх</a></p></div>';
+    var ux6g = !uxTok && !rl.done;   // site6a (ux_a 5): нэвтрэх товч шууд доор нь; тайлбар нэвтрэх товчны дараа; туршилтын товч «Өнөөдрийн төлөвлөгөө»-нд л
+    if (ux6g) h = '<div class="ux-guest" style="padding:4px 2px;line-height:1.5"><p><b>Та одоогоор нэвтрээгүй байна.</b></p></div>';
     var top = $('.ux-sumtop', sum);
     if (!top) { top = doc.createElement('div'); top.className = 'ux-sumtop'; sum.insertBefore(top, sum.firstChild); }
     if (top.getAttribute('data-h') !== h) { top.innerHTML = h; top.setAttribute('data-h', h); }
-    if (!$('.ux-inst', sum)) {
+    ux6Guest(ux6g);
+    if (!$('.ux-inst')) {
       var bt = doc.createElement('button'); bt.type = 'button'; bt.className = 'mb-btn ux-inst'; bt.setAttribute('data-install', ''); bt.setAttribute('data-zb', 'ux.inst.btn'); bt.hidden = true; bt.textContent = t('ux.inst.btn');
-      sum.appendChild(bt);
+      var ux6w = doc.getElementById('ux-secs');   // site6a (ux_a 5): «Утсандаа суулгах» хуудасны хамгийн доор
+      if (ux6w && ux6w.parentNode) { bt.className += ' ux6-inst'; ux6w.parentNode.insertBefore(bt, ux6w.nextSibling); } else sum.appendChild(bt);
       if (g.ZTTInstall && g.ZTTInstall.bind) g.ZTTInstall.bind(bt);
     }
+  }
+  /* site6a (ux_a 5): нэвтрээгүй үед membership.js-ийн нэвтрэх картыг «Та одоогоор нэвтрээгүй байна.»-гийн шууд доор зөөнө (Google-ийн логик хөндөхгүй).
+     Google-ийн товч 5 секундэд гарахгүй бол өөрийн товч + зөвлөгөө. Нэвтрээгүй үед ахицын 5 хэсгийг нууна (Эрх ба найз урих үлдэнэ). */
+  var UX6_HIDE = ['skill', 'chart', 'lessons', 'review', 'vocab'];
+  function ux6Guest(on) {
+    try {
+      var top = $('.ux-sumtop', sum); if (!top) return;
+      var lg = doc.getElementById('ux6-login'), more = doc.getElementById('ux6-gmore');
+      UX6_HIDE.forEach(function (k) { var d = doc.getElementById('ux-s-' + k); if (d) d.hidden = !!on; });
+      if (!on) { [lg, more].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); }); return; }
+      if (!lg) { lg = doc.createElement('div'); lg.id = 'ux6-login'; lg.className = 'ux6-login'; }
+      if (top.nextSibling !== lg) sum.insertBefore(lg, top.nextSibling);
+      var page = doc.getElementById('mb-page'), kids = page ? page.children : [], card = null, i;
+      for (i = 0; i < kids.length; i++) if (/\bl2-card\b/.test(kids[i].className) && !/\bcb-b\b/.test(kids[i].className) && (kids[i].querySelector('.mb-gsi') || kids[i].querySelector('h2'))) { card = kids[i]; break; }
+      if (card && card.parentNode !== lg) lg.insertBefore(card, lg.firstChild);
+      if (!more) {
+        more = doc.createElement('div'); more.id = 'ux6-gmore'; more.className = 'ux-guest ux6-gmore';
+        more.innerHTML = '<p>Хичээл үзвэл ахиц тань энэ төхөөрөмжид хадгалагдана. Google бүртгэлээрээ нэвтэрвэл ахиц тань бүх төхөөрөмж дээр хадгалагдаж, хиймэл оюун ярианы бичлэгийг тань шалгана.</p>';
+      }
+      if (lg.nextSibling !== more) sum.insertBefore(more, lg.nextSibling);
+      if (!lg.getAttribute('data-fbt')) {
+        lg.setAttribute('data-fbt', '1');
+        g.setTimeout(function () {
+          try {
+            var box = doc.getElementById('ux6-login'); if (!box || !doc.body.contains(box) || box.querySelector('.ux6-fb')) return;
+            var slot = box.querySelector('.mb-gsi'); if (!slot || slot.querySelector('iframe, div')) return;   // Google-ийн товч гарсан эсвэл апп доторх хөтчийн алхам
+            var fb = doc.createElement('div'); fb.className = 'ux6-fb';
+            fb.innerHTML = '<button type="button" class="mb-btn mb-pri ux6-gbtn">Google-ээр нэвтрэх</button><p class="l2-mute">Нэвтрэх товч гарахгүй байна уу? ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой.</p>';
+            box.appendChild(fb);
+            fb.querySelector('button').addEventListener('click', function () {
+              try { if (g.google && g.google.accounts && g.google.accounts.id && g.google.accounts.id.prompt) { g.google.accounts.id.prompt(); return; } } catch (e) {}
+              try { g.location.reload(); } catch (e) {}
+            });
+          } catch (e) {}
+        }, 5000);
+      }
+    } catch (e) {}
   }
   function cap() {   // төлөвлөгөө: нийт 4 хүртэл ажил (дараагийн алхам + өдрийн ажил + нэмэлт)
     var items = [];

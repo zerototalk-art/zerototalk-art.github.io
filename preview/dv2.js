@@ -4,6 +4,7 @@
 (function (g) {
   'use strict';
   var doc = g.document, busy = false, opened = {};
+  try { if (!doc.getElementById('ux6a-dv2')) { var ux6s = doc.createElement('style'); ux6s.id = 'ux6a-dv2'; ux6s.textContent = 'html body .l2-list>.l2-unith .dv2-n,html body.zt-v2 .l2-list>.l2-unith .dv2-n{flex:0 1 auto;min-width:0;max-width:52%;text-align:right;line-height:1.3}html body .l2-list>.l2-unith .dv2-n::after,html body.zt-v2 .l2-list>.l2-unith .dv2-n::after{flex:none;display:inline-block;width:8px;height:8px;min-width:8px;margin-left:8px;vertical-align:middle}'; (doc.head || doc.documentElement).appendChild(ux6s); } } catch (e) {}   // site6a: урт шошго мөр таслана
   function apply(list) {
     if (busy) return; busy = true;
     try {
@@ -34,7 +35,9 @@
           h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
         }
         var done = gr.items.filter(function (b) { return /\bzs-done\b/.test(b.className); }).length;
-        var cnt = h.querySelector('.dv2-n'); if (cnt) cnt.textContent = gr.items.length + ' хичээл' + (done ? ' · ' + done + ' дууссан' : '');
+        var nR = 0, nE = 0;   // site6a (ux_a 3): давтлага, шалгалтыг хичээлд тоолохгүй
+        gr.items.forEach(function (b) { var id = b.getAttribute('data-l') || b.getAttribute('data-plan') || ''; if (/_exam/.test(id)) nE++; else if (/^(a2_|b1_|b2_)?d\d+$/.test(id)) nR++; });
+        var cnt = h.querySelector('.dv2-n'); if (cnt) cnt.textContent = (gr.items.length - nR - nE) + '\u00a0хичээл' + (nR ? ' +\u00a0давтлага' : '') + (nE ? ' +\u00a0шалгалт' : '') + (done ? ' · ' + done + ' дууссан' : '');
         h.setAttribute('aria-expanded', on ? 'true' : 'false');
         h.className = h.className.replace(/\s*dv2-on/g, '') + (on ? ' dv2-on' : '');
         gr.items.forEach(function (b) { b.className = b.className.replace(/\s*dv2-hid/g, '') + (on ? '' : ' dv2-hid'); });

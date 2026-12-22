@@ -5,8 +5,8 @@
    Ахиц: localStorage ztt_libs_v1 = {v:1, g:{id:{s:ts, q:{i:1|0}}}, r:{…}, l:{…}} — «Миний булан» 7-р хэсэгт ZTTLibs.lines(). ES5 (iOS 14). */
 (function (g) {
   'use strict';
-  var TX = {"lib.card.grammar.n": "Дүрмийн сан", "lib.card.grammar.l": "Гол дүрмүүд зурагтай, монгол тайлбартай. Жишээ, анхаарах зүйл, шалгах 3 асуулттай.", "lib.card.reading.n": "Уншлагын сан", "lib.card.reading.l": "Түвшиндээ тохирсон нэмэлт бичвэр. Мэдэхгүй үгээ дарж утгыг нь харна.", "lib.card.listening.n": "Сонсох сан", "lib.card.listening.l": "Хадмал орчуулгатай богино бичлэг, видео, дуу. Сонсоод ойлгосноо шалгана.", "lib.g.h": "Дүрмийн сан", "lib.g.about": "Гол дүрмүүдийг зураг, жишээгээр монголоор тайлбарласан. Хичээлээс үл хамааран хүссэн үедээ үзнэ.", "lib.r.h": "Уншлагын сан", "lib.r.about": "Түвшиндээ тохирсон нэмэлт унших бичвэр. Хичээлээс үл хамааран хүссэн үедээ уншина.", "lib.l.h": "Сонсох сан", "lib.l.about": "Хадмал орчуулгатай богино бичлэг, видео, дуу. Хичээлээс үл хамааран хүссэн үедээ сонсоно.", "lib.soon": "Одоогоор хоосон", "lib.soonP": "Энэ хэсэгт одоогоор агуулга алга.", "lib.lock": "Эрх авбал нээгдэнэ", "lib.lockGo": "Эрх авах", "lib.freeN": "Эрхгүй бол эхний 2 нь үнэгүй.", "lib.open": "Үзэх", "lib.loading": "Ачаалж байна…", "lib.check": "Шалгах асуулт", "lib.right": "Зөв!", "lib.wrong": "Буруу. Зөв хариулт: {a}", "lib.score": "Дүн: {r}/{n} зөв", "lib.again": "Дахин хариулах", "lib.g.back": "Бүх дүрэм", "lib.g.explain": "Тайлбар", "lib.g.table": "Бүтэц", "lib.g.ex": "Жишээ", "lib.g.watch": "Анхаар", "lib.r.back": "Бүх бичвэр", "lib.r.hint": "Тодруулсан үгийг дарж утгыг нь хараарай.", "lib.r.gloss": "Үгийн тайлбар", "lib.r.lv.A1": "Анхан шат", "lib.r.lv.A2": "Суурь шат", "lib.r.lv.B1": "Дунд шат", "lib.r.lv.B2": "Ахисан шат", "lib.l.back": "Бүх бичлэг", "lib.l.recs": "Бичлэгүүд", "lib.l.videos": "Видео, дуу", "lib.l.en": "Англи хадмал", "lib.l.mn": "Монгол орчуулга", "lib.l.play": "Сонсох", "lib.l.pause": "Зогсоох", "lib.l.noaudio": "Энэ бичвэрт дуу бичлэг алга. Бичвэрийг нь уншиж болно.", "lib.l.yt": "Видео YouTube сайтаас тоглогдоно.", "lib.mb.g": "Дүрмийн сан: {n} дүрэм үзсэн, шалгах асуултад {r}/{q} зөв", "lib.mb.r": "Уншлагын сан: {n} бичвэр уншсан, асуултад {r}/{q} зөв", "lib.mb.l": "Сонсох сан: {n} бичлэг сонссон, асуултад {r}/{q} зөв", "lib.r.tr": "Орчуулга", "lib.r.nomean": "Энэ үгийн утга толь бичигт алга.", "lib.l.ipa": "Авиа, дуудлага", "lib.l.ipaP": "Англи хэлний авиа бүрийг жишээ үгтэй нь. Дуутай үгийг дарж сонсоорой.", "lib.l.say": "Сонсох: {w}", "mp.x.h": "Мөн өнөөдөр", "mp.x.vocab": "Үгийн сан: өнөөдөр давтах {n} үг байна.", "mp.x.vocabB": "Үг давтах", "mp.x.mist": "Хамгийн их алдсан зүйл: {w}. Дахин давтаарай.", "mp.x.mistB": "Давтах зүйл рүү", "mp.x.gram": "Дүрмийн сангаас нэг дүрэм үзээд шалгах 3 асуултад хариулаарай.", "mp.x.gramB": "Дүрмийн сан", "mp.x.lis": "Сонсох сангаас нэг бичлэг сонсоод асуултад хариулаарай.", "mp.x.lisB": "Сонсох сан", "lib.r.sum": "Товч агуулга (монголоор)", "st.done": "Дууссан", "st.todo": "Үзээгүй", "st.warn": "Анхаарах", "st.legendL": "Төлөвийн тайлбар", "st.why.hw": "Гэрийн даалгавар илгээгээгүй", "st.why.low": "Дүн 50%-иас доош", "st.why.mist": "Алдаа олон", "st.why.exam": "Шалгалтад тэнцээгүй", "st.why.due": "Давтах хугацаа нь өнгөрсөн үг бий", "st.why.unfin": "Дуусгаагүй", "st.why.soril": "80%-иас доош", "st.why.quiz": "Алдсан асуулттай", "how.h": "Хэрхэн ашиглах вэ?", "how.1": "Google бүртгэлээрээ нэвтэрнэ. Тусдаа бүртгүүлэх шаардлагагүй. Туршилтын хичээл, түвшин тогтоох сорилд нэвтрэх ч шаардлагагүй.", "how.more": "Дэлгэрэнгүй", "how.2": "Түвшин тогтоох сорил өгч, аль шатнаас эхлэхээ мэдээрэй.", "how.3": "Туршилтын хичээлийг үнэгүй үзэж, сургалт ямар байдгийг хараарай.", "how.4": "Өдөр бүр нэг хичээл үзэж, гэрийн даалгавраа илгээгээрэй. Даалгавраа илгээхэд дараагийн хичээл нээгдэнэ.", "how.5": "Үгийн сан, тоглоомоор давтаж, Дүрмийн сан, Уншлагын сан, Сонсох сангаар нэмж суралцаарай.", "how.6": "Хиймэл оюунтай англиар ярилцаж дадлага хийгээрэй.", "how.7": "Миний буланд ахицаа хараад, «Анхаарах» гэж тэмдэглэсэн зүйлээ давтаарай.", "reg.h": "Хэрхэн бүртгүүлэх вэ?", "reg.1": "Тусдаа бүртгэл үүсгэх шаардлагагүй. Танд Google бүртгэл (Gmail хаяг) л хэрэгтэй.", "reg.2": "Цэснээс «Миний булан» хэсгийг нээгээд Google-ээр нэвтрэх товчийг дарж, Gmail хаягаа сонгоно. Анх нэвтрэхэд таны бүртгэл өөрөө үүснэ.", "reg.3": "Фэйсбүүк, Инстаграм, Мессенжер дотроос нээсэн бол эхлээд ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой. Эс бөгөөс Google-ээр нэвтэрч чадахгүй.", "reg.4": "Нэвтэрсний дараа хичээлийн ахиц тань бүртгэлд хадгалагдаж, утас, компьютер аль алинаас үргэлжилнэ.", "reg.5e": "Эрх авах: төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдмэгц «Эрх авах — 39 900₮» товчийг дарахад захиалгын код, төлөх дүн гарна.", "reg.5l": "Эрх авах: «Эрх авах — 39 900₮» товчийг дарахад захиалгын код, төлөх дүн гарна. Дансанд шилжүүлэхэд бид 24 цагийн дотор шалгаж баталгаажуулна.", "reg.6": "Бэлгийн код байвал «Миний булан» дахь «Бэлгийн код байна уу?» хэсэгт кодоо бичээд «Ашиглах» товчийг дарна. Насан туршийн эрх тань шууд нээгдэнэ.", "lib.a2soonP": "Суурь шатны дүрэм, бичвэр, бичлэг Суурь шатны хичээлтэй хамт нээгдэнэ. Одоогоор Анхан шатны агуулгаар суралцаарай.", "lib.a2own": "Эзэмшигчийн горим: Суурь шатны агуулга танд нээлттэй.", "lib.lvL": "Шат сонгох", "lib.b1soonP": "Дунд шатны дүрэм, бичвэр, бичлэг Дунд шатны хичээлтэй хамт нээгдэнэ. Одоогоор өмнөх шатны агуулгаар суралцаарай.", "lib.b1own": "Эзэмшигчийн горим: Дунд шатны агуулга танд нээлттэй.", "lib.b2own": "Эзэмшигчийн горим: Ахисан шатны агуулга танд нээлттэй. Ахисан шат нээгдэх хүртэл бусад суралцагчдад энэ таб харагдахгүй."};
-  var VER = 'b3ce6487';
+  var TX = {"lib.card.grammar.n": "Дүрмийн сан", "lib.card.grammar.l": "Гол дүрмүүд зурагтай, монгол тайлбартай. Жишээ, анхаарах зүйл, шалгах 3 асуулттай.", "lib.card.reading.n": "Уншлагын сан", "lib.card.reading.l": "Түвшиндээ тохирсон нэмэлт бичвэр. Мэдэхгүй үгээ дарж утгыг нь харна.", "lib.card.listening.n": "Сонсох сан", "lib.card.listening.l": "Хадмал орчуулгатай богино бичлэг, видео, дуу. Сонсоод ойлгосноо шалгана.", "lib.g.h": "Дүрмийн сан", "lib.g.about": "Гол дүрмүүдийг зураг, жишээгээр монголоор тайлбарласан. Хичээлээс үл хамааран хүссэн үедээ үзнэ.", "lib.r.h": "Уншлагын сан", "lib.r.about": "Түвшиндээ тохирсон нэмэлт унших бичвэр. Хичээлээс үл хамааран хүссэн үедээ уншина.", "lib.l.h": "Сонсох сан", "lib.l.about": "Хадмал орчуулгатай богино бичлэг, видео, дуу. Хичээлээс үл хамааран хүссэн үедээ сонсоно.", "lib.soon": "Одоогоор хоосон", "lib.soonP": "Энэ хэсэгт одоогоор агуулга алга.", "lib.lock": "Эрх авбал нээгдэнэ", "lib.lockGo": "Эрх авах", "lib.freeN": "Эрхгүй бол сан бүрийн эхний 2 нь үргэлж үнэгүй. 🔒 тэмдэгтэйг эрх авбал нээгдэнэ.", "lib.open": "Үзэх", "lib.loading": "Ачаалж байна…", "lib.check": "Шалгах асуулт", "lib.right": "Зөв!", "lib.wrong": "Буруу. Зөв хариулт: {a}", "lib.score": "Дүн: {r}/{n} зөв", "lib.again": "Дахин хариулах", "lib.g.back": "Бүх дүрэм", "lib.g.explain": "Тайлбар", "lib.g.table": "Бүтэц", "lib.g.ex": "Жишээ", "lib.g.watch": "Анхаар", "lib.r.back": "Бүх бичвэр", "lib.r.hint": "Тодруулсан үгийг дарж утгыг нь хараарай.", "lib.r.gloss": "Үгийн тайлбар", "lib.r.lv.A1": "Анхан шат", "lib.r.lv.A2": "Суурь шат", "lib.r.lv.B1": "Дунд шат", "lib.r.lv.B2": "Ахисан шат", "lib.l.back": "Бүх бичлэг", "lib.l.recs": "Бичлэгүүд", "lib.l.vh": "Нэмэлт видео (YouTube)", "lib.l.vp": "«Америкийн дуу хоолой», «Би Би Си»-гийн англи хэлний сургалтын видео. Англи хадмалыг асааж үзээрэй.", "lib.l.videos": "Видео, дуу", "lib.l.en": "Англи хадмал", "lib.l.mn": "Монгол орчуулга", "lib.l.play": "Сонсох", "lib.l.pause": "Зогсоох", "lib.l.noaudio": "Энэ бичвэрт дуу бичлэг алга. Бичвэрийг нь уншиж болно.", "lib.l.yt": "Видео YouTube сайтаас тоглогдоно.", "lib.mb.g": "Дүрмийн сан: {n} дүрэм үзсэн, шалгах асуултад {r}/{q} зөв", "lib.mb.r": "Уншлагын сан: {n} бичвэр уншсан, асуултад {r}/{q} зөв", "lib.mb.l": "Сонсох сан: {n} бичлэг сонссон, асуултад {r}/{q} зөв", "lib.r.tr": "Орчуулга", "lib.r.nomean": "Энэ үгийн утга толь бичигт алга.", "lib.l.ipa": "Авиа, дуудлага", "lib.l.ipaP": "Англи хэлний авиа бүрийг жишээ үгтэй нь. Дуутай үгийг дарж сонсоорой.", "lib.l.say": "Сонсох: {w}", "mp.x.h": "Мөн өнөөдөр", "mp.x.vocab": "Үгийн сан: өнөөдөр давтах {n} үг байна.", "mp.x.vocabB": "Үг давтах", "mp.x.mist": "Хамгийн их алдсан зүйл: {w}. Дахин давтаарай.", "mp.x.mistB": "Давтах зүйл рүү", "mp.x.gram": "Дүрмийн сангаас нэг дүрэм үзээд шалгах 3 асуултад хариулаарай.", "mp.x.gramB": "Дүрмийн сан", "mp.x.lis": "Сонсох сангаас нэг бичлэг сонсоод асуултад хариулаарай.", "mp.x.lisB": "Сонсох сан", "lib.r.sum": "Товч агуулга (монголоор)", "st.done": "Дууссан", "st.todo": "Үзээгүй", "st.warn": "Давтах", "st.legendL": "Төлөвийн тайлбар", "st.why.hw": "Гэрийн даалгавар илгээгээгүй", "st.why.low": "Дүн 50%-иас доош", "st.why.mist": "Алдаа олон", "st.why.exam": "Шалгалтад тэнцээгүй", "st.why.due": "Давтах хугацаа нь өнгөрсөн үг бий", "st.why.unfin": "Дуусгаагүй", "st.why.soril": "80%-иас доош", "st.why.quiz": "Алдсан асуулттай", "how.h": "Хэрхэн ашиглах вэ?", "how.1": "Google бүртгэлээрээ нэвтэрнэ. Тусдаа бүртгүүлэх шаардлагагүй. Туршилтын хичээл, түвшин тогтоох сорилд нэвтрэх ч шаардлагагүй.", "how.more": "Дэлгэрэнгүй", "how.2": "Түвшин тогтоох сорил өгч, аль шатнаас эхлэхээ мэдээрэй.", "how.3": "Туршилтын хичээлийг үнэгүй үзэж, сургалт ямар байдгийг хараарай.", "how.4": "Өдөр бүр нэг хичээл үзэж, гэрийн даалгавраа илгээгээрэй. Даалгавраа илгээхэд дараагийн хичээл нээгдэнэ.", "how.5": "Үгийн сан, тоглоомоор давтаж, Дүрмийн сан, Уншлагын сан, Сонсох сангаар нэмж суралцаарай.", "how.6": "Хиймэл оюунтай англиар ярилцаж дадлага хийгээрэй.", "how.7": "Миний буланд ахицаа хараад, «Анхаарах» гэж тэмдэглэсэн зүйлээ давтаарай.", "reg.h": "Хэрхэн бүртгүүлэх вэ?", "reg.1": "Тусдаа бүртгэл үүсгэх шаардлагагүй. Танд Google бүртгэл (Gmail хаяг) л хэрэгтэй.", "reg.2": "Цэснээс «Миний булан» хэсгийг нээгээд Google-ээр нэвтрэх товчийг дарж, Gmail хаягаа сонгоно. Анх нэвтрэхэд таны бүртгэл өөрөө үүснэ.", "reg.3": "Фэйсбүүк, Инстаграм, Мессенжер дотроос нээсэн бол эхлээд ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой. Эс бөгөөс Google-ээр нэвтэрч чадахгүй.", "reg.4": "Нэвтэрсний дараа хичээлийн ахиц тань бүртгэлд хадгалагдаж, утас, компьютер аль алинаас үргэлжилнэ.", "reg.5e": "Эрх авах: төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдмэгц «Эрх авах — 39 900₮» товчийг дарахад захиалгын код, төлөх дүн гарна.", "reg.5l": "Эрх авах: «Эрх авах — 39 900₮» товчийг дарахад захиалгын код, төлөх дүн гарна. Дансанд шилжүүлэхэд бид 24 цагийн дотор шалгаж баталгаажуулна.", "reg.6": "Бэлгийн код байвал «Миний булан» дахь «Бэлгийн код байна уу?» хэсэгт кодоо бичээд «Ашиглах» товчийг дарна. Насан туршийн эрх тань шууд нээгдэнэ.", "lib.a2soonP": "Суурь шатны дүрэм, бичвэр, бичлэг Суурь шатны хичээлтэй хамт нээгдэнэ. Одоогоор Анхан шатны агуулгаар суралцаарай.", "lib.a2own": "Эзэмшигчийн горим: Суурь шатны агуулга танд нээлттэй.", "lib.lvL": "Шат сонгох", "lib.b1soonP": "Дунд шатны дүрэм, бичвэр, бичлэг Дунд шатны хичээлтэй хамт нээгдэнэ. Одоогоор өмнөх шатны агуулгаар суралцаарай.", "lib.b1own": "Эзэмшигчийн горим: Дунд шатны агуулга танд нээлттэй.", "lib.b2own": "Эзэмшигчийн горим: Ахисан шатны агуулга танд нээлттэй. Ахисан шат нээгдэх хүртэл бусад суралцагчдад энэ таб харагдахгүй."};
+  var VER = '3cf42125';
   var doc = g.document, KP = 'ztt_libs_v1', FREE = 2;
   var NAME = { g: 'grammar', r: 'reading', l: 'listening' }, PAGE = { g: 'grammar.html', r: 'reading.html', l: 'listening.html' };
   var LV = ['A1', 'A2', 'B1', 'B2'];
@@ -101,6 +101,7 @@
     function draw() {
       box.innerHTML = '';
       box.appendChild(el('h3', { id: 'zl-qh', 'data-zb': 'lib.check', text: t('lib.check') }));
+      if (NOUN[kind]) box.appendChild(el('p', { 'class': 'zl-qnote', text: qs.length + ' асуултад хариулбал энэ ' + NOUN[kind][0] + ' «Дууссан» болно.' }));   // site6b
       var right = 0, done = 0, score = el('p', { 'class': 'zl-score', role: 'status', 'aria-live': 'polite' });
       qs.forEach(function (q, qi) {
         var fs = el('fieldset', { 'class': 'zl-q' }, [el('legend', { lang: /[А-Яа-яӨөҮүЁё]/.test(q.q) ? 'mn' : 'en', html: rich((qi + 1) + '. ' + q.q) }),
@@ -151,7 +152,7 @@
     lvs.forEach(function (l) {
       var on = l === cur;
       tl.appendChild(el('a', { role: 'tab', id: 'zl-tab-' + l, href: '#lv=' + l, 'aria-selected': on ? 'true' : 'false', 'aria-controls': 'zl-panel', 'class': 'zl-tab' + (on ? ' zl-on' : ''),
-        html: '<span data-zb="lib.r.lv.' + l + '">' + esc(t('lib.r.lv.' + l)) + '</span> ' + esc(l) + (lvOpen(l) ? '' : ' <span class="zl-tsoon" data-zb="lib.soon">' + esc(t('lib.soon')) + '</span>') }));
+        html: '<span data-zb="lib.r.lv.' + l + '">' + esc(t('lib.r.lv.' + l)) + '</span> (' + esc(l) + ')' + (lvOpen(l) ? '' : ' <span class="zl-tsoon" data-zb="lib.soon">' + esc(t('lib.soon')) + '</span>') }));
     });
     wrap.appendChild(tl);
     var panel = el('div', { id: 'zl-panel', role: 'tabpanel', 'aria-labelledby': 'zl-tab-' + cur });
@@ -167,10 +168,12 @@
   }
   function hashArg(k) { var m = new RegExp('[#&]' + k + '=([^&]+)').exec(g.location.hash || ''); return m ? decodeURIComponent(m[1]) : ''; }
   function back(id, href) { return el('p', { 'class': 'zl-backp' }, [el('a', { 'class': 'zl-back', href: href, html: '<span aria-hidden="true" class="zl-arr">←</span>' + esc(t(id)), 'data-zb': id })]); }
-  function lvName(lv) { return TX['lib.r.lv.' + lv] ? t('lib.r.lv.' + lv) + ' ' + lv : lv; }
-  function st1(kind, id) {   // ✓ Дууссан = үзсэн, ! Анхаарах = сүүлд алдсан асуулттай, ○ Үзээгүй (status.js-тэй ижил тэмдэг)
+  function lvName(lv) { return TX['lib.r.lv.' + lv] ? t('lib.r.lv.' + lv) + ' (' + lv + ')' : lv; }   // site6b
+  function nQ(it) { return ((it && it.check) || []).filter(function (q) { return q && q.q && q.opts && q.opts.length > 1 && q.a >= 0 && q.a < q.opts.length; }).length; }
+  function st1(kind, id, it) {   // site6b ✓ Дууссан = бүх шалгах асуултад хариулсан, ! Давтах = алдсан асуулттай, эхлээгүй = шошгогүй
     var d = (lsGet()[kind] || {})[id]; if (!d || !d.s) return 'todo';
-    var q = d.q || {}; return Object.keys(q).some(function (k) { return !q[k]; }) ? 'warn' : 'done';
+    var q = d.q || {}; if (Object.keys(q).some(function (k) { return !q[k]; })) return 'warn';
+    var n = it ? nQ(it) : 0; return n && Object.keys(q).length < n ? 'todo' : 'done';
   }
   function badge(s) {
     var lab = s === 'done' ? ['✓', 'st.done'] : s === 'warn' ? ['!', 'st.warn'] : ['○', 'st.todo'];
@@ -178,33 +181,59 @@
   }
   function legend() { return el('p', { 'class': 'zs-legend', 'aria-label': t('st.legendL') }, [badge('done'), badge('todo'), el('span', { 'class': 'zs-b zs-warn', html: '<span aria-hidden="true">!</span> ' + esc(t('st.warn')) })]); }
   function itemCard(kind, it, i, href, sub) {
-    var lk = locked(i), soonIt = !!it.soon, s = st1(kind, it.id);
-    var kids = [el('h3', { html: rich(it.title) }), sub ? el('p', { 'class': 'zl-sub', text: sub }) : null];
+    var lk = locked(i), soonIt = !!it.soon, s = st1(kind, it.id, it);   // site6b түгжээтэйд зөвхөн 🔒 (дарахад тайлбар)
+    var kids = [el('h3', { html: (lk && !soonIt ? '<span class="zl-lk" aria-hidden="true">🔒</span> ' : '') + rich(it.title) }), sub ? el('p', { 'class': 'zl-sub', text: sub }) : null];
     if (soonIt) kids.push(el('span', { 'class': 'ol-soonb', 'data-zb': 'lib.soon', text: t('lib.soon') }));
-    else if (lk) kids.push(lockBox());
-    else kids.push(badge(s));
+    else if (lk) { /* site6b: 🔒 гарчгийн хажууд */ }
+    else if (s !== 'todo') kids.push(badge(s));
     var cls = 'zl-item' + (lk ? ' zl-locked' : '') + (soonIt ? ' zl-isoon' : ' zs-' + s) + (s !== 'todo' ? ' zl-seen' : '');
-    if (lk || soonIt) return el('div', { 'class': cls, 'data-id': it.id }, kids);
+    if (lk || soonIt) return lockTap(el('div', { 'class': cls, 'data-id': it.id }, kids), lk && !soonIt);
     return el('a', { 'class': cls, href: href, 'data-id': it.id }, kids);
+  }
+  function lockTap(dv, on) {   // site6b түгжээтэй карт дээр дарахад «Эрх авбал нээгдэнэ · Эрх авах»
+    if (!on) return dv;
+    try {
+      dv.setAttribute('role', 'button'); dv.setAttribute('tabindex', '0'); dv.setAttribute('aria-label', dv.textContent.replace('🔒', '').trim() + ': ' + t('lib.lock'));
+      var show = function () { try { if (!dv.querySelector('.zl-lock')) dv.appendChild(lockBox()); } catch (e) {} };
+      dv.addEventListener('click', show);
+      dv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    } catch (e) {}
+    return dv;
   }
   function stats1(kind, id) { var d = lsGet()[kind] || {}; return !!(d[id] && d[id].s); }
   function focusH(h) { if (!h) return; h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} try { g.scrollTo(0, 0); } catch (e) {} }
-  function freeNote() { return gated() ? el('p', { 'class': 'zl-free', 'data-zb': 'lib.freeN', text: t('lib.freeN') }) : null; }
+  function crumb(hid, it) { return el('p', { 'class': 'zl-crumb' }, [t(hid) + ' › ' + lvName(lvOf(it))]); }   // site6b
+  // төгсгөлд хичээлийн дэлгэцтэй адил: «‹ Бүх дүрэм» ба «Дараагийн дүрэм ›»
+  var NOUN = { g: ['дүрэм', 'lib.g.back'], r: ['бичвэр', 'lib.r.back'], l: ['бичлэг', 'lib.l.back'] };
+  function endNav(kind, it) {
+    try {
+      var all = ((DATA && DATA.items) || []).filter(lvShown).filter(function (x) { return lvOf(x) === lvOf(it); }), i = all.indexOf(it), nx = null;
+      for (var j = i + 1; j >= 1 && j < all.length; j++) if (!all[j].soon && !locked(j)) { nx = all[j]; break; }
+      var row = el('div', { 'class': 'zl-endnav' }, [el('a', { 'class': 'l2-btna', href: '#lv=' + lvOf(it), text: '‹ ' + t(NOUN[kind][1]) })]);
+      if (nx) row.appendChild(el('a', { 'class': 'l2-btna l2-primary', href: '#' + kind + '=' + encodeURIComponent(nx.id), text: 'Дараагийн ' + NOUN[kind][0] + ' ›' }));
+      return row;
+    } catch (e) { return null; }
+  }
+  function freeNote() {   // site6b нэг удаа: үнэгүй дүрэм + [Эрх авах — 39 900₮]
+    if (!gated()) return null;
+    var p = el('p', { 'class': 'zl-free' }, [el('span', { 'data-zb': 'lib.freeN', text: t('lib.freeN') })]);
+    if ((g.ZTT_CONFIG || {}).L2_PAY_LIVE === true) { p.appendChild(doc.createTextNode(' ')); p.appendChild(el('a', { href: 'app.html#buy', text: 'Эрх авах — 39 900₮' })); }
+    return p;
+  }
 
   /* ---------- Дүрмийн сан ---------- */
   function gList(items) {
     var wrap = el('div', {}, [freeNote()]);
     if (!items.length) { wrap.appendChild(soon()); return wrap; }
     wrap.appendChild(lvTabs(items, t('lib.g.h'), function (list, box) {   // a2 libs: шатаар
-      box.appendChild(legend());
-      var ul = el('div', { 'class': 'zl-list' });
-      list.forEach(function (it, i) { ul.appendChild(itemCard('g', it, i, '#g=' + encodeURIComponent(it.id), it.sub || (it.level ? lvName(it.level) : ''))); });
+      var ul = el('div', { 'class': 'zl-list' });   // site6b
+      list.forEach(function (it, i) { ul.appendChild(itemCard('g', it, i, '#g=' + encodeURIComponent(it.id), it.sub || '')); });
       box.appendChild(ul);
     }));
     return wrap;
   }
   function gItem(it) {
-    var w = el('article', { 'class': 'zl-detail zl-g', 'data-lv': lvOf(it), 'data-gid': it.id, 'aria-labelledby': 'zl-dh' }, [back('lib.g.back', '#lv=' + lvOf(it)), el('h2', { id: 'zl-dh', html: rich(it.title) })]);
+    var w = el('article', { 'class': 'zl-detail zl-g', 'data-lv': lvOf(it), 'data-gid': it.id, 'aria-labelledby': 'zl-dh' }, [back('lib.g.back', '#lv=' + lvOf(it)), crumb('lib.g.h', it), el('h1', { id: 'zl-dh', html: rich(it.title) })]);   // site6b
     if (it.img || it.svg) {
       var fig = el('figure', { 'class': 'zl-fig' });
       if (it.svg) fig.innerHTML = it.svg; else fig.appendChild(el('img', { src: it.img, alt: it.alt || '', loading: 'lazy', decoding: 'async' }));
@@ -240,6 +269,7 @@
     var q = quiz('g', it); if (q) w.appendChild(q);
     w.appendChild(el('section', { 'class': 'l2-card zl-sec zl-ai' }, [el('h3', { 'data-zb': 'lib.g.ai', text: "Хиймэл оюунтай бататгах" }), el('p', { 'data-zb': 'lib.g.aip', text: "Энэ дүрмээр хиймэл оюунтай англиар богино ярилцаж бататгаарай." }),   // v2_soril_talk: talk.gs gr_gNN
       el('a', { 'class': 'l2-btna zl-aib', href: 'talk.html#scene=gr_' + it.id, text: "Хиймэл оюунтай бататгах" })]));
+    var en = endNav('g', it); if (en) w.appendChild(en);   // site6b
     seen('g', it.id);
     return w;
   }
@@ -289,7 +319,7 @@
     lv.forEach(function (l) {
       var on = l === cur;
       tl.appendChild(el('a', { role: 'tab', id: 'zl-tab-' + l, href: '#lv=' + l, 'aria-selected': on ? 'true' : 'false', 'aria-controls': 'zl-panel', 'class': 'zl-tab' + (on ? ' zl-on' : ''),
-        html: '<span data-zb="lib.r.lv.' + l + '">' + esc(t('lib.r.lv.' + l)) + '</span> ' + esc(l) + (have[l] && lvOpen(l) ? '' : ' <span class="zl-tsoon" data-zb="lib.soon">' + esc(t('lib.soon')) + '</span>') }));
+        html: '<span data-zb="lib.r.lv.' + l + '">' + esc(t('lib.r.lv.' + l)) + '</span> (' + esc(l) + ')' + (have[l] && lvOpen(l) ? '' : ' <span class="zl-tsoon" data-zb="lib.soon">' + esc(t('lib.soon')) + '</span>') }));
     });
     wrap.appendChild(tl);
     var panel = el('div', { id: 'zl-panel', role: 'tabpanel', 'aria-labelledby': 'zl-tab-' + cur });
@@ -301,8 +331,7 @@
       if (cur === 'A2' && !A2OPEN) panel.appendChild(el('p', { 'class': 'l2-note zl-a2own', 'data-zb': 'lib.a2own', text: t('lib.a2own') }));
       if (cur === 'B1' && !B1OPEN) panel.appendChild(el('p', { 'class': 'l2-note zl-a2own', 'data-zb': 'lib.b1own', text: t('lib.b1own') }));   // b1_libs v1
       if (cur === 'B2' && !B2OPEN) panel.appendChild(el('p', { 'class': 'l2-note zl-a2own', 'data-zb': 'lib.b2own', text: t('lib.b2own') }));   // b2_libs v1
-      panel.appendChild(legend());
-      var ul = el('div', { 'class': 'zl-list' });
+      var ul = el('div', { 'class': 'zl-list' });   // site6b
       mine.forEach(function (it, i) { ul.appendChild(itemCard('r', it, i, '#r=' + encodeURIComponent(it.id), it.sub || '')); });
       panel.appendChild(ul);
     }
@@ -321,8 +350,7 @@
     gbar.hidden = false;
   }
   function rItem(it) {
-    var w = el('article', { 'class': 'zl-detail zl-r', 'aria-labelledby': 'zl-dh' }, [back('lib.r.back', '#lv=' + it.level), el('h2', { id: 'zl-dh', html: rich(it.title) }),
-      el('p', { 'class': 'zl-sub' }, [el('span', { 'class': 'zl-lv', text: lvName(it.level) })])]);
+    var w = el('article', { 'class': 'zl-detail zl-r', 'aria-labelledby': 'zl-dh' }, [back('lib.r.back', '#lv=' + it.level), crumb('lib.r.h', it), el('h1', { id: 'zl-dh', html: rich(it.title) })]);   // site6b
     var gl = it.gloss || {}, re = glossRe(gl);
     if (re) w.appendChild(el('p', { 'class': 'zl-hint', 'data-zb': 'lib.r.hint', text: t('lib.r.hint') }));
     var body = el('div', { 'class': 'l2-card zl-text' }), tr = it.paras_mn || [];
@@ -360,13 +388,14 @@
       w.appendChild(el('details', { 'class': 'l2-card zl-glw' }, [el('summary', { 'data-zb': 'lib.r.gloss', text: t('lib.r.gloss') }), dl]));
     }
     var q = quiz('r', it); if (q) w.appendChild(q);
+    var en = endNav('r', it); if (en) w.appendChild(en);   // site6b
     seen('r', it.id);
     return w;
   }
 
   /* ---------- Сонсох сан ---------- */
   function ytCard(v, i) {
-    if (locked(i)) return el('div', { 'class': 'l2-card zl-vid zl-locked' }, [el('h3', { text: v.title }), v.mn ? el('p', { text: v.mn }) : null, lockBox()]);
+    if (locked(i)) return lockTap(el('div', { 'class': 'l2-card zl-vid zl-locked' }, [el('h3', { html: '<span class="zl-lk" aria-hidden="true">🔒</span> ' + esc(v.title) }), v.mn ? el('p', { text: v.mn }) : null]), true);   // site6b
     return el('section', { 'class': 'l2-card zl-vid' }, [el('h3', { text: v.title }), v.mn ? el('p', { 'class': 'zl-vmn', html: rich(v.mn) }) : null, v.why ? el('p', { 'class': 'zl-vwhy', html: rich(v.why) }) : null,
       el('div', { 'class': 'zl-yt' }, [el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.yt) + '?cc_load_policy=1&rel=0' + (v.start ? '&start=' + v.start : ''),
         title: v.title, loading: 'lazy', allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' })]),
@@ -374,18 +403,18 @@
   }
   function lList(items, vids) {
     var wrap = el('div', {}, [freeNote()]);
-    wrap.appendChild(el('h2', { 'class': 'zl-h2', 'data-zb': 'lib.l.recs', text: t('lib.l.recs') }));
-    if (!items.length) wrap.appendChild(soon());
+    if (!items.length) wrap.appendChild(soon());   // site6b «Бичлэгүүд» гарчиггүй, видео сонгосон табаар
     else wrap.appendChild(lvTabs(items, t('lib.l.recs'), function (list, box) {   // a2 libs: шатаар
-      box.appendChild(legend());
       var ul = el('div', { 'class': 'zl-list' });
-      list.forEach(function (it, i) { ul.appendChild(itemCard('l', it, i, '#l=' + encodeURIComponent(it.id), [it.sub || '', it.level ? lvName(it.level) : ''].filter(Boolean).join(' · '))); });
+      list.forEach(function (it, i) { ul.appendChild(itemCard('l', it, i, '#l=' + encodeURIComponent(it.id), it.sub || '')); });
       box.appendChild(ul);
     }));
-    wrap.appendChild(el('h2', { 'class': 'zl-h2', 'data-zb': 'lib.l.videos', text: (DATA && DATA.videos_title) || t('lib.l.videos') }));
-    if (!vids.length) wrap.appendChild(soon());
-    else {
-      if (DATA && DATA.videos_intro) wrap.appendChild(el('p', { 'class': 'zl-hint', html: rich(DATA.videos_intro) }));
+    var vlv = [], vcur = hashArg('lv'); items.forEach(function (it) { if (vlv.indexOf(lvOf(it)) < 0) vlv.push(lvOf(it)); });
+    if (vlv.indexOf(vcur) < 0) vcur = vlv[0] || 'A1';
+    vids = (vids || []).filter(function (v) { return (v.level || 'A1') === vcur; });
+    if (vids.length && lvOpen(vcur)) {
+      wrap.appendChild(el('h2', { 'class': 'zl-h2', 'data-zb': 'lib.l.vh', text: t('lib.l.vh') }));
+      wrap.appendChild(el('p', { 'class': 'zl-hint', 'data-zb': 'lib.l.vp', text: t('lib.l.vp') }));
       wrap.appendChild(el('p', { 'class': 'zl-yt-note', 'data-zb': 'lib.l.yt', text: t('lib.l.yt') }));
       var vl = el('div', { 'class': 'zl-vlist' });
       vids.forEach(function (v, i) { vl.appendChild(ytCard(v, i)); });
@@ -482,8 +511,7 @@
     });
   }
   function lItem(it) {
-    var w = el('article', { 'class': 'zl-detail zl-l', 'aria-labelledby': 'zl-dh' }, [back('lib.l.back', '#lv=' + lvOf(it)), el('h2', { id: 'zl-dh', html: rich(it.title) }),
-      it.level ? el('p', { 'class': 'zl-sub' }, [el('span', { 'class': 'zl-lv', text: lvName(it.level) })]) : null]);
+    var w = el('article', { 'class': 'zl-detail zl-l', 'aria-labelledby': 'zl-dh' }, [back('lib.l.back', '#lv=' + lvOf(it)), crumb('lib.l.h', it), el('h1', { id: 'zl-dh', html: rich(it.title) })]);   // site6b
     if (it.mn_intro) w.appendChild(el('p', { 'class': 'zl-intro', html: rich(it.mn_intro) }));
     var ctl = el('div', { 'class': 'zl-ctl' }), lines = el('ol', { 'class': 'zl-lines zl-sen zl-smn' }), audio = null;
     if (it.audio) {
@@ -516,6 +544,7 @@
     });
     w.appendChild(el('div', { 'class': 'l2-card zl-tr' }, [lines]));
     var q = quiz('l', it); if (q) w.appendChild(q);
+    var en = endNav('l', it); if (en) w.appendChild(en);   // site6b
     seen('l', it.id);
     return w;
   }
@@ -530,19 +559,20 @@
     if (KIND === 'g') {
       var id = hashArg('g'), f = id && byId(items, id);
       var uxTry = false; try { uxTry = ['g11', 'g13'].indexOf(id) >= 0 && /lesson2\.html#u0_0/.test(g.sessionStorage.getItem('ztt_bk') || ''); } catch (e) {}   /* ux1: туршилтын хичээлийн дүрмийн карт */
-      if (f && (uxTry || !locked(idxIn(items, f.it))) && lvOpen(lvOf(f.it)) && !f.it.soon) { node = gItem(f.it); h = node.querySelector('h2'); } else node = gList(items);
+      if (f && (uxTry || !locked(idxIn(items, f.it))) && lvOpen(lvOf(f.it)) && !f.it.soon) { node = gItem(f.it); h = node.querySelector('#zl-dh'); } else node = gList(items);
     } else if (KIND === 'r') {
       var rid = hashArg('r'), rf = rid && byId(items, rid);
       if (rf && !rf.it.soon) {
         var idx = items.filter(function (x) { return x.level === rf.it.level; }).indexOf(rf.it);
-        if (!locked(idx) && lvOpen(lvOf(rf.it))) { node = rItem(rf.it); h = node.querySelector('h2'); }
+        if (!locked(idx) && lvOpen(lvOf(rf.it))) { node = rItem(rf.it); h = node.querySelector('#zl-dh'); }
       }
       if (!node) node = rLevels(items);
     } else {
       var lid = hashArg('l'), lf = lid && byId(items, lid);
-      if (lf && !locked(idxIn(items, lf.it)) && lvOpen(lvOf(lf.it)) && !lf.it.soon) { node = lItem(lf.it); h = node.querySelector('h2'); } else node = lList(items, (DATA && DATA.videos) || []);
+      if (lf && !locked(idxIn(items, lf.it)) && lvOpen(lvOf(lf.it)) && !lf.it.soon) { node = lItem(lf.it); h = node.querySelector('#zl-dh'); } else node = lList(items, (DATA && DATA.videos) || []);
     }
     if (about) about.hidden = !!h;
+    try { var ph = doc.querySelector('.zl-main > h1'); if (ph) ph.hidden = !!h; } catch (e) {}   // site6b нэг зүйлийн хуудсанд h1 = тухайн нэр
     APP.innerHTML = ''; APP.appendChild(node);
     if (h) focusH(h);
   }
@@ -553,7 +583,9 @@
     var ph = (g.ZTT_CONFIG || {}).L2_PAY_LIVE === true ? 'launch' : 'early', xs = r.querySelectorAll('[data-ph]');
     for (var i = 0; i < xs.length; i++) xs[i].hidden = xs[i].getAttribute('data-ph') !== ph;
   }
+  function css6b() { try { if (doc.getElementById('s6b-libs')) return; var s = doc.createElement('style'); s.id = 's6b-libs'; s.textContent = '.zl-detail h1#zl-dh{font-size:26px;line-height:1.25;margin:2px 0 12px}.zl-crumb{margin:6px 0 0;font-size:15px;font-weight:600;color:#5B6478}.zl-qnote{margin:0 0 8px;font-size:16px;color:#3A3B55}.zl-endnav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}.zl-endnav .l2-btna{flex:1 1 140px;margin:0;display:flex;align-items:center;justify-content:center}.zl-endnav .l2-btna.l2-primary{background:#2563EB;border-color:#2563EB;color:#fff}.zl-lk{font-size:.9em;margin-right:2px}.zl-item.zl-locked{cursor:pointer}.zl-free a{font-weight:700;white-space:nowrap}.zs-legend{display:none!important}.zl-item .zs-b.zs-todo{display:none!important}'; (doc.head || doc.documentElement).appendChild(s); } catch (e) {} }   // site6b
   function boot() {
+    css6b();
     regGuide();
     APP = doc.getElementById('zl-app'); if (!APP) return;
     KIND = APP.getAttribute('data-lib') || 'g';

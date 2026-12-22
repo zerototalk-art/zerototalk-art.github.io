@@ -10,7 +10,7 @@
 (function (g) {
   'use strict';
   var doc = g.document, KEY = 'ztt:vocab', PKEY = 'ztt_progress';
-  var D = null, C = {}, SETS = [], SET = {}, WORD = {}, ALL = [], GAPS = [1, 3, 7, 16, 35], GOAL = 10, NEW_DAYS = 14;
+  var D = null, C = {}, SETS = [], SET = {}, WORD = {}, ALL = [], GAPS = [1, 3, 7, 16, 35], GOAL = 10, NEW_DAYS = 7;   // site6b «Шинэ» зөвхөн сүүлийн 7 хоногт
   var root = null, st = null, storeOk = true;
 
   /* ---------- Туслах ---------- */
@@ -114,6 +114,7 @@
 
   /* ---------- Нүүр хэсэг (learn.html #vocab) ---------- */
   var showAll = false;
+  function css6b() { if (doc.getElementById('s6b-vocab')) return; var s = doc.createElement('style'); s.id = 's6b-vocab'; s.textContent = '.vc-uria{color:#1E2140!important}#vocab .zs-legend{display:none!important}#vocab .vc-set .zs-b.zs-todo{display:none!important}'; (doc.head || doc.documentElement).appendChild(s); }   // site6b
   function isNew(s) { var d = dayOf(s.date); return d >= 0 && today() - d < NEW_DAYS && !st.sets[s.id]; }
   function home() {
     if (!root || !D) return;
@@ -134,8 +135,9 @@
     D.stages.forEach(function (sg) {
       var list = SETS.filter(function (s) { return s.stage === sg.id; });
       if (!list.length && sg.id === 'adv' && !B2OK) return;   // vocab_b2 v1: хаалттай Ахисан шатны мөр харагдахгүй
-      if (!list.length) { h += '<h3 class="vc-st">' + esc(sg.mn) + (sg.cefr ? ' <small>' + esc(sg.cefr) + '</small>' : '') + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
-      h += '<h3 class="vc-st">' + esc(sg.mn) + ' <small>' + esc(sg.cefr + ' · ' + C.stage_note) + '</small></h3><div class="vc-grid">';
+      var lvn = sg.mn + (sg.cefr ? ' (' + sg.cefr + ')' : '');   // site6b «Анхан шат (A1)»
+      if (!list.length) { h += '<h3 class="vc-st">' + esc(lvn) + ' <span class="vc-soon">' + esc(C.soon) + '</span></h3>'; return; }
+      h += '<h3 class="vc-st">' + esc(lvn) + ' <small>' + esc(C.stage_note) + '</small></h3><div class="vc-grid">';
       list.forEach(function (s, i) {
         var a = started(s.id), n = s.words.length;
         h += '<button type="button" class="vc-set"' + (!showAll && i >= 4 ? ' hidden' : '') + ' data-v="open" data-id="' + esc(s.id) + '">' +
@@ -609,6 +611,7 @@
   /* ---------- Ачаалах ---------- */
   function start(d) {
     D = d; C = d.copy || {}; GOAL = d.goal || GOAL; GAPS = d.gaps || GAPS;
+    try { C.uria = 'Өдөрт {g} үг цээжилбэл {days} хоногт {m} үг сурна'.replace('{g}', GOAL); css6b(); } catch (e) {}   // site6b
     SETS = (d.sets || []).filter(stageOk); SET = {}; WORD = {}; ALL = [];   // vocab_a2: Суурь шат зөвхөн нээлттэй үед
     SETS.forEach(function (s) { SET[s.id] = s; s.words.forEach(function (w) { w.sid = s.id; WORD[key(w.en)] = w; ALL.push(w); }); });
     mineSet();

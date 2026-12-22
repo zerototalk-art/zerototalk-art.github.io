@@ -7,4 +7,10 @@
 #l2 summary.ux-exh::marker{content:''}
 #l2 .pl-w{opacity:1 !important;animation:none !important;transition:none !important}
 #l2 .ux-types{font-weight:500}
+#l2 .l2-top{padding:2px 0}
+#l2 .l2.l2-ot .l2-top .l2-speed,#l2.l2-ot .l2-top .l2-speed{display:inline-flex;align-items:center;gap:4px;min-width:0;padding:6px 10px}
+#l2.l2-ot .l2-top .l2-speed::after{display:inline;margin-top:0;font-size:14px}
+#l2 > .l2-pname{margin:2px 0;font-size:13px}
+#l2 > .l2-pname::after{content:none !important}
+#l2 .l2-item > .ux5-play{display:flex;margin:6px 0 8px}
 #l2 .l2-nav .ux5-sec{background:#fff !important;color:var(--blue-ink,#1E3A8A) !important;border:2px solid var(--blue-ink,#1E3A8A) !important}
