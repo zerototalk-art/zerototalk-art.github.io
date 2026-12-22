@@ -1,0 +1,58 @@
+/* ux5 (2026-12-22): шинэ суралцагчийн хяналтын нийтлэг засвар — review/fix5/ux5_patch.py. ES5, алдаа гарвал юу ч хийхгүй. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  function hide(el) { if (el && !el.hasAttribute('data-ux5h')) { el.setAttribute('data-ux5h', '1'); el.style.display = 'none'; } }
+  function each(root, sel, fn) { var l = root.querySelectorAll(sel); for (var i = 0; i < l.length; i++) fn(l[i]); }
+  function fix() {
+    var root = doc.getElementById('l2'); if (!root) return;
+    var sec = root.querySelector('#l2-body') || root.querySelector('section.l2-step'); if (!sec) return;
+    var intro = sec.classList.contains('ux-intro');
+    // «Хичээл өөрөө үргэлжилнэ… ⏸» мэдэгдэл (товч нь харагдахгүй)
+    each(root, '.l2-othint', hide);
+    // Дээд талын «Алхам N / M · ~K минут · Нэр» → «Алхам N / M · ~K мин»; эхлэх дэлгэцэд алхмын дугаар хэрэггүй
+    var pn = root.querySelector('.l2-pname');
+    if (pn) {
+      if (intro) hide(pn);
+      else if (!pn.getAttribute('data-ux5')) {
+        var t = pn.textContent, m = /^(Алхам \d+ \/ \d+)(?: · ~?(\d+) минут)?/.exec(t);
+        if (m) { pn.textContent = m[1] + (m[2] ? ' · ~' + m[2] + ' мин' : ''); pn.setAttribute('data-ux5', '1'); }
+      }
+    }
+    // Алхмын доторх «Алхам N / M · K минут» давхар мөр
+    if (pn) each(sec, '.l2-stepno', hide);
+    // 1-р алхам: эхлэх дэлгэцэд байсан бүлэг, зорилгыг давтахгүй
+    if (sec.querySelector('.l2-recalls')) { each(sec, '.l2-unit', hide); each(sec, '.l2-goal', hide); }
+    // «Асуулт 1 / 5» байхад картын «1.» дугаар давхар
+    each(sec, '.l2-mnq', function (q) { if (!q.getAttribute('data-ux5')) { var tx = q.firstChild; if (tx && tx.nodeType === 3 && /^\d+\.\s/.test(tx.nodeValue)) tx.nodeValue = tx.nodeValue.replace(/^\d+\.\s/, ''); q.setAttribute('data-ux5', '1'); } });
+    // Хичээлийн дундаас гаргадаг холбоос: зөвхөн дүнгийн дэлгэцэд
+    each(sec, 'aside.l2-see', function (a) { var h = a.querySelector('h3'); if (h && /^Холбоотой/.test(h.textContent)) hide(a); });
+    // «⚠️ Анхаар» байвал эвхэгдсэн давхар алдааны хэсэг
+    if (sec.querySelector('aside.wb')) each(sec, 'details', function (d) { var s = d.querySelector('summary'); if (d.classList.contains('lf2-errd') || (s && /алдаа/i.test(s.textContent))) hide(d); });
+    // Урт дүрмийн тайлбар: эхний 2 догол мөр, бусад нь «Дэлгэрэнгүй тайлбар» дотор (бүх шатанд ижил)
+    each(sec, '.l2-explain', function (ex) {
+      if (ex.getAttribute('data-ux5') || ex.querySelector('details')) return; ex.setAttribute('data-ux5', '1');
+      var ps = []; for (var c = ex.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === 'P') ps.push(c);
+      if (ps.length < 4) return;
+      var d = doc.createElement('details'); d.className = 'zt-fold ux5-fold';
+      var sm = doc.createElement('summary'); sm.textContent = 'Дэлгэрэнгүй тайлбар (' + (ps.length - 2) + ')'; d.appendChild(sm);
+      var bd = doc.createElement('div'); bd.className = 'zt-fold-body'; d.appendChild(bd);
+      ex.insertBefore(d, ps[2]); for (var i = 2; i < ps.length; i++) bd.appendChild(ps[i]);
+    });
+    // Тоглоомын давхар толгой
+    if (sec.querySelector('.gp-sumh')) { each(sec, '.gp-cta', hide); each(sec, '.pl-kick', hide); }
+    // Нэг алхамд нэг «Сонсох»: яриа (playall) ба дүрд тоглолт (rp-start)-д тоолуурын товчийг нуух
+    if (sec.querySelector('[data-a="playall"], [data-a="rp-start"]')) each(sec, '.ux-cdn', hide);
+    // Дүнгийн дэлгэц: хичээл дутуу бол «Дуусгах» хоёрдогч, «Алгассан асуултаа хийх» гол товч
+    if (sec.querySelector('.ux-part')) each(root, '.l2-nav [data-a="next"]', function (b) { b.classList.remove('l2-primary'); b.classList.add('ux5-sec'); });
+    // Дүрд тоглолт: нөхцөл байдал эхэнд, дараа нь заавар
+    if (sec.querySelector('[data-a="rp-start"]')) { var sc = sec.querySelector('.l2-scene'), ins = sec.querySelector('.l2-instr'); if (sc && ins && !sc.getAttribute('data-ux5') && (ins.compareDocumentPosition(sc) & 4)) { ins.parentNode.insertBefore(sc, ins); sc.setAttribute('data-ux5', '1'); } }
+    // «Жишээ харах» → жижиг «Жишээ»
+    each(sec, 'summary.ux-exh', function (s) { if (s.textContent === 'Жишээ харах') s.textContent = 'Жишээ'; });
+  }
+  try {
+    var busy = false, mo = new global.MutationObserver(function () { if (busy) return; busy = true; try { fix(); } catch (e) {} busy = false; });
+    mo.observe(doc.body, { childList: true, subtree: true });
+    fix();
+  } catch (e) {}
+})(window);

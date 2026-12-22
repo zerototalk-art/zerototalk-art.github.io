@@ -1,0 +1,10 @@
+/* ux5 (2026-12-22) — review/fix5/ux5_patch.py */
+#l2 .l2-scene{font-style:normal}
+#l2 .l2-read{text-align:left}
+#l2 .l2-read .l2-tts{border-bottom:0 !important;text-decoration:none !important}
+#l2 summary.ux-exh{display:inline-block;list-style:none;font-size:14px;font-weight:600;padding:2px 0;border:0;background:none;color:var(--blue-ink,#1E3A8A);text-decoration:underline}
+#l2 summary.ux-exh::-webkit-details-marker{display:none}
+#l2 summary.ux-exh::marker{content:''}
+#l2 .pl-w{opacity:1 !important;animation:none !important;transition:none !important}
+#l2 .ux-types{font-weight:500}
+#l2 .l2-nav .ux5-sec{background:#fff !important;color:var(--blue-ink,#1E3A8A) !important;border:2px solid var(--blue-ink,#1E3A8A) !important}

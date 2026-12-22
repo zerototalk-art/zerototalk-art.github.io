@@ -2796,7 +2796,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (R.exam && X) return X.result(s);   // шалгалтын дүн: хэсэг тус бүрээр, тэнцсэн эсэх (exam2.js)
       var r = A.fromAtt(P.att[R.lid], unitsOf(R.L)), added = commitMistakes(R.lid), c = nOk(r), sk = A.skipped(r), prev = P.res[R.lid], h = '';
       var uxSt = R.steps.filter(function (x) { return x.type !== 'result' && x.type !== 'setup'; }), uxSkipSt = uxSt.filter(function (x) { return r.stN && r.stN[x.id] && r.spS && r.spS[x.id] >= r.stN[x.id]; });
-      h += '<p class="ux-stp"><b>Хийсэн алхам: ' + (uxSt.length - uxSkipSt.length) + ' / ' + uxSt.length + '</b>' + (uxSkipSt.length ? ' · ' + uxSkipSt.length + ' алхмын асуултыг бүгдийг алгассан' : '') + '</p>';   /* REP4 */
+      if (c.n) h += '<p class="ux-stp"><b>Хариулсан асуулт: ' + (c.n - sk) + ' / ' + c.n + '</b></p>';   /* ux5: хуваагч зөрдөг байсан */   /* REP4 */
       if (A.partOf(r)) {   /* REP4: ихэнхийг алгассан → «Дутуу» */
         var cN = nOk(r), uxFirst = -1;
         R.steps.forEach(function (x, j) { if (uxFirst < 0 && r.spS && r.spS[x.id]) uxFirst = j; });
@@ -3740,6 +3740,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       return !otEls().some(function (el) { var it = R.items[el.getAttribute('data-k')]; return it && (it.say || it.aid); });
     }
     // Асуултыг нэг нэгээр: одоогийнх (эсвэл саяхан хариулсан, R.otHold) харагдана, дараагийн хариулаагүй нь нуугдана
+    function ux5Qn(el, j, n) {   /* ux5: олон хэсэгтэй алхамд «Хэсэг 2 / 4 · Асуулт 1 / 6» (26 асуулт нэг дор ядраадаг) */
+      try { var p = el.closest && el.closest('.l2-part'), b = otBody(); if (p && b) { var ps = Array.prototype.filter.call(b.querySelectorAll('.l2-part'), function (x) { return !!x.querySelector('.l2-item'); }); if (ps.length > 1) { var its = Array.prototype.slice.call(p.querySelectorAll('.l2-item')), k = its.indexOf(el); if (k >= 0 && its.length > 1) return 'Хэсэг ' + (ps.indexOf(p) + 1) + ' / ' + ps.length + ' · Асуулт ' + (k + 1) + ' / ' + its.length; } } } catch (e) {}
+      return 'Асуулт ' + (j + 1) + ' / ' + n;
+    }
     function otStack(fresh) {
       if (!otOn() || otStepOff(R.steps[R.i])) return null;
       var s = R.steps[R.i], els = otEls(), n = els.length, curI = -1, hold = R.otHold ? doc.getElementById('l2i-' + R.otHold) : null, shared = otShared(s), i;
@@ -3750,7 +3754,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         el.classList.toggle('l2-later', later);
         el.classList.toggle('l2-cur', n > 1 && j === curI);
         var q = null; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 1 && c.classList.contains('l2-qn')) q = c;
-        if (n > 1 && (j === curI || shared)) { if (!q) { q = doc.createElement('p'); q.className = 'l2-qn'; el.insertBefore(q, el.firstChild); } q.textContent = 'Асуулт ' + (j + 1) + ' / ' + n; }
+        if (n > 1 && (j === curI || shared)) { if (!q) { q = doc.createElement('p'); q.className = 'l2-qn'; el.insertBefore(q, el.firstChild); } q.textContent = ux5Qn(el, j, n); }   /* ux5: хэсгээр */
         else if (q) q.parentNode.removeChild(q);
       });
       var b = otBody();

@@ -49,9 +49,10 @@
   function go(e) {
     if (e) e.preventDefault();
     var p = parent(); if (!p) return;
+    var s = stack(), prev = s.length > 1 ? s[s.length - 2] : null;   /* ux5: бүх шатны хичээл, act-аас өмнө */
+    if (prev && /lesson2\.html#(?:u|d|a2_|b1_|b2_)\w/.test(prev) && file() !== 'lesson2.html' && g.history.length > 1) { g.history.back(); return; }
     if (p.act) return p.act();
-    var s = stack(), target = norm(p.href), prev = s.length > 1 ? s[s.length - 2] : null;
-    if (prev && /lesson2\.html#u/.test(prev) && file() !== 'lesson2.html' && g.history.length > 1) { g.history.back(); return; }   /* ux1: хичээл рүү буцах */
+    var target = norm(p.href);   /* ux1: хичээл рүү буцах */
     if (prev && /(grammar|reading|listening)\.html#[grl]=/.test(prev) && prev !== norm(g.location.href) && g.history.length > 1) { g.history.back(); return; }   /* model5v §14: дүрэм → холбогдох хэсэг → Буцах = өмнөх карт/хичээл рүү алхам алхмаар */
     if (prev && prev === target && g.history.length > 1) { g.history.back(); return; }
     if (p.same && norm(p.href).split('#')[0] === norm(g.location.href).split('#')[0]) {
