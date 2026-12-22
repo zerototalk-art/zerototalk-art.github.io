@@ -159,6 +159,7 @@ button:disabled{opacity:.6;cursor:default}
 body.nv-vocab #vocab>#vc-h,body.nv-dict #dict>#dc-h{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important;white-space:nowrap}
 body.nv-dict #dict>#dc-h+.dc-p{display:none}
 </style>
+<link rel="stylesheet" href="uni8.css?v=829452aa" id="u8css">
 </head>
 <body class="ds pg-learn">
 <a class="skip" href="#main-nv">Агуулга руу шилжих</a><span id="top"></span>
@@ -180,10 +181,10 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
     <p>Монгол тайлбартай, дуутай англи хэлний сан. Сонсоод, давтаж хэлээд, өөрийгөө сориорой.</p>
     <div class="stats" id="stats" aria-live="polite"></div>
   </section>
-  <h1 class="nv-h zl-sub-h1" id="vc-h1">Үгийн сан</h1><p class="ol-about" data-zb="vocab.about" id="ol-about-vocab">Хичээлийн үг, нэмэлт үгээ сурч, мартаж эхэлсэн үгээ тухайд нь давтана.</p>
-  <section class="vc" id="vocab" aria-labelledby="vc-h"><p class="vc-note">Ачаалж байна…</p></section>
-  <h1 class="nv-h zl-sub-h1" id="dc-h1">Толь бичиг</h1><p class="ol-about" data-zb="dict.about" id="ol-about-dict">Хичээлд гарсан үгийг англиар эсвэл монголоор хайж, дуудлагыг нь сонсоно.</p>
-  <section class="dc" id="dict" aria-labelledby="dc-h"><p class="dc-p">Ачаалж байна…</p></section>
+  <div class="u8-split" id="u8-vc"><section class="u8-card" aria-labelledby="vc-h1"><h1 class="nv-h zl-sub-h1" id="vc-h1">Үгийн сан</h1><p class="ol-about" data-zb="vocab.about" id="ol-about-vocab">Хичээлийн үг, нэмэлт үгээ сурч, мартаж эхэлсэн үгээ тухайд нь давтана.</p></section>
+  <section class="vc" id="vocab" aria-labelledby="vc-h"><p class="vc-note">Ачаалж байна…</p></section></div>
+  <div class="u8-split" id="u8-dc"><section class="u8-card" aria-labelledby="dc-h1"><h1 class="nv-h zl-sub-h1" id="dc-h1">Толь бичиг</h1><p class="ol-about" data-zb="dict.about" id="ol-about-dict">Хичээлд гарсан үгийг англиар эсвэл монголоор хайж, дуудлагыг нь сонсоно.</p></section>
+  <section class="dc" id="dict" aria-labelledby="dc-h"><p class="dc-p">Ачаалж байна…</p></section></div>
   <div class="tools" role="search">
     <div class="search"><label class="sr" for="q">Хайх</label><input id="q" type="search" placeholder="Хайх: жишээ нь «he, she», кафе, тоо" autocomplete="off"></div>
     <div class="chips" id="cats" role="group" aria-label="Төрөл"></div>
@@ -642,6 +643,7 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
 <script src="share.js?v=8fff2a20" defer></script>
 <script src="back.js?v=fb052cd5" defer></script>
 <script src="menu.js?v=b4f5bd" defer></script>
+<script src="uni8.js?v=c2990001" defer></script>
 <script src="edit.js?v=2" defer></script>
 </body>
 </html>

@@ -157,6 +157,8 @@
       if (E.ios) return { msg: 'Таны iPhone утасны програм хангамж хуучин тул бичлэг хийх боломжгүй. Settings → General → Software Update хэсгээс шинэчилж болно. Одоохондоо микрофонгүйгээр дасгалаа үргэлжлүүлээрэй.', steps: [] };
       return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
     }
+    if (/\bClaude\/\d/.test(String((global.navigator && global.navigator.userAgent) || '')) && !E.mobile && (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError' || n === 'nogum' || n === 'nomr'))   // fix10
+      return { msg: 'Claude програмын доторх хөтөч микрофоныг хаадаг тул энд бичлэг хийх боломжгүй.', steps: ['Энэ хуудсыг компьютерийнхээ Chrome эсвэл Edge хөтчөөр нээгээрэй.', 'Асуухад «Зөвшөөрөх» (Allow) товчийг дараарай.'] };
     if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') {
       var no = 'Микрофон ашиглах зөвшөөрөл алга. Санаа зоволтгүй — микрофонгүйгээр үргэлжлүүлж болно.';   // lesson_fix2_patch
       if (E.inApp) return { msg: no, steps: [
