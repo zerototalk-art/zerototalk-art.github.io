@@ -1928,7 +1928,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         if (Object.keys(marks).some(function (k) { return marks[k] === 'again'; })) h += '<p class="l2-note">' + (s.scope === 'unit' ? 'Энэ бүлгийн' : 'Энэ хичээлийн') + ' хэллэгүүдийг өнөөдрийн давтлагад нэмлээ.</p>';
         var hw = R.L.homework, nx = nextOf(R.lid);
         if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
-          (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
+          (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
         else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
         return h;
       }
@@ -2411,7 +2411,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (hw) {
         if (hwSent(id)) h += '<div class="l2-card"><p class="l2-good">✓ Гэрийн даалгавар илгээсэн.</p>' + (nx && isOpen(nx.id) ? '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + 'Дараагийн хичээл: ' + esc(ztC4Lab(nx)) + '</button>' : '') + '</div>';
         else h += '<div class="l2-card l2-hwc"><h3>Гэрийн даалгавар · ' + (hw.minutes || 10) + ' минут</h3><p>Бичих, ярих, богино сорил. ' +
-          (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : hwOpensText(nx)) + '</p>' +
+          (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : hwOpensText(nx)) + '</p>' +
           '<button type="button" class="l2-primary l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх</button>' +
           '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
       } else if (nx) {
@@ -2808,7 +2808,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       }
       var hw = R.L.homework, nx = nextOf(R.lid);
       if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
-        (payLocked(nx) ? payNextText(nx) : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
+        (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
       else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
       return h;
     };
