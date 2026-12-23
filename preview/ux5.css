@@ -31,3 +31,5 @@
 /* «(хүсвэл)» жагсаалтад нээлттэй орчуулгын товчийг нуух: «a herder — малчин» шууд */
 #l2 details.l2-mean[data-ux9] > summary{display:none}
 #l2 details.l2-mean[data-ux9] > p{margin:2px 0 0}
+/* fix10 4i (эзэн 12-23 12:38): хичээлийн зураг компьютерт хэт том (800×600) байсан → туршилтын хичээлтэй ижил хэмжээ */
+#l2 .l2-photo{width:auto;max-width:min(100%,400px);max-height:300px;object-fit:contain}
