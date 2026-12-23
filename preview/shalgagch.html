@@ -38,6 +38,7 @@
 <main class="sg" id="sg">
 <h1>Шалгагчийн хуудас</h1>
 <p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. 10 даалгавар байна, нийт 50–60 минут. Даалгавар бүрийн дараа 4 богино асуултад хариулна. Хариулт тань сайтыг сайжруулахад шууд ашиглагдана.</p>
+<p class="sg-card" id="sg-prize" style="background:#FFF7ED;border-color:#FED7AA;font-weight:700;margin-bottom:14px"></p>
 <div class="sg-card" id="sg-name">
 <h2>Эхлээд: нэрээ бичээд нэвтэрнэ үү</h2>
 <label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
@@ -68,7 +69,9 @@
   var DONE = [['yes', 'Тийм, өөрөө'], ['help', 'Тусламжтай'], ['no', 'Чадаагүй']];
   var EASE = [['1', '1 · Маш хэцүү'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 · Маш амархан']];
   var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
+  var REWARD = '';   // эзэн дүнгээ хэлмэгц: жишээ '20 000₮'
   var C = window.ZTT_CONFIG || {}, doc = document;
+  var pz = doc.getElementById('sg-prize'); pz.textContent = '🎁 Бүх 10 даалгаврыг дуусгаж, асуултад хариулсан хүнд ' + (REWARD ? REWARD + '-ийн ' : '') + 'урамшуулал олгоно. Төгсгөлд дансаа бичих хэсэг гарна.';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var state = {}; try { state = JSON.parse(ls('ztt:sg') || '{}') || {}; } catch (e) { state = {}; }
@@ -101,7 +104,9 @@
       '<label class="sg-lab">Хамгийн их таалагдсан зүйл:<textarea rows="2" maxlength="800" data-k="best"></textarea></label>' +
       '<label class="sg-lab">Хамгийн их таалагдаагүй эсвэл саад болсон зүйл:<textarea rows="2" maxlength="800" data-k="worst"></textarea></label>' +
       '<button type="button" class="sg-send" data-id="final">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
+    if (fd) html += '<section class="sg-card" id="reward"><h2><span class="sg-num">🎁</span>Урамшуулал</h2><div id="rw-body"><p class="sg-lead">Шалгаж байна…</p></div></section>';
     doc.getElementById('sg-list').innerHTML = html;
+    if (fd) reward();
     var n = TASKS.filter(function (t) { return state[t.id] && state[t.id].sent; }).length;
     doc.getElementById('sg-bar').style.width = Math.round(100 * n / TASKS.length) + '%';
   }
@@ -119,7 +124,7 @@
       var id = b.getAttribute('data-id'), sec = doc.getElementById(id), er = sec.querySelector('.sg-err');
       function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
       function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
-      var body = { action: 'fbTest', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
+      var body = { action: 'fbTest', token: tok() || '', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
       if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) { er.hidden = false; er.textContent = '0–10-аас нэгийг сонгоно уу.'; return; } }
       else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
       if (!body.who) { er.hidden = false; er.textContent = 'Хуудасны дээд хэсэгт нэрээ бичнэ үү.'; nm.focus(); return; }
@@ -131,6 +136,37 @@
       });
     }
   });
+  // Урамшуулал (сервер testerReward): бүх даалгавар илгээгдсэн, 30+ минут → данс
+  function rwApi(op, extra) {
+    var t = tok(); if (!t || !C.API_URL) return Promise.resolve({ ok: false, error: 'auth', message: 'Дахин нэвтэрнэ үү (хуудасны дээд хэсэг).' });
+    var b = { action: 'testerReward', op: op, token: t, who: (nm.value || '').trim().slice(0, 30) }; Object.keys(extra || {}).forEach(function (k) { b[k] = extra[k]; });
+    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(b) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net', message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+  }
+  function reward() {
+    var box = doc.getElementById('rw-body'); if (!box) return;
+    rwApi('status').then(function (r) {
+      var P = r && r.progress;
+      if (!r || !r.ok || !P) { box.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Шалгаж чадсангүй.') + '</p><button type="button" class="sg-send" id="rw-re">Дахин шалгах</button>'; doc.getElementById('rw-re').onclick = reward; return; }
+      if (P.claimed) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
+      if (P.missing.length) { box.innerHTML = '<p class="sg-lead">Дараах даалгаврын хариулт серверт ирээгүй байна (өөр төхөөрөмжөөс эсвэл нэвтрэхээс өмнө илгээсэн бол дахин илгээнэ үү):</p><ul class="sg-do">' + P.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'; return; }
+      if (P.minutes < (r.minMinutes || 30)) { box.innerHTML = '<p class="sg-lead">Туршилтыг дор хаяж ' + (r.minMinutes || 30) + ' минут хийх шаардлагатай (одоо ' + P.minutes + ' минут). Хичээлүүдээ дахин нэг үзээд хэсэг хугацааны дараа энэ хуудсыг шинэчлээрэй.</p>'; return; }
+      box.innerHTML = '<p class="sg-ok">Бүх даалгаврыг дуусгасанд баярлалаа! Урамшуулал авах дансаа бичнэ үү.</p>' +
+        '<label class="sg-lab">Банк:<input type="text" maxlength="40" id="rw-bank" placeholder="Жишээ: Хаан банк"></label>' +
+        '<label class="sg-lab">Дансны дугаар:<input type="text" inputmode="numeric" maxlength="20" id="rw-acct"></label>' +
+        '<label class="sg-lab">Данс эзэмшигчийн нэр:<input type="text" maxlength="60" id="rw-holder"></label>' +
+        '<p class="sg-lead" style="font-size:14px">Дансны мэдээллийг зөвхөн урамшуулал шилжүүлэхэд ашиглаж, шилжүүлсний дараа устгана.</p>' +
+        '<button type="button" class="sg-send" id="rw-send">Илгээх</button><p class="sg-err" id="rw-err" hidden></p>';
+      doc.getElementById('rw-send').onclick = function () {
+        var b = this, er = doc.getElementById('rw-err'), v = function (id) { return String(doc.getElementById(id).value || '').trim(); };
+        if (!v('rw-bank') || v('rw-acct').replace(/\D/g, '').length < 6 || !v('rw-holder')) { er.hidden = false; er.textContent = 'Банк, дансны дугаар, эзэмшигчийн нэрийг бүрэн бичнэ үү.'; return; }
+        b.disabled = true; b.textContent = 'Илгээж байна…';
+        rwApi('claim', { bank: v('rw-bank'), acct: v('rw-acct'), holder: v('rw-holder') }).then(function (q) {
+          if (q && q.ok) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
+          b.disabled = false; b.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = (q && q.message) || 'Илгээж чадсангүй.';
+        });
+      };
+    });
+  }
   // Нэвтрэх → шалгагчийн эрх (сервер testerJoin)
   var lg = doc.getElementById('sg-login');
   function tok() { try { var t = JSON.parse(localStorage.getItem('ztt:token') || 'null'); return typeof t === 'string' && t.length >= 30 ? t : null; } catch (e) { return null; } }
