@@ -143,11 +143,19 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     [/\bi've\b/g, 'i have'], [/\b([a-z]+)'s (\w+ing)\b/g, '$1 is $2'],
     // яриа таних хэрэгсэл, бичсэн хариу ' тэмдгийг ихэвчлэн гээдэг (v2 personas I4)
     [/\b(what|he|she|it|that|name)s\b/g, '$1 is'], [/\bim\b/g, 'i am']];
+  var NW1 = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
+    NW10 = ',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+  function numWords(n) {   /* fix10 4l: 0–999 */
+    if (n < 20) return NW1[n];
+    if (n < 100) return NW10[Math.floor(n / 10)] + (n % 10 ? ' ' + NW1[n % 10] : '');
+    return NW1[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + numWords(n % 100) : '');
+  }
   function needNorm(t) {
     t = ' ' + String(t || '').toLowerCase().replace(/[’‘`]/g, "'") + ' ';
     CONTR.forEach(function (c) { t = t.replace(c[0], c[1]); });
     // Яриа таних хэрэгсэл «at», «dot»-ыг @, . болгодог: буцааж үг болгоно (u2_elt M2, u2_ux M7)
     t = t.replace(/@/g, ' at ').replace(/([a-z0-9])\.(?=[a-z0-9])/g, '$1 dot ');
+    t = t.replace(/\b\d{1,3}\b/g, function (d) { return ' ' + numWords(Number(d)) + ' '; });   /* fix10 4l: 13 → thirteen */
     return ' ' + t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   }
   // need: [["i am"], ["fine","not bad"]] → { ok, hit: [bool...] }
