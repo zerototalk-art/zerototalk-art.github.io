@@ -231,6 +231,16 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   /* ================= Дуу ================= */
   // Хөтчийн дуу (app.js say()-тай ижил): «P. E. R. T. H.» хэлбэрийг үсэг үсгээр, удаан уншина.
   // onend ирэхгүй үед (Chromium-ийн GC алдаа, англи дуугүй Android) хамгаалагч цаг end-ийг дуудна. cancel() нь үргэлжлэлийг зогсооно.
+  // fix10 4c: хүйсээр англи дуу сонгох (нэрээр нь таних; олдохгүй бол null)
+  function ttsGenderVoice(vs, g) {
+    var M = /\b(male|david|mark|george|james|daniel|arthur|guy|ryan|thomas|oliver|alex|fred|aaron|rishi|gordon|lee|liam|eric|christopher|andrew|brian|roger|william|davis|tony|jason)\b/i,
+      F = /\b(female|zira|hazel|susan|samantha|karen|moira|tessa|serena|kate|libby|sonia|jenny|aria|emma|natasha|catherine|martha|fiona|victoria|allison|ava|nicky|michelle|sara|clara|maisie|google us english)\b/i;
+    var re = g === 'M' ? M : F, en = [], i;
+    for (i = 0; i < (vs || []).length; i++) if (/^en/i.test(vs[i].lang || '')) en.push(vs[i]);
+    for (i = 0; i < en.length; i++) if (en[i].lang === 'en-GB' && re.test(en[i].name) && !(g === 'M' ? /female/i : /\bmale\b/i).test(en[i].name)) return en[i];
+    for (i = 0; i < en.length; i++) if (re.test(en[i].name) && !(g === 'M' ? /female/i : /\bmale\b/i).test(en[i].name)) return en[i];
+    return null;
+  }
   function makeTts() {
     var voices = [];
     try {
@@ -252,7 +262,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         var parts = [];
         (Array.isArray(t) ? t : [t]).forEach(function (x) { parts = parts.concat(spoken(x)); });
         var v = null;
-        for (var i = 0; i < voices.length; i++) if (voices[i].lang === 'en-GB') { v = voices[i]; break; }
+        if (opt.gender) v = ttsGenderVoice(voices, opt.gender);   // fix10 4c
+        if (!v) for (var i = 0; i < voices.length; i++) if (voices[i].lang === 'en-GB') { v = voices[i]; break; }
         if (!v) for (var j = 0; j < voices.length; j++) if (/^en/.test(voices[j].lang)) { v = voices[j]; break; }
         var k = 0;
         var next = function () {
@@ -289,10 +300,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   };
   Player.prototype.hasFile = function (id) {
     if (!id || this.missing[id]) return false;
+    var ra = this.alias && this.alias[id]; if (ra && this.have && this.have[ra] && !this.missing[ra]) return true;   // fix10 4d
     if (this.have) return !!this.have[id];
     return this.probe;
   };
-  Player.prototype.url = function (id) { return this.base + id + '.mp3'; };
+  Player.prototype.url = function (id) { var ra = this.alias && this.alias[id]; if (ra && this.have && this.have[ra] && !this.missing[ra]) id = ra; return this.base + id + '.mp3'; };   // fix10 4d
   Player.prototype.idle = function () { return !this.busy && !this.seqOn; };
   // strict (шалгалт): mp3 байхгүй/ачаалагдахгүй бол хөтчийн дуу биш, onMiss дуудна (шалгалтын дуу бол хариултын түлхүүр)
   Player.prototype.miss = function (o, end) { try { if (this.onMiss) this.onMiss(o); } catch (e) {} if (end) end(); };
@@ -321,7 +333,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var text = entry.say || o.say || plain(o.en || '');
     var rate = o.rate === 'fast' ? 1.0 : slowReq ? 0.65 : 0.85;
     if (slowMode) rate = Math.max(0.5, rate * 0.75);
-    var tts = function () { if (tok !== self.tok) return; self.say(text, { rate: rate, pitch: o.pitch, end: done, blocked: self.onBlocked ? function () { if (tok === self.tok) { self.busy = false; self.seqOn = false; self.onBlocked(function () { self.play(o, end); }); } } : null }); };
+    var tts = function () { if (tok !== self.tok) return; self.say(text, { rate: rate, pitch: o.pitch, gender: o.gender, end: done, blocked: self.onBlocked ? function () { if (tok === self.tok) { self.busy = false; self.seqOn = false; self.onBlocked(function () { self.play(o, end); }); } } : null }); };
     var id = o.aid, pr = 1;
     if (id && (slowMode || slowReq) && entry.slow && self.hasFile(id + '.slow')) id = id + '.slow';
     else if (id && (slowMode || slowReq)) pr = slowMode && slowReq ? 0.65 : 0.75;
@@ -754,7 +766,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var base = opts.base || 'lessons2/';
     var st = new U.Store(opts.prefix || 'ztt:l2:');
     var say = opts.say || U.makeTts();
-    var player = new U.Player({ audioBase: opts.audioBase || base + 'audio/', say: say, store: st, audioProbe: opts.audioProbe });
+    var player = new U.Player({ audioBase: opts.audioBase || (/^\/preview\//.test(String((global.location && global.location.pathname) || '')) && !/^\//.test(base) ? '/' : '') + base + 'audio/', say: say, store: st, audioProbe: opts.audioProbe });
     var recdb = new U.RecDB(opts.dbName || 'ztt-l2');
     var getRec = function () { return opts.rec || global.ZTTRec || null; };
     var P = st.get('prog', null) || {};
@@ -1400,7 +1412,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function pitchOf(who) { var v = voiceOf(who); return v ? (v.gender === 'M' ? 0.85 : 1.1) : undefined; }
     function who2(who) { if (!who || who === 'N') return ''; var v = voiceOf(who); return v && v.label ? v.label : who; }   // «N» (тайлбарлагч)-ыг харуулахгүй (e2 Ч1)
     function amap(aid) { return R && R.AM && aid ? R.AM[aid] : null; }
-    function pobj(o, who) { return { aid: o.aid, say: o.say, en: o.en || o.text || o.full, rate: o.rate, pitch: pitchOf(who || o.who), entry: amap(o.aid) }; }
+    function pobj(o, who) { return { aid: o.aid, say: o.say, en: o.en || o.text || o.full, rate: o.rate, pitch: pitchOf(who || o.who), gender: (voiceOf(who || o.who) || {}).gender, entry: amap(o.aid) }; }
     function reg(o) { R.pl.push(o); return R.pl.length - 1; }
     function playBtn(o, who, label, cls) {
       var na = !!(R && (a2Id(R.lid) || b1Id(R.lid) || b2Id(R.lid)) && !player.hasFile(o.aid));   // a2_site v1: бичлэг хараахан алга → товчгүй
@@ -2281,7 +2293,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           var pos = P.pos[id], i = 0, resumed = false;
           if (stepId) { steps.forEach(function (s, j) { if (s.id === stepId) i = j; }); if (P.res[id]) freshStep(id, stepId); }
           else if (pos && !P.done[id] && pos.i > 0) { steps.forEach(function (s, j) { if (s.id === pos.id) i = j; }); resumed = i > 0; }
-          R = U.assign({ kind: 'lesson', lid: id, L: L, steps: steps, i: i, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], resumed: resumed && !extra.r, t0: Date.now() }, extra.r);
+          R = U.assign({ kind: 'lesson', lid: id, L: L, steps: steps, i: i, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], resumed: resumed && !extra.r, t0: Date.now() }, extra.r); player.alias = L.recast || null;
           tmOpen(id);
           ev('lesson_open', { lid: id, step: steps[i].id, res: resumed ? 1 : 0 });
           drawStep(true);
@@ -2483,7 +2495,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           if (!L) return offlineCard(el, id + '/hw');
           if (!L.homework) { R = { kind: 'nohw', st: {}, items: {}, sw: {}, seqs: {}, pl: [] }; el.innerHTML = '<div class="l2-card"><h2 class="l2-h" tabindex="-1">Энэ хичээлд гэрийн даалгавар байхгүй.</h2><button type="button" data-a="home">' + T.home + '</button></div>'; return; }
           var AM = {}; (L.audio || []).forEach(function (a) { AM[a.id] = a; });
-          R = { kind: 'hw', lid: id, L: L, H: L.homework, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], steps: L.steps };
+          R = { kind: 'hw', lid: id, L: L, H: L.homework, AM: AM, st: {}, items: {}, sw: {}, seqs: {}, pl: [], steps: L.steps }; player.alias = L.recast || null;
           ev('hw_open', { lid: id, sent: hwSent(id) ? 1 : 0 });   // §23: гэрийн даалгаврын эхлэх цаг (дуусах нь hw_submit)
           var d = P.hwDraft[id] || {};
           R.hv = { vals: d.vals || prefill(L), sp: {}, quiz: d.quiz || {}, typed: d.typed || {} };

@@ -428,7 +428,7 @@
   var IPA = null, HAVE = null, ipaAudio = null;
   function ipa(box) {
     var get = function (u) { return g.fetch ? fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }) : Promise.resolve(null); };
-    if (!IPA) IPA = Promise.all([get('libs/ipa.json?v=' + VER), get('lessons2/audio/index.json')]).then(function (a) {
+    if (!IPA) IPA = Promise.all([get('libs/ipa.json?v=' + VER), get((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/index.json')]).then(function (a) {
       HAVE = {}; (Array.isArray(a[1]) ? a[1] : []).forEach(function (x) { HAVE[String(typeof x === 'string' ? x : (x && x.id) || '').replace(/\.mp3$/, '')] = 1; });
       return a[0] || {};
     });
@@ -443,7 +443,7 @@
           var has = !!(x.aid && HAVE[x.aid]);
           var head = [el('span', { 'class': 'zl-sym', lang: 'en', text: '/' + x.ipa + '/' }), el('span', { 'class': 'zl-iw', lang: 'en', text: x.word })];
           var top = has ? el('button', { type: 'button', 'class': 'zl-ipab', 'aria-label': t('lib.l.say', { w: x.word }) + ' /' + x.ipa + '/', on: { click: function () {
-              try { if (!ipaAudio) ipaAudio = new g.Audio(); ipaAudio.pause(); ipaAudio.src = 'lessons2/audio/' + x.aid + '.mp3'; var pr = ipaAudio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+              try { if (!ipaAudio) ipaAudio = new g.Audio(); ipaAudio.pause(); ipaAudio.src = (/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/' + x.aid + '.mp3'; var pr = ipaAudio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
             } } }, [el('span', { 'class': 'zl-pi', 'aria-hidden': 'true', text: '▶' })].concat(head)) : el('div', { 'class': 'zl-ipan' }, head);
           ul.appendChild(el('li', { 'class': 'zl-ipai' + (has ? ' zl-has' : '') }, [top, el('p', { 'class': 'zl-tip', text: x.tip })]));
         });
@@ -456,7 +456,7 @@
   function lAids(it) { var a = (it.lines || []).map(function (x) { return x && x.aid; }); return a.length && a.every(function (x) { return !!x; }) ? a : null; }
   var AIDX = null, LSTOP = null;
   function audioIndex() {
-    if (!AIDX) AIDX = (g.fetch ? fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; }) : Promise.resolve([])).then(function (l) {
+    if (!AIDX) AIDX = (g.fetch ? fetch((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; }) : Promise.resolve([])).then(function (l) {
       var h = {}; (Array.isArray(l) ? l : []).forEach(function (x) { h[String(typeof x === 'string' ? x : (x && x.id) || '').replace(/\.mp3$/, '')] = 1; }); return h;
     }, function () { return {}; });
     return AIDX;
@@ -486,7 +486,7 @@
         clearTimeout(timer);
         if (i >= aids.length) { stop(); cur = -1; mark(-1); show(); return; }
         cur = i; mark(i); on = true; btn(true);
-        a.src = 'lessons2/audio/' + aids[i] + '.mp3';
+        a.src = (/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/' + aids[i] + '.mp3';
         var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (cur === i) stop(); });
       }
       function next() { if (on) timer = setTimeout(function () { if (on) at(cur + 1); }, GAP); }

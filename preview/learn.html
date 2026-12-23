@@ -203,7 +203,7 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
   view(); window.addEventListener("hashchange", view); })();</script>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="src.js"></script>
-<script src="lesson2.js?v=49d66b08"></script>
+<script src="lesson2.js?v=384382f8"></script>
 <script src="config.js"></script>
 <script src="membership.js?v=6b2f7939"></script>
 <script>
@@ -220,7 +220,7 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
 
   /* ---------- Дуу: lesson2.js-ийн Player (mp3 → хөтчийн дуу) ---------- */
   var say = U && U.makeTts ? U.makeTts() : null;
-  var player = U && U.Player ? new U.Player({ audioBase: 'lessons2/audio/', say: say, store: { get: function (k, d) { return d; } } }) : null;
+  var player = U && U.Player ? new U.Player({ audioBase: (/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/', say: say, store: { get: function (k, d) { return d; } } }) : null;
   function textOf(aid, fallback) { return (aid && SAY[aid]) || fallback || ''; }
   function pitchOf(aid) { var v = D && D.voices && VO[aid] ? D.voices[VO[aid]] : null; return v ? (v.gender === 'M' ? 0.85 : 1.1) : undefined; }
   function play(aid, text, slow, end) {
@@ -602,7 +602,7 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
     var el = document.getElementById('stats'); if (!el || !D) return;
     el.innerHTML = '<span>' + items.length + ' сэдэв</span><span>' + D.categories.length + ' төрөл</span><span>' + (HAVE >= NA * 0.9 && NA ? NA + ' дуутай мөр' : NA + ' мөр, сонсож давтана') + '</span><span>A0–A2</span>';
   }
-  getJson('lessons2/audio/index.json').then(function (list) {
+  getJson((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/index.json').then(function (list) {
     if (player && Array.isArray(list)) player.setManifest(list);
     HAVE = Array.isArray(list) ? list.filter(function (x) { return /^edu\./.test(typeof x === 'string' ? x : (x && x.id) || ''); }).length : 0; stats();
   }, function () { if (player) player.setManifest([]); });
@@ -635,7 +635,7 @@ body.nv-dict #dict>#dc-h+.dc-p{display:none}
 })();
 </script>
 <script src="mistakes.js?v=1"></script>
-<script src="vocab.js?v=2039f5c0"></script>
+<script src="vocab.js?v=c9f6dc2f"></script>
 <script src="iab.js?v=3" defer></script>
 <script src="dict.js?v=2b8d0179"></script>
 <script src="ref.js?v=1"></script>

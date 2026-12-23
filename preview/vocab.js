@@ -630,7 +630,7 @@
     if (!g.fetch || SET.__x) return; SET.__x = 1;
     // media_1213: «Нэмэлт үг»-ийн бичлэгийн id-г зөвхөн lessons2/audio/index.json-д байвал үлдээнэ (бичлэггүй бол сонсох товчгүй хэвээр)
     Promise.all([fetch('telekh.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }),
-      fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (dd) {
+      fetch((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (dd) {
       var d = dd[0], AH = {}; (Array.isArray(dd[1]) ? dd[1] : []).forEach(function (x) { AH[String(typeof x === 'string' ? x : (x && x.id) || '').replace(/\.mp3$/, '')] = 1; });
       var sets = d && d.sets && typeof d.sets === 'object' ? d.sets : {}, n = 0;
       Object.keys(sets).forEach(function (sid) {

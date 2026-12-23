@@ -25,6 +25,24 @@
     if (sec.querySelector('.l2-recalls')) { each(sec, '.l2-unit', hide); each(sec, '.l2-goal', hide); }
     // «Асуулт 1 / 5» байхад картын «1.» дугаар давхар
     each(sec, '.l2-mnq', function (q) { if (!q.getAttribute('data-ux5')) { var tx = q.firstChild; if (tx && tx.nodeType === 3 && /^\d+\.\s/.test(tx.nodeValue)) tx.nodeValue = tx.nodeValue.replace(/^\d+\.\s/, ''); q.setAttribute('data-ux5', '1'); } });
+    // ux11 (эзэн 12-23 «харилцан яриаг дуустал сонсоод асуултад хариулах дасгалын заавар тодорхой»): дугаартай 4 алхам, товч «Яриаг бүтэн сонсох»
+    if (sec.getAttribute('data-type') === 'dialogue') {
+      var gi = sec.querySelector('.l2-gist'), pa = sec.querySelector('button.l2-playall');
+      if (gi && pa) {
+        if (!pa.getAttribute('data-ux11')) { pa.setAttribute('data-ux11', '1'); pa.innerHTML = '<span aria-hidden="true">▶</span> Яриаг бүтэн сонсох'; }
+        if (!sec.querySelector('.ux11-how')) {
+          var ins = sec.querySelector('.l2-instr'), nq = gi.querySelectorAll('.l2-item').length;
+          if (ins && /^Эхлээд бичвэргүй сонсоод асуултад хариулаарай\.?$/.test(ins.textContent.trim())) ins.style.display = 'none';
+          var how = document.createElement('ol'); how.className = 'ux11-how';
+          how.innerHTML = '<li>Доорх ' + (nq > 1 ? nq + ' асуултыг' : 'асуултыг') + ' эхлээд уншаарай.</li>' +
+            '<li>«▶ Яриаг бүтэн сонсох» товчийг дарж яриаг эхнээс нь дуустал сонсоорой. Бичвэр харагдахгүй.</li>' +
+            '<li>Асуулт бүрт хариултаа сонгоод «Шалгах» товчийг дарна. Мэдэхгүй бол яриаг дахин сонсож болно.</li>' +
+            '<li>Дараа нь «Бичвэрийг харах» товчийг дарж, бичвэртэй нь дахин сонсоорой.</li>';
+          var at = ins && ins.parentNode === sec ? ins : sec.querySelector('h2.l2-h');
+          if (at) at.parentNode.insertBefore(how, at.nextSibling);
+        }
+      }
+    }
     // ux9: «(хүсвэл)» гэсэн сонголтот жагсаалтад монгол орчуулга шууд харагдана (мөр бүрийг дарах шаардлагагүй)
     var hh = sec.querySelector('h2') || root.querySelector('.l2-h');
     if (hh && /\(хүсвэл\)/.test(hh.textContent)) each(sec, 'details.l2-mean', function (d) { if (!d.getAttribute('data-ux9')) { d.open = true; d.setAttribute('data-ux9', '1'); } });

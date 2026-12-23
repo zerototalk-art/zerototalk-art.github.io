@@ -134,12 +134,12 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var fb = function () { if (done || my !== tok) return; done = true; speak(sayTxt, my, slow, onend); };
     if (aid && AUD[aid]) {
       var a = audioEl(); a.onerror = fb; a.onended = function () { if (my === tok && onend) onend(); };
-      a.src = 'lessons2/audio/' + aid + '.mp3';
+      a.src = (/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/' + aid + '.mp3';
       try { a.playbackRate = slow ? 0.75 : 1; } catch (e) {}
       try { var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') fb(); }); } catch (e) { fb(); }
     } else speak(sayTxt, my, slow, onend);
   }
-  function preload(w) { if (w && w.aid && AUD[w.aid] && window.fetch) { try { fetch('lessons2/audio/' + w.aid + '.mp3').catch(function () {}); } catch (e) {} } }
+  function preload(w) { if (w && w.aid && AUD[w.aid] && window.fetch) { try { fetch((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/' + w.aid + '.mp3').catch(function () {}); } catch (e) {} } }
   // 🔊 ба 🐢 товч
   function plays(item, withSlow) {
     var box = h('div', 'gm-plays');
@@ -1710,7 +1710,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   try { history.replaceState(null, ''); } catch (e) {}
   Promise.all([
     fetch('games.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch('lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+    fetch((/^\/preview\//.test(location.pathname) ? '/' : '') + 'lessons2/audio/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
     waitVoices(250),
     detectMic(),
     a2Fetch(),   // game_a2 v1

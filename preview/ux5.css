@@ -13,6 +13,9 @@
 #l2 > .l2-pname{margin:2px 0;font-size:13px}
 #l2 > .l2-pname::after{content:none !important}
 #l2 .l2-item > .ux5-play{display:flex;align-items:center;gap:6px;margin:6px 0 8px}
+/* ux11: сонсох дасгалын алхмууд */
+#l2 ol.ux11-how{margin:6px 0 12px;padding:10px 12px 10px 32px;background:#F1F6FF;border:1px solid #DBE6FE;border-radius:12px;font-size:15px;line-height:1.45;color:#1E293B}
+#l2 ol.ux11-how li{margin:3px 0}
 /* ux9: «Одоо та хэлээрэй» тэмдэг мөрөө эвдэхгүй, тусдаа мөрөнд */
 #l2 .l2-turn > .l2-cue{flex:1 0 100%;order:99;grid-column:1/-1;position:static;margin-top:4px}
 #l2 .l2-nav .ux5-sec{background:#fff !important;color:var(--blue-ink,#1E3A8A) !important;border:2px solid var(--blue-ink,#1E3A8A) !important}
