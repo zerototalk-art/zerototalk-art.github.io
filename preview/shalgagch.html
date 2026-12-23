@@ -68,7 +68,7 @@
   ];
   var DONE = [['yes', 'Тийм, өөрөө'], ['help', 'Тусламжтай'], ['no', 'Чадаагүй']];
   var EASE = [['1', '1 · Маш хэцүү'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 · Маш амархан']];
-  var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
+  var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['missing', 'Байх ёстой зүйл алга'], ['words', 'Үг хэцүү, ойлгомжгүй'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
   var REWARD = '15 000₮';   // эзэн дүнгээ хэлмэгц: жишээ '20 000₮'
   var C = window.ZTT_CONFIG || {}, doc = document;
   var pz = doc.getElementById('sg-prize'); pz.textContent = '🎁 Бүх 10 даалгаврыг дуусгаж, асуултад хариулсан хүнд ' + (REWARD ? REWARD + '-ийн ' : '') + 'урамшуулал олгоно. Төгсгөлд дансаа бичих хэсэг гарна.';
@@ -83,8 +83,21 @@
   function opts(key, list, multi) {
     return '<div class="sg-opts" data-k="' + key + '"' + (multi ? ' data-multi="1"' : '') + ' role="group">' + list.map(function (o) { return '<button type="button" aria-pressed="false" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
   }
+  var AGE = [['a1', '13–17'], ['a2', '18–24'], ['a3', '25–34'], ['a4', '35–49'], ['a5', '50–64'], ['a6', '65+']];
+  var LVL = [['l0', 'Огт мэдэхгүй'], ['l1', 'Хэдэн үг мэднэ'], ['l2', 'Энгийн өгүүлбэр хэлж чадна'], ['l3', 'Энгийн яриа өрнүүлж чадна'], ['l4', 'Чөлөөтэй ярина']];
+  function drawP0() {
+    var d = state.p0 && state.p0.sent;
+    return '<section class="sg-card' + (d ? ' done' : '') + '" id="p0"><h2><span class="sg-num">' + (d ? '✓' : '0') + '</span>Өөрийн тухай</h2>' +
+      (d ? '<p class="sg-ok">Илгээгдсэн. Баярлалаа!</p>' :
+      '<p class="sg-lead" style="margin:0">Таны нас, англи хэлний түвшинг мэдвэл аль насныханд, аль түвшинд юу хэцүү байгааг ялгаж засна.</p>' +
+      '<p class="sg-q">1. Таны нас:</p>' + opts('age', AGE) +
+      '<p class="sg-q">2. Англи хэлний түвшин тань (өөрийнхөө үнэлгээгээр):</p>' + opts('lvl', LVL) +
+      '<p class="sg-q">3. Өмнө нь онлайнаар англи хэл сурч байсан уу?</p>' + opts('before', [['yes', 'Тийм'], ['no', 'Үгүй']]) +
+      '<label class="sg-lab">4. Англи хэлийг юунд хэрэглэхийг хүсэж байна вэ? (заавал биш)<textarea rows="2" maxlength="300" data-k="text"></textarea></label>' +
+      '<button type="button" class="sg-send" data-id="p0">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
+  }
   function draw() {
-    var html = TASKS.map(function (t, i) {
+    var html = drawP0() + TASKS.map(function (t, i) {
       var d = state[t.id] && state[t.id].sent;
       return '<section class="sg-card' + (d ? ' done' : '') + '" id="' + t.id + '"><h2><span class="sg-num">' + (d ? '✓' : (i + 1)) + '</span>' + esc(t.h) + '</h2>' +
         '<ul class="sg-do">' + t.do.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
@@ -125,7 +138,8 @@
       function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
       function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
       var body = { action: 'fbTest', token: tok() || '', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
-      if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) { er.hidden = false; er.textContent = '0–10-аас нэгийг сонгоно уу.'; return; } }
+      if (id === 'p0') { body.age = pick('age')[0] || ''; body.lvl = pick('lvl')[0] || ''; body.before = pick('before')[0] || ''; body.t = txt('text').slice(0, 300); if (!body.age || !body.lvl) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
+      else if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) { er.hidden = false; er.textContent = '0–10-аас нэгийг сонгоно уу.'; return; } }
       else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
       if (!body.who) { er.hidden = false; er.textContent = 'Хуудасны дээд хэсэгт нэрээ бичнэ үү.'; nm.focus(); return; }
       b.disabled = true; b.textContent = 'Илгээж байна…';
@@ -191,6 +205,6 @@
   draw();
 })();
 </script>
-<script src="fb4.js?v=e43ae09a" defer></script>
+<script src="fb4.js?v=83f78324" defer></script>
 </body>
 </html>

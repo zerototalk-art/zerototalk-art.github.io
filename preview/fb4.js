@@ -7,7 +7,7 @@
   'use strict';
   var doc = g.document, C = g.ZTT_CONFIG || {};
   var TYPES = [['error', 'Алдаа байна (бичиг, хариулт)'], ['unclear', 'Ойлгомжгүй (заавар, дүрэм)'], ['button', 'Товч ажиллахгүй'],
-    ['audio', 'Дуу ажиллахгүй'], ['picture', 'Зураг, тэмдэг буруу эсвэл ойлгомжгүй'], ['layout', 'Дэлгэц дээр муу харагдаж байна'], ['idea', 'Санал (ингэвэл илүү дээр)']];
+    ['audio', 'Дуу ажиллахгүй'], ['picture', 'Зураг, тэмдэг буруу эсвэл ойлгомжгүй'], ['layout', 'Дэлгэц дээр муу харагдаж байна'], ['missing', 'Байх ёстой зүйл алга (товч, дуу, хэсэг)'], ['words', 'Үг хэцүү, ойлгомжгүй'], ['idea', 'Санал (ингэвэл илүү дээр)']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ls(k, v) { try { if (v === undefined) return g.localStorage.getItem(k); if (v === null) g.localStorage.removeItem(k); else g.localStorage.setItem(k, v); } catch (e) { return null; } }
   function tester() { var t = ls('ztt:tester'); return t ? String(t).slice(0, 30) : ''; }
