@@ -507,7 +507,7 @@ async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтэ�
   if (!r.ok) { app.innerHTML = `<div class="card"><p>${esc(r.message || 'Алдаа гарлаа.')}</p><a class="btn wide" href="#">Буцах</a></div>`; return; }
   const p = r.pay, off = Number(r.off) || 0;
   app.innerHTML = `<div class="card"><h1>${esc("Zero to Talk — насан туршийн эрх")}: ${money(p.amount)}</h1>${off ? `<p class="note" id="buy-ref">Найзын урилгаар ${money(off)} хямдарсан.</p>` : ''}${valHtml}<p class="note" id="buy-refund">${esc("Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж, түвшин тогтоох сорил өгөөд шийдээрэй.")}</p></div>
-  <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><div class="pay">
+  <div class="card"><h2 style="margin-top:0">Шилжүүлэх данс</h2><p class="note" style="margin:0 0 10px;border-left:4px solid #DC2626;padding:8px 10px;background:#FEF2F2"><b>Анхаар:</b> Zero to Talk дансны дугаараа Facebook-ийн чат, мессеж, утсаар хэзээ ч явуулдаггүй. Зөвхөн энэ хуудсанд харагдах «${esc(p.accountName)}» нэртэй дансанд төлнө үү. Шилжүүлэхийн өмнө банкныхаа апп дээр хүлээн авагчийн нэр таарч байгааг шалгаарай. Өөр данс санал болгосон хүн байвал бидэнд мэдэгдээрэй.</p><div class="pay">
     <div><span>Банк</span><b>${esc(p.bank)}</b></div>
     <div><span>Данс</span><b>${esc(p.account)}</b><button type="button" data-copy="${esc(p.account)}">Хуулах</button></div>
     <div><span>Хүлээн авагч</span><b>${esc(p.accountName)}</b><button type="button" data-copy="${esc(p.accountName)}">Хуулах</button></div>
