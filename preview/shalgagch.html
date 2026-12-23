@@ -135,7 +135,9 @@
     var t = tok(); if (!t) return;
     api({ action: 'testerPack', token: t, lvl: state.lvl || '', who: (nm.value || '').trim().slice(0, 30) }).then(function (r) {
       if (r && r.ok && r.pack) { state.pack = r.pack; save(); draw(); return; }
-      var m = doc.getElementById('pk-msg'); if (m) { m.className = 'sg-err'; m.textContent = (r && r.message) || 'Хичээл сонгож чадсангүй.'; }
+      var m = doc.getElementById('pk-msg');
+      if (r && (r.error === 'busy' || r.error === 'net') && (getPack.n = (getPack.n || 0) + 1) <= 6) { if (m) m.textContent = 'Танд тохирох хичээлийг сонгож байна… (' + getPack.n + ')'; return setTimeout(getPack, 6000); }
+      if (m) { m.className = 'sg-err'; m.innerHTML = esc((r && r.message) || 'Хичээл сонгож чадсангүй.') + ' <button type="button" class="sg-send" id="pk-re">Дахин оролдох</button>'; var bb = doc.getElementById('pk-re'); if (bb) bb.onclick = function () { getPack.n = 0; m.className = 'sg-lead'; m.textContent = 'Танд тохирох хичээлийг сонгож байна…'; getPack(); }; }
     });
   }
   doc.getElementById('sg-list').addEventListener('click', function (e) {
