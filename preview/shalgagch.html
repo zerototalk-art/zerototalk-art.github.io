@@ -39,14 +39,17 @@
 <h1>Шалгагчийн хуудас</h1>
 <p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. 10 даалгавар байна, нийт 50–60 минут. Даалгавар бүрийн дараа 4 богино асуултад хариулна. Хариулт тань сайтыг сайжруулахад шууд ашиглагдана.</p>
 <div class="sg-card" id="sg-name">
-<h2>Эхлээд</h2>
+<h2>Эхлээд: нэрээ бичээд нэвтэрнэ үү</h2>
 <label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
-<p class="sg-lead" style="margin:0">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Ямар нэг алдаа, ойлгомжгүй зүйл харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
+<div id="sg-login"></div>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Нэвтэрмэгц таны бүртгэлд шалгагчийн эрх нээгдэж, бүх шатны хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Ямар нэг алдаа, ойлгомжгүй зүйл харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
 </div>
 <div class="sg-bar" aria-hidden="true"><i id="sg-bar"></i></div>
 <div id="sg-list"></div>
 </main>
 <script src="config.js"></script>
+<script src="membership.js?v=6b2f7939" defer></script>
 <script>
 (function () {
   'use strict';
@@ -128,6 +131,27 @@
       });
     }
   });
+  // Нэвтрэх → шалгагчийн эрх (сервер testerJoin)
+  var lg = doc.getElementById('sg-login');
+  function tok() { try { var t = JSON.parse(localStorage.getItem('ztt:token') || 'null'); return typeof t === 'string' && t.length >= 30 ? t : null; } catch (e) { return null; } }
+  function msg(t, cls) { lg.innerHTML = '<p class="' + (cls || 'sg-ok') + '">' + esc(t) + '</p>'; }
+  function join() {
+    var t = tok(); if (!t) return login();
+    msg('Шалгагчийн эрхийг нээж байна…', 'sg-lead');
+    if (!C.API_URL) return msg('Тохиргоо дутуу байна.', 'sg-err');
+    fetch(C.API_URL, { method: 'POST', body: JSON.stringify({ action: 'testerJoin', token: t, who: (nm.value || '').trim().slice(0, 30) }) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net' }; }).then(function (r) {
+      if (r && r.ok) { ls('ztt:sgjoin', '1'); try { localStorage.removeItem('ztt:mb'); } catch (e) {} return msg('✓ Нэвтэрсэн. Шалгагчийн эрх нээгдлээ' + (r.until ? ' (' + r.until + ' хүртэл)' : '') + '. Доорх 1-р даалгавраас эхэлнэ үү.'); }
+      if (r && r.error === 'auth') { try { localStorage.removeItem('ztt:token'); } catch (e) {} return login(); }
+      lg.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Интернэт холболтоо шалгаад дахин оролдоорой.') + '</p><button type="button" class="sg-send" id="sg-retry">Дахин оролдох</button>';
+      doc.getElementById('sg-retry').onclick = join;
+    });
+  }
+  function login() {
+    lg.innerHTML = '';
+    if (window.ZTTMember && ZTTMember.signIn) ZTTMember.signIn(lg, join);
+    else lg.innerHTML = '<p class="sg-err">Нэвтрэх товч ачаалагдсангүй. Хуудсаа дахин ачаалаарай.</p>';
+  }
+  if (tok()) join(); else if (doc.readyState === 'complete') login(); else window.addEventListener('load', login);
   draw();
 })();
 </script>
