@@ -26,3 +26,26 @@
 .fb3-ws{color:#F59E0B;margin:0 0 6px;font-size:18px;letter-spacing:2px}.fb3-ws span{color:#CBD5E1}
 .fb3-wi blockquote{margin:0 0 10px;font-size:16px;line-height:1.55;color:#0F1B33}
 .fb3-wn{margin:0;color:#475569;font-size:14px}
+/* fb4: «Алдаа, санал хэлэх» */
+.fb4-wrap{margin:14px 0 0}
+.fb4-open{min-height:40px;padding:6px 14px;border:1px dashed #94A3B8;border-radius:10px;background:#fff;color:#334155;font:inherit;font-size:15px;cursor:pointer}
+.fb4{background:#FFF7ED;border:1px solid #FED7AA;border-radius:14px;padding:14px 16px;margin:10px 0;color:#0F1B33;font-size:15px;line-height:1.5;text-align:left}
+.fb4-q{font-weight:700;margin:0 0 8px}.fb4-s{font-weight:400;color:#475569;font-size:14px}
+.fb4-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fb4-tags button{min-height:40px;padding:6px 12px;border:1px solid #CBD5E1;border-radius:999px;background:#fff;color:#0F1B33;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.fb4-tags button[aria-pressed="true"]{background:#C2410C;border-color:#C2410C;color:#fff}
+.fb4-lab{display:block;color:#475569;margin:0 0 6px}
+.fb4-lab textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+.fb4-auto{color:#64748B;font-size:13px;margin:0 0 10px}
+.fb4-row{display:flex;gap:8px;flex-wrap:wrap}
+.fb4-send{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#C2410C;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.fb4-send:disabled{opacity:.6}
+.fb4-cancel{min-height:44px;padding:0 16px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.fb4-err{color:#B91C1C;margin:8px 0 0}
+.fb4-thx{color:#047857;font-weight:700;margin:8px 0 0}
+#fb4-float{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(420px,calc(100vw - 24px))}
+#fb4-float .fb4{max-height:70vh;overflow:auto;box-shadow:0 8px 24px rgba(15,27,51,.18);margin:0}
+.fb4-fab{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#C2410C;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(15,27,51,.2);text-decoration:none;display:inline-flex;align-items:center}
+.fb4-fab.fb4-back{background:#fff;color:#1E3A8A;border:1px solid #CBD5E1}
+.fb4 button:focus-visible,.fb4 textarea:focus-visible,.fb4-open:focus-visible,.fb4-fab:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+@media print{#fb4-float,.fb4-wrap{display:none}}

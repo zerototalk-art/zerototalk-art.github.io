@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Шалгагчийн хуудас — Zero to Talk</title>
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fb3.css?v=85c69904">
+<style>
+.sg{max-width:760px;margin:0 auto;padding:20px 16px 80px;color:#0F1B33;font-size:16px;line-height:1.55}
+.sg h1{font-size:26px;margin:8px 0 6px}.sg h2{font-size:19px;margin:0 0 4px}
+.sg-lead{color:#475569;margin:0 0 16px}
+.sg-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.sg-card.done{border-color:#A7F3D0;background:#F6FFFA}
+.sg-num{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#EFF4FF;color:#1E3A8A;font-weight:700;margin-right:8px}
+.sg-card.done .sg-num{background:#047857;color:#fff}
+.sg-do{margin:6px 0 10px}.sg-do li{margin:0 0 4px}
+.sg-go{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:12px;background:#2563EB;color:#fff;font-weight:700;text-decoration:none;margin:0 8px 8px 0}
+.sg-go.sec{background:#fff;color:#1E3A8A;border:1px solid #CBD5E1}
+.sg-q{font-weight:700;margin:12px 0 6px}
+.sg-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sg-opts button{min-height:42px;padding:6px 14px;border:1px solid #CBD5E1;border-radius:999px;background:#fff;font:inherit;font-size:15px;color:#0F1B33;cursor:pointer}
+.sg-opts button[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}
+.sg-lab{display:block;color:#475569;font-size:15px;margin:10px 0}
+.sg-lab textarea,.sg-lab input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px}
+.sg-send{min-height:46px;padding:0 22px;border:0;border-radius:12px;background:#2563EB;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+.sg-send:disabled{opacity:.6}
+.sg-ok{color:#047857;font-weight:700;margin:8px 0 0}.sg-err{color:#B91C1C;margin:8px 0 0}
+.sg-bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin:0 0 18px}.sg-bar i{display:block;height:100%;background:#2563EB;width:0}
+.sg button:focus-visible,.sg a:focus-visible,.sg input:focus-visible,.sg textarea:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="sg" id="sg">
+<h1>Шалгагчийн хуудас</h1>
+<p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. 10 даалгавар байна, нийт 50–60 минут. Даалгавар бүрийн дараа 4 богино асуултад хариулна. Хариулт тань сайтыг сайжруулахад шууд ашиглагдана.</p>
+<div class="sg-card" id="sg-name">
+<h2>Эхлээд</h2>
+<label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
+<p class="sg-lead" style="margin:0">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Ямар нэг алдаа, ойлгомжгүй зүйл харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
+</div>
+<div class="sg-bar" aria-hidden="true"><i id="sg-bar"></i></div>
+<div id="sg-list"></div>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TASKS = [
+    { id: 't01', h: 'Нүүр хуудас', go: [['Нүүр хуудсыг нээх', './']], do: ['Нүүр хуудсыг 2–3 минут үзээрэй. Юу ч бүү дар, зөвхөн уншаарай.', 'Энэ сайт юу хийдэг, хэнд зориулсан, юунаас эхлэх хэрэгтэйг ойлгосон уу?'] },
+    { id: 't02', h: 'Нэвтрэх', go: [['Нүүр хуудас', './']], do: ['Дээд буланд байгаа «Нэвтрэх» товчоор Google бүртгэлээрээ нэвтрээрэй.', 'Нэвтэрсний дараа юу хийхээ ойлгосон уу?'] },
+    { id: 't03', h: 'Түвшин тогтоох сорил', go: [['Сорилыг нээх', 'place.html']], do: ['Сорилыг эхнээс нь дуустал өгөөрэй.', 'Гарсан түвшин тань өөрийн мэдлэгтэй тохирч байна уу?'] },
+    { id: 't04', h: 'Анхан шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#u1_1']], do: ['Хичээлийг эхнээс нь дуустал хийгээрэй. Дуу сонсож, ярих дасгалыг хийгээрэй.', 'Хичээлийн төгсгөлийн асуулгад хариулаарай.'] },
+    { id: 't05', h: 'Суурь шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#a2_u3_2']], do: ['Хичээлийг эхнээс нь дуустал хийгээрэй.', 'Дүрмийн тайлбар ойлгомжтой байсан уу?'] },
+    { id: 't06', h: 'Дунд шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#b1_u3_1']], do: ['Хичээлийг эхнээс нь дуустал хийгээрэй.', 'Таны түвшинд хэцүү бол ямар хэсэг нь хэцүү байсныг тэмдэглээрэй.'] },
+    { id: 't07', h: 'Ахисан шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#b2_u5_1']], do: ['Хичээлийн эхний 3–4 алхмыг хийгээрэй. Хэцүү бол дуустал хийх шаардлагагүй.', 'Шат ахих тусам хичээл хэрхэн өөрчлөгдөж байгааг анзаараарай.'] },
+    { id: 't08', h: 'Үгийн сан ба тоглоом', go: [['Үгийн сан', 'learn.html#vocab'], ['Тоглоом', 'game.html']], do: ['Үгийн сангаас нэг сэдэв сонгож үг сонсоорой.', 'Нэг тоглоом тоглоорой.'] },
+    { id: 't09', h: 'Хиймэл оюунтай ярилцах', go: [['Ярилцах хэсгийг нээх', 'talk.html']], do: ['Нэг сэдэв сонгоод англиар 3–5 өгүүлбэр ярилцаарай.', 'Хиймэл оюун таныг ойлгосон уу, засвар нь хэрэгтэй байсан уу?'] },
+    { id: 't10', h: 'Сорил дадлага ба Миний булан', go: [['Сорил дадлага', 'soril.html'], ['Миний булан', 'member.html']], do: ['Сорил дадлагаас нэг богино сорил өгөөрэй.', '«Миний булан»-аас ахицаа харж чадаж байна уу?'] }
+  ];
+  var DONE = [['yes', 'Тийм, өөрөө'], ['help', 'Тусламжтай'], ['no', 'Чадаагүй']];
+  var EASE = [['1', '1 · Маш хэцүү'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 · Маш амархан']];
+  var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
+  var C = window.ZTT_CONFIG || {}, doc = document;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var state = {}; try { state = JSON.parse(ls('ztt:sg') || '{}') || {}; } catch (e) { state = {}; }
+  function save() { ls('ztt:sg', JSON.stringify(state)); }
+  var nm = doc.getElementById('sg-nm'); nm.value = ls('ztt:tester') || '';
+  nm.addEventListener('input', function () { ls('ztt:tester', nm.value.trim().slice(0, 30) || 'шалгагч'); });
+  if (!ls('ztt:tester')) ls('ztt:tester', 'шалгагч');   // шалгагчийн горим асна (хөвөгч товч)
+  function dev() { try { return window.ZTTFb4 ? ZTTFb4.device() : ''; } catch (e) { return ''; } }
+  function opts(key, list, multi) {
+    return '<div class="sg-opts" data-k="' + key + '"' + (multi ? ' data-multi="1"' : '') + ' role="group">' + list.map(function (o) { return '<button type="button" aria-pressed="false" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+  }
+  function draw() {
+    var html = TASKS.map(function (t, i) {
+      var d = state[t.id] && state[t.id].sent;
+      return '<section class="sg-card' + (d ? ' done' : '') + '" id="' + t.id + '"><h2><span class="sg-num">' + (d ? '✓' : (i + 1)) + '</span>' + esc(t.h) + '</h2>' +
+        '<ul class="sg-do">' + t.do.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        t.go.map(function (g, j) { return '<a class="sg-go' + (j ? ' sec' : '') + '" href="' + esc(g[1]) + '">' + esc(g[0]) + '</a>'; }).join('') +
+        (d ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' :
+        '<p class="sg-q">1. Даалгаврыг хийж чадсан уу?</p>' + opts('done', DONE) +
+        '<p class="sg-q">2. Хэр амархан байсан бэ?</p>' + opts('ease', EASE) +
+        '<p class="sg-q">3. Юу саад болсон бэ? <span style="font-weight:400;color:#475569">(хэд хэдийг сонгож болно)</span></p>' + opts('block', BLOCK, 1) +
+        '<label class="sg-lab">4. Анзаарсан зүйлээ бичээрэй (заавал биш):<textarea rows="2" maxlength="800" data-k="text"></textarea></label>' +
+        '<button type="button" class="sg-send" data-id="' + t.id + '">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
+    }).join('');
+    var fd = state.final && state.final.sent;
+    html += '<section class="sg-card' + (fd ? ' done' : '') + '" id="final"><h2><span class="sg-num">' + (fd ? '✓' : '★') + '</span>Төгсгөлд</h2>' +
+      (fd ? '<p class="sg-ok">Бүх хариулт илгээгдсэн. Маш их баярлалаа!</p>' :
+      '<p class="sg-q">Энэ сайтыг найз, танилдаа санал болгох уу? (0 = огт үгүй, 10 = заавал)</p>' + opts('nps', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), String(n)]; })) +
+      '<p class="sg-q">Насан туршийн эрхийг санал болгосон үнээр авах уу?</p>' + opts('pay', [['yes', 'Тийм'], ['maybe', 'Магадгүй'], ['no', 'Үгүй']]) +
+      '<label class="sg-lab">Хамгийн их таалагдсан зүйл:<textarea rows="2" maxlength="800" data-k="best"></textarea></label>' +
+      '<label class="sg-lab">Хамгийн их таалагдаагүй эсвэл саад болсон зүйл:<textarea rows="2" maxlength="800" data-k="worst"></textarea></label>' +
+      '<button type="button" class="sg-send" data-id="final">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
+    doc.getElementById('sg-list').innerHTML = html;
+    var n = TASKS.filter(function (t) { return state[t.id] && state[t.id].sent; }).length;
+    doc.getElementById('sg-bar').style.width = Math.round(100 * n / TASKS.length) + '%';
+  }
+  doc.getElementById('sg-list').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    var grp = b.parentNode;
+    if (grp.classList.contains('sg-opts')) {
+      var multi = grp.hasAttribute('data-multi'), on = b.getAttribute('aria-pressed') !== 'true';
+      if (!multi) grp.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      if (multi && on && b.getAttribute('data-v') === 'none') grp.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      if (multi && on && b.getAttribute('data-v') !== 'none') { var nb = grp.querySelector('[data-v="none"]'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
+      b.setAttribute('aria-pressed', String(on)); return;
+    }
+    if (b.classList.contains('sg-send')) {
+      var id = b.getAttribute('data-id'), sec = doc.getElementById(id), er = sec.querySelector('.sg-err');
+      function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
+      function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
+      var body = { action: 'fbTest', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
+      if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) { er.hidden = false; er.textContent = '0–10-аас нэгийг сонгоно уу.'; return; } }
+      else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
+      if (!body.who) { er.hidden = false; er.textContent = 'Хуудасны дээд хэсэгт нэрээ бичнэ үү.'; nm.focus(); return; }
+      b.disabled = true; b.textContent = 'Илгээж байна…';
+      if (!C.API_URL) { b.disabled = false; b.textContent = 'Илгээх'; er.hidden = false; er.textContent = 'Тохиргоо дутуу байна.'; return; }
+      fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false }; }).then(function (r) {
+        if (r && r.ok) { state[id] = { sent: Date.now() }; save(); draw(); var nx = doc.getElementById(id).nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        b.disabled = false; b.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = 'Илгээж чадсангүй. Интернэтээ шалгаад «Дахин илгээх» товчийг дарна уу.';
+      });
+    }
+  });
+  draw();
+})();
+</script>
+<script src="fb4.js?v=e43ae09a" defer></script>
+</body>
+</html>
