@@ -1548,7 +1548,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       }
     }
     // Хариултын мессеж. Дэлгэц уншигчид нэг байнгын aria-live бүсээр (announce) хэлнэ (e1 I7).
-    function wrongText(it) { return it && (it.k === 'gap' || it.k === 'type') ? T.wrongType : T.wrong1; }
+    function wrongText(it) { if (it && (it.k === 'gap' || it.k === 'type')) return T.wrongType; if (it && it.k === 'order') return 'Буруу дараалал байна. Дахин уншаад оролдоорой.'; if (it && it.skill !== 'listening' && (it.q || it.k === 'mcq' && !it.say)) return 'Буруу байна. Өөр хариултыг сонгоорой.'; return T.wrong1; }   // fix10 4j
     function fbText(s, it) {
       if (R && R.exam && X) return X.fbText(s, it);   // шалгалт: зөв/буруу гэж хэлэхгүй
       if (s.msg === 'cyr') return U.MSG_CYR;
