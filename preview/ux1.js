@@ -59,9 +59,9 @@
     }
   }
   function panel(root, on) {
-    var sec = root.querySelector('#l2-body'); if (!sec) return;
-    var p = sec.querySelector('.ux-helppanel');
-    if (on && !p) { p = doc.createElement('div'); p.className = 'ux-helppanel'; p.setAttribute('role', 'note'); p.innerHTML = HELP; sec.insertBefore(p, sec.firstChild); }
+    var sec = root.querySelector('#l2-body') || root.querySelector('section.l2-step, .l2-hw, .l2-card') || root; if (!sec) return;   // fix10 4g
+    var p = root.querySelector('.ux-helppanel');
+    if (on && !p) { p = doc.createElement('div'); p.className = 'ux-helppanel'; p.setAttribute('role', 'note'); p.innerHTML = HELP; sec.insertBefore(p, sec.firstChild); try { p.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
     if (!on && p) p.parentNode.removeChild(p);
   }
   try {
