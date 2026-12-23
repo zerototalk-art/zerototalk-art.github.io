@@ -1,0 +1,28 @@
+/* fb3 (2026-12-23): санал асуулгын карт ба нүүр хуудасны «Суралцагчдын сэтгэгдэл» */
+.fb3{background:#F1F6FF;border:1px solid #DCE6FA;border-radius:16px;padding:16px 18px;margin:16px 0;color:#0F1B33;font-size:16px;line-height:1.5}
+.fb3-q,.fb3-q2{font-weight:700;margin:0 0 8px}
+.fb3-time{font-weight:400;color:#475569;font-size:14px}
+.fb3-stars{display:flex;gap:6px;margin:0 0 6px}
+.fb3-stars button{font-size:30px;line-height:1;width:46px;height:46px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#CBD5E1;cursor:pointer}
+.fb3-stars button.on{color:#F59E0B;border-color:#F59E0B;background:#FFF7ED}
+.fb3-more{margin-top:12px}
+.fb3-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fb3-tags button{min-height:40px;padding:6px 14px;border:1px solid #CBD5E1;border-radius:999px;background:#fff;color:#0F1B33;font:inherit;font-size:15px;cursor:pointer}
+.fb3-tags button[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}
+.fb3-lab{display:block;font-size:15px;color:#475569;margin:0 0 10px}
+.fb3-lab textarea,.fb3-lab input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+.fb3-ck{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:0 0 10px;cursor:pointer}
+.fb3-ck input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.fb3-send{width:100%;min-height:46px;border:0;border-radius:12px;background:#2563EB;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.fb3-send:disabled{opacity:.6}
+.fb3-err{color:#B91C1C;font-size:15px;margin:8px 0 0}
+.fb3-thx{margin:0;font-weight:700;color:#047857}
+.fb3 button:focus-visible,.fb3 input:focus-visible,.fb3 textarea:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+#l2 .l2-card.fb3-host,.l2-card.fb3-host{padding:0;background:none;border:0;box-shadow:none}
+.fb3-host>.fb3{margin:0}
+#fb3-wall .fb3-wl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:760px){#fb3-wall .fb3-wl{grid-template-columns:repeat(3,1fr)}}
+.fb3-wi{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:18px}
+.fb3-ws{color:#F59E0B;margin:0 0 6px;font-size:18px;letter-spacing:2px}.fb3-ws span{color:#CBD5E1}
+.fb3-wi blockquote{margin:0 0 10px;font-size:16px;line-height:1.55;color:#0F1B33}
+.fb3-wn{margin:0;color:#475569;font-size:14px}
