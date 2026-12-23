@@ -43,6 +43,13 @@
         }
       }
     }
+    // ux12: асуултууд бүгд харагддаг алхамд доод товч алхам руу шилждэгийг тодорхой хэлнэ
+    var st12 = sec.getAttribute('data-type');
+    if (st12 === 'dialogue' || st12 === 'read' || st12 === 'model') each(root, '.l2-nav button', function (b) {
+      var a12 = b.getAttribute('data-a'), t12 = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (a12 === 'back' && t12 === '‹ Өмнөх') b.innerHTML = '<span aria-hidden="true">‹</span> Өмнөх алхам';
+      else if (a12 === 'next' && t12 === 'Дараах') b.textContent = 'Дараагийн алхам ›';
+    });
     // ux9: «(хүсвэл)» гэсэн сонголтот жагсаалтад монгол орчуулга шууд харагдана (мөр бүрийг дарах шаардлагагүй)
     var hh = sec.querySelector('h2') || root.querySelector('.l2-h');
     if (hh && /\(хүсвэл\)/.test(hh.textContent)) each(sec, 'details.l2-mean', function (d) { if (!d.getAttribute('data-ux9')) { d.open = true; d.setAttribute('data-ux9', '1'); } });

@@ -13,6 +13,10 @@
 #l2 > .l2-pname{margin:2px 0;font-size:13px}
 #l2 > .l2-pname::after{content:none !important}
 #l2 .l2-item > .ux5-play{display:flex;align-items:center;gap:6px;margin:6px 0 8px}
+/* ux12 (эзэн 12-23 10:50): яриа, бичвэрийн асуултууд бүгд зэрэг харагдана (заавар «асуултаа эхлээд уншаарай») */
+#l2 #l2-body.l2-step[data-type="dialogue"] .l2-gist .l2-item[data-open] ~ .l2-item[data-open]{display:block}
+#l2 #l2-body.l2-step[data-type="read"] .l2-item:not(.l2-cur){display:block}
+#l2 #l2-body.l2-step[data-type="read"] .l2-part{display:block}
 /* ux11: сонсох дасгалын алхмууд */
 #l2 ol.ux11-how{margin:6px 0 12px;padding:10px 12px 10px 32px;background:#F1F6FF;border:1px solid #DBE6FE;border-radius:12px;font-size:15px;line-height:1.45;color:#1E293B}
 #l2 ol.ux11-how li{margin:3px 0}

@@ -3767,6 +3767,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!s) return false;
       if (s.type === 'dialogue') return S(s.id).phase === 'gist';
       if (s.type === 'model') return true;
+      if (s.type === 'read' && (s.items || []).length) return true;   // fix10 4f
       if (!(s.lines || s.say || s.aid || s.video) || s.type === 'video' || s.type === 'roleplay') return false;
       return !otEls().some(function (el) { var it = R.items[el.getAttribute('data-k')]; return it && (it.say || it.aid); });
     }
