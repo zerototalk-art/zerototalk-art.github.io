@@ -37,16 +37,15 @@
 <body>
 <main class="sg" id="sg">
 <h1>Шалгагчийн хуудас</h1>
-<p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. 10 даалгавар байна, нийт 2–2.5 цаг. Нэг дор хийх шаардлагагүй: хариулт тань хадгалагдах тул хэд хуваан хийж болно. Даалгавар бүрийн дараа 4 богино асуултад хариулна. Хариулт тань сайтыг сайжруулахад шууд ашиглагдана.</p>
+<p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. Та <b>1 хичээл</b> ба сайтын <b>1 хэсгийг</b> эхнээс нь дуустал үзэж үнэлнэ. Нийт 35–45 минут. Шалгагч бүр өөр хичээл үнэлдэг тул таны хариулт маш чухал.</p>
 <p class="sg-card" id="sg-prize" style="background:#FFF7ED;border-color:#FED7AA;font-weight:700;margin-bottom:14px"></p>
 <div class="sg-card" id="sg-name">
 <h2>Эхлээд: нэрээ бичээд нэвтэрнэ үү</h2>
 <label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
 <div id="sg-login"></div>
-<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Нэвтэрмэгц таны бүртгэлд шалгагчийн эрх нээгдэж, бүх шатны хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
-<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Ямар нэг алдаа, ойлгомжгүй зүйл харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Нэвтэрмэгц таны бүртгэлд шалгагчийн эрх нээгдэж, бүх хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Алдаа, ойлгомжгүй зүйл, хэцүү үг харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
 </div>
-<div class="sg-bar" aria-hidden="true"><i id="sg-bar"></i></div>
 <div id="sg-list"></div>
 </main>
 <script src="config.js"></script>
@@ -54,74 +53,91 @@
 <script>
 (function () {
   'use strict';
-  var TASKS = [
-    { id: 't01', h: 'Нүүр хуудас', go: [['Нүүр хуудсыг нээх', './']], do: ['Нүүр хуудсыг дээрээс нь доош хүртэл бүтэн уншаарай.', 'Энэ сайт юу хийдэг, хэнд зориулсан, юунаас эхлэх хэрэгтэйг ойлгосон уу?'] },
-    { id: 't02', h: 'Нэвтрэх', go: [['Нүүр хуудас', './']], do: ['Дээд буланд байгаа «Нэвтрэх» товчоор Google бүртгэлээрээ нэвтрээрэй.', 'Нэвтэрсний дараа юу хийхээ ойлгосон уу?'] },
-    { id: 't03', h: 'Түвшин тогтоох сорил', go: [['Сорилыг нээх', 'place.html']], do: ['Сорилыг эхнээс нь дуустал бүтэн өгөөд дүнгээ үзээрэй.', 'Гарсан түвшин тань өөрийн мэдлэгтэй тохирч байна уу?'] },
-    { id: 't04', h: 'Туршилтын хичээл (Анхан шат)', go: [['Хичээлийг нээх', 'lesson2.html#u0_0']], do: ['Сайтад анх орсон хүн хамгийн түрүүнд энэ үнэгүй хичээлийг үздэг. Нүүр хуудаснаас олж нээх эсвэл доорх товчийг дарна уу.', 'Хичээлийг эхнээс нь дуустал хийгээрэй. Дуу сонсож, ярих дасгалыг хийгээрэй.', 'Энэ хичээлийг үзээд цааш суралцах хүсэл төрсөн үү?'] },
-    { id: 't05', h: 'Анхан шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#u1_1']], do: ['Туршилтын хичээлийн дараа суралцагч энэ хичээлээс эхэлнэ. Англи хэлийг шинээр сурч буй хүн хамгийн их бэрхшээлтэй тулгардаг тул эхнээс нь дуустал хийгээрэй.', 'Дуу сонсож, ярих, бичих дасгалуудыг бүгдийг нь хийгээрэй.', 'Аль алхам хэцүү, ойлгомжгүй байсныг тэмдэглээрэй.'] },
-    { id: 't06', h: 'Суурь шатны хичээл', go: [['Хичээлийг нээх', 'lesson2.html#a2_u3_2']], do: ['Хичээлийг эхнээс нь дуустал бүтэн хийгээрэй.', 'Дүрмийн тайлбар ойлгомжтой байсан уу? Аль алхам хэцүү байсныг тэмдэглээрэй.'] },
-    { id: 't07', h: 'Дунд, Ахисан шатны хичээл', go: [['Дунд шат', 'lesson2.html#b1_u3_1'], ['Ахисан шат', 'lesson2.html#b2_u5_1']], do: ['Хоёр хичээлийг хоёуланг нь эхнээс нь дуустал бүтэн хийгээрэй. Таны түвшинд хэцүү байсан ч дуусгаарай: хэцүү хэсгийг тэмдэглэх нь бидэнд чухал.', 'Шат ахих тусам хичээл хэрхэн өөрчлөгдөж байгааг анзаараарай.'] },
-    { id: 't08', h: 'Үгийн сан ба тоглоом', go: [['Үгийн сан', 'learn.html#vocab'], ['Тоглоом', 'game.html']], do: ['Үгийн сангаас нэг сэдэв сонгоод бүх үгийг нь сонсож, тухайн сэдвийн дасгалыг дуустал хийгээрэй.', 'Нэг тоглоомыг эхнээс нь дуустал тоглож, дүнгээ үзээрэй.'] },
-    { id: 't09', h: 'Хиймэл оюунтай ярилцах', go: [['Ярилцах хэсгийг нээх', 'talk.html']], do: ['Нэг сэдэв сонгоод ярилцлагыг эхнээс нь дуустал хийж, төгсгөлийн «Дүгнэлт»-ийг уншаарай.', 'Хиймэл оюун таныг ойлгосон уу, засвар нь хэрэгтэй байсан уу?'] },
-    { id: 't10', h: 'Сорил дадлага ба Миний булан', go: [['Сорил дадлага', 'soril.html'], ['Миний булан', 'member.html']], do: ['Сорил дадлагаас нэг сорилыг эхнээс нь дуустал бүтэн өгөөд, дүн, тайлбараа үзээрэй.', '«Миний булан»-ыг бүхэлд нь үзэж, ахицаа харж чадаж байгаа эсэхээ шалгаарай.'] }
-  ];
+  var REWARD = '10 000₮';
+  var LESSONS = { u1_1: 'Хаанахын хүн бэ? Юугаар ирсэн бэ?', u2_2: 'Хэдэн настай вэ?', u3_3: 'Өдөр тутмын англи хэл: Кафед', u5_1: 'Миний хот', u6_2: 'Өдрийн хуваарь',
+    u8_1: 'Өчигдөр хаана байсан бэ?', u10_3: 'Өдөр тутмын англи хэл: Аяллын мэдээлэл асуух', u12_2: 'Та юу хийх гэж байна?', a2_u1_1: 'Ямар хүн бэ?', a2_u3_2: 'Ирэх долоо хоногийн товлол',
+    a2_u7_2: 'Урт замд уйдсан уу?', a2_u10_1: 'Аль утас илүү хямд вэ?', b1_u3_1: 'Та төлбөрөө төлчихсөн үү?', b1_u8_2: 'Ямар шинэ зүйлд суралцаж эхэлсэн бэ?', b2_u5_1: 'Үнэ дахиад өсөх нь лавтай' };
+  var LVN = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' };
+  var SITES = {
+    home: { h: 'Нүүр хуудас', go: [['Нүүр хуудсыг нээх', './']], do: ['Нүүр хуудсыг дээрээс нь доош хүртэл бүтэн уншаарай. Товч, холбоосуудыг дарж үзээрэй.', 'Энэ сайт юу хийдэг, хэнд зориулсан, юунаас эхлэх хэрэгтэйг ойлгосон уу?'] },
+    trial: { h: 'Туршилтын хичээл', go: [['Хичээлийг нээх', 'lesson2.html#u0_0']], do: ['Сайтад анх орсон хүн хамгийн түрүүнд энэ үнэгүй хичээлийг үздэг. Эхнээс нь дуустал бүтэн хийгээрэй.', 'Энэ хичээлийг үзээд цааш суралцах хүсэл төрсөн үү?'] },
+    place: { h: 'Түвшин тогтоох сорил', go: [['Сорилыг нээх', 'place.html']], do: ['Сорилыг эхнээс нь дуустал бүтэн өгөөд дүнгээ үзээрэй.', 'Гарсан түвшин тань өөрийн мэдлэгтэй тохирч байна уу?'] },
+    soril: { h: 'Сорил дадлага', go: [['Сорил дадлагыг нээх', 'soril.html']], do: ['Нэг сорилыг сонгоод эхнээс нь дуустал бүтэн өгч, дүн, тайлбараа үзээрэй.', 'Асуулт, тайлбар ойлгомжтой байсан уу?'] },
+    game: { h: 'Тоглоом', go: [['Тоглоомыг нээх', 'game.html']], do: ['Хоёр өөр тоглоомыг эхнээс нь дуустал тоглож, дүнгээ үзээрэй.', 'Тоглоом ойлгомжтой, хөгжилтэй байсан уу?'] },
+    vocab: { h: 'Үгийн сан', go: [['Үгийн санг нээх', 'learn.html#vocab']], do: ['Нэг сэдэв сонгоод бүх үгийг нь сонсож, тухайн сэдвийн дасгалыг дуустал хийгээрэй.', 'Үг цээжлэхэд тус болсон уу?'] },
+    talk: { h: 'Хиймэл оюунтай ярилцах', go: [['Ярилцах хэсгийг нээх', 'talk.html']], do: ['Нэг сэдэв сонгоод ярилцлагыг эхнээс нь дуустал хийж, төгсгөлийн «Дүгнэлт»-ийг уншаарай.', 'Хиймэл оюун таныг ойлгосон уу, засвар нь хэрэгтэй байсан уу?'] },
+    member: { h: 'Миний булан', go: [['Миний буланг нээх', 'member.html']], do: ['«Миний булан»-ыг бүхэлд нь үзээрэй: ахиц, өдрийн төлөвлөгөө, эрх.', 'Ахицаа харж, дараа нь юу хийхээ ойлгож чадсан уу?'] }
+  };
   var DONE = [['yes', 'Тийм, өөрөө'], ['help', 'Тусламжтай'], ['no', 'Чадаагүй']];
   var EASE = [['1', '1 · Маш хэцүү'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 · Маш амархан']];
   var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['missing', 'Байх ёстой зүйл алга'], ['words', 'Үг хэцүү, ойлгомжгүй'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
-  var REWARD = '15 000₮';   // эзэн дүнгээ хэлмэгц: жишээ '20 000₮'
+  var AGE = [['a1', '13–17'], ['a2', '18–24'], ['a3', '25–34'], ['a4', '35–49'], ['a5', '50–64'], ['a6', '65+']];
+  var LVL = [['l0', 'Огт мэдэхгүй'], ['l1', 'Хэдэн үг мэднэ'], ['l2', 'Энгийн өгүүлбэр хэлж чадна'], ['l3', 'Энгийн яриа өрнүүлж чадна'], ['l4', 'Чөлөөтэй ярина']];
   var C = window.ZTT_CONFIG || {}, doc = document;
-  var pz = doc.getElementById('sg-prize'); pz.textContent = '🎁 Бүх 10 даалгаврыг дуусгаж, асуултад хариулсан хүнд ' + (REWARD ? REWARD + '-ийн ' : '') + 'урамшуулал олгоно. Төгсгөлд дансаа бичих хэсэг гарна.';
+  doc.getElementById('sg-prize').textContent = '🎁 Бүх хэсгийг дуусгаж, асуултад хариулсан хүнд ' + REWARD + '-ийн урамшуулал олгоно. Төгсгөлд дансаа бичих хэсэг гарна.';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var state = {}; try { state = JSON.parse(ls('ztt:sg') || '{}') || {}; } catch (e) { state = {}; }
-  function save() { ls('ztt:sg', JSON.stringify(state)); }
-  var nm = doc.getElementById('sg-nm'); nm.value = ls('ztt:tester') || '';
+  var state = {}; try { state = JSON.parse(ls('ztt:sg2') || '{}') || {}; } catch (e) { state = {}; }
+  function save() { ls('ztt:sg2', JSON.stringify(state)); }
+  var nm = doc.getElementById('sg-nm'); nm.value = ls('ztt:tester') && ls('ztt:tester') !== 'шалгагч' ? ls('ztt:tester') : '';
   nm.addEventListener('input', function () { ls('ztt:tester', nm.value.trim().slice(0, 30) || 'шалгагч'); });
-  if (!ls('ztt:tester')) ls('ztt:tester', 'шалгагч');   // шалгагчийн горим асна (хөвөгч товч)
+  if (!ls('ztt:tester')) ls('ztt:tester', 'шалгагч');   // шалгагчийн горим (хөвөгч «Алдаа хэлэх» товч)
+  function tok() { try { var t = JSON.parse(localStorage.getItem('ztt:token') || 'null'); return typeof t === 'string' && t.length >= 30 ? t : null; } catch (e) { return null; } }
   function dev() { try { return window.ZTTFb4 ? ZTTFb4.device() : ''; } catch (e) { return ''; } }
+  function api(body) {
+    if (!C.API_URL) return Promise.resolve({ ok: false, message: 'Тохиргоо дутуу байна.' });
+    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net', message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+  }
   function opts(key, list, multi) {
     return '<div class="sg-opts" data-k="' + key + '"' + (multi ? ' data-multi="1"' : '') + ' role="group">' + list.map(function (o) { return '<button type="button" aria-pressed="false" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
   }
-  var AGE = [['a1', '13–17'], ['a2', '18–24'], ['a3', '25–34'], ['a4', '35–49'], ['a5', '50–64'], ['a6', '65+']];
-  var LVL = [['l0', 'Огт мэдэхгүй'], ['l1', 'Хэдэн үг мэднэ'], ['l2', 'Энгийн өгүүлбэр хэлж чадна'], ['l3', 'Энгийн яриа өрнүүлж чадна'], ['l4', 'Чөлөөтэй ярина']];
-  function drawP0() {
-    var d = state.p0 && state.p0.sent;
-    return '<section class="sg-card' + (d ? ' done' : '') + '" id="p0"><h2><span class="sg-num">' + (d ? '✓' : '0') + '</span>Өөрийн тухай</h2>' +
-      (d ? '<p class="sg-ok">Илгээгдсэн. Баярлалаа!</p>' :
-      '<p class="sg-lead" style="margin:0">Таны нас, англи хэлний түвшинг мэдвэл аль насныханд, аль түвшинд юу хэцүү байгааг ялгаж засна.</p>' +
+  function card(id, num, h, inner, done) {
+    return '<section class="sg-card' + (done ? ' done' : '') + '" id="' + id + '"><h2><span class="sg-num">' + (done ? '✓' : num) + '</span>' + esc(h) + '</h2>' + inner + '</section>';
+  }
+  function taskQs(id) {
+    return '<p class="sg-q">1. Бүтэн хийж чадсан уу?</p>' + opts('done', DONE) +
+      '<p class="sg-q">2. Хэр амархан байсан бэ?</p>' + opts('ease', EASE) +
+      '<p class="sg-q">3. Юу саад болсон бэ? <span style="font-weight:400;color:#475569">(хэд хэдийг сонгож болно)</span></p>' + opts('block', BLOCK, 1) +
+      '<label class="sg-lab">4. Анзаарсан зүйлээ бичээрэй: аль хэсэг, ямар үг хэцүү, юу дутуу байсан (заавал биш):<textarea rows="3" maxlength="800" data-k="text"></textarea></label>' +
+      '<button type="button" class="sg-send" data-id="' + id + '">Илгээх</button><p class="sg-err" role="alert" hidden></p>';
+  }
+  function draw() {
+    var P = state.pack, html = '';
+    var d0 = state.p0 && state.p0.sent;
+    html += card('p0', '0', 'Өөрийн тухай', d0 ? '<p class="sg-ok">Илгээгдсэн. Баярлалаа!</p>' :
+      '<p class="sg-lead" style="margin:0">Таны нас, англи хэлний түвшинд тохирох хичээлийг сайт өөрөө сонгож өгнө.</p>' +
       '<p class="sg-q">1. Таны нас:</p>' + opts('age', AGE) +
       '<p class="sg-q">2. Англи хэлний түвшин тань (өөрийнхөө үнэлгээгээр):</p>' + opts('lvl', LVL) +
       '<p class="sg-q">3. Өмнө нь онлайнаар англи хэл сурч байсан уу?</p>' + opts('before', [['yes', 'Тийм'], ['no', 'Үгүй']]) +
       '<label class="sg-lab">4. Англи хэлийг юунд хэрэглэхийг хүсэж байна вэ? (заавал биш)<textarea rows="2" maxlength="300" data-k="text"></textarea></label>' +
-      '<button type="button" class="sg-send" data-id="p0">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
-  }
-  function draw() {
-    var html = drawP0() + TASKS.map(function (t, i) {
-      var d = state[t.id] && state[t.id].sent;
-      return '<section class="sg-card' + (d ? ' done' : '') + '" id="' + t.id + '"><h2><span class="sg-num">' + (d ? '✓' : (i + 1)) + '</span>' + esc(t.h) + '</h2>' +
-        '<ul class="sg-do">' + t.do.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        t.go.map(function (g, j) { return '<a class="sg-go' + (j ? ' sec' : '') + '" href="' + esc(g[1]) + '">' + esc(g[0]) + '</a>'; }).join('') +
-        (d ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' :
-        '<p class="sg-q">1. Даалгаврыг хийж чадсан уу?</p>' + opts('done', DONE) +
-        '<p class="sg-q">2. Хэр амархан байсан бэ?</p>' + opts('ease', EASE) +
-        '<p class="sg-q">3. Юу саад болсон бэ? <span style="font-weight:400;color:#475569">(хэд хэдийг сонгож болно)</span></p>' + opts('block', BLOCK, 1) +
-        '<label class="sg-lab">4. Анзаарсан зүйлээ бичээрэй (заавал биш):<textarea rows="2" maxlength="800" data-k="text"></textarea></label>' +
-        '<button type="button" class="sg-send" data-id="' + t.id + '">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
-    }).join('');
-    var fd = state.final && state.final.sent;
-    html += '<section class="sg-card' + (fd ? ' done' : '') + '" id="final"><h2><span class="sg-num">' + (fd ? '✓' : '★') + '</span>Төгсгөлд</h2>' +
-      (fd ? '<p class="sg-ok">Бүх хариулт илгээгдсэн. Маш их баярлалаа!</p>' :
-      '<p class="sg-q">Энэ сайтыг найз, танилдаа санал болгох уу? (0 = огт үгүй, 10 = заавал)</p>' + opts('nps', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), String(n)]; })) +
-      '<p class="sg-q">Насан туршийн эрхийг санал болгосон үнээр авах уу?</p>' + opts('pay', [['yes', 'Тийм'], ['maybe', 'Магадгүй'], ['no', 'Үгүй']]) +
-      '<label class="sg-lab">Хамгийн их таалагдсан зүйл:<textarea rows="2" maxlength="800" data-k="best"></textarea></label>' +
-      '<label class="sg-lab">Хамгийн их таалагдаагүй эсвэл саад болсон зүйл:<textarea rows="2" maxlength="800" data-k="worst"></textarea></label>' +
-      '<button type="button" class="sg-send" data-id="final">Илгээх</button><p class="sg-err" role="alert" hidden></p>') + '</section>';
-    if (fd) html += '<section class="sg-card" id="reward"><h2><span class="sg-num">🎁</span>Урамшуулал</h2><div id="rw-body"><p class="sg-lead">Шалгаж байна…</p></div></section>';
+      '<button type="button" class="sg-send" data-id="p0">Илгээх</button><p class="sg-err" role="alert" hidden></p>', d0);
+    if (d0 && !P) html += '<section class="sg-card"><p class="sg-lead" id="pk-msg">Танд тохирох хичээлийг сонгож байна…</p></section>';
+    if (P) {
+      var dl = state.L && state.L.sent, ds = state.S && state.S.sent, S = SITES[P.site] || SITES.home;
+      html += card('L', '1', 'Хичээл: ' + (LESSONS[P.lesson] || P.lesson) + ' (' + (LVN[P.lv] || '') + ')',
+        '<ul class="sg-do"><li>Хичээлийг эхнээс нь дуустал бүтэн хийгээрэй: дуу сонсох, ярих, бичих дасгалуудыг бүгдийг нь.</li><li>Хэцүү үг, ойлгомжгүй заавар, алдаа харвал алхмын доорх «⚑ Алдаа, санал хэлэх» товчоор тэр дор нь хэлээрэй.</li><li>Хичээлийн төгсгөлийн асуулгад бас хариулаарай.</li></ul>' +
+        '<a class="sg-go" href="lesson2.html#' + esc(P.lesson) + '">Хичээлийг нээх</a>' + (dl ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' : taskQs('L')), dl);
+      html += card('S', '2', S.h, '<ul class="sg-do">' + S.do.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        S.go.map(function (g) { return '<a class="sg-go" href="' + esc(g[1]) + '">' + esc(g[0]) + '</a>'; }).join('') + (ds ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' : taskQs('S')), ds);
+      var fd = state.final && state.final.sent;
+      html += card('final', '3', 'Төгсгөлд', fd ? '<p class="sg-ok">Бүх хариулт илгээгдсэн. Маш их баярлалаа!</p>' :
+        '<p class="sg-q">Энэ сайтыг найз, танилдаа санал болгох уу? (0 = огт үгүй, 10 = заавал)</p>' + opts('nps', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), String(n)]; })) +
+        '<p class="sg-q">Насан туршийн эрхийг санал болгосон үнээр авах уу?</p>' + opts('pay', [['yes', 'Тийм'], ['maybe', 'Магадгүй'], ['no', 'Үгүй']]) +
+        '<label class="sg-lab">Хамгийн их таалагдсан зүйл:<textarea rows="2" maxlength="800" data-k="best"></textarea></label>' +
+        '<label class="sg-lab">Хамгийн их таалагдаагүй эсвэл саад болсон зүйл:<textarea rows="2" maxlength="800" data-k="worst"></textarea></label>' +
+        '<button type="button" class="sg-send" data-id="final">Илгээх</button><p class="sg-err" role="alert" hidden></p>', fd);
+      if (fd) html += '<section class="sg-card" id="reward"><h2><span class="sg-num">🎁</span>Урамшуулал</h2><div id="rw-body"><p class="sg-lead">Шалгаж байна…</p></div></section>';
+    }
     doc.getElementById('sg-list').innerHTML = html;
-    if (fd) reward();
-    var n = TASKS.filter(function (t) { return state[t.id] && state[t.id].sent; }).length;
-    doc.getElementById('sg-bar').style.width = Math.round(100 * n / TASKS.length) + '%';
+    if (P && state.final && state.final.sent) reward();
+    if (d0 && !P) getPack();
+  }
+  function getPack() {
+    var t = tok(); if (!t) return;
+    api({ action: 'testerPack', token: t, lvl: state.lvl || '', who: (nm.value || '').trim().slice(0, 30) }).then(function (r) {
+      if (r && r.ok && r.pack) { state.pack = r.pack; save(); draw(); return; }
+      var m = doc.getElementById('pk-msg'); if (m) { m.className = 'sg-err'; m.textContent = (r && r.message) || 'Хичээл сонгож чадсангүй.'; }
+    });
   }
   doc.getElementById('sg-list').addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
@@ -133,64 +149,58 @@
       if (multi && on && b.getAttribute('data-v') !== 'none') { var nb = grp.querySelector('[data-v="none"]'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
       b.setAttribute('aria-pressed', String(on)); return;
     }
-    if (b.classList.contains('sg-send')) {
-      var id = b.getAttribute('data-id'), sec = doc.getElementById(id), er = sec.querySelector('.sg-err');
-      function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
-      function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
-      var body = { action: 'fbTest', token: tok() || '', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
-      if (id === 'p0') { body.age = pick('age')[0] || ''; body.lvl = pick('lvl')[0] || ''; body.before = pick('before')[0] || ''; body.t = txt('text').slice(0, 300); if (!body.age || !body.lvl) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
-      else if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) { er.hidden = false; er.textContent = '0–10-аас нэгийг сонгоно уу.'; return; } }
-      else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) { er.hidden = false; er.textContent = '1, 2-р асуултад хариулна уу.'; return; } }
-      if (!body.who) { er.hidden = false; er.textContent = 'Хуудасны дээд хэсэгт нэрээ бичнэ үү.'; nm.focus(); return; }
-      b.disabled = true; b.textContent = 'Илгээж байна…';
-      if (!C.API_URL) { b.disabled = false; b.textContent = 'Илгээх'; er.hidden = false; er.textContent = 'Тохиргоо дутуу байна.'; return; }
-      fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false }; }).then(function (r) {
-        if (r && r.ok) { state[id] = { sent: Date.now() }; save(); draw(); var nx = doc.getElementById(id).nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-        b.disabled = false; b.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = 'Илгээж чадсангүй. Интернэтээ шалгаад «Дахин илгээх» товчийг дарна уу.';
-      });
-    }
+    if (!b.classList.contains('sg-send')) return;
+    var id = b.getAttribute('data-id'), sec = doc.getElementById(id), er = sec.querySelector('.sg-err');
+    function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
+    function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
+    function err(m) { er.hidden = false; er.textContent = m; }
+    var body = { action: 'fbTest', token: tok() || '', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
+    if (!body.who) { err('Хуудасны дээд хэсэгт нэрээ бичнэ үү.'); nm.focus(); return; }
+    if (!body.token) { err('Эхлээд хуудасны дээд хэсэгт нэвтэрнэ үү.'); return; }
+    if (id === 'p0') { body.age = pick('age')[0] || ''; body.lvl = pick('lvl')[0] || ''; body.before = pick('before')[0] || ''; body.t = txt('text').slice(0, 300); if (!body.age || !body.lvl) return err('1, 2-р асуултад хариулна уу.'); }
+    else if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) return err('0–10-аас нэгийг сонгоно уу.'); }
+    else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) return err('1, 2-р асуултад хариулна уу.'); }
+    b.disabled = true; b.textContent = 'Илгээж байна…';
+    api(body).then(function (r) {
+      if (r && r.ok) { state[id] = { sent: Date.now() }; if (id === 'p0') state.lvl = body.lvl; save(); draw(); var nx = doc.getElementById(id); nx = nx && nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      b.disabled = false; b.textContent = 'Дахин илгээх'; err((r && r.message) || 'Илгээж чадсангүй. Интернэтээ шалгаад «Дахин илгээх» товчийг дарна уу.');
+    });
   });
-  // Урамшуулал (сервер testerReward): бүх даалгавар илгээгдсэн, 30+ минут → данс
-  function rwApi(op, extra) {
-    var t = tok(); if (!t || !C.API_URL) return Promise.resolve({ ok: false, error: 'auth', message: 'Дахин нэвтэрнэ үү (хуудасны дээд хэсэг).' });
-    var b = { action: 'testerReward', op: op, token: t, who: (nm.value || '').trim().slice(0, 30) }; Object.keys(extra || {}).forEach(function (k) { b[k] = extra[k]; });
-    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(b) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net', message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
-  }
+  // Урамшуулал (сервер testerReward)
   function reward() {
     var box = doc.getElementById('rw-body'); if (!box) return;
-    rwApi('status').then(function (r) {
+    var t = tok(); if (!t) { box.innerHTML = '<p class="sg-err">Хуудасны дээд хэсэгт дахин нэвтэрнэ үү.</p>'; return; }
+    api({ action: 'testerReward', op: 'status', token: t }).then(function (r) {
       var P = r && r.progress;
       if (!r || !r.ok || !P) { box.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Шалгаж чадсангүй.') + '</p><button type="button" class="sg-send" id="rw-re">Дахин шалгах</button>'; doc.getElementById('rw-re').onclick = reward; return; }
       if (P.claimed) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
-      if (P.missing.length) { box.innerHTML = '<p class="sg-lead">Дараах даалгаврын хариулт серверт ирээгүй байна (өөр төхөөрөмжөөс эсвэл нэвтрэхээс өмнө илгээсэн бол дахин илгээнэ үү):</p><ul class="sg-do">' + P.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'; return; }
-      if (P.minutes < (r.minMinutes || 30)) { box.innerHTML = '<p class="sg-lead">Туршилтыг дор хаяж ' + (r.minMinutes || 30) + ' минут хийх шаардлагатай (одоо ' + P.minutes + ' минут). Хичээлүүдээ дахин нэг үзээд хэсэг хугацааны дараа энэ хуудсыг шинэчлээрэй.</p>'; return; }
-      box.innerHTML = '<p class="sg-ok">Бүх даалгаврыг дуусгасанд баярлалаа! Урамшуулал авах дансаа бичнэ үү.</p>' +
+      if (P.missing.length) { box.innerHTML = '<p class="sg-lead">Дараах хариулт серверт ирээгүй байна. Тухайн хэсгийг дахин илгээнэ үү:</p><ul class="sg-do">' + P.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'; return; }
+      if (P.minutes < (r.minMinutes || 20)) { box.innerHTML = '<p class="sg-lead">Туршилтыг дор хаяж ' + (r.minMinutes || 20) + ' минут хийх шаардлагатай (одоо ' + P.minutes + ' минут). Хичээлээ дахин нэг үзээд, хэсэг хугацааны дараа энэ хуудсыг шинэчлээрэй.</p>'; return; }
+      box.innerHTML = '<p class="sg-ok">Бүгдийг дуусгасанд баярлалаа! Урамшуулал авах дансаа бичнэ үү.</p>' +
         '<label class="sg-lab">Банк:<input type="text" maxlength="40" id="rw-bank" placeholder="Жишээ: Хаан банк"></label>' +
         '<label class="sg-lab">Дансны дугаар:<input type="text" inputmode="numeric" maxlength="20" id="rw-acct"></label>' +
         '<label class="sg-lab">Данс эзэмшигчийн нэр:<input type="text" maxlength="60" id="rw-holder"></label>' +
-        '<p class="sg-lead" style="font-size:14px">Дансны мэдээллийг зөвхөн урамшуулал шилжүүлэхэд ашиглаж, шилжүүлсний дараа устгана.</p>' +
+        '<p class="sg-lead" style="font-size:14px">Дансны мэдээллийг зөвхөн урамшуулал шилжүүлэхэд ашиглаж, шилжүүлсний дараа устгана. 18 хүрээгүй бол эцэг эхийнхээ дансыг бичнэ үү.</p>' +
         '<button type="button" class="sg-send" id="rw-send">Илгээх</button><p class="sg-err" id="rw-err" hidden></p>';
       doc.getElementById('rw-send').onclick = function () {
-        var b = this, er = doc.getElementById('rw-err'), v = function (id) { return String(doc.getElementById(id).value || '').trim(); };
+        var bt = this, er = doc.getElementById('rw-err'), v = function (id) { return String(doc.getElementById(id).value || '').trim(); };
         if (!v('rw-bank') || v('rw-acct').replace(/\D/g, '').length < 6 || !v('rw-holder')) { er.hidden = false; er.textContent = 'Банк, дансны дугаар, эзэмшигчийн нэрийг бүрэн бичнэ үү.'; return; }
-        b.disabled = true; b.textContent = 'Илгээж байна…';
-        rwApi('claim', { bank: v('rw-bank'), acct: v('rw-acct'), holder: v('rw-holder') }).then(function (q) {
+        bt.disabled = true; bt.textContent = 'Илгээж байна…';
+        api({ action: 'testerReward', op: 'claim', token: t, who: (nm.value || '').trim().slice(0, 30), bank: v('rw-bank'), acct: v('rw-acct'), holder: v('rw-holder') }).then(function (q) {
           if (q && q.ok) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
-          b.disabled = false; b.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = (q && q.message) || 'Илгээж чадсангүй.';
+          bt.disabled = false; bt.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = (q && q.message) || 'Илгээж чадсангүй.';
         });
       };
     });
   }
   // Нэвтрэх → шалгагчийн эрх (сервер testerJoin)
   var lg = doc.getElementById('sg-login');
-  function tok() { try { var t = JSON.parse(localStorage.getItem('ztt:token') || 'null'); return typeof t === 'string' && t.length >= 30 ? t : null; } catch (e) { return null; } }
   function msg(t, cls) { lg.innerHTML = '<p class="' + (cls || 'sg-ok') + '">' + esc(t) + '</p>'; }
   function join() {
     var t = tok(); if (!t) return login();
     msg('Шалгагчийн эрхийг нээж байна…', 'sg-lead');
-    if (!C.API_URL) return msg('Тохиргоо дутуу байна.', 'sg-err');
-    fetch(C.API_URL, { method: 'POST', body: JSON.stringify({ action: 'testerJoin', token: t, who: (nm.value || '').trim().slice(0, 30) }) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net' }; }).then(function (r) {
-      if (r && r.ok) { ls('ztt:sgjoin', '1'); try { localStorage.removeItem('ztt:mb'); } catch (e) {} return msg('✓ Нэвтэрсэн. Шалгагчийн эрх нээгдлээ' + (r.until ? ' (' + r.until + ' хүртэл)' : '') + '. Доорх 1-р даалгавраас эхэлнэ үү.'); }
+    api({ action: 'testerJoin', token: t, who: (nm.value || '').trim().slice(0, 30) }).then(function (r) {
+      if (r && r.ok) { try { localStorage.removeItem('ztt:mb'); } catch (e) {} if (r.pack && !state.pack) { state.pack = r.pack; save(); draw(); } return msg('✓ Нэвтэрсэн. Шалгагчийн эрх нээгдлээ' + (r.until ? ' (' + r.until + ' хүртэл)' : '') + '. Доорх «Өөрийн тухай» хэсгээс эхэлнэ үү.'); }
       if (r && r.error === 'auth') { try { localStorage.removeItem('ztt:token'); } catch (e) {} return login(); }
       lg.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Интернэт холболтоо шалгаад дахин оролдоорой.') + '</p><button type="button" class="sg-send" id="sg-retry">Дахин оролдох</button>';
       doc.getElementById('sg-retry').onclick = join;
