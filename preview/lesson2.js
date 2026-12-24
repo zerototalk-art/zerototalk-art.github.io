@@ -2066,6 +2066,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         var ord = ordOf(R.lid), me = ord.indexOf(R.lid);   // зөвхөн энэ хичээлээс ӨМНӨХ хичээлийн зүйлээр солино (дараагийн хичээлийн зүйл орохгүй)
         var pool = Object.keys(P.srs).filter(function (k) { var oi = ord.indexOf(P.srs[k].lid); return !due[k] && !used[k] && P.srs[k].lid !== R.lid && me > 0 && oi >= 0 && oi < me; });
         st.items = s.items.map(function (x) {
+          return x;   /* fix11 recall: орлуулахгүй */
           if (!due[srsKey(x)] || !pool.length) return x;
           var k = pool.shift(), y = P.srs[k]; used[k] = 1;
           return { mn: y.mn, en: y.en, alt: y.alt, say: y.en, sub: true };
