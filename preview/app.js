@@ -63,6 +63,8 @@ async function signOut(expired) {
 let gsiTries = 0;
 function mountSignIn(el) {
   if (!el) return;
+  // fix11: имэйлээр нэвтрэх (Google-ийн товчны доор; апп доторх хөтөчид эхэнд)
+  if (window.ZTTMail && el.parentNode && !el.parentNode.querySelector('.zml')) { const inApp = !!(window.ZTTIab && ZTTIab.inApp && ZTTIab.inApp()); const f = ZTTMail.form(el.parentNode, (r) => { token = r.token; store.set('token', token); setMe(r); route(); }, inApp ? { first: true } : { title: 'Эсвэл имэйлээр нэвтрэх' }); if (f && !inApp && el.nextSibling !== f) el.parentNode.insertBefore(f, el.nextSibling); }
   if (window.ZTTIab && ZTTIab.inApp && ZTTIab.inApp()) { if (!el.querySelector('.wp-step')) { el.innerHTML = ''; ZTTIab.step(el, 'Эрх авахын тулд'); } return; }   // nav_ux v1
   if (!C.CLIENT_ID) { el.innerHTML = '<p class="mute">Нэвтрэх товч суулгалтын дараа ажиллана.</p>'; return; }
   if (!(window.google && google.accounts && google.accounts.id)) { if (gsiTries++ < 40) setTimeout(() => mountSignIn(el), 250); return; }
@@ -499,7 +501,7 @@ async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтэ�
   if (token && !me) { try { const m0 = await api('me'); if (m0 && m0.ok) setMe(m0); } catch (e) {} }
   if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Танд насан туршийн эрх бий</h1><p>Бүх хичээл, хэсэг танд нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a><a class="btn wide" href="member.html">Миний булан, найзаа урих</a></div>`; return; }
   if ((window.ZTT_CONFIG || {}).L2_PAY_LIVE !== true && !(me && (me.status === 'expired' || me.pendingOrder))) { app.innerHTML = '<div class="card"><h1>Төлбөрийн хэсэг удахгүй нээгдэнэ</h1><p>' + "Zero to Talk — насан туршийн эрх" + ': <span style="white-space:nowrap">' + "39 900₮" + '</span>, нэг удаа төлнө.</p>' + (ref ? '<p class="note" id="buy-ref">Найзын урилгаар орсон тул танд <span style="white-space:nowrap">36 900₮</span>.</p>' : '') + valHtml + '<p>Төлбөрийн хэсэг нээгдэхэд нь танд мэдэгдэх бол цахим шуудангийн хаягаа үлдээгээрэй.</p><a class="btn primary wide" href="place.html?lvl=1">Төлбөр нээгдэхэд надад мэдэгдэх</a><a class="btn wide" href="lesson2.html#u0_0">Туршилтын хичээл үзэх</a><a class="btn wide" href="member.html">Бэлгийн код байна уу? «Миний булан»</a></div>'; return; }
-  if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд Google бүртгэлээрээ нэвтэрээрэй.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
+  if (!token) { app.innerHTML = `<div class="card"><p>Эхлээд нэвтэрээрэй.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
   if (!me) { try { const m0 = await api('me'); if (m0 && m0.ok) setMe(m0); } catch (e) {} }   // эрхтэй хүнд захиалгын хуудас биш, эрхийнх нь мэдээлэл
   if (me && me.status === 'active') { app.innerHTML = `<div class="card"><h1>Танд насан туршийн эрх бий</h1><p>Бүх хичээл, хэсэг танд нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээл рүү</a><a class="btn wide" href="member.html">Миний булан, найзаа урих</a></div>`; return; }
   app.innerHTML = '<p class="mute">Ачаалж байна…</p>';
@@ -617,7 +619,7 @@ document.addEventListener('visibilitychange', () => { if (!V) return; if (docume
 let HW = null, HWD = null;
 async function hwView(n) {
   $('#sub').textContent = `Гэрийн даалгавар · ${n}-р хичээл`;
-  if (!token) { app.innerHTML = `<div class="card"><h1>Гэрийн даалгавар</h1><p>Даалгавраа шалгуулж, оноо, ахицаа хадгалахын тулд Google бүртгэлээрээ нэвтэрээрэй. Үнэгүй.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
+  if (!token) { app.innerHTML = `<div class="card"><h1>Гэрийн даалгавар</h1><p>Даалгавраа шалгуулж, оноо, ахицаа хадгалахын тулд нэвтэрээрэй. Үнэгүй.</p><div class="gsi" id="gsi"></div></div>`; mountSignIn($('#gsi')); return; }
   if (!passed(n)) { app.innerHTML = `<div class="card"><h1>Гэрийн даалгавар</h1><p>Эхлээд ${n}-р хичээлээ үзэж, сорилд нь тэнцээрэй.</p><a class="btn primary wide" href="#lesson-${n}">${n}-р хичээл</a></div>`; return; }
   app.innerHTML = '<p class="mute">Даалгавар ачаалж байна…</p>';
   try { if (!HWD) { const r = await fetch('lessons/homework.json'); if (r.ok) HWD = await r.json(); } } catch (e) {}

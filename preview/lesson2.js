@@ -473,7 +473,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   var SS_TXT = {
     none: 'та хиймэл оюун шалгах ярих хэсэгт бичлэг хийгээгүй байна',
     nomic: 'та микрофонгүйгээр хийсэн тул ярих чадварын дүн гараагүй',
-    noauth: 'Google бүртгэлээрээ нэвтэрвэл хиймэл оюун бичлэгийг тань шалгаж, ярих чадварын дүн гарна',
+    noauth: 'Нэвтэрвэл хиймэл оюун бичлэгийг тань шалгаж, ярих чадварын дүн гарна',
     limit: 'өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан. Маргааш дахин бичлэг хийгээрэй',
     q: 'хиймэл оюун шалгаж байна, хариу удахгүй гарна',
     err: 'хиймэл оюун бичлэгийг шалгаж чадсангүй'
@@ -1323,7 +1323,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     var AI_BLOCK = {
       limit: 'Өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан. Бичлэгээ жишээтэй харьцуулж сонсоорой. Энэ удаа ярих чадварын дүн гарахгүй.',
-      noauth: 'Google бүртгэлээрээ нэвтэрсэн үед хиймэл оюун бичлэгийг тань шалгана. Одоохондоо бичлэгээ жишээтэй харьцуулж сонсоорой.',
+      noauth: 'Нэвтэрсэн үед хиймэл оюун бичлэгийг тань шалгана. Одоохондоо бичлэгээ жишээтэй харьцуулж сонсоорой.',
       done: 'Энэ ээлжийг хиймэл оюун 2 удаа шалгасан. Сүүлийн дүн хадгалагдсан.'
     };
     function aiGrade(c, key, res, g, box, cb) {
@@ -1356,7 +1356,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (x.st === 'ok') return 'Хиймэл оюуны оноо: ' + x.sc + ' / 100';
       if (x.st === 'wait' || x.st === 'q') return 'Хиймэл оюун шалгаж байна…';
       if (x.st === 'limit') return 'Өнөөдөр хиймэл оюунаар шалгуулах боломж дууссан.';
-      if (x.st === 'noauth') return 'Google бүртгэлээрээ нэвтэрсэн үед хиймэл оюун шалгана.';
+      if (x.st === 'noauth') return 'Нэвтэрсэн үед хиймэл оюун шалгана.';
       if (x.st === 'err') return 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийж болно.';
       return '';
     }
@@ -2532,7 +2532,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var needLogin = L.login && !token();
       var h = '<div class="l2-top"><button type="button" class="l2-x" data-a="exit" aria-label="' + T.exit + '">✕ ' + T.exit + '</button><div class="l2-tt"><b aria-label=\"' + esc(ztC4Lab(L)) + '\">' + esc(ztC4Short(L)) + '</b><span class="l2-ttl"> Гэрийн даалгавар</span></div>' +
         speedBtn() + '</div>' + '<h2 class="l2-h" tabindex="-1">Гэрийн даалгавар · ' + (H.minutes || 10) + ' минут</h2>';
-      if (needLogin) h += '<div class="l2-card l2-login"><p>Гэрийн даалгавраа хадгалж, хиймэл оюунаар шалгуулахын тулд Google бүртгэлээрээ нэвтэрээрэй. Нэвтрэх нь үнэгүй. Одоог хүртэлх ахиц тань алга болохгүй.</p><div id="l2-signin"></div></div>';
+      if (needLogin) h += '<div class="l2-card l2-login"><p>Гэрийн даалгавраа хадгалж, хиймэл оюунаар шалгуулахын тулд нэвтэрээрэй. Нэвтрэх нь үнэгүй. Одоог хүртэлх ахиц тань алга болохгүй.</p><div id="l2-signin"></div></div>';
       // 1. Бичих
       h += '<div class="l2-card"><h3>1. Бичих</h3><p>' + fmt(w.task) + '</p>' + (w.fill ? fillHtml(w.fill, 'hw', R.hv.vals) : '') +
         (w.example ? '<details class="l2-exmp"><summary>' + T.example + '</summary><p lang="en">' + esc(w.example) + '</p></details>' : '') +
@@ -2582,7 +2582,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (R.sending) return Promise.resolve(false);
       var L = R.L, H = R.H, w = H.write || {}, id = R.lid;
       var errs = [];
-      if (L.login && !token()) errs.push('Эхлээд Google бүртгэлээрээ нэвтэрээрэй.');
+      if (L.login && !token()) errs.push('Эхлээд нэвтэрээрэй.');
       var mnF = []; (w.fill || []).forEach(function (row) { row.forEach(function (x) { if (x && x.p != null) mnF.push(!!x.mn); }); });
       var cyr = R.hv.vals.some(function (v, j) { return !mnF[j] && U.hasCyr(v); }) || Object.keys(R.hv.typed).some(function (k) { return R.hv.sp[k] && R.hv.sp[k].method === 'typed' && U.hasCyr(R.hv.typed[k]); });
       if (cyr) errs.push(U.MSG_CYR);
@@ -3021,7 +3021,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           var labs = A.SK.map(function (_, i) { var v = A.show(pf.acc, i); return v ? v.t : null; });
           L2c += '<div class="l2-radarw">' + A.radarSvg(pf.p, 'l2rad', labs) + '</div><ul class="l2-bars l2-bars-s">' + A.SK.map(function (_, i) { return skillRow(pf.acc, i, 'одоохондоо ' + A.SKG[i] + ' асуулт алга'); }).join('') + '</ul>' +
             '<p class="l2-mute">Энэ дүнг таны сүүлийн 10 хичээл, 3 сорилд эхний оролдлогоор зөв хариулсан асуултаас тооцдог. Ярих чадварыг хиймэл оюун бичлэгээр тань ойролцоогоор үнэлдэг. ' + BAND_NOTE + '</p>' +
-            (pf.p[4] == null ? '<p class="l2-note">Ярих чадварын дүн одоохондоо алга. Google бүртгэлээрээ нэвтэрч, хичээлийн дүрд тоглох хэсэгт «Энэ ээлжийн бичлэгийг хиймэл оюун шалгана» гэсэн тэмдэглэлтэй ээлжид бичлэг хийгээрэй.</p>' : '');
+            (pf.p[4] == null ? '<p class="l2-note">Ярих чадварын дүн одоохондоо алга. Нэвтэрч, хичээлийн дүрд тоглох хэсэгт «Энэ ээлжийн бичлэгийг хиймэл оюун шалгана» гэсэн тэмдэглэлтэй ээлжид бичлэг хийгээрэй.</p>' : '');
         } else L2c += '<p>Хичээлийн асуултад хариулахад таны 5 чадварын дүн энд гарна.</p>';
         L2c += '</section>';
         // 4. Дүнгийн өөрчлөлт
