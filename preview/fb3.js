@@ -82,7 +82,7 @@
   function wall() {
     var sec = doc.getElementById('fb3-wall'); if (!sec) return;
     post({ action: 'fbWall' }).then(function (r) {
-      var L = r && r.ok && r.items || []; if (!L.length) return;
+      var L = r && r.ok && r.items || []; if (L.length < 3) return;   // fix11: 3–5 бодит сэтгэгдэл цуглартал нуух
       var lab = { lesson: 'Хичээл', soril: 'Сорил', game: 'Тоглоом', talk: 'Ярианы дадлага' };
       sec.querySelector('.fb3-wl').innerHTML = L.slice(0, 9).map(function (it) {
         var s = Math.max(1, Math.min(5, Number(it.st) || 5));

@@ -516,14 +516,16 @@ async function buyView() {   // offer_v2 (эзэн 2026-12-06): нэг бүтэ�
     <div><span>Дүн</span><b>${money(p.amount)}</b><button type="button" data-copy="${esc(String(p.amount))}">Хуулах</button></div></div>
     <button type="button" class="btn wide" style="margin-top:10px" data-copy="${esc('Банк: ' + p.bank + '\nДанс: ' + p.account + '\nХүлээн авагч: ' + p.accountName + '\nДүн: ' + p.amount + '\nГүйлгээний утга: ' + r.code)}"><!-- paycopy_v1 --> Бүх мэдээллийг нэг дор хуулах</button>
     <h2>Гүйлгээний утга</h2><p>Гүйлгээний утгад <b>зөвхөн энэ код, утсаа</b> бичээрэй:</p><div class="row"><span class="code">${esc(r.code)}</span><button type="button" data-copy="${esc(r.code)}">Хуулах</button></div>
-    <div class="note" style="margin-top:12px">${esc("Бид төлбөрийг 24 цагийн дотор шалгаж баталгаажуулна. Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ.")} Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div>
+    <div class="note" style="margin-top:12px">${esc("Мөнгөө шилжүүлсний дараа «Шилжүүлсэн» товчийг дарна уу. Төлбөрийг шалгаад таны эрхийг ихэвчлэн 1 цагийн дотор нээнэ. Орой 22:00-аас хойш шилжүүлсэн бол маргааш өглөө нээгдэнэ. Нээгдмэгц цахим шуудангаар мэдэгдэнэ. Асуух зүйл байвал: 88001623.")}<button type="button" class="btn primary wide" id="paid-btn" style="margin-top:10px">Шилжүүлсэн</button><p class="note" id="paid-msg" role="status" aria-live="polite"></p> Энэ хуудсыг нээлттэй байлгавал өөрөө шинэчлэгдэнэ.${p.phone ? ` Асуулт байвал: <b>${esc(p.phone)}</b>` : ''}</div>
     <p class="mute" id="wait">Төлбөр хүлээж байна…</p></div>`;
   pollTimer = setInterval(async () => {
     const m = await api('me'); setMe(m);
     if (m.ok && m.status === 'active') { clearInterval(pollTimer); app.innerHTML = `<div class="card"><h1>Таны эрх нээгдлээ!</h1><p>Бүх хичээл, хэсэг танд насан туршдаа нээлттэй.</p><a class="btn primary wide" href="lesson2.html">Хичээлээ үргэлжлүүлэх</a><a class="btn wide" href="member.html">Миний булан, найзаа урих</a></div>`; }
   }, 30000);
 }
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {   // fix11: «Шилжүүлсэн»
+  const pb = e.target.closest('#paid-btn');
+  if (pb) { pb.disabled = true; pb.textContent = 'Илгээж байна…'; const m = $('#paid-msg'); const r = await api('orderPaid'); pb.textContent = 'Шилжүүлсэн'; if (r && r.ok) { pb.style.display = 'none'; m.textContent = 'Баярлалаа. Бид төлбөрийг шалгаад ихэвчлэн 1 цагийн дотор нээнэ. Орой 22:00-аас хойш бол маргааш өглөө нээгдэнэ. Энэ хуудсыг хааж болно, нээгдмэгц имэйлээр мэдэгдэнэ.'; } else { pb.disabled = false; m.textContent = (r && r.message) || 'Илгээж чадсангүй. Дахин дарна уу.'; } return; }
   const b = e.target.closest('button[data-copy]'); if (!b) return;
   const t0 = b.textContent; const ok = () => { b.textContent = 'Хуулагдлаа ✓'; setTimeout(() => { b.textContent = t0; }, 2000); };
   const fb = () => { try { const ta = document.createElement('textarea'); ta.value = b.dataset.copy; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); } catch (e2) { b.textContent = 'Гараар хуулаарай'; } };

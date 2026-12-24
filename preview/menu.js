@@ -8,7 +8,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var DESK = [["./", "Нүүр хуудас"], ["lesson2.html", "Хичээлүүд"], ["soril.html", "Сорил дадлага"], ["talk.html", "Хиймэл оюунтай ярилцах"], ["learn.html#vocab", "Үгийн сан"], ["learn.html#dict", "Толь бичиг"], ["grammar.html", "Дүрмийн сан"], ["reading.html", "Уншлагын сан"], ["listening.html", "Сонсох сан"], ["game.html", "Тоглоом"], ["lesson2.html#u0_0", "Туршилтын хичээл", "cta"], ["place.html", "Түвшин тогтоох сорил", "cta"], ["member.html", "Миний булан"]];   // libs v1 (эзэн 2026-12-12 21:29): 13 зүйл, «Дүрмийн сан», «Уншлагын сан», «Сонсох сан» «Толь бичиг»-ийн дараа; [2] = урих өнгө
+  var DESK = [["lesson2.html", "Хичээл"], ["talk.html", "Ярих"], ["learn.html", "Сан"], ["member.html", "Миний булан"]];   // fix11: 4 товч, бүх хүнд адил
   var ITEMS = DESK;
   var ALL = DESK;
   var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
@@ -49,8 +49,7 @@
   var LOGO = '<svg width="36" height="33" viewBox="0 0 120 110" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="28" fill="#2563EB"/><path d="M30 84 L20 106 L54 84 Z" fill="#2563EB"/><text x="60" y="66" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-size="56" font-weight="800" fill="#fff">0</text></svg>';
   var DLOGO = LOGO.replace('width="36" height="33"', 'width="40" height="36"');
   function here() { var p = (g.location.pathname || '').split('/').pop() || 'index.html'; if (p === 'index_v2.html') return 'index.html';
-    if (p === 'lesson2.html' && /^#u0_0(\/|$)/.test(String(g.location.hash || ''))) return 'lesson2.html#u0_0';   // owner_layout: туршилтын хичээл
-    if (p === 'learn.html') { var h = String(g.location.hash || ''); return /^#vocab/.test(h) ? 'learn.html#vocab' : /^#dict/.test(h) ? 'learn.html#dict' : p; }
+    if (p === 'learn.html') { var h = String(g.location.hash || ''); return p; }   /* fix11: Сан */
     return p; }
   function visible(x) { return !!(x && (x.offsetWidth || x.offsetHeight || (x.getClientRects && x.getClientRects().length))); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -61,16 +60,38 @@
     });
   }
   // design v2: компьютерийн цэс — 6 үндсэн + «Бусад хэсгүүд» (нүүр хуудас hv3-тай адил)
-  var DMAIN = ['./', 'lesson2.html', 'soril.html', 'talk.html', 'learn.html#vocab', 'member.html'];
+  var DMAIN = ['lesson2.html', 'talk.html', 'learn.html', 'member.html'];   // fix11
   function dnavHtml(cur) {
     var all = links(DESK, cur), main = [], more = [], on = false, mem = '';
     for (var i = 0; i < DESK.length; i++) { var x = DESK[i]; if (x[0] === 'member.html') { mem = all[i]; continue; } if (DMAIN.indexOf(x[0]) >= 0) main.push(all[i]); else { more.push(all[i]); if (/aria-current/.test(all[i])) on = true; } }
+    if (!more.length) return main.join('') + mem;   // fix11: «Бусад хэсгүүд» байхгүй
     return main.join('') + '<details class="zt-more' + (on ? ' zt-on' : '') + '"><summary>Бусад хэсгүүд</summary><div class="zt-moremenu">' + more.join('').replace(/ class="zt-mcta"/g, '') + '</div></details>' + mem;
   }
+  // fix11: утасны доод 4 товч (хичээл, ярилцлага, тоглоом, сорил дотор гаргахгүй)
+  var TAB_IC = { 'lesson2.html': '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>', 'talk.html': '<path d="M4 5h16v11H9l-5 4z"/>', 'learn.html': '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>', 'member.html': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>' };
+  function tabsOk() {
+    var p = (g.location.pathname || '').split('/').pop() || 'index.html', h = String(g.location.hash || '');
+    if (/^(index|index_v2|learn|member)\.html$/.test(p)) return true;
+    if (p === 'lesson2.html') return !/^#(u\d|a2_|b1_|b2_|d\d)/.test(h);
+    return false;
+  }
+  function tabs() {
+    var t = doc.getElementById('zt-tabs');
+    if (!tabsOk()) { if (t) t.hidden = true; doc.body.classList.remove('zt-tabs-on'); return; }
+    if (!t) {
+      var cur = here(); t = doc.createElement('nav'); t.id = 'zt-tabs'; t.setAttribute('aria-label', 'Үндсэн цэс (доод)');
+      t.innerHTML = DESK.map(function (x) { var on = x[0] === cur; return '<a href="' + x[0] + '"' + (on ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TAB_IC[x[0]] || '') + '</svg><span>' + esc(x[1]) + '</span></a>'; }).join('');
+      var cs = doc.createElement('style'); cs.textContent = '#zt-tabs{display:none}@media (max-width:959px){#zt-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid #E2E8F0;box-shadow:0 -2px 10px rgba(30,33,64,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}#zt-tabs[hidden]{display:none}#zt-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:#334155;text-decoration:none;font:700 13px/1.1 Montserrat,system-ui,sans-serif}#zt-tabs a svg{width:24px;height:24px}#zt-tabs a[aria-current="page"]{color:#1D4ED8;background:#EFF4FF}#zt-tabs a:focus-visible{outline:3px solid #93C5FD;outline-offset:-3px}body.zt-tabs-on{padding-bottom:72px}body.zt-tabs-on .zt-mbtn{display:none!important}}';
+      doc.head.appendChild(cs); doc.body.appendChild(t);
+    }
+    t.hidden = false; doc.body.classList.add('zt-tabs-on');
+  }
+  g.addEventListener('hashchange', function () { try { tabs(); } catch (e) {} });
   doc.addEventListener('click', function (e) { var d = doc.querySelectorAll('.zt-more[open]'); for (var i = 0; i < d.length; i++) if (!d[i].contains(e.target)) d[i].open = false; });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = doc.querySelectorAll('.zt-more[open]'); for (var i = 0; i < d.length; i++) d[i].open = false; } });
   function init() {
     if (doc.getElementById('zt-mbtn')) return;
+    try { tabs(); } catch (e0) {}   // fix11
     var st = doc.createElement('style'); st.id = 'zt-menu-css'; st.textContent = CSS; doc.head.appendChild(st);
     var cur = here();
     var btn = doc.createElement('button');
