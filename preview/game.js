@@ -16,7 +16,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
 (function () {
   'use strict';
   var C = window.GMCore;
-  try { if (C && C.MODE_NAME && C.MODE_NAME.quiz === 'Сорил') C.MODE_NAME.quiz = 'Асуулт хариулт'; } catch (e) {}   // site6b «Сорил дадлага»-тай андуурахгүй
+  try { if (C && C.MODE_NAME && C.MODE_NAME.quiz === 'Сорил') C.MODE_NAME.quiz = 'Асуулт хариулт'; } catch (e) {}   // site6b «Дасгал»-тай андуурахгүй
   var app = document.getElementById('app'), live = document.getElementById('gm-live');
   var DATA = null, AUD = {}, timer = null, homeTimer = null, G = null;
   /* game_a2 v1: Суурь шат — D1 = games.json (Анхан шат), D2 = games_a2.json (зөвхөн A2 харагдах үед), LVG = сонгосон шат. */

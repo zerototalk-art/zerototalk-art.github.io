@@ -142,11 +142,11 @@
     }, true);
   }
 
-  /* ---------- 4. Сорил дадлага (soril.js) ---------- */
+  /* ---------- 4. Дасгал (soril.js) ---------- */
   function soril() {
     var sr = $('#sr'); if (!sr) return;
     var card = el('section', 'u8-card'), box;
-    card.setAttribute('aria-label', 'Сорил дадлага');
+    card.setAttribute('aria-label', 'Дасгал');
     box = lvBox(card, function (l) {
       var h = '#?lvl=' + l; if (g.location.hash !== h) g.location.hash = h;
     });

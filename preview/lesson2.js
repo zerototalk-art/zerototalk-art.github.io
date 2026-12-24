@@ -746,7 +746,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     next: 'Дараах', back: 'Буцах', prevStep: 'Өмнөх', finish: 'Дуусгах', exit: 'Гарах', listen: 'Сонсох', listenAll: 'Бүгдийг сонсох', stop: 'Зогсоох',
     check: 'Шалгах', meaning: 'Монгол орчуулга', right: 'Зөв!', wrong1: 'Буруу байна. Дахин сонсоод өөр хариултыг сонгоорой.', wrongType: 'Дахин бичээд үзээрэй.', answer: 'Зөв хариулт нь: ',
     nextQ: 'Дараагийн асуултаар үргэлжлүүлээрэй.',
-    said: 'Би чангаар хэлсэн', again: 'Дахиад', selfCheck: 'Хариултыг сонсох', shSelf: 'Сонсоод дагаж хэлэх', micSay: 'Ярьж шалгуулах', record: 'Бичлэг хийх', sayAgain: 'Дахин хэлэх',
+    said: 'Би чангаар хэлсэн', again: 'Дахиад', selfCheck: 'Хариултыг сонсох', shSelf: 'Сонсоод дагаж хэлэх', micSay: 'Дарж ярих', record: 'Бичлэг хийх', sayAgain: 'Дахин хэлэх',
     myRec: 'Бичлэгээ сонсох', model: 'Сонсох', both: 'Харьцуулж сонсох', slowBtn: 'Удаан', speed: 'Дууны хурд',
     stopHere: 'Энд зогсоод маргааш үргэлжлүүлж болно. Таны явц хадгалагдсан.', canDo: 'Чадна', redo: 'Дахиад үзье',
     selfDone: 'Та чангаар хэллээ.', optional: '(хүсвэл нэмээрэй)', example: 'Жишээ харах', otherErrors: 'Бусад алдаа',
@@ -2016,6 +2016,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function newHtml(s) {
       // newWords: "closed" (улсын нэр гэх мэт тогтсон жагсаалт) | "open" (бусад) | "none"; newPhrases: false — хэллэгийг харуулахгүй (v2: шинэ үгийн алхмыг хоёр хуваасан)
       var N = R.L.new || {}, words = N.words || [], phr = s.newPhrases === false ? [] : N.phrases || [];
+      if (s.wr) words = words.slice(s.wr[0], s.wr[1]);   /* fix11 split */
       if (s.newWords === 'closed') words = words.filter(function (w) { return w.closed; });
       else if (s.newWords === 'open') words = words.filter(function (w) { return !w.closed; });
       else if (s.newWords === 'none') words = [];
@@ -2295,7 +2296,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     // Хичээлийн дэлгэцийг эхлүүлнэ. extra.steps — харуулах алхам (давтлагын горим), extra.r — R-д нэмэх талбар (R.exam, R.rvw)
     function startLesson(el, id, L, stepId, extra) {
           extra = extra || {};
-          var steps = extra.steps || L.steps.slice();
+          var steps = extra.steps || (L.split2 && L.split2.steps && !extra.r ? L.split2.steps.slice() : L.steps.slice());   /* fix11 split */
           // «Дараа тохируулъя» гэсэн англи гарын алхам зөвхөн дараагийн хичээлийн эхэнд нэг удаа гарна (SCHEMA §4)
           if (P.kbd && P.kbd.next === id && !P.done[id]) { var k = U.clone(P.kbd.step); k.id = 'kbd'; steps.unshift(k); }
           var AM = {}; (L.audio || []).forEach(function (a) { AM[a.id] = a; });
@@ -2785,8 +2786,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!L || !L.id) return {};
       if (UNITS[L.id]) return UNITS[L.id];
       var u = {};
-      (L.steps || []).forEach(function (s) {
-        if (s.type === 'setup' || s.type === 'result') return;
+      ((L.split2 && L.split2.steps) || L.steps || []).forEach(function (s) {   /* fix11 split */
+        if (s.type === 'setup' || s.type === 'result' || s.type === 'pbreak') return;
         var c = [0, 0, 0, 0];
         var walk = function (o) {
           if (Array.isArray(o)) return o.forEach(walk);
@@ -6356,6 +6357,99 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     };
     /* =============== final_fix5 end =============== */
 
+    /* =============== fix11 split (2026-12-24): 2 хэсэгтэй хичээл (review/fix11/split_engine_patch.py) =============== */
+    function spOn() { return !!(R && R.kind === 'lesson' && !R.exam && !R.rvw && R.L && R.L.split2 && R.steps && R.steps.some(function (x) { return x.type === 'pbreak'; })); }
+    function spInfo() {
+      var cur = R.steps[R.i] || {}, pt = cur.type === 'pbreak' ? 1 : (cur.pt || 1);
+      var list = []; R.steps.forEach(function (x, j) { if ((x.pt || 1) === pt && x.type !== 'pbreak' && x.type !== 'result') list.push(j); });
+      var k = list.indexOf(R.i);
+      return { pt: pt, n: list.length, k: k < 0 ? (cur.type === 'result' ? list.length : list.length) : k + 1, list: list, cur: cur };
+    }
+    STEP.pbreak = function (s) {
+      return '<div class="l2-card sp-break"><p class="l2-good">✓ Та хичээлийн эхний хагасыг дуусгалаа. Сайн байна!</p>' +
+        '<p>2-р хэсгийг одоо үргэлжлүүлж болно, эсвэл амраад дараа хийж болно. Дараа нь энэ хичээлийг нээхэд 2-р хэсгээс эхэлнэ.</p>' +
+        '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
+    };
+    var spOldTop = topBar;
+    topBar = function () {
+      var h = spOldTop();
+      if (!spOn()) return h;
+      var x = spInfo(), lab = x.cur.type === 'pbreak' ? '1-р хэсэг дууслаа' : x.cur.type === 'result' ? x.pt + '-р хэсэг · Дүн' : x.pt + '-р хэсэг · Алхам ' + x.k + ' / ' + x.n;
+      var dots = x.list.map(function (j) { return '<i class="' + (j < R.i ? 'done' : j === R.i ? 'now' : '') + '"></i>'; }).join('');
+      if (x.cur.type === 'pbreak' || x.cur.type === 'result') dots = x.list.map(function () { return '<i class="done"></i>'; }).join('');
+      h = h.replace(/(<div class="l2-prog(?! l2-slim)[^>]*>)[\s\S]*?(<\/div>)/, '$1' + dots + '$2');
+      var pc = x.cur.type === 'pbreak' || x.cur.type === 'result' ? 100 : Math.round(100 * x.k / Math.max(1, x.n));
+      h = h.replace(/(<div class="l2-prog l2-slim"[^>]*><i style="width:)\d+%/, '$1' + pc + '%');
+      h = h.replace(/aria-label="Алхам \d+ \/ \d+"/, 'aria-label="' + esc(lab) + '"');
+      if (/<p class="l2-pname">/.test(h)) h = h.replace(/<p class="l2-pname">[\s\S]*?<\/p>/, '<p class="l2-pname"><b>' + esc(lab) + '</b>' + (x.cur.min && x.cur.type !== 'pbreak' && x.cur.type !== 'result' ? ' · ~' + x.cur.min + ' минут' : '') + '</p>');
+      else h = h.replace(/(<div class="l2-prog[^>]*>[\s\S]*?<\/div>)/, '$1<p class="l2-pname"><b>' + esc(lab) + '</b></p>');
+      return h;
+    };
+    var spOldBody = bodyHtml;
+    bodyHtml = function () {
+      var h = spOldBody(), s = R && R.steps && R.steps[R.i];
+      if (!spOn() || !s) return h;
+      h = h.replace(/<p class="l2-note l2-pausept">[\s\S]*?<\/p>/, '');   // хэсгийн завсар өөрөө зогсох цэг
+      if (s.gram) {
+        var g = null; R.steps.forEach(function (x) { if (x.id === s.gram) g = x; });
+        if (g && (g.explain || g.table)) h += '<details class="l2-card sp-gram"><summary>Дүрмийн сануулга</summary><h3>' + fmt(String(g.title || '').replace(/^Дүрэм:\s*/, '')) + '</h3>' +
+          (g.explain || []).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + (g.table ? tableHtml(g.table) : '') + '</details>';
+      }
+      return h;
+    };
+    var spOldNav = navHtml;
+    navHtml = function () {
+      var h = spOldNav(), s = R && R.steps && R.steps[R.i];
+      if (spOn() && s && s.type === 'pbreak') h = h.replace(/(data-a="next">)[^<]*/, function (m, a) { return a + '2-р хэсгийг эхлэх'; });
+      return h;
+    };
+    var spOldIntro = uxIntroHtml;
+    uxIntroHtml = function (L) {
+      var h = spOldIntro(L);
+      if (!(L && L.split2 && R && R.steps && R.steps.some(function (x) { return x.type === 'pbreak'; }))) return h;
+      return h.replace(/ · \d+ алхам<\/p>/, ' · 2 хэсэг</p>').replace(/(<\/div>)/, '$1<p class="l2-mute sp-intro">Хичээл 2 хэсэгтэй, хэсэг бүр 10 минут орчим. 1-р хэсгийн дараа амарч болно.</p>');
+    };
+    function spQuizKeys(s) { var pre = s.id + '.x.'; return Object.keys(R.items).filter(function (k) { return k.indexOf(pre) === 0; }); }
+    var spOldNext = ACT.next;
+    ACT.next = function (b, e) {
+      var s = R && R.steps && R.steps[R.i];
+      if (R && R.kind === 'lesson' && !R.exam && s && s.quiz4) {
+        var keys = spQuizKeys(s), ok = keys.filter(function (k) { return S(k).ok; }).length, need = Math.min(4, keys.length);
+        if (ok < need) {
+          var old = doc.getElementById('sp-q4no'); if (old && old.parentNode) old.parentNode.removeChild(old);
+          var q = doc.createElement('div'); q.id = 'sp-q4no'; q.className = 'l2-note';
+          q.innerHTML = '<p tabindex="-1">' + keys.length + ' асуултаас ' + ok + '-ийг зөв хариуллаа. Дараагийн хичээл нээгдэхийн тулд дор хаяж ' + need + '-ийг зөв хариулна. Хичээлийн тайлбараа дахин харж болно.</p>' +
+            '<div class="l2-row"><button type="button" class="l2-primary" data-a="sp-retry">Дахин оролдох</button></div>';
+          var nav0 = root.querySelector('.l2-nav'); root.insertBefore(q, nav0);
+          q.querySelector('p').focus(); return;
+        }
+      }
+      return spOldNext(b, e);
+    };
+    ACT['sp-retry'] = function () {
+      var s = R.steps[R.i]; if (!s) return;
+      spQuizKeys(s).forEach(function (k) { delete R.st[k]; }); delete R.st[s.id];
+      redrawBody(); try { global.scrollTo(0, 0); } catch (e) {}
+      var h = root.querySelector('.l2-h'); if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} }
+    };
+    var spOldEnd = endView;
+    endView = function (added) {
+      var L0 = R && R.L, r = spOldEnd(added);
+      try {
+        if (L0 && L0.split2 && L0.homework && L0.homework.optional && root) {
+          var nx = nextOf(L0.id), c = root.querySelector('.l2-hwc');
+          if (c && nx && isOpen(nx.id) && !root.querySelector('[data-a="open"][data-l="' + nx.id + '"]')) {
+            var hb = c.querySelector('[data-a="hw"]'); if (hb) hb.classList.remove('l2-primary');
+            var b = doc.createElement('button'); b.type = 'button'; b.className = 'l2-primary l2-wide'; b.setAttribute('data-a', 'open'); b.setAttribute('data-l', nx.id);
+            b.textContent = 'Дараагийн хичээл: ' + ztC4Ref(nx);
+            c.insertBefore(b, c.querySelector('button'));
+          }
+        }
+      } catch (e) {}
+      return r;
+    };
+    /* =============== fix11 split end =============== */
+
     function cssId(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, function (c) { return '\\' + c; }); }
     function refreshSw(k, focusSel) {
       var el = doc.getElementById('l2i-' + k); if (!el) return redrawBody(focusSel);
@@ -6472,7 +6566,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if ((m = /^(a2_|b1_|b2_)?[ud]\d/.exec(route))) { var lv0 = m[1] ? m[1].slice(0, 2) : 'a1'; if (lv0 !== LV) { LV = lv0; st.set('lv', LV); } }   // a2_site v1: нээсэн хичээлийн шат
       if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/hw$/.exec(route))) return homework(el, m[1]);
       if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/end$/.exec(route))) return finalScreen(el, m[1]);
-      if ((m = /^((?:a2_|b1_|b2_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\d+|kbd))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b2_site v1: b2_   // b1_site v1: b1_
+      if ((m = /^((?:a2_|b1_|b2_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\d+[ab]?|kbd|rc2|qz|pb))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b2_site v1: b2_   // b1_site v1: b1_
       return home(el);
     }
 
