@@ -2022,6 +2022,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       else if (s.newWords === 'none') words = [];
       var seq = words.concat(phr).map(function (w) { return { o: pobj(w, 'N') }; });
       var h = seqBtn(seq, s.id + '.all');
+      var spRv = words.concat(phr).filter(function (w) { return w.rev; }); if (spRv.length) { words = words.filter(function (w) { return !w.rev; }); phr = phr.filter(function (w) { return !w.rev; }); }   /* fix11 split rev */
+      if (spRv.length) h += '<h3>Өмнө үзсэн үг, хэллэг (давтлага)</h3><p class="l2-when">Эдгээрийг ' + esc(spRv[0].rev) + ' хичээлд үзсэн. Сонсоод дахин хэлээрэй.</p><div class="l2-lines">' + spRv.map(function (w) {
+        return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span><span class="l2-wmn">' + fmt(String(w.mn || '').replace(/\s*\([^()]*үзсэн\)\s*$/, '')) + '</span></div>' + playBtn(w, 'N', '') + '</div>';
+      }).join('') + '</div>';
       var uxRg = words.filter(function (w) { return w.recog; }); if (uxRg.length) words = words.filter(function (w) { return !w.recog; });   /* fix4 Б */
       var uxRgH = uxRg.length ? '<h3>Таньж мэдэхэд хангалттай</h3><p class="l2-when">Эдгээр үгийг уншиж, сонсоод ойлгоход л хангалттай. Цээжлэх шаардлагагүй.</p><div class="l2-lines">' + uxRg.map(function (w) {
         return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
