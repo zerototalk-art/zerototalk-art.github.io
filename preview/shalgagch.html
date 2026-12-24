@@ -39,10 +39,10 @@
 <h1>Шалгагчийн хуудас</h1>
 <p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. Та <b>1 хичээл</b> ба сайтын <b>1 хэсгийг</b> эхнээс нь дуустал үзэж үнэлнэ. Нийт 35–45 минут. Шалгагч бүр өөр хичээл үнэлдэг тул таны хариулт маш чухал. Таны санал сургалтыг бүх насныханд илүү ойлгомжтой болгоход шууд ашиглагдана.</p>
 <div class="sg-card" id="sg-name">
-<h2>Эхлээд: нэрээ бичээд нэвтэрнэ үү</h2>
+<h2>Эхлээд: нэрээ бичээд «Эхлэх» товчийг дарна уу</h2>
 <label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
 <div id="sg-login"></div>
-<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Нэвтэрмэгц таны бүртгэлд шалгагчийн эрх нээгдэж, бүх хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">«Эхлэх» товчийг дармагц шалгагчийн эрх нээгдэж, бүх хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Google-ээр нэвтэрсэн бол таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
 <p class="sg-lead" style="margin:8px 0 0;font-size:15px">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Алдаа, ойлгомжгүй зүйл, хэцүү үг харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
 </div>
 <div id="sg-list"></div>
@@ -203,10 +203,24 @@
       doc.getElementById('sg-retry').onclick = join;
     });
   }
+  // 12-24: Facebook доторх хөтчөөр Google нэвтрэлт ажилладаггүй тул нэрээрээ шууд эхэлнэ (сервер testerJoin anon)
+  function anon() {
+    var who = (nm.value || '').trim().slice(0, 30), b = doc.getElementById('sg-anon'), er = doc.getElementById('sg-anon-err');
+    if (who.length < 2) { er.hidden = false; er.textContent = 'Дээрх нүдэнд нэрээ бичнэ үү.'; nm.focus(); return; }
+    er.hidden = true; b.disabled = true; b.textContent = 'Эхэлж байна…';
+    api({ action: 'testerJoin', anon: 1, who: who, d: ls('ztt:fbdev') || '' }).then(function (r) {
+      if (r && r.ok && r.token) { try { localStorage.setItem('ztt:token', JSON.stringify(r.token)); } catch (e) {} return join(); }
+      b.disabled = false; b.textContent = 'Дахин оролдох'; er.hidden = false; er.textContent = (r && r.message) || 'Интернэт холболтоо шалгаад дахин оролдоорой.';
+    });
+  }
   function login() {
-    lg.innerHTML = '';
-    if (window.ZTTMember && ZTTMember.signIn) ZTTMember.signIn(lg, join);
-    else lg.innerHTML = '<p class="sg-err">Нэвтрэх товч ачаалагдсангүй. Хуудсаа дахин ачаалаарай.</p>';
+    lg.innerHTML = '<button type="button" class="sg-send" id="sg-anon">Эхлэх</button><p class="sg-err" id="sg-anon-err" hidden></p>' +
+      '<p class="sg-lead" style="font-size:15px">Google бүртгэл шаардлагагүй. Дээр нэрээ бичээд «Эхлэх» товчийг дарна уу.</p>' +
+      '<details style="margin-top:6px"><summary style="cursor:pointer;color:#475569">Google-ээр нэвтрэх (заавал биш)</summary><div id="sg-gsi" style="margin-top:8px"></div></details>';
+    doc.getElementById('sg-anon').onclick = anon;
+    var g = doc.getElementById('sg-gsi');
+    if (window.ZTTMember && ZTTMember.signIn) ZTTMember.signIn(g, join);
+    else g.innerHTML = '<p class="sg-lead">Google товч ачаалагдсангүй. Дээрх «Эхлэх» товчийг ашиглана уу.</p>';
   }
   if (tok()) join(); else if (doc.readyState === 'complete') login(); else window.addEventListener('load', login);
   draw();
