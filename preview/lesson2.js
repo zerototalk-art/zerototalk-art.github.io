@@ -3485,7 +3485,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         refresh(key, '.l2-col:first-child .l2-mb:not([disabled])');
       },
       'sw-self': function (b) { var k = b.getAttribute('data-k'), s = S(k), c = R.sw[k]; s.mode = 'self'; player.play(pobj(c.po, c.who)); refreshSw(k, '[data-a="sw-said"]'); },
-      'sw-again': function (b) { var k = b.getAttribute('data-k'), s = S(k), c = R.sw[k]; if (s.heard != null) { s.heard = null; s.mode = 'self'; } player.play(pobj(c.po, c.who)); refreshSw(k, '[data-a="sw-said"]'); },
+      'sw-again': function (b) { var k = b.getAttribute('data-k'), s = S(k); s.heard = null; s.hok = false; s.mode = null; s.srErr = null; s.srKind = null; s.listening = false; refreshSw(k, '[data-a="sw-sr"], [data-a="sw-self"]'); },   /* fix10 4p */
       'sw-said': function (b) {
         var k = b.getAttribute('data-k'), s = S(k); s.said = true;
         if (R.kind === 'review') { srsGrade(R.keys[R.k], true); R.ok++; R.k++; return drawReview(); }
