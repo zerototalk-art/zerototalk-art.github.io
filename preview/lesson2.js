@@ -3917,8 +3917,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           var d = player.lastDur > 0 ? player.lastDur * 1000 : Date.now() - t0;
           var gap = Math.round(Math.min(10000, Math.max(2000, 1.6 * d + 1000)) * otPace());
           player.seqOn = true;
-          if (row) { row.classList.add('l2-turn'); var c = doc.createElement('span'); c.className = 'l2-cue'; c.innerHTML = '<span aria-hidden="true">🗣</span> Одоо та хэлээрэй <i style="animation-duration:' + gap + 'ms"></i>'; row.appendChild(c); }
-          player.timer = setTimeout(step, gap);
+          if (row) { row.classList.add('l2-turn'); var c = doc.createElement('span'); c.className = 'l2-cue'; c.innerHTML = '<span aria-hidden="true">🗣</span> Одоо та хэлээрэй <button type="button" class="l2-cuenext" data-a="ot-echo-next" style="margin-left:8px;padding:6px 14px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:15px">Дараагийнх ▸</button>'; row.appendChild(c);
+            R.otEchoNext = function () { tok = player.tok; step(); };   /* fix10 4o: хэрэглэгч дарахад л үргэлжилнэ */ }
+          else player.timer = setTimeout(step, gap);
         });
         tok = player.tok; player.seqOn = true;
       };
@@ -4324,6 +4325,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var o = root.querySelector('#l2i-' + cssId(key) + ' .l2-opt[data-o="' + i + '"]');
       if (o) { o.setAttribute('data-ux-go', '1'); ACT.pick(o); }
     };
+    ACT['ot-echo-next'] = function () { var f = R.otEchoNext; R.otEchoNext = null; if (f) f(); };   /* fix10 4o */
     ACT['ot-go'] = function (b) {
       R.otHold = null; R.otBad = false; if (b.parentNode) b.parentNode.removeChild(b);
       var c = otStack(true); otNav(); if (!c) otNext(R.steps[R.i]);
