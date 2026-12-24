@@ -6445,6 +6445,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       try {
         if (L0 && L0.split2 && L0.homework && L0.homework.optional && root) {
           var nx = nextOf(L0.id), c = root.querySelector('.l2-hwc');
+          var h2 = root.querySelector('.l2-win .l2-h');   /* эзэн 12-25 01:18: гэрийн даалгавар заавал биш — «илгээхэд нээгдэнэ» гэж бичихгүй */
+          if (h2 && !/алгассан/.test(h2.textContent)) h2.textContent = 'Баяр хүргэе! ' + ztC4Ref(L0) + ' хичээл дууслаа.' + (nx ? ' ' + ztC4Ref(nx) + ' хичээл нээгдлээ.' : '');
           if (c && nx && isOpen(nx.id) && !root.querySelector('[data-a="open"][data-l="' + nx.id + '"]')) {
             var hb = c.querySelector('[data-a="hw"]'); if (hb) hb.classList.remove('l2-primary');
             var b = doc.createElement('button'); b.type = 'button'; b.className = 'l2-primary l2-wide'; b.setAttribute('data-a', 'open'); b.setAttribute('data-l', nx.id);
