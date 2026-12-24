@@ -79,6 +79,15 @@
   // 2) Шалгагчийн горим: бусад хуудсанд хөвөгч товч
   function floatBtn() {
     if (!tester() || doc.getElementById('fb4-float') || /shalgagch\.html$/.test(location.pathname)) return;
+    // 12-24 (эзний бичлэг): хичээлийн хуудсанд хөвөгч товч «Дараах»-ыг халхалдаг байв → алхам бүрт «⚑ Алдаа, санал хэлэх» бий тул
+    // энд хөвөгч товч гаргахгүй, зөвхөн хичээлийн дээр урсгал доторх жижиг «☰ Даалгавар руу буцах» холбоос нэмнэ
+    var l2 = doc.getElementById('l2');
+    if (l2) {
+      if (doc.getElementById('fb4-top')) return;
+      var tp = doc.createElement('a'); tp.id = 'fb4-top'; tp.href = 'shalgagch.html'; tp.textContent = '☰ Шалгагчийн даалгавар руу буцах';
+      tp.style.cssText = 'display:block;margin:6px auto 0;max-width:720px;padding:6px 14px;font-size:14px;font-weight:600;color:#1d4ed8;text-decoration:none';
+      l2.parentNode.insertBefore(tp, l2); return;
+    }
     var f = doc.createElement('div'); f.id = 'fb4-float';
     var b = doc.createElement('button'); b.type = 'button'; b.className = 'fb4-fab'; b.textContent = '⚑ Алдаа хэлэх';
     var back = doc.createElement('a'); back.className = 'fb4-fab fb4-back'; back.href = 'shalgagch.html'; back.textContent = '☰ Даалгавар';

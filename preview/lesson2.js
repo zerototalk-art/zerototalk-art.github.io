@@ -65,6 +65,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function normTyped(s, cs) {
     s = String(s == null ? '' : s).replace(/[’‘`]/g, "'");
     if (!cs) s = s.toLowerCase();
+    s = s.replace(/([a-z])\s*-\s*([a-z])/gi, '$1 $2');   /* fix10 4n: fifty-three = fifty three */
     s = s.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
     return s;
   }
@@ -1483,7 +1484,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var MSG_SR = {
       none: 'Энэ хөтөч яриа таньдаггүй. Жишээг сонсоод чангаар хэлээрэй. Дараа нь «' + T.said + '» товчийг дараарай.',
       deny: 'Микрофоны зөвшөөрөл өгөөгүй байна. Жишээг сонсоод чангаар хэлээрэй. Дараа нь «' + T.said + '» товчийг дараарай.',
-      quiet: 'Юу ч сонсогдсонгүй. Утсаа ойртуулаад «🎤 ' + T.sayAgain + '» товчийг дараарай.'
+      quiet: 'Юу ч сонсогдсонгүй. Утсаа ойртуулаад «🎤 ' + T.sayAgain + '» товчийг дараарай. Микрофон ажиллахгүй бол чангаар хэлээд «Тийм, ингэж хэлсэн» товчоор үргэлжлүүлээрэй.'
     };
     var srCur = null;
     function srStop() { if (srCur) { var r = srCur; srCur = null; try { r.onresult = r.onerror = r.onend = null; r.abort(); } catch (e) {} } }
