@@ -1613,7 +1613,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       },
       type: function (it, key, s) {
         var h = '';
-        if (it.prompt) h += '<p class="l2-q">Ингэж бичээрэй: <b lang="en">' + esc(it.prompt) + '</b></p>';
+        if (it.mn) h += '<p class="l2-q">Англиар бичээрэй: <b>«' + fmt(it.mn) + '»</b></p>' + (it.hint && !s.done ? '<p class="l2-hint">Санамж: ' + fmt(it.hint) + '</p>' : '');   /* fix11 split mn */
+        else if (it.prompt) h += '<p class="l2-q">Ингэж бичээрэй: <b lang="en">' + esc(it.prompt) + '</b></p>';
         if (it.say) h += playBtn({ say: it.say, aid: it.aid, en: '' }, null, T.listen);
         h += '<p><input class="l2-in l2-wide' + (s.ok || s.reveal ? ' good' : s.tries && !s.done ? ' bad' : '') + '" data-in="type" data-k="' + esc(key) + '" data-b="0" value="' + esc(s.vals[0] || '') + '" aria-label="Хариулт"' +
           ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"' + inputModeFor(it.a) + (s.done ? ' readonly' : '') + '></p>';
