@@ -1977,7 +1977,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         if (rest.length) h += '<details class="l2-exmp"><summary>Хичээл тус бүрийн зорилго</summary><ul class="l2-ticks">' + rest.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul></details>';
         if (Object.keys(marks).some(function (k) { return marks[k] === 'again'; })) h += '<p class="l2-note">' + (s.scope === 'unit' ? 'Энэ бүлгийн' : 'Энэ хичээлийн') + ' хэллэгүүдийг өнөөдрийн давтлагад нэмлээ.</p>';
         var hw = R.L.homework, nx = nextOf(R.lid);
-        if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
+        if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих. ' +
           (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
         else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
         return h;
@@ -2472,7 +2472,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         '<button type="button" class="l2-wide" data-a="progress">Миний ахиц</button></div>';
       if (hw) {
         if (hwSent(id)) h += '<div class="l2-card"><p class="l2-good">✓ Гэрийн даалгавар илгээсэн.</p>' + (nx && isOpen(nx.id) ? '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + 'Дараагийн хичээл: ' + esc(ztC4Lab(nx)) + '</button>' : '') + '</div>';
-        else h += '<div class="l2-card l2-hwc"><h3>Гэрийн даалгавар · ' + (hw.minutes || 10) + ' минут</h3><p>Бичих, ярих, богино сорил. ' +
+        else h += '<div class="l2-card l2-hwc"><h3>Гэрийн даалгавар · ' + (hw.minutes || 10) + ' минут</h3><p>Бичих, ярих. ' +
           (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : hwOpensText(nx)) + '</p>' +
           '<button type="button" class="l2-primary l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх</button>' +
           '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
@@ -2869,7 +2869,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         h += '<div class="l2-card"><h3>' + esc(R.L.unit + '-р бүлгийн дүн') + '</h3><ul class="l2-ulist">' + rows + '</ul><p class="l2-mute">Таваас цөөн асуулттай хичээлд «—» гэж харуулна.</p></div>';
       }
       var hw = R.L.homework, nx = nextOf(R.lid);
-      if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих, богино сорил. ' +
+      if (hw) h += '<div class="l2-card"><h3>Гэрийн даалгавар</h3><p>Хичээлийн дараа ' + (hw.minutes || 10) + ' минут орчим гэрийн даалгавар хийнэ: бичих, ярих. ' +
         (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн ахицаа харна.' : hwOpensText(nx)) + '</p></div>';
       else if (nx) h += '<p class="l2-note">«' + T.finish + '» товчийг дарахад дараагийн ' + noun(nx) + ' нээгдэнэ.</p>';
       return h;
@@ -6576,7 +6576,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if ((m = /^(a2_|b1_|b2_)?[ud]\d/.exec(route))) { var lv0 = m[1] ? m[1].slice(0, 2) : 'a1'; if (lv0 !== LV) { LV = lv0; st.set('lv', LV); } }   // a2_site v1: нээсэн хичээлийн шат
       if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/hw$/.exec(route))) return homework(el, m[1]);
       if ((m = /^((?:a2_|b1_|b2_)?u\d+_\d+)\/end$/.exec(route))) return finalScreen(el, m[1]);
-      if ((m = /^((?:a2_|b1_|b2_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\d+[ab]?|kbd|rc2|qz|pb))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b2_site v1: b2_   // b1_site v1: b1_
+      if ((m = /^((?:a2_|b1_|b2_)?(?:u\d+_\d+|d\d+(?:_exam(?:_[b-z])?)?))(?:\/(s\w+|kbd|rc2|qz|pb))?$/.exec(route))) return lesson(el, m[1], m[2]);   // b2_site v1: b2_   // b1_site v1: b1_
       return home(el);
     }
 
