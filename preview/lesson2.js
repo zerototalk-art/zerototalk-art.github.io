@@ -361,7 +361,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         tts();
       };
       a.onended = function () { self.lastDur = a.duration || 0; done(); }; a.onerror = function () { fail({ name: 'MediaError' }); };
+      try { a.pause(); } catch (e0) {}
       a.src = self.url(id);
+      try { a.load(); } catch (e1) {}   /* fix11 ios load */
       setRate(a, pr);
       var p = a.play();
       if (p && p.then) p.then(null, fail);
