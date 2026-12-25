@@ -1,0 +1,57 @@
+/* Zero to Talk — «Халаасны багш» (tutor.css v1, 2026-12-25) */
+.tu-main{max-width:960px;margin:0 auto;padding:8px 16px 48px;box-sizing:border-box;font-family:Montserrat,system-ui,sans-serif;color:#1F2340}
+.tu-h{font-size:26px;font-weight:800;margin:8px 0 4px}
+.tu-p{font-size:16px;line-height:1.55;margin:0 0 16px;color:#3A3B55}
+.tu-card{background:#fff;border:1px solid #DCE3F0;border-radius:18px;padding:16px;margin:0 0 14px}
+.tu-card h2{font-size:17px;font-weight:700;margin:0 0 10px}
+.tu-lv,.tu-tp{display:flex;flex-wrap:wrap;gap:8px}
+.tu-chip{border:2px solid #C9D5EE;background:#F6F8FD;color:#1F2340;border-radius:999px;padding:9px 14px;font:600 15px/1.2 Montserrat,system-ui,sans-serif;cursor:pointer}
+.tu-chip[aria-pressed="true"]{border-color:#2563EB;background:#2563EB;color:#fff}
+.tu-chip small{display:block;font-weight:500;font-size:12px;opacity:.85;color:inherit}
+.tu-main button.tu-go,.tu-sum button.tu-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0!important;border-radius:16px;background:#16A34A!important;color:#fff!important;font:800 18px/1 Montserrat,system-ui,sans-serif;padding:18px;cursor:pointer;margin-top:6px}
+.tu-go:disabled{opacity:.5}
+.tu-note{background:#FFF7E6;border:1px solid #F5D9A0;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:0 0 14px}
+.tu-mute{color:#5B6180;font-size:14px;line-height:1.5}
+.tu-btn{border:2px solid #2563EB;background:#fff;color:#2563EB;border-radius:14px;padding:12px 16px;font:700 16px/1 Montserrat,system-ui,sans-serif;cursor:pointer}
+.tu-pri{background:#2563EB;color:#fff}
+/* дуудлагын дэлгэц */
+.tu-call{position:fixed;inset:0;z-index:9999;background:#0E1630;color:#fff;display:flex;flex-direction:column;font-family:Montserrat,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.tu-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;font-size:14px;color:#C7D2F0}
+.tu-top b{color:#fff;font-size:16px}
+.tu-face{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 16px}
+.tu-face svg{height:100%;max-height:46vh;width:auto;max-width:100%;border-radius:28px;box-shadow:0 0 0 0 rgba(37,99,235,0);transition:box-shadow .3s}
+.tu-call.talking .tu-face svg{box-shadow:0 0 0 6px rgba(96,165,250,.55)}
+.tu-me{position:absolute;right:20px;bottom:12px;width:74px;height:74px;border-radius:20px;background:#22305A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#C7D2F0;border:2px solid #34467A}
+.tu-call.listening .tu-me{border-color:#22C55E;box-shadow:0 0 0 5px rgba(34,197,94,.35);color:#fff}
+.tu-cap{background:#000;padding:12px 16px;text-align:center}
+.tu-en{font-size:21px;line-height:1.35;font-weight:600;color:#5EE7F5;margin:0}
+.tu-mn{font-size:15px;line-height:1.45;color:#D8DEEE;margin:6px 0 0}
+.tu-call button.tu-tr{background:none!important;border:0!important;box-shadow:none;padding:4px;min-height:0;color:#93A4CF;font:600 13px Montserrat,system-ui,sans-serif;text-decoration:underline;margin-top:4px;cursor:pointer}
+.tu-low{padding:10px 16px 6px;max-height:34vh;overflow:auto}
+.tu-fix{background:#3B1D24;border-left:4px solid #F87171;border-radius:10px;padding:9px 12px;margin:0 0 8px;font-size:15px;line-height:1.45}
+.tu-fix b{color:#FECACA}
+.tu-good{background:#14321F;border-left:4px solid #4ADE80;border-radius:10px;padding:9px 12px;margin:0 0 8px;font-size:15px;line-height:1.45}
+.tu-say{font-size:14px;color:#93A4CF;margin:0 0 4px}
+.tu-call button.tu-idea{display:block;width:100%;text-align:left;background:#1B2750!important;border:1px solid #34467A!important;color:#fff!important;border-radius:12px;padding:10px 12px;margin:0 0 6px;font:600 16px/1.35 Montserrat,system-ui,sans-serif;cursor:pointer}
+.tu-idea:before{content:"🔊 ";font-size:13px}
+.tu-st{min-height:20px;text-align:center;font-size:14px;color:#C7D2F0;margin:2px 16px 4px}
+.tu-bar{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 16px 14px}
+.tu-call button.tu-rb{width:58px;height:58px;min-height:0;padding:0;border-radius:50%;border:0!important;font-size:24px;cursor:pointer;background:#22305A!important;color:#fff;box-shadow:none}
+.tu-call button.tu-mic{width:76px;height:76px;font-size:32px;background:#2563EB!important}
+.tu-call.listening .tu-call button.tu-mic{background:#16A34A;animation:tuP 1.2s infinite}
+.tu-call button.tu-hang{background:#DC2626!important}
+.tu-rb span{display:block;font-size:11px;margin-top:2px}
+.tu-kb{display:none;gap:8px;padding:0 16px 10px}
+.tu-kb.on{display:flex}
+.tu-kb input{flex:1;min-width:0;border-radius:12px;border:0;padding:12px;font:500 16px Montserrat,system-ui,sans-serif}
+@keyframes tuP{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 16px rgba(34,197,94,0)}}
+.tu-sum{position:fixed;inset:0;z-index:10000;background:#F4F7FD;overflow:auto;padding:20px 16px 40px;color:#1F2340;font-family:Montserrat,system-ui,sans-serif}
+.tu-sum .tu-in{max-width:720px;margin:0 auto}
+.tu-fx{border-left:4px solid #F59E0B;background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:15px;line-height:1.5}
+.tu-fx s{color:#B91C1C}
+/* багшийн нүүр: нүд анивчих, ам */
+.mia-lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:miaB 5s infinite}
+@keyframes miaB{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.mia-m{display:none}.mia-m.on{display:inline}
+@media (prefers-reduced-motion:reduce){.mia-lid{animation:none}.tu-call.listening .tu-call button.tu-mic{animation:none}}
+@media (min-width:900px){.tu-face svg{max-height:52vh}.tu-cap,.tu-low{max-width:760px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box;border-radius:14px}}
