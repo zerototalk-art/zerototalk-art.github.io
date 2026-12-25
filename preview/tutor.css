@@ -111,3 +111,21 @@
 .tu-hist li{margin:0 0 8px}
 .tu-main button.tu-ib2{background:none!important;border:0!important;padding:0 4px;font-size:17px;cursor:pointer;box-shadow:none;min-height:0}
 .tu-main .tu-stats.s3{grid-template-columns:repeat(3,1fr)}
+/* v4 (12-25 15:46): Кристагийн санал, Өнөөдрийн 5 минут, ухаалаг давтлага, сарын тайлан, дээд зай (Google №2) */
+#zt-backbar{margin-top:calc(10px + env(safe-area-inset-top,0px))}
+.tu-sum{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.tu-rtop{margin:0 0 6px}
+.tu-sug{background:#FFF8E6;border:1px solid #F3D48A;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.tu-sug p{margin:0 0 10px;font:500 15px/1.5 Montserrat,system-ui,sans-serif;color:#3B2F12}
+.tu-main button.tu-daily,button.tu-daily{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid #2F5BEA;border-radius:18px;background:linear-gradient(135deg,#EEF3FF,#FFFFFF);padding:14px 16px;margin:0 0 16px;cursor:pointer;color:#1F2340;font-family:Montserrat,system-ui,sans-serif}
+button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
+.tu-daily .tu-dt{font-size:30px;line-height:1}
+.tu-daily b{display:block;font-size:18px;font-weight:800}
+.tu-daily small{display:block;font-size:14px;color:#4A5070;margin-top:2px}
+.tu-ty{display:inline-block;font:600 12px/1.3 Montserrat,system-ui,sans-serif;background:#EEF1F8;color:#3A4166;border-radius:999px;padding:3px 9px;margin:2px 2px 0 0;vertical-align:middle}
+.tu-ty.ok{background:#E3F6E8;color:#166534}
+.tu-mo{list-style:none;margin:0;padding:0}
+.tu-mo li{padding:6px 0;border-bottom:1px solid #EEF1F8;font:500 15px/1.4 Montserrat,system-ui,sans-serif}
+.tu-mo li:last-child{border-bottom:0}
+.tu-up{color:#15803D;font-weight:700}
+.tu-dn{color:#B45309;font-weight:700}

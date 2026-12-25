@@ -267,8 +267,8 @@
       if (sl.childNodes.length) w.appendChild(el('aside', { 'class': 'l2-see' }, [el('h3', { text: 'Холбоотой: дэлгэрэнгүй үзэх' }), sl]));
     }
     var q = quiz('g', it); if (q) w.appendChild(q);
-    w.appendChild(el('section', { 'class': 'l2-card zl-sec zl-ai' }, [el('h3', { 'data-zb': 'lib.g.ai', text: "AI Tutor-той бататгах" }), el('p', { 'data-zb': 'lib.g.aip', text: "Багш Миа энэ дүрмийг ярианд дадлагажуулж, алдааг тань тайлбарлана." }),   // v2_soril_talk: talk.gs gr_gNN
-      el('a', { 'class': 'l2-btna zl-aib', href: 'tutor.html#gr=' + it.id, text: "Миатай ярьж бататгах" })]));
+    w.appendChild(el('section', { 'class': 'l2-card zl-sec zl-ai' }, [el('h3', { 'data-zb': 'lib.g.ai', text: "AI Tutor-той бататгах" }), el('p', { 'data-zb': 'lib.g.aip', text: "Багш Криста энэ дүрмийг ярианд дадлагажуулж, алдааг тань тайлбарлана." }),   // v2_soril_talk: talk.gs gr_gNN
+      el('a', { 'class': 'l2-btna zl-aib', href: 'tutor.html#gr=' + it.id, text: "Кристатай ярьж бататгах" })]));
     var en = endNav('g', it); if (en) w.appendChild(en);   // site6b
     seen('g', it.id);
     return w;
