@@ -1,14 +1,10 @@
-/* Zero to Talk — «Халаасны багш» (tutor.js v1, 2026-12-25; сервер tutor.gs, action 'tutor').
+/* Zero to Talk — «AI Tutor — ярианы багш» (tutor.js v2, 2026-12-25 12:25 эзэн: сэдэв, шат сонгохгүй, чөлөөт яриа; дуу бичлэгээр — iPhone-д ч; сервер tutor.gs, action 'tutor').
    Видео дуудлага шиг: багшийн хөдөлдөг нүүр, хадмал, багш ярьж дуусмагц микрофон өөрөө асна, «Хэлж үзээрэй» 2 жишээ, засвар монгол тайлбартай.
    Хоолой: хөтчийн англи хоолой (speechSynthesis), яриа таних: хөтчийн SpeechRecognition (en-US). ES5. Түлхүүр энд байхгүй. */
 (function (g) {
   'use strict';
   var doc = g.document, C = g.ZTT_CONFIG || {}, root, me = null;
-  var LV = [['A1', 'Анхан'], ['A2', 'Суурь'], ['B1', 'Дунд'], ['B2', 'Ахисан']];
-  var TP = [['free', 'Багш сэдэв сонгоно'], ['me', 'Өөрийнхөө тухай'], ['work', 'Ажил'], ['day', 'Өдөр тутам, чөлөөт цаг'], ['food', 'Хоол'], ['travel', 'Аялал'],
-    ['family', 'Гэр бүл, найз нөхөд'], ['shop', 'Дэлгүүр, мөнгө'], ['health', 'Эрүүл мэнд, спорт'], ['film', 'Кино, ном, хөгжим'], ['city', 'Миний хот'],
-    ['plans', 'Төлөвлөгөө, мөрөөдөл'], ['news', 'Технологи'], ['study', 'Англи хэл сурах']];
-  var st = { lv: null, tp: 'free', hist: [], busy: false, auto: true, rec: null, t0: 0, tick: null, over: false, last: '' };
+  var st = { lv: 'auto', tp: 'free', hist: [], busy: false, auto: true, rec: null, t0: 0, tick: null, over: false, last: '' };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function rich(v) { return esc(v).replace(/\*\*([^*]{1,80})\*\*/g, '<b lang="en">$1</b>').replace(/\*\*/g, ''); }
   function ls(k) { try { return JSON.parse(g.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -50,24 +46,76 @@
       g.setTimeout(fin, 1500 + text.split(/\s+/).length * 520);   // onend ирэхгүй хөтөчид
     } catch (e) { fin(); }
   }
-  /* ---------- яриа таних ---------- */
-  var SR = g.SpeechRecognition || g.webkitSpeechRecognition;
-  function srOk() { if (!SR) return false; var ua = navigator.userAgent || ''; return !(/iPhone|iPad|iPod/.test(ua) && navigator.standalone); }
+  /* ---------- дуу бичлэг (MediaRecorder + чимээгүй болохыг илрүүлэх; бүх утсанд) ---------- */
+  var MR = g.MediaRecorder, AC = g.AudioContext || g.webkitAudioContext, mic = { stream: null, ctx: null, an: null };
+  function recOk() { return !!(MR && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  function pickMime() { var l = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac', 'audio/ogg;codecs=opus']; for (var i = 0; i < l.length; i++) { try { if (MR.isTypeSupported && MR.isTypeSupported(l[i])) return l[i]; } catch (e) {} } return ''; }
   function status(t) { var s = $('tu-st'); if (s) s.textContent = t || ''; }
-  function stopRec() { if (st.rec) { try { st.rec.onend = null; st.rec.abort(); } catch (e) {} st.rec = null; } var c = $('tu-call'); if (c) c.className = 'tu-call'; }
+  function micOpen() {
+    if (mic.stream) return Promise.resolve(mic.stream);
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
+      mic.stream = s;
+      try { if (AC) { mic.ctx = mic.ctx || new AC(); var src = mic.ctx.createMediaStreamSource(s); mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 1024; src.connect(mic.an); } } catch (e) { mic.an = null; }
+      return s;
+    });
+  }
+  function micClose() { try { if (mic.stream) mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} try { if (mic.ctx) mic.ctx.close(); } catch (e) {} mic = { stream: null, ctx: null, an: null }; }
+  function stopRec(send) { var r = st.rec; if (!r) return; r.send = !!send; try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {} }
   function listen() {
-    if (st.busy || st.over) return;
-    if (!srOk()) { kb(true); status('Энэ хөтөч яриа танихгүй байна. Англиар бичээрэй.'); return; }
-    stopRec(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
-    var r; try { r = new SR(); } catch (e) { kb(true); status('Яриа таних боломжгүй байна. Англиар бичээрэй.'); return; }
-    st.rec = r; r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 1; var got = '', fin = '';
-    $('tu-call').className = 'tu-call listening'; status('Таныг сонсож байна… Англиар хэлээрэй.');
-    r.onresult = function (e) { got = ''; fin = ''; for (var i = 0; i < e.results.length; i++) { got += e.results[i][0].transcript; if (e.results[i].isFinal) fin += e.results[i][0].transcript; } status('«' + got + '»'); };
-    r.onerror = function (e) { if (e && e.error === 'not-allowed') { st.auto = false; status('Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрөөд микрофон дээр дарна уу, эсвэл бичээрэй.'); } else if (e && e.error === 'no-speech') status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); };
-    r.onend = function () { st.rec = null; var c = $('tu-call'); if (c) c.className = 'tu-call'; var t = (fin || got).trim(); if (t) send(t); else if (!/Микрофоны|Сонсогдсонгүй/.test(($('tu-st') || {}).textContent || '')) status('Микрофон дээр дарж хэлээрэй.'); };
-    try { r.start(); } catch (e) { status('Микрофон дээр дарж дахин оролдоорой.'); }
+    if (st.busy || st.over || st.rec) return;
+    if (!recOk()) { kb(true); status('Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
+    try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
+    micOpen().then(function (stream) {
+      if (st.over || st.busy || st.rec) return;
+      try { if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
+      var mime = pickMime(), mr; try { mr = mime ? new MR(stream, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MR(stream); } catch (e) { try { mr = new MR(stream); } catch (e2) { kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); return; } }
+      var R = { mr: mr, chunks: [], send: true, t0: Date.now(), heard: false, last: Date.now(), timer: null, max: 0, dead: false };
+      st.rec = R; $('tu-call').className = 'tu-call listening'; status('Таныг сонсож байна… Ярьж дуусаад түр завсарлахад өөрөө илгээнэ.');
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
+      mr.onstop = function () {
+        g.clearInterval(R.timer); st.rec = null; var c = $('tu-call'); if (c) c.className = 'tu-call';
+        if (!R.send || st.over) return;
+        if (!R.heard) { status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
+        var blob = new Blob(R.chunks, { type: (mr.mimeType || mime || 'audio/webm').split(';')[0] });
+        if (blob.size < 1500) { status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
+        var fr = new FileReader(); fr.onload = function () { sendAudio(String(fr.result).split(',')[1] || '', blob.type); }; fr.readAsDataURL(blob);
+      };
+      var buf = mic.an ? new Uint8Array(mic.an.fftSize) : null;
+      R.timer = g.setInterval(function () {
+        var now = Date.now();
+        if (buf && !R.dead) { mic.an.getByteTimeDomainData(buf); var sum = 0; for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; } var rms = Math.sqrt(sum / buf.length); if (rms > R.max) R.max = rms; if (rms > 0.02) { R.heard = true; R.last = now; }
+          if (now - R.t0 > 1500 && R.max < 0.002) { R.dead = true; R.heard = true; status('Таныг сонсож байна… Ярьж дуусаад микрофон дээр дарна уу.'); } }   // дуу хэмжигч ажиллахгүй (зарим утас): гараар эсвэл 15 сек
+        if (!buf) { R.dead = true; R.heard = true; }
+        if (!R.dead && R.heard && now - R.last > 1500) stopRec(true);
+        else if (!R.dead && !R.heard && now - R.t0 > 9000) { R.send = false; stopRec(false); status('Сонсогдсонгүй. Микрофон дээр дарж хэлээрэй.'); }
+        else if (now - R.t0 > (R.dead ? 15000 : 30000)) stopRec(true);
+      }, 100);
+      try { mr.start(250); } catch (e) { g.clearInterval(R.timer); st.rec = null; kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); }
+    }, function () { st.auto = false; kb(true); status('Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрөөд микрофон дээр дарна уу, эсвэл бичээрэй.'); });
   }
   function kb(on) { var k = $('tu-kb'); if (!k) return; k.className = 'tu-kb' + (on ? ' on' : ''); if (on) { try { $('tu-tx').focus(); } catch (e) {} } }
+  /* ---------- сүүлд үзсэн хичээл + хичээлийн алдаа (эзэн 12:35: эхлээд түүнийг дадлагажуулна) ---------- */
+  function studyLoad() {
+    var prog = ls('ztt:l2:prog') || {}, done = prog.done || {}, ids = Object.keys(done).filter(function (k) { return done[k]; });
+    ids.sort(function (a, b) { return (+done[b] || 0) - (+done[a] || 0); }); ids = ids.filter(function (k) { return !/_9$|^u0_0$/.test(k); });
+    var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''), fl = hm && hm[1] === 'lesson' ? hm[2] : '', fg = hm && hm[1] === 'gr' ? hm[2] : '';   // хичээлийн төгсгөл / Дүрмийн сангаас ирсэн
+    if (fl) ids = [fl].concat(ids.filter(function (k) { return k !== fl; }));
+    ids = ids.slice(0, fg ? 1 : 2);
+    var mk = ls('ztt_mistakes_v1'), miss = [];
+    if (mk && mk.items) miss = Object.keys(mk.items).map(function (k) { return mk.items[k]; }).filter(function (x) { return x && x.en && /[A-Za-z]/.test(x.en); })
+      .sort(function (a, b) { return (b.count || 0) - (a.count || 0) || (b.last || 0) - (a.last || 0); }).slice(0, 6).map(function (x) { return String(x.en).replace(/\*\*/g, '').slice(0, 80); });
+    var files = {}; ids.forEach(function (k) { var m = /^(a2|b1|b2)_/.exec(k); files[m ? m[1] + '_index.json' : 'index.json'] = 1; });
+    var base = /\/preview\//.test(location.pathname) ? '../lessons2/' : 'lessons2/', bolds = function (t, p) { String(t || '').replace(/\*\*([^*]{1,60})\*\*/g, function (_, x) { if (p.length < 6 && p.indexOf(x) < 0) p.push(x); }); return p; };
+    var gp = fg ? fetch('libs/grammar.json').then(function (r) { return r.json(); }).then(function (d) { var it = (d.items || []).filter(function (x) { return x.id === fg; })[0]; if (!it) return null; var p = bolds(it.title, []); bolds(it.alt, p); return { t: 'Дүрэм: ' + String(it.title).replace(/\*\*/g, '').slice(0, 72), p: p }; }).then(null, function () { return null; }) : Promise.resolve(null);
+    return Promise.all([gp].concat(Object.keys(files).map(function (f) { return fetch(base + f).then(function (r) { return r.json(); }).then(null, function () { return null; }); }))).then(function (all) {
+      var g0 = all.shift(), by = {}; all.forEach(function (d) { (d && d.lessons || []).forEach(function (l) { by[l.id] = l; }); });
+      var lessons = ids.map(function (k) { var l = by[k]; if (!l) return null; var p = [];
+        (l.canDo || []).forEach(function (c) { String(c).replace(/\*\*([^*]{1,60})\*\*/g, function (_, x) { if (p.length < 6 && p.indexOf(x) < 0) p.push(x); }); });
+        return { t: String(l.title || '').slice(0, 80), p: p }; }).filter(Boolean);
+      if (g0) lessons.unshift(g0);
+      st.study = { lessons: lessons, miss: miss };
+    }, function () { st.study = { lessons: [], miss: miss }; });
+  }
   /* ---------- багшийн нүүр (өөрийн зурсан дүр) ---------- */
   function face() {
     return '<svg viewBox="0 0 300 340" role="img" aria-label="Багш Миа"><defs><linearGradient id="miaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8FF"/><stop offset="1" stop-color="#B9CCF5"/></linearGradient></defs>' +
@@ -90,24 +138,16 @@
   }
   /* ---------- эхлэх дэлгэц ---------- */
   function home(msg) {
-    var lv = st.lv || ls('ztt:tutor:lv') || 'A2';
-    st.lv = lv;
-    var h = '<h1 class="tu-h">Халаасны багш</h1><p class="tu-p">Англи хэлний багш Миатай видео дуудлага шиг шууд ярилцана. Миа таны шатаар ярьж, алдааг тань тэр дор нь засаж, монголоор тайлбарлана. Өмнөх ярианд гаргасан алдааг тань санаж, дахин дадлагажуулна.</p>';
+    var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p"><b>Миа</b> бол таны хувийн англи хэлний багш. Видео дуудлага шиг шууд ярилцана. Сэдэв, шат сонгох шаардлагагүй: Миа эхлээд таны сүүлд үзсэн хичээл, алдсан үгийг ярианд дадлагажуулж тайлбарлаад, дараа нь таны түвшинд тааруулан бусад сэдвээр найз шиг чөлөөтэй ярина. Алдааг тань тэр дор нь засаж, монголоор тайлбарлана. Таны тухай болон гаргасан алдааг тань санаж, дараагийн удаа үргэлжлүүлнэ.</p></div>';
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
     if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
-    h += '<div class="tu-card"><h2>1. Ямар шатаар ярих вэ?</h2><div class="tu-lv">' + LV.map(function (x) { return '<button type="button" class="tu-chip" data-lv="' + x[0] + '" aria-pressed="' + (x[0] === lv) + '">' + esc(x[1]) + '<small>' + x[0] + '</small></button>'; }).join('') + '</div></div>';
-    h += '<div class="tu-card"><h2>2. Юуны тухай ярих вэ?</h2><div class="tu-tp">' + TP.map(function (x) { return '<button type="button" class="tu-chip" data-tp="' + x[0] + '" aria-pressed="' + (x[0] === st.tp) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></div>';
+    var pn = me && me.past && me.past.n;
     h += '<button type="button" class="tu-go" id="tu-go">📞 Миатай ярьж эхлэх</button>';
-    h += '<p class="tu-mute" style="margin-top:10px">' + (srOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна, та шууд хариулна.' : 'Энэ хөтөч яриа танихгүй тул хариултаа бичнэ. Утсан дээр Chrome хөтчөөр нээвэл дуугаар ярина.') +
-      (me && me.left != null ? ' Өнөөдөр ' + me.left + ' удаа ярих боломж үлдсэн.' : '') + '</p>';
+    h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Миатай ' + pn + ' удаа ярилцсан. Миа таныг санаж байгаа. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
+      (me && me.left != null ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h);
-    root.onclick = function (e) {
-      var b = e.target.closest && e.target.closest('button'); if (!b) return;
-      if (b.getAttribute('data-lv')) { st.lv = b.getAttribute('data-lv'); lset('ztt:tutor:lv', st.lv); sel('data-lv', st.lv); }
-      else if (b.getAttribute('data-tp')) { st.tp = b.getAttribute('data-tp'); sel('data-tp', st.tp); }
-      else if (b.id === 'tu-go') start();
-    };
+    root.onclick = function (e) { var b = e.target.closest && e.target.closest('#tu-go'); if (b) start(); };
   }
   function sel(a, v) { var bs = root.querySelectorAll('[' + a + ']'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute(a) === v)); }
   function put(h) { root.innerHTML = h; }
@@ -115,10 +155,11 @@
   function clock() { var s = Math.floor((Date.now() - st.t0) / 1000), el = $('tu-time'); if (el) el.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function start() {
     try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ
-    st.hist = []; st.over = false; st.busy = true; st.auto = true;
-    var lvName = LV.filter(function (x) { return x[0] === st.lv; })[0][1], tpName = TP.filter(function (x) { return x[0] === st.tp; })[0][1];
+    st.hist = []; st.over = false; st.busy = true; st.auto = true; st.study = null;
+    try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}   // iOS: товшилтоор нээнэ
+
     var c = doc.createElement('div'); c.id = 'tu-call'; c.className = 'tu-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Миатай ярилцаж байна');
-    c.innerHTML = '<div class="tu-top"><span><b>Миа</b> · англи хэлний багш</span><span>' + esc(lvName) + ' · ' + esc(tpName) + ' · <span id="tu-time">0:00</span></span></div>' +
+    c.innerHTML = '<div class="tu-top"><span><b>Миа</b> · ярианы багш</span><span id="tu-time">0:00</span></div>' +
       '<div class="tu-face">' + face() + '<div class="tu-me" aria-hidden="true">Та 🎙</div></div>' +
       '<div class="tu-cap"><p class="tu-en" id="tu-en" lang="en" aria-live="polite">…</p><p class="tu-mn" id="tu-mn" hidden></p><button type="button" class="tu-tr" id="tu-trb">Орчуулга харах</button></div>' +
       '<div class="tu-low" id="tu-low"></div><p class="tu-st" id="tu-st" role="status" aria-live="polite">Миа холбогдож байна…</p>' +
@@ -126,15 +167,15 @@
       '<div class="tu-bar"><button type="button" class="tu-rb" id="tu-kbb" aria-label="Бичиж хариулах">⌨️</button><button type="button" class="tu-rb tu-mic" id="tu-mic" aria-label="Хэлэх">🎤</button><button type="button" class="tu-rb tu-hang" id="tu-hang" aria-label="Дуусгах">📞</button></div>';
     doc.body.appendChild(c); doc.body.style.overflow = 'hidden';
     st.t0 = Date.now(); st.tick = g.setInterval(clock, 1000);
-    $('tu-mic').onclick = function () { if (st.rec) { try { st.rec.stop(); } catch (e) {} } else listen(); };
+    $('tu-mic').onclick = function () { if (st.rec) stopRec(true); else { st.auto = true; listen(); } };
     $('tu-hang').onclick = hang;
     $('tu-kbb').onclick = function () { var k = $('tu-kb'); kb(!/on/.test(k.className)); };
     $('tu-send').onclick = function () { send($('tu-tx').value); };
     $('tu-tx').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); send(this.value); } };
     $('tu-trb').onclick = function () { var m = $('tu-mn'); m.hidden = !m.hidden; this.textContent = m.hidden ? 'Орчуулга харах' : 'Орчуулга нуух'; };
     $('tu-en').onclick = function () { if (st.last) say(st.last); };
-    $('tu-low').onclick = function (e) { var b = e.target.closest && e.target.closest('.tu-idea'); if (b) { stopRec(); say(b.getAttribute('data-t'), function () { if (st.auto) listen(); }); } };
-    api('start', { level: st.lv, topic: st.tp }).then(function (r) { st.busy = false; show(r); });
+    $('tu-low').onclick = function (e) { var b = e.target.closest && e.target.closest('.tu-idea'); if (b) { stopRec(false); say(b.getAttribute('data-t'), function () { if (st.auto) listen(); }); } };
+    (st.study ? Promise.resolve() : studyLoad()).then(function () { return api('start', { level: st.lv, topic: st.tp, study: st.study }); }).then(function (r) { st.busy = false; show(r); });
   }
   function show(r) {
     if (!$('tu-call')) return;
@@ -146,7 +187,7 @@
     }
     st.hist.push({ r: 'ai', t: r.reply }); st.last = r.reply;
     $('tu-en').textContent = r.reply; var m = $('tu-mn'); m.textContent = r.mn || ''; if (!r.mn) m.hidden = true;
-    var h = '';
+    var h = r.said ? '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: <span lang="en">' + esc(r.said) + '</span></div>' : '';
     if (r.fix) h += '<div class="tu-fix">Зөв хэлбэр: <b lang="en">' + esc(r.fix) + '</b>' + (r.hint ? '<br>' + rich(r.hint) : '') + '</div>';
     else if (r.hint) h += '<div class="tu-good">' + rich(r.hint) + '</div>';
     if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-say">Хэлж үзээрэй:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
@@ -154,25 +195,37 @@
     status('Миа ярьж байна…');
     say(r.reply, function () {
       if (r.end) { status('Ярилцлага дууслаа.'); g.setTimeout(hang, 900); return; }
-      status(srOk() ? '' : 'Хариултаа бичээрэй.');
-      if (st.auto && srOk()) listen(); else if (!srOk()) kb(true);
+      status(recOk() ? '' : 'Хариултаа бичээрэй.');
+      if (st.auto && recOk()) listen(); else if (!recOk()) kb(true);
     });
   }
   function send(text) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (st.busy || st.over || !text) return;
     var i = $('tu-tx'); if (i) i.value = '';
-    st.busy = true; stopRec();
+    st.busy = true; stopRec(false);
     $('tu-low').innerHTML = '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: <span lang="en">' + esc(text) + '</span></div>';
     status('Миа бодож байна…');
     var h = st.hist.slice();
-    api('turn', { level: st.lv, topic: st.tp, hist: h, text: text }).then(function (r) {
+    api('turn', { level: st.lv, topic: st.tp, hist: h, text: text, study: st.study }).then(function (r) {
       st.busy = false;
       if (r && r.ok) st.hist.push({ r: 'me', t: text });
       show(r);
     });
   }
-  function close() { stopRec(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
+  function sendAudio(b64, mime) {
+    if (st.busy || st.over || !b64) return;
+    st.busy = true;
+    $('tu-low').innerHTML = '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: …</div>';
+    status('Миа сонсож байна…');
+    api('turn', { level: st.lv, topic: st.tp, hist: st.hist.slice(), audio: b64, mimeType: mime, study: st.study }).then(function (r) {
+      st.busy = false;
+      if (r && r.ok && r.said) st.hist.push({ r: 'me', t: r.said });
+      if (r && !r.ok && r.error === 'quiet') { status(r.message); $('tu-low').innerHTML = ''; return; }
+      show(r);
+    });
+  }
+  function close() { stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
   function hang() {
     st.over = true; var said = st.hist.some(function (x) { return x.r === 'me'; }); var h = st.hist.slice(1);
     close();

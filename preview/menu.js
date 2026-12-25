@@ -8,7 +8,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var DESK = [["lesson2.html", "Хичээл"], ["talk.html", "Ярих"], ["learn.html", "Сан"], ["member.html", "Миний булан"]];   // fix11: 4 товч, бүх хүнд адил
+  var DESK = [["lesson2.html", "Хичээл"], ["tutor.html", "Ярих"], ["learn.html", "Сан"], ["member.html", "Миний булан"]];   // fix11: 4 товч, бүх хүнд адил
   var ITEMS = DESK;
   var ALL = DESK;
   var CSS = '.zt-mbar{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:4px 12px;box-sizing:border-box}' +
@@ -60,7 +60,7 @@
     });
   }
   // design v2: компьютерийн цэс — 6 үндсэн + «Бусад хэсгүүд» (нүүр хуудас hv3-тай адил)
-  var DMAIN = ['lesson2.html', 'talk.html', 'learn.html', 'member.html'];   // fix11
+  var DMAIN = ['lesson2.html', 'tutor.html', 'learn.html', 'member.html'];   // fix11
   function dnavHtml(cur) {
     var all = links(DESK, cur), main = [], more = [], on = false, mem = '';
     for (var i = 0; i < DESK.length; i++) { var x = DESK[i]; if (x[0] === 'member.html') { mem = all[i]; continue; } if (DMAIN.indexOf(x[0]) >= 0) main.push(all[i]); else { more.push(all[i]); if (/aria-current/.test(all[i])) on = true; } }
@@ -68,7 +68,7 @@
     return main.join('') + '<details class="zt-more' + (on ? ' zt-on' : '') + '"><summary>Бусад хэсгүүд</summary><div class="zt-moremenu">' + more.join('').replace(/ class="zt-mcta"/g, '') + '</div></details>' + mem;
   }
   // fix11: утасны доод 4 товч (хичээл, ярилцлага, тоглоом, сорил дотор гаргахгүй)
-  var TAB_IC = { 'lesson2.html': '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>', 'talk.html': '<path d="M4 5h16v11H9l-5 4z"/>', 'learn.html': '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>', 'member.html': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>' };
+  var TAB_IC = { 'lesson2.html': '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>', 'tutor.html': '<path d="M4 5h16v11H9l-5 4z"/>', 'learn.html': '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>', 'member.html': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>' };
   function tabsOk() {
     var p = (g.location.pathname || '').split('/').pop() || 'index.html', h = String(g.location.hash || '');
     if (/^(index|index_v2|learn|member)\.html$/.test(p)) return true;

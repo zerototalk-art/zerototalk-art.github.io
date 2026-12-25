@@ -55,3 +55,7 @@
 .mia-m{display:none}.mia-m.on{display:inline}
 @media (prefers-reduced-motion:reduce){.mia-lid{animation:none}.tu-call.listening .tu-call button.tu-mic{animation:none}}
 @media (min-width:900px){.tu-face svg{max-height:52vh}.tu-cap,.tu-low{max-width:760px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box;border-radius:14px}}
+.tu-hero{display:flex;gap:16px;align-items:center;margin:0 0 14px}
+.tu-hero svg{width:120px;height:auto;flex:0 0 auto;border-radius:20px}
+.tu-hero .tu-p{margin:0}
+@media (max-width:520px){.tu-hero{flex-direction:column;align-items:flex-start}.tu-hero svg{width:110px}}
