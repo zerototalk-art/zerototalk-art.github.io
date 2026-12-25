@@ -80,7 +80,7 @@
     // ux6: дүнгийн дэлгэц — гэрийн даалгавартай, дутуу биш бол «Дуусгах» нь дараагийн алхмыг хэлнэ
     if (!sec.querySelector('.ux-part')) each(sec, '.l2-card > h3', function (h) {
       if (h.textContent !== 'Гэрийн даалгавар') return;
-      each(root, '.l2-nav [data-a="next"]', function (b) { if (b.textContent === 'Дуусгах') b.textContent = 'Дуусгаад гэрийн даалгавар руу'; });
+      each(root, '.l2-nav [data-a="next"]', function (b) { if (b.textContent === 'Дуусгах') b.textContent = 'Хичээлийг дуусгах';   /* fix14: гэрийн даалгавар заавал биш */ });
     });
     // ux7: сонсох асуулт — «▶ Сонсох» асуултын дээр, нэртэй
     each(sec, '.l2-item', function (it) {

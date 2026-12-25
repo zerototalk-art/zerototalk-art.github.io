@@ -1856,6 +1856,21 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           (s.shadow && s.shadow.length ? '<h3>Дагаж хэлээрэй</h3><div class="l2-lines">' + s.shadow.map(function (l) { return lineRow(l, 'N'); }).join('') + '</div>' : '');
       },
       dialogue: function (s) {
+        // fix14 dlgScenes (эзэн 12-25 17:04): олон яриатай бол асуултын шатанд яриа бүр тусдаа (нөхцөл, зураг, тусдаа сонсох товч)
+        function dlgScenes(s, seq) {
+          if (!s.scenes || s.scenes.length < 2) return '';
+          var h = '<div class="l2-dscenes"><p class="l2-hint">Энэ алхамд ' + s.scenes.length + ' тусдаа богино яриа байна. Тус бүрийг тусад нь сонсож болно.</p>';
+          s.scenes.forEach(function (t, k) {
+            var sq = [];
+            s.lines.forEach(function (l, i) { if (l.scene === k && seq[i]) sq.push({ o: seq[i].o }); });
+            if (!sq.length) return;
+            h += '<div class="l2-scenehead"><p class="l2-scene"><b>Яриа ' + (k + 1) + '.</b> ' + fmt(t) + '</p>' +
+              (s.sceneImg && s.sceneImg[k] && img(s.sceneImg[k], true) ? '<figure class="l2-fig">' + img(s.sceneImg[k], true) + '</figure>' : '') +
+              '<button type="button" class="l2-scplay" data-a="playall" data-k="' + esc(s.id + '.sc' + k) + '"><span aria-hidden="true">▶</span> Яриа ' + (k + 1) + '-ийг сонсох</button></div>';
+            R.seqs[s.id + '.sc' + k] = sq;
+          });
+          return h + '</div>';
+        }
         var st = S(s.id);
         if (!st.phase) st.phase = s.gist && s.gist.length ? 'gist' : 'text';
         var seq = [], prev = null;
@@ -1873,7 +1888,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             if (ls.length) { R.seqs[k + '.ls'] = ls; R.relisten[k] = k + '.ls'; } else R.relisten[k] = s.id + '.all';
           });
           if (R.exam) return head + seqBtn(seq, s.id + '.all', 'Сонсох') + '<div class="l2-gist">' + itemsHtml(s.gist, s.id + '.g') + '</div>';   // мөр бүрийг дахин сонсохгүй, бичвэргүй (NEW-S3)
-          return head + otVideoHtml(s) + seqBtn(seq, s.id + '.all', 'Сонсох') + '<div class="l2-gist">' + itemsHtml(s.gist, s.id + '.g') + '</div>' +
+          return head + otVideoHtml(s) + seqBtn(seq, s.id + '.all', 'Сонсох') + dlgScenes(s, seq) + '<div class="l2-gist">' + itemsHtml(s.gist, s.id + '.g') + '</div>' +
             '<button type="button" class="l2-wide" data-a="gist-text">Бичвэрийг харах</button>';
         }
         var h = head + (s.after ? '<p class="l2-instr' + (otLayout() ? ' l2-notice' : '') + '">' + fmt(s.after) + '</p>' : '') + seqBtn(seq, s.id + '.all') + '<div class="l2-lines l2-dlg">';
@@ -1881,7 +1896,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         s.lines.forEach(function (l, i) {
           if (l.scene != null && l.scene !== sc) {
             sc = l.scene;
-            h += '<div class="l2-scenehead">' + (s.scenes && s.scenes[sc] ? '<p class="l2-scene">' + fmt(s.scenes[sc]) + '</p>' : '') +
+            h += '<div class="l2-scenehead">' + (s.scenes && s.scenes[sc] ? '<p class="l2-scene">' + (s.scenes.length > 1 ? '<b>Яриа ' + (sc + 1) + '.</b> ' : '') + fmt(s.scenes[sc]) + '</p>' : '') +
               (s.sceneImg && s.sceneImg[sc] && img(s.sceneImg[sc], true) ? '<figure class="l2-fig">' + img(s.sceneImg[sc], true) + '</figure>' : '') + '</div>';
           }
           h += '<div id="l2ln-' + esc(s.id) + '-' + i + '">' + lineRow(l, l.who, l.to ? ' <small class="l2-mute">' + esc(U.toWhom(l.to)) + '</small>' : '') + '</div>';
@@ -2474,8 +2489,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         if (hwSent(id)) h += '<div class="l2-card"><p class="l2-good">✓ Гэрийн даалгавар илгээсэн.</p>' + (nx && isOpen(nx.id) ? '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + 'Дараагийн хичээл: ' + esc(ztC4Lab(nx)) + '</button>' : '') + '</div>';
         else h += '<div class="l2-card l2-hwc"><h3>Гэрийн даалгавар · ' + (hw.minutes || 10) + ' минут</h3><p>Бичих, ярих. ' +
           (payLocked(nx) ? payNextText(nx) : hw.optional ? 'Гэрийн даалгавар заавал биш: дараагийн хичээл энэ хичээлийг дуусгахад нээгдэнэ.' : hw.paid ? 'Илгээсний дараа 1-р бүлгийн анхны, сүүлийн бичлэгээ харьцуулж сонсоно.' : hwOpensText(nx)) + '</p>' +
-          '<button type="button" class="l2-primary l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх</button>' +
-          '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
+          (hw.optional && nx && isOpen(nx.id) && !payLocked(nx)
+            ? '<button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc((nx.kind === 'exam' ? '' : 'Дараагийн хичээл: ') + ztC4Lab(nx)) + '</button>' +
+              '<button type="button" class="l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх (заавал биш)</button>'
+            : '<button type="button" class="l2-primary l2-wide" data-a="hw" data-l="' + esc(id) + '">Гэрийн даалгавар хийх</button>' +
+              '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button>') + '</div>';   // fix14
       } else if (nx) {
         h += '<div class="l2-card"><p class="l2-good">' + esc(ztC4Ref(nx)) + ' ' + noun(nx) + ' нээгдлээ.</p><button type="button" class="l2-primary l2-wide" data-a="open" data-l="' + esc(nx.id) + '">' + esc((nx.kind === 'exam' ? '' : 'Дараагийн хичээл: ') + ztC4Lab(nx) + ' · ' + nx.title) + '</button></div>';
       }
@@ -2858,7 +2876,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var uxSee = [], uxSeen = {};   /* REP4 §19.3 */
       R.steps.forEach(function (x) { (x.see || []).forEach(function (y) { if (y && /^g:/.test(y.to) && !uxSeen[y.to]) { uxSeen[y.to] = 1; uxSee.push(y); } }); });
       if (uxSee.length) h += seeHtml(uxSee.slice(0, 4)).replace('Холбоотой: дэлгэрэнгүй үзэх', 'Энэ хичээлийн дүрмийг давтах (Дүрмийн сан)');
-      if (R.L.talk && R.L.talk.id) h += '<div class="l2-card ux-talk"><h3>AI Tutor — ярианы багш</h3><p>Багш Криста энэ хичээлийн хэллэг, дүрмийг ярианд дадлагажуулж, алдааг тань монголоор тайлбарлана.</p>' +
+      if (!R.exam && R.L.kind !== 'exam') h += '<div class="l2-card ux-talk"><h3>AI Tutor — ярианы багш</h3><p>Багш Криста энэ хичээлийн хэллэг, дүрмийг ярианд дадлагажуулж, алдааг тань монголоор тайлбарлана.</p>' +
         '<a class="l2-wide l2-btnlink" href="tutor.html#lesson=' + esc(R.L.id || '') + '">Кристатай ярьж дадлагажих</a></div>';   /* REP4 §9 */
       if (added) h += '<p class="l2-note">Алдсан асуултын ' + added + ' хэллэгийг өнөөдрийн давтлагад нэмлээ.</p>';
       if (s.scope === 'unit' && INDEX) {
@@ -4026,10 +4044,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function otTapBold(h) { return h.replace(/<b>([^<]*[A-Za-z][^<]*)<\/b>/g, function (m, t) { return '<button type="button" class="l2-tts l2-slb" data-a="tts" data-t="' + t + '" lang="en"><b>' + t + '</b></button>'; }); }
     function otSlideInner(s, pts) {
       var st0 = S(s.id), n = pts.length, i = Math.min(st0.sl || 0, n - 1), p = pts[i], last = i === n - 1;
-      return '<div class="l2-slide"><p>' + otTapBold(fmt(p.t)) + '</p></div>' +
+      var fxSay = (String(p.t).match(/\*\*([^*]*[A-Za-z][^*]*)\*\*/g) || []).map(function (x) { return x.replace(/\*\*/g, '').replace(/\b([A-Z]{2,})\b/g, function (w) { return w.toLowerCase(); }); });   // fix14 (эзэн 17:10 «ажиллахгүй»): слайд бүрт тод «▶ Сонсох»
+      return '<div class="l2-slide"><p>' + otTapBold(fmt(p.t)) + '</p>' + (fxSay.length ? '<p class="l2-slsay"><button type="button" class="l2-slsayb" data-a="tts" data-t="' + esc(fxSay.join(' ... ')) + '" lang="en"><span aria-hidden="true">▶</span> Сонсох</button></p>' : '') + '</div>' +
         '<div class="l2-slnav"><button type="button" data-a="sl-prev" aria-label="Өмнөх тайлбар"' + (i ? '' : ' disabled') + '><span aria-hidden="true">‹</span></button>' +
         '<span class="l2-slno">' + (i + 1) + ' / ' + n + '</span>' +
-        (otAuto() && !st0.slDone ? '<button type="button" data-a="sl-pause" aria-pressed="' + !!st0.slPause + '" aria-label="' + (st0.slPause ? 'Тайлбарыг үргэлжлүүлэх' : 'Тайлбарыг түр зогсоох') + '"><span aria-hidden="true">' + (st0.slPause ? '▶' : '⏸') + '</span></button>' : '') +
+        (otAuto() && !st0.slDone ? '<button type="button" data-a="sl-pause" aria-pressed="' + !!st0.slPause + '" aria-label="' + (st0.slPause ? 'Тайлбарыг үргэлжлүүлэх' : 'Тайлбарыг түр зогсоох') + '"><span aria-hidden="true">' + (st0.slPause ? 'Үргэлжлүүлэх ›' : '⏸ Зогсоох') + '</span></button>' : '') +
         '<button type="button" data-a="sl-next"' + (last && !st0.slDone ? ' class="l2-primary"' : '') + (last && st0.slDone ? ' disabled' : '') + ' aria-label="' + (last ? 'Тайлбарыг дуусгах' : 'Дараагийн тайлбар') + '"><span aria-hidden="true">›</span></button></div>' +
         '<div class="l2-sldots" aria-hidden="true">' + pts.map(function (_, j) { return '<i class="' + (j < i ? 'done' : j === i ? 'now' : '') + '"></i>'; }).join('') + '</div>';
     }
@@ -4933,7 +4952,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
               var glow = !fin && !d.ok && d.miss >= 2 && bb.w === cur;
               return '<button type="button" data-a="pl-q" data-v="' + esc(bb.w) + '" lang="en"' + (glow ? ' class="pl-glow"' : '') + (fin || d.ok ? ' disabled' : '') + '>' + esc(bb.w) + '</button>';
             }).join('') + '</div>' +
-            (fin ? '' : '<p class="pl-again"><button type="button" class="l2-link" data-a="pl-replay"><span aria-hidden="true">🔊</span> Дахин сонсох</button></p>') +
+            (fin ? '' : '<p class="pl-again"><button type="button" class="l2-link" data-a="pl-replay"><span aria-hidden="true">▶</span> Дахин сонсох</button></p>') +
             '<p class="pl-fb" id="pl-fb-' + esc(s.id) + '">' + (d.ok ? '✅ <b lang="en">' + esc(cur) + '</b>' : d.pick ? fmt(g.wrong) : '') + '</p>';
         }
         return h;
@@ -5284,7 +5303,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             '<div class="pl-choices gp-choices" role="group" aria-label="Сонголт">' + (g.bars || []).map(function (bb) {
               return '<button type="button" data-a="gp-q" data-v="' + esc(bb.w) + '" lang="en"' + (!fin && gpGlow(st, bb.w, cur) ? ' class="pl-glow"' : '') + (fin || st.ok ? ' disabled' : '') + '>' + esc(bb.w) + '</button>';
             }).join('') + '</div>' +
-            (fin ? '' : '<p class="pl-again"><button type="button" class="l2-link" data-a="gp-replay"><span aria-hidden="true">🔊</span> Дахин сонсох</button></p>') +
+            (fin ? '' : '<p class="pl-again"><button type="button" class="l2-link" data-a="gp-replay"><span aria-hidden="true">▶</span> Дахин сонсох</button></p>') +
             '<p class="pl-fb">' + (st.ok ? '✅ <b lang="en">' + esc(cur) + '</b>' : st.pick ? fmt(g.wrong || '🙂 Дахин сонсоорой.') : '') + '</p>';
         }
         return h;
@@ -5491,7 +5510,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     function v3OptIdx(s, v) { return s.opts.indexOf(v); }
     function v3Listen(it, label) {   // англи бичвэрийг товчны нэрэнд оруулахгүй (сонсох даалгавар)
-      return '<button type="button" class="l2-play v3-listen" data-a="play" data-p="' + reg(pobj({ aid: it.aid, say: it.say, en: '' }, it.who)) + '" aria-label="' + esc(label || T.listen) + '"><span aria-hidden="true">🔊</span> ' + esc(label || T.listen) + '</button>';
+      return '<button type="button" class="l2-play v3-listen" data-a="play" data-p="' + reg(pobj({ aid: it.aid, say: it.say, en: '' }, it.who)) + '" aria-label="' + esc(label || T.listen) + '"><span aria-hidden="true">▶</span> ' + esc(label || T.listen) + '</button>';
     }
     function v3OptBtn(it, key, s, o, cls, inner) {
       var i = v3OptIdx(s, o), st = s.done ? (o === it.a ? ' right' : s.wrong.indexOf(o) >= 0 ? ' wrong' : ' dim') : (s.wrong.indexOf(o) >= 0 ? ' wrong' : '');
@@ -5519,7 +5538,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           '<span class="v3-bubbtn">' + v3Listen(it, 'Сонсох') + (show ? '' : '<button type="button" class="l2-link" data-a="v3-showt" data-k="' + esc(key) + '">Бичвэрийг харах</button>') + '</span></div></div>' +
           (s.done ? '<div class="v3-msg me"><div class="v3-bub" lang="en">' + esc(it.a) + '</div></div>' : '') + '</div>';
         if (it.q) h += '<p class="v3-situ"><span aria-hidden="true">💭</span> ' + fmt(it.q) + '</p>';
-        if (!s.done) h += '<p class="v3-ask">Хариултаа сонгоорой:</p>';
+        if (!s.done) h += '<p class="v3-ask">Юу гэж хариулах вэ? Доорх хариултаас зөвийг нь сонгоорой.</p>';   // fix14 (эзэн 17:07 «асуултад хариулж зөвийг сонго гэсэн заавар алга»)
         if (!s.opts) s.opts = U.seedShuffle(it.opts, key + '|' + it.a);
         h += '<div class="l2-opts v3-replies" role="group" aria-label="Хариултууд">' + s.opts.map(function (o) { return v3OptBtn(it, key, s, o, 'v3-reply', '<span lang="en">' + esc(o) + '</span>'); }).join('') + '</div>';
         return h + fb(s, it);
@@ -5669,7 +5688,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           return '<li class="v3-panel' + (hd[j] ? ' heard' : '') + '" id="v3p-' + esc(s.id) + '-' + j + '">' +
             '<button type="button" class="v3-pbtn" data-a="v3-panel" data-j="' + j + '" aria-label="' + esc((j + 1) + '-р зураг. Сонсох' + (hd[j] ? ', сонссон' : '')) + '">' +
             '<span class="v3-pic"><span class="v3-ph" aria-hidden="true">' + v3Ph(t) + '</span>' + im + '</span>' +
-            '<span class="v3-pno" aria-hidden="true">' + (j + 1) + '</span><span class="v3-pok" aria-hidden="true">' + (hd[j] ? '✓' : '🔊') + '</span></button>' +
+            '<span class="v3-pno" aria-hidden="true">' + (j + 1) + '</span><span class="v3-pok" aria-hidden="true">' + (hd[j] ? '✓' : '▶') + '</span></button>' +
             '<p class="v3-cap" lang="en">' + esc(t.en) + '</p>' +
             (t.mn ? '<details class="l2-mean"><summary>' + T.meaning + '</summary><p>' + fmt(t.mn) + '</p></details>' : '') + '</li>';
         }).join('') + '</ol>' +
@@ -6272,6 +6291,36 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         }
         var el = doc.getElementById('l2i-' + key), f = el && el.querySelector('.l2-fb');
         if (f && f.scrollIntoView && s && !s.ok) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } catch (e) {}
+      return r;
+    };
+    // fix14 (эзэн 12-25 17:08 «good morning. tnx how are you» → «Зөв хариулт Good … гэж эхэлнэ» гэсэн ойлгомжгүй сануулга):
+    // олон хэсэгтэй бичих хариултад аль хэсэг нь зөв, аль нь дутууг хэлнэ; товчилсон үг (tnx, thx, u, r, pls)-ийг тайлбарлана;
+    // «And you?»-гийн оронд «How are you? / How about you?» гэж буцааж асуусан ч зөв.
+    var fx14Check = checkItem;
+    checkItem = function (key) {
+      var it = R && R.items && R.items[key];
+      try { if (it && it.k === 'type' && Array.isArray(it.a) && !it.fx14) { it.fx14 = 1; var add = [];
+        it.a.forEach(function (a) { if (/\bAnd you\?$/.test(a)) ['How are you?', 'How about you?', 'And how are you?'].forEach(function (q) { add.push(a.replace(/And you\?$/, q)); }); });
+        add.forEach(function (x) { if (it.a.indexOf(x) < 0) it.a.push(x); }); } } catch (e) {}
+      var r = fx14Check(key), s = R && R.st && R.st[key];
+      try {
+        if (it && s && !s.done && !s.ok && s.tries > 0 && !R.exam && it.k === 'type' && s.msg !== 'cyr') {
+          var nz = function (x) { return String(x || '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+          var val = String((s.vals && s.vals[0]) || (doc.querySelector('#l2i-' + key + ' input') || {}).value || ''), vw = nz(val).split(' ');
+          var SL = { tnx: 'thanks', thx: 'thanks', thanx: 'thanks', tks: 'thanks', ty: 'thank you', u: 'you', r: 'are', pls: 'please', plz: 'please', im: "I'm" };
+          var sl = vw.filter(function (w) { return SL[w]; })[0], msg = '';
+          if (sl) msg = '«' + sl + '» гэж товчилж бичихгүй. Бүтэн **' + SL[sl] + '** гэж бичээрэй. ';
+          var A = it.a.filter(function (a) { return /[.!?]\s+\S/.test(a); });
+          if (A.length) {
+            var has = function (w) { return vw.indexOf(w) >= 0 || vw.indexOf(w.replace(/'/g, '')) >= 0 || (SL[w] && false); };
+            var best = A.map(function (a) { var ws = nz(a).split(' '); return { a: a, n: ws.filter(has).length / ws.length }; }).sort(function (x, y) { return y.n - x.n; })[0].a;
+            var parts = best.match(/[^.!?]+[.!?]+/g) || [best], ok = [], miss = '';
+            parts.forEach(function (p) { p = p.trim(); var ws = nz(p).split(' ').filter(function (w) { return w && w !== 'james'; }); if (!miss && ws.every(has)) ok.push(p); else if (!miss) miss = p; });
+            if (miss) msg += (ok.length ? '**' + ok.join(' ') + '** зөв байна. ' : '') + 'Энэ хэсэг дутуу эсвэл буруу байна: **' + miss + '**';
+          }
+          if (msg) { s.hintMsg = msg.trim(); refresh(key, 'input'); }
+        }
       } catch (e) {}
       return r;
     };

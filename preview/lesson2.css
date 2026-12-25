@@ -881,3 +881,6 @@ html body.zt-v2 main#l2:has(> .ux-intro) { display: block !important; }
 html body #l2 div.l2-line:has(> .ux-ex) { flex-wrap: wrap !important; }
 html body #l2 div.l2-line > .ux-ex { flex: 1 1 100% !important; order: 9; max-width: none; }
 #l2 .ux-talk .l2-btnlink { display: block; text-align: center; padding: 12px 16px; border: 1px solid var(--blue, #1F6FEB); border-radius: 12px; color: var(--blue, #1F6FEB); font-weight: 700; text-decoration: none; }
+
+/* fix14 (12-25 17:04): олон яриа тусдаа */
+.l2-dscenes{margin:12px 0 18px}.l2-dscenes .l2-scenehead{border:1px solid #DCE3F2;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}.l2-dscenes .l2-scene{margin:0 0 8px}.l2 .v3-ask{color:var(--ink,#1F2340);font-size:17px;margin:10px 0 6px}.l2-slsay{margin:10px 0 0}.l2 .l2-slsayb{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #2F5BEA;background:#EEF3FF;color:#1F3FAF;font:700 15px/1.2 Montserrat,system-ui,sans-serif}.l2-scplay{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #2F5BEA;background:#EEF3FF;color:#1F3FAF;font:700 15px/1.2 Montserrat,system-ui,sans-serif;cursor:pointer}
