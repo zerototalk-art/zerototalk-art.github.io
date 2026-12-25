@@ -4440,7 +4440,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (l && l.showEn) h = h.replace('<p class="l2-q">Таны ээлж:</p>', '<p class="l2-q">Таны ээлж:</p><p class="t7-faint" lang="en">' + rich(l.en) + '</p>');
       return h;
     }
-    STEP.roleplay = function (s) { return t7RoleHtml(s) + (R.exam ? '' : '<div class="l2-card ux-talk"><h3>Кристатай энэ нөхцөлөөр ярих</h3><p>Энэ хичээлийн хэллэг, дүрмээр Криста тантай ярьж, алдааг тань тэр дор нь засна.</p><a class="l2-wide l2-btnlink" href="tutor.html#lesson=' + esc(R.L.id || '') + '">📞 Кристатай ярьж дадлагажих</a></div>'); };
+    STEP.roleplay = function (s) { return t7RoleHtml(s); };
 
     /* ---------- shop: лангуу (ойр) ба тавиур (хол) ---------- */
     function t7Pos(st0, it) { return (st0.pos && st0.pos[it.id]) || it.pos; }
@@ -6427,8 +6427,6 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         '<p>2-р хэсгийг одоо үргэлжлүүлж болно, эсвэл амраад дараа хийж болно. Дараа нь энэ хичээлийг нээхэд 2-р хэсгээс эхэлнэ.</p>' +
         '<button type="button" class="l2-wide" data-a="home">Дараа хийх</button></div>';
     };
-    // v4.3 (эзэн 12-25 18:04 «хичээлийн бусад алхам нь яах уу»): хэллэг, үг, дүрэм, яриа, дуудлагын алхам бүрийн доор тухайн алхмыг Кристатай дадлагажих холбоос
-    ['phrases', 'vocab', 'grammar', 'dialogue', 'pron'].forEach(function (t) { var f = STEP[t]; if (!f) return; STEP[t] = function (s) { var h = f(s); if (R.exam || !R.L || !s || (t === 'dialogue' && S(s.id).phase === 'gist')) return h; return h + '<p class="l2-crysta"><a class="l2-wide l2-btnlink" href="tutor.html#lesson=' + esc(R.L.id || '') + '&step=' + esc(s.id) + '">📞 Энэ алхмыг Кристатай ярьж дадлагажих</a></p>'; }; });
     var spOldTop = topBar;
     topBar = function () {
       var h = spOldTop();

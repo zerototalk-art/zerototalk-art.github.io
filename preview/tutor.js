@@ -118,7 +118,7 @@
     var ids = Object.keys(tm); ids.sort(function (a, b) { return tm[b] - tm[a]; }); ids = ids.filter(function (k) { return !/_9$|^u0_0$/.test(k); });
     var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''), fl = hm && hm[1] === 'lesson' ? hm[2] : '', fg = hm && hm[1] === 'gr' ? hm[2] : '';   // хичээлийн төгсгөл / Дүрмийн сангаас ирсэн
     if (fl) ids = [fl].concat(ids.filter(function (k) { return k !== fl; }));
-    ids = ids.slice(0, fg ? 1 : 2);
+    ids = ids.slice(0, fg ? 1 : 6);   // v4.5: сүүлд үзсэн 6 хичээлээс сонгоно
     var mk = ls('ztt_mistakes_v1'), miss = [];
     if (mk && mk.items) miss = Object.keys(mk.items).map(function (k) { return mk.items[k]; }).filter(function (x) { return x && x.en && /[A-Za-z]/.test(x.en); })
       .sort(function (a, b) { return (b.count || 0) - (a.count || 0) || (b.last || 0) - (a.last || 0); }).slice(0, 6).map(function (x) { return String(x.en).replace(/\*\*/g, '').slice(0, 80); });
@@ -130,6 +130,9 @@
       var lessons = ids.map(function (k) { var l = by[k]; if (!l) return null; var p = [];
         (l.canDo || []).forEach(function (c) { String(c).replace(/\*\*([^*]{1,60})\*\*/g, function (_, x) { if (p.length < 6 && p.indexOf(x) < 0) p.push(x); }); });
         return { id: k, t: String(l.title || '').slice(0, 80), p: p }; }).filter(Boolean);
+      st.recent = lessons.slice();
+      if (st.lesson) { var sel = lessons.filter(function (x) { return x.id === st.lesson; })[0]; if (sel) lessons = [sel].concat(lessons.filter(function (x) { return x !== sel; })); }
+      lessons = lessons.slice(0, 2);
       if (g0) lessons.unshift(g0);
       st.study = { lessons: lessons, miss: miss };
     }, function () { st.study = { lessons: [], miss: miss }; });
@@ -154,17 +157,28 @@
       '</svg>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
-  function lessonTitle() { return st.study && st.study.lessons && st.study.lessons[0] ? st.study.lessons[0].t : ''; }
+  function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
   var TOPICS = [['free', 'Юу ч хамаагүй'], ['me', 'Өөрийн тухай'], ['work', 'Ажил'], ['family', 'Гэр бүл'], ['day', 'Өдөр тутам'], ['food', 'Хоол'], ['travel', 'Аялал'], ['city', 'Хот, нутаг'], ['film', 'Кино, ном, хөгжим'], ['plans', 'Төлөвлөгөө']];
   function whatHtml(lt) {   // v4.4 (эзэн 18:18 «яг юу ярихаа тодорхой болго»): сонгосон горимд Криста яг юу хийхийг хэлнэ
     var m = st.mode, x = '';
     if (m === 'daily') x = '<b>Юу хийх вэ:</b> өмнө нь алдсан өгүүлбэрээ Криста шинэ асуултаар дахин хэлүүлнэ, дараа нь ' + (lt ? '«' + esc(lt) + '» хичээлийнхээ 1–2 хэллэгийг хэрэглэнэ' : 'өдрийнхөө тухай ярина') + '. 5 минут, 6–8 хариулт.';
-    else if (m === 'lesson') x = lt ? '<b>Юу хийх вэ:</b> «' + esc(lt) + '» хичээлийн хэллэг, дүрмийг <b>өөрийнхөө тухай</b> ярихдаа хэрэглэнэ. Дараа нь хичээлийн нөхцөлөөр ярилцаж, Кристагаас өөрөө асууна. Та өөрийн нэр, өөрийн амьдралаар хариулна.' : '<b>Юу хийх вэ:</b> хичээл үзсэн тэмдэглэл энэ төхөөрөмжид олдсонгүй. Хичээлийн алхам бүрийн доорх «Кристатай ярьж дадлагажих» товчоор орвол тухайн хичээлээр ярина.';
+    else if (m === 'lesson') x = lt ? '<b>Юу хийх вэ:</b> хичээлд сурснаа <b>илүү гүнзгий</b> дадлагажуулна: хичээлийн хэллэг, дүрмийг өөрийн амьдралын шинэ нөхцөлд хэрэглэж, урт хариулт өгч, Кристагаас өөрөө асууна.' +
+      (st.recent && st.recent.length > 1 ? '<label class="tu-lvl" style="display:block;margin-top:10px">Аль хичээлээ? <select id="tu-les">' + st.recent.map(function (l) { return '<option value="' + esc(l.id) + '"' + (l.t === lt ? ' selected' : '') + '>' + esc(l.t) + '</option>'; }).join('') + '</select></label>' : '<br>Хичээл: «' + esc(lt) + '»') : '<b>Юу хийх вэ:</b> хичээл үзсэн тэмдэглэл энэ төхөөрөмжид олдсонгүй. Хичээлийн алхам бүрийн доорх «Кристатай ярьж дадлагажих» товчоор орвол тухайн хичээлээр ярина.';
     else if (m === 'free') x = '<b>Юу ярих вэ:</b> сэдвээ сонгоорой. Криста таны тухай асууж, та ч бас Кристагаас асууна.<div class="tu-tp" style="margin-top:8px">' + TOPICS.map(function (t) { return '<button type="button" class="tu-chip" data-tp="' + t[0] + '" aria-pressed="' + (st.tp === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>';
     else if (m === 'scene') x = '<b>Юу хийх вэ:</b> доороос нөхцөлөө сонгоно. Криста тэр газрын ажилтан болж, та өөрийнхөөрөө ярина. Жишээ нь таксинд хаашаа явахаа хэлнэ.';
     else if (m === 'fix') x = '<b>Юу хийх вэ:</b> өмнө нь засуулсан өгүүлбэрүүдээ Криста шинэ асуултаар нэг нэгээр нь хэлүүлнэ. Зөв хэлбэл дараагийнх руу шилжинэ.';
     return x ? '<p class="tu-p" style="margin:0">' + x + '</p>' : '';
   }
+  function goLabel(lt) {   // v4.5 (эзэн 19:05 «үүнийг тодорхой болгоё»): товч нь яг юу хийхийг хэлнэ
+    var m = st.mode, t = TOPICS.filter(function (x) { return x[0] === st.tp; })[0];
+    if (m === 'lesson') return '📞 ' + (lt ? 'Хичээлээрээ Кристатай ярих' : 'Кристатай ярих');
+    if (m === 'free') return '📞 ' + (t && st.tp !== 'free' ? '«' + t[1] + '» сэдвээр ярих' : 'Кристатай чөлөөтэй ярих');
+    if (m === 'scene') { var sc = (SCN || []).filter(function (x) { return x.id === st.scene; })[0]; return '📞 ' + (sc ? '«' + sc.t + '» нөхцөлөөр ярих' : 'Нөхцөлөө сонгоод ярих'); }
+    if (m === 'fix') return '📞 Алдаагаа Кристатай засах';
+    if (m === 'daily') return '⏱️ Өнөөдрийн 5 минутыг эхлэх';
+    return '📞 Кристатай ярьж эхлэх';
+  }
+  function goSync() { var g0 = $('tu-go'); if (g0) g0.innerHTML = goLabel(lessonTitle()); }
   function home(msg) {
     var nm = me && me.name ? me.name : '';
     var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">' + (nm ? 'Сайн уу, <b>' + esc(nm) + '</b>! ' : '') + '<b>Криста</b> бол таны хувийн англи хэлний багш. Алдааг тань тэр дор нь засаж, зөв өгүүлбэрийг дахин хэлүүлнэ.</p></div>';
@@ -176,15 +190,15 @@
     if (sg && sg.type) h += '<div class="tu-sug" role="note"><p><b>Криста:</b> ' + whenMn(sg.when) + ' та «' + esc(sg.type) + '» дээр ' + sg.n + ' удаа алдаа гаргасан. Өнөөдөр хамтдаа давтах уу?</p><button type="button" class="tu-btn tu-pri" id="tu-sugo">Тийм, давтъя</button></div>';
     h += '<button type="button" class="tu-daily' + (st.mode === 'daily' ? ' on' : '') + '" id="tu-daily"><span class="tu-dt">⏱️</span><span><b>Өнөөдрийн 5 минут</b><small>' + ((me && me.due) ? 'Давтах ' + me.due + ' өгүүлбэр' + (lt ? ' + «' + esc(lt) + '» хичээл' : '') : lt ? '«' + esc(lt) + '» хичээл + чөлөөт асуулт' : 'Өдөр бүрийн богино ярианы дадлага') + '</small></span></button>';
     var cards = [
-      ['lesson', '📘', MODES.lesson, lt ? '«' + lt + '» хичээлийн үг, дүрмийг ярианд хэрэглэнэ.' : 'Энэ төхөөрөмж дээр үзсэн хичээл олдсонгүй. Эхлээд хичээл үзвэл түүнийг дадлагажуулна, одоохондоо чөлөөт яриа болно.'],
-      ['free', '💬', MODES.free, 'Өөрийн амьдрал, сонирхлынхоо тухай чөлөөтэй ярина.'],
-      ['scene', '🚕', MODES.scene, 'Такси, ресторан, банк гэх мэт 20 нөхцөлд дүрд тоглоно.'],
-      ['fix', '✏️', MODES.fix, nf ? 'Өмнө гаргасан алдаагаа ярианд дахин зөв хэлж бататгана.' : 'Алдаа хадгалагдмагц энд давтана. Одоохондоо чөлөөт яриа болно.']];
+      ['lesson', '📘', MODES.lesson, lt ? 'Хичээлд сурснаа илүү гүнзгий дадлагажуулна: «' + lt + '» хичээлийн хэллэг, дүрмээр өөрийн амьдралын тухай урт ярина.' : 'Хичээл үзсэнийхээ дараа тэр хичээлээрээ Кристатай ярина. Одоогоор үзсэн хичээл алга.'],
+      ['free', '💬', MODES.free, 'Сэдвээ өөрөө сонгоно: ажил, гэр бүл, хоол, аялал… Криста таны тухай асууж, та ч Кристагаас асууна.'],
+      ['scene', '🚕', MODES.scene, 'Такси, ресторан, банк зэрэг 20 газар. Криста тэнд ажиллагч болж, та өөрөө үйлчлүүлэгч болно.'],
+      ['fix', '✏️', MODES.fix, nf ? 'Өмнө засуулсан ' + nf + ' өгүүлбэрээ Криста шинэ асуултаар зөв хэлүүлнэ.' : 'Кристатай ярихад гарсан алдаа энд хадгалагдаж, дараа нь давтана.']];
     h += '<div class="tu-modes" role="list">' + cards.map(function (c) { return '<button type="button" role="listitem" class="tu-mode' + (st.mode === c[0] ? ' on' : '') + '" data-mode="' + c[0] + '"><span class="tu-mi" aria-hidden="true">' + c[1] + '</span><span><b>' + esc(c[2]) + (c[0] === 'fix' && nf ? ' <em class="tu-badge" aria-label="' + nf + ' алдаа">' + nf + '</em>' : '') + '</b><small>' + esc(c[0] === 'fix' && nf ? 'Танд засах ' + nf + ' алдаа хуримтлагдсан. Ярианд дахин зөв хэлж бататгана.' : c[3]) + '</small></span></button>'; }).join('') + '</div>';
     h += '<div id="tu-what" class="tu-what" aria-live="polite">' + whatHtml(lt) + '</div>';
     h += '<div id="tu-scn"></div>';
-    h += '<label class="tu-lvl">Шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
-    h += '<button type="button" class="tu-go" id="tu-go">📞 Кристатай ярьж эхлэх</button>';
+    h += '<label class="tu-lvl">Таны шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
+    h += '<button type="button" class="tu-go" id="tu-go">' + goLabel(lt) + '</button>';
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
     if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + me.left + ' удаа хариулж ярилцах боломжтой. Насан туршийн эрхтэй бол өдөр бүр ярина.</p>';
@@ -192,11 +206,12 @@
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
     $('tu-lv').onchange = function () { st.lv = this.value; lset('ztt:tutor:lv', st.lv); };
+    root.onchange = function (e) { if (e.target && e.target.id === 'tu-les') { st.lesson = e.target.value; var sel = (st.recent || []).filter(function (x) { return x.id === st.lesson; })[0]; if (sel && st.study) st.study.lessons = [sel].concat((st.recent || []).filter(function (x) { return x !== sel; })).slice(0, 2); } };
     root.onclick = function (e) {
       var b = e.target.closest && e.target.closest('button'); if (!b) return;
-      if (b.getAttribute('data-tp')) { st.tp = b.getAttribute('data-tp'); var tb = root.querySelectorAll('[data-tp]'); for (var q = 0; q < tb.length; q++) tb[q].setAttribute('aria-pressed', String(tb[q] === b)); return; }
-      if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); if (st.mode !== 'free') st.tp = 'free'; var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); var wb = $('tu-what'); if (wb) wb.innerHTML = whatHtml(lessonTitle()); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
-      else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); }
+      if (b.getAttribute('data-tp')) { st.tp = b.getAttribute('data-tp'); var tb = root.querySelectorAll('[data-tp]'); for (var q = 0; q < tb.length; q++) tb[q].setAttribute('aria-pressed', String(tb[q] === b)); goSync(); return; }
+      if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); if (st.mode !== 'free') st.tp = 'free'; var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); var wb = $('tu-what'); if (wb) wb.innerHTML = whatHtml(lessonTitle()); goSync(); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
+      else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); goSync(); }
       else if (b.id === 'tu-prog') progress();
       else if (b.id === 'tu-sugo') { st.mode = 'fix'; start(); }
       else if (b.id === 'tu-daily') { st.mode = 'daily'; start(); }
