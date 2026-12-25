@@ -150,6 +150,7 @@
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
     if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
+    if (me && me.trial && !me.left) return put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + (me.payOpen ? '<a class="tu-btn tu-pri" href="app.html#buy">Эрх авах</a>' : '') + '</div>');
     var lt = lessonTitle(), nf = (me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0);
     var cards = [
       ['lesson', '📘', MODES.lesson, lt ? '«' + lt + '» хичээлийн үг, дүрмийг ярианд хэрэглэнэ.' : 'Сүүлд үзсэн хичээлийнхээ үг, дүрмийг ярианд хэрэглэнэ.'],
@@ -161,8 +162,9 @@
     h += '<label class="tu-lvl">Шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<button type="button" class="tu-go" id="tu-go">📞 Миатай ярьж эхлэх</button>';
     var pn = me && me.past && me.past.n;
+    if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Миатай ' + me.left + ' удаа хариулж ярилцах боломжтой. Насан туршийн эрхтэй бол өдөр бүр ярина.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Миатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
-      (me && me.left != null ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
+      (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
     $('tu-lv').onchange = function () { st.lv = this.value; lset('ztt:tutor:lv', st.lv); };
     root.onclick = function (e) {
@@ -227,7 +229,7 @@
     if (!r || !r.ok) {
       if (r && r.net) return netFail(r, st.hist.length ? 'turn' : 'start', null, null);
       setState('ready'); $('tu-st').textContent = (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.';
-      if (r && (r.error === 'day' || r.error === 'no')) { st.over = true; setState('end'); }
+      if (r && (r.error === 'day' || r.error === 'no' || r.error === 'trial' || r.error === 'tryday')) { st.over = true; setState('end'); if (r.error === 'trial' && r.payOpen) cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй туршилт дууслаа', '<p>' + esc(r.message) + '</p><a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Эрх авах</a>')); }
       if (r && r.error === 'end') hang();
       return;
     }
