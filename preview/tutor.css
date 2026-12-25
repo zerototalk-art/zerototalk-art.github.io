@@ -129,3 +129,6 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .tu-mo li:last-child{border-bottom:0}
 .tu-up{color:#15803D;font-weight:700}
 .tu-dn{color:#B45309;font-weight:700}
+/* v4.4 (12-25 18:18): горим бүрт «Юу хийх вэ» тайлбар */
+.tu-what{background:#fff;border:1px solid #DCE3F2;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.tu-what:empty{display:none}

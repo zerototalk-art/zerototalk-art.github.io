@@ -112,8 +112,10 @@
   }
   /* ---------- сүүлд үзсэн хичээл + хичээлийн алдаа (эзэн 12:35: эхлээд түүнийг дадлагажуулна) ---------- */
   function studyLoad() {
-    var prog = ls('ztt:l2:prog') || {}, done = prog.done || {}, ids = Object.keys(done).filter(function (k) { return done[k]; });
-    ids.sort(function (a, b) { return (+done[b] || 0) - (+done[a] || 0); }); ids = ids.filter(function (k) { return !/_9$|^u0_0$/.test(k); });
+    var prog = ls('ztt:l2:prog') || {}, done = prog.done || {}, tm = {};   // v4.4 (эзэн 18:18): дуусгаагүй, эхэлсэн хичээлийг ч олно
+    var stamp = function (v) { var t = 0; (function f(x, d) { if (d > 3 || x == null) return; if (typeof x === 'number' && x > 1.5e12 && x < 4e12) t = Math.max(t, x); else if (typeof x === 'object') Object.keys(x).forEach(function (k) { f(x[k], d + 1); }); })(v, 0); return t; };
+    [prog.done, prog.pos, prog.res, prog.att].forEach(function (m) { if (m && typeof m === 'object') Object.keys(m).forEach(function (k) { if (!/^(a2_|b1_|b2_)?u\d{1,2}_\d{1,2}$/.test(k) || !m[k]) return; tm[k] = Math.max(tm[k] || 0, stamp(m[k]), typeof m[k] === 'number' ? m[k] : 0, 1); }); });
+    var ids = Object.keys(tm); ids.sort(function (a, b) { return tm[b] - tm[a]; }); ids = ids.filter(function (k) { return !/_9$|^u0_0$/.test(k); });
     var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''), fl = hm && hm[1] === 'lesson' ? hm[2] : '', fg = hm && hm[1] === 'gr' ? hm[2] : '';   // хичээлийн төгсгөл / Дүрмийн сангаас ирсэн
     if (fl) ids = [fl].concat(ids.filter(function (k) { return k !== fl; }));
     ids = ids.slice(0, fg ? 1 : 2);
@@ -153,6 +155,16 @@
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { return st.study && st.study.lessons && st.study.lessons[0] ? st.study.lessons[0].t : ''; }
+  var TOPICS = [['free', 'Юу ч хамаагүй'], ['me', 'Өөрийн тухай'], ['work', 'Ажил'], ['family', 'Гэр бүл'], ['day', 'Өдөр тутам'], ['food', 'Хоол'], ['travel', 'Аялал'], ['city', 'Хот, нутаг'], ['film', 'Кино, ном, хөгжим'], ['plans', 'Төлөвлөгөө']];
+  function whatHtml(lt) {   // v4.4 (эзэн 18:18 «яг юу ярихаа тодорхой болго»): сонгосон горимд Криста яг юу хийхийг хэлнэ
+    var m = st.mode, x = '';
+    if (m === 'daily') x = '<b>Юу хийх вэ:</b> өмнө нь алдсан өгүүлбэрээ Криста шинэ асуултаар дахин хэлүүлнэ, дараа нь ' + (lt ? '«' + esc(lt) + '» хичээлийнхээ 1–2 хэллэгийг хэрэглэнэ' : 'өдрийнхөө тухай ярина') + '. 5 минут, 6–8 хариулт.';
+    else if (m === 'lesson') x = lt ? '<b>Юу хийх вэ:</b> «' + esc(lt) + '» хичээлийн хэллэг, дүрмийг <b>өөрийнхөө тухай</b> ярихдаа хэрэглэнэ. Дараа нь хичээлийн нөхцөлөөр ярилцаж, Кристагаас өөрөө асууна. Та өөрийн нэр, өөрийн амьдралаар хариулна.' : '<b>Юу хийх вэ:</b> хичээл үзсэн тэмдэглэл энэ төхөөрөмжид олдсонгүй. Хичээлийн алхам бүрийн доорх «Кристатай ярьж дадлагажих» товчоор орвол тухайн хичээлээр ярина.';
+    else if (m === 'free') x = '<b>Юу ярих вэ:</b> сэдвээ сонгоорой. Криста таны тухай асууж, та ч бас Кристагаас асууна.<div class="tu-tp" style="margin-top:8px">' + TOPICS.map(function (t) { return '<button type="button" class="tu-chip" data-tp="' + t[0] + '" aria-pressed="' + (st.tp === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>';
+    else if (m === 'scene') x = '<b>Юу хийх вэ:</b> доороос нөхцөлөө сонгоно. Криста тэр газрын ажилтан болж, та өөрийнхөөрөө ярина. Жишээ нь таксинд хаашаа явахаа хэлнэ.';
+    else if (m === 'fix') x = '<b>Юу хийх вэ:</b> өмнө нь засуулсан өгүүлбэрүүдээ Криста шинэ асуултаар нэг нэгээр нь хэлүүлнэ. Зөв хэлбэл дараагийнх руу шилжинэ.';
+    return x ? '<p class="tu-p" style="margin:0">' + x + '</p>' : '';
+  }
   function home(msg) {
     var nm = me && me.name ? me.name : '';
     var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">' + (nm ? 'Сайн уу, <b>' + esc(nm) + '</b>! ' : '') + '<b>Криста</b> бол таны хувийн англи хэлний багш. Алдааг тань тэр дор нь засаж, зөв өгүүлбэрийг дахин хэлүүлнэ.</p></div>';
@@ -169,6 +181,7 @@
       ['scene', '🚕', MODES.scene, 'Такси, ресторан, банк гэх мэт 20 нөхцөлд дүрд тоглоно.'],
       ['fix', '✏️', MODES.fix, nf ? 'Өмнө гаргасан алдаагаа ярианд дахин зөв хэлж бататгана.' : 'Алдаа хадгалагдмагц энд давтана. Одоохондоо чөлөөт яриа болно.']];
     h += '<div class="tu-modes" role="list">' + cards.map(function (c) { return '<button type="button" role="listitem" class="tu-mode' + (st.mode === c[0] ? ' on' : '') + '" data-mode="' + c[0] + '"><span class="tu-mi" aria-hidden="true">' + c[1] + '</span><span><b>' + esc(c[2]) + (c[0] === 'fix' && nf ? ' <em class="tu-badge" aria-label="' + nf + ' алдаа">' + nf + '</em>' : '') + '</b><small>' + esc(c[0] === 'fix' && nf ? 'Танд засах ' + nf + ' алдаа хуримтлагдсан. Ярианд дахин зөв хэлж бататгана.' : c[3]) + '</small></span></button>'; }).join('') + '</div>';
+    h += '<div id="tu-what" class="tu-what" aria-live="polite">' + whatHtml(lt) + '</div>';
     h += '<div id="tu-scn"></div>';
     h += '<label class="tu-lvl">Шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<button type="button" class="tu-go" id="tu-go">📞 Кристатай ярьж эхлэх</button>';
@@ -181,7 +194,8 @@
     $('tu-lv').onchange = function () { st.lv = this.value; lset('ztt:tutor:lv', st.lv); };
     root.onclick = function (e) {
       var b = e.target.closest && e.target.closest('button'); if (!b) return;
-      if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
+      if (b.getAttribute('data-tp')) { st.tp = b.getAttribute('data-tp'); var tb = root.querySelectorAll('[data-tp]'); for (var q = 0; q < tb.length; q++) tb[q].setAttribute('aria-pressed', String(tb[q] === b)); return; }
+      if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); if (st.mode !== 'free') st.tp = 'free'; var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); var wb = $('tu-what'); if (wb) wb.innerHTML = whatHtml(lessonTitle()); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
       else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); }
       else if (b.id === 'tu-prog') progress();
       else if (b.id === 'tu-sugo') { st.mode = 'fix'; start(); }
