@@ -105,3 +105,9 @@
 .tu-skipw{margin:0;text-align:center}
 .tu-call button.tu-hintb{background:#22305A!important;border:1px solid #34467A!important;color:#FDE68A!important;border-radius:999px;padding:8px 16px;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer;box-shadow:none}
 .tu-badge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:999px;background:#DC2626;color:#fff;font:800 13px/20px Montserrat,system-ui,sans-serif;font-style:normal;text-align:center;margin-left:4px;vertical-align:1px}
+.tu-bar2{height:12px;border-radius:999px;background:#E3E9F6;overflow:hidden}
+.tu-bar2 i{display:block;height:100%;background:#16A34A;border-radius:999px}
+.tu-hist{margin:0;padding-left:18px;font-size:15px;line-height:1.55}
+.tu-hist li{margin:0 0 8px}
+.tu-main button.tu-ib2{background:none!important;border:0!important;padding:0 4px;font-size:17px;cursor:pointer;box-shadow:none;min-height:0}
+.tu-main .tu-stats.s3{grid-template-columns:repeat(3,1fr)}

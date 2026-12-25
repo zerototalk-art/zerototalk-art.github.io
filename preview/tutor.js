@@ -161,6 +161,7 @@
     h += '<div id="tu-scn"></div>';
     h += '<label class="tu-lvl">Шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<button type="button" class="tu-go" id="tu-go">📞 Миатай ярьж эхлэх</button>';
+    h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
     if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Миатай ' + me.left + ' удаа хариулж ярилцах боломжтой. Насан туршийн эрхтэй бол өдөр бүр ярина.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Миатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
@@ -171,8 +172,34 @@
       var b = e.target.closest && e.target.closest('button'); if (!b) return;
       if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
       else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); }
+      else if (b.id === 'tu-prog') progress();
       else if (b.id === 'tu-go') { if (st.mode === 'scene' && !st.scene) { var f = root.querySelector('[data-sc]'); if (f) { st.scene = f.getAttribute('data-sc'); f.setAttribute('aria-pressed', 'true'); } } start(); }
     };
+  }
+  /* ---------- «Миний ярианы ахиц» (spec 13–14: зөвхөн бодит бүртгэлээс) ---------- */
+  function progress() {
+    put('<p class="tu-mute">Ачаалж байна…</p>'); g.scrollTo(0, 0);
+    api('history').then(function (r) {
+      var h = '<p><button type="button" class="tu-btn" id="tu-back">📞 Миатай ярих хэсэг рүү</button></p><h1 class="tu-h">Миний ярианы ахиц</h1>';
+      if (!r || !r.ok) { put(h + '<p class="tu-note">' + esc((r && r.message) || 'Ачаалж чадсангүй. Дахин оролдоорой.') + '</p>'); return bind(); }
+      var S = r.stats || {}, w = Math.min(S.week || 0, S.goal || 5);
+      if (!S.sessions) { put(h + '<p class="tu-note">Миатай ярилцаж эхэлмэгц энд таны ахиц, алдааны дэвтэр харагдана.</p><button type="button" class="tu-go" id="tu-go2">📞 Миатай ярьж эхлэх</button>'); return bind(); }
+      h += '<div class="tu-card"><h2>Энэ 7 хоногийн зорилго</h2><p class="tu-p" style="margin:0 0 8px">' + (S.week || 0) + ' / ' + (S.goal || 5) + ' удаа ярилцсан' + ((S.week || 0) >= (S.goal || 5) ? ' — зорилгоо биелүүллээ!' : '') + '</p><div class="tu-bar2" role="progressbar" aria-valuemin="0" aria-valuemax="' + (S.goal || 5) + '" aria-valuenow="' + w + '"><i style="width:' + Math.round(100 * w / (S.goal || 5)) + '%"></i></div></div>';
+      h += '<div class="tu-stats s3">' + [[S.sessions, 'ярилцлага'], [S.turns, 'удаа хариулсан'], [S.fixes, 'алдаа зассан']].map(function (q) { return '<p><b>' + q[0] + '</b><span>' + q[1] + '</span></p>'; }).join('') + '</div>';
+      if (r.notebook && r.notebook.length) h += '<div class="tu-card"><h2>Алдааны дэвтэр</h2><p class="tu-mute" style="margin:0 0 8px">Ярианд засуулсан өгүүлбэрүүдийн зөв хэлбэр.</p>' + r.notebook.map(function (f) { return '<div class="tu-fx"><b lang="en">' + esc(f.right) + '</b> <button type="button" class="tu-ib2" data-say="' + esc(f.right) + '" aria-label="Сонсох">🔊</button>' + (f.why ? '<br>' + rich(f.why) : '') + '</div>'; }).join('') + '<button type="button" class="tu-go" id="tu-fixgo">✏️ Эдгээрийг Миатай давтах</button></div>';
+      if (r.phrases && r.phrases.length) h += '<div class="tu-card"><h2>Ярианд хэрэглэсэн хэллэг</h2><div class="tu-tp">' + r.phrases.map(function (q) { return '<button type="button" class="tu-chip" lang="en" data-say="' + esc(q) + '">🔊 ' + esc(q) + '</button>'; }).join('') + '</div></div>';
+      if (r.sessions && r.sessions.length) h += '<div class="tu-card"><h2>Сүүлийн ярилцлагууд</h2><ul class="tu-hist">' + r.sessions.map(function (x) { var d = new Date(x.d); return '<li><b>' + (d.getMonth() + 1) + '/' + d.getDate() + '</b> · ' + esc(MODES[x.mode] || MODES.free) + ' · ' + x.turns + ' хариулт · ' + x.fixes + ' засвар' + (x.next ? '<br><span class="tu-mute">Дараагийн удаа: ' + rich(x.next) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>';
+      put(h); bind();
+    });
+    function bind() {
+      root.onclick = function (e) {
+        var b = e.target.closest && e.target.closest('button'); if (!b) return;
+        if (b.id === 'tu-back') home();
+        else if (b.id === 'tu-go2') start();
+        else if (b.id === 'tu-fixgo') { st.mode = 'fix'; start(); }
+        else if (b.getAttribute('data-say')) say(b.getAttribute('data-say'));
+      };
+    }
   }
   function scenes() {
     var box = $('tu-scn'); if (!box) return;
