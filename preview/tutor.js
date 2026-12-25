@@ -68,9 +68,12 @@
     if (mic.stream) return Promise.resolve(mic.stream);
     return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
       mic.stream = s;
-      try { if (AC) { mic.ctx = mic.ctx || new AC(); var src = mic.ctx.createMediaStreamSource(s); mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 1024; src.connect(mic.an); } } catch (e) { mic.an = null; }
+      try { if (AC) { mic.ctx = mic.ctx || new AC(); var src = mic.ctx.createMediaStreamSource(s); mic.src = src; mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 1024; src.connect(mic.an); } } catch (e) { mic.an = null; }
       return s;
     });
+  }
+  function micStop() {   // v4.1 (эзэн 16:34 «hotsrood»): зөвхөн микрофоныг хаана, AudioContext-ыг үлдээнэ — iPhone шинэ AudioContext-ыг товшилтгүй асаадаггүй тул дуу хэмжигч унтарч 15 сек хүлээдэг байсан
+    try { if (mic.src) mic.src.disconnect(); } catch (e) {} try { if (mic.stream) mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.stream = null; mic.src = null; mic.an = null;
   }
   function micClose() { try { if (mic.stream) mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} try { if (mic.ctx) mic.ctx.close(); } catch (e) {} mic = { stream: null, ctx: null, an: null }; }
   function stopRec(send) { var r = st.rec; if (!r) return; r.send = !!send; try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {} }
@@ -86,7 +89,7 @@
       st.rec = R; $('tu-call').className = 'tu-call listening'; setState('listen'); micLabel(true); status('Ярьж дуусаад «Илгээх» товч дарна уу. Түр чимээгүй болоход ч өөрөө илгээнэ.');
       mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
       mr.onstop = function () {
-        micClose();   // iPhone: микрофон нээлттэй байхад дуу чихний жижиг чанга яригч руу шилжиж намсдаг (эзэн 15:32) — бичлэг бүрийн дараа хаана
+        micStop();   // iPhone: микрофон нээлттэй байхад дуу чихний жижиг чанга яригч руу шилжиж намсдаг (эзэн 15:32) — бичлэг бүрийн дараа хаана
         g.clearInterval(R.timer); st.rec = null; micLabel(false); var c = $('tu-call'); if (c) c.className = 'tu-call'; if (!R.send) setState(st.expect ? 'retry' : 'ready');
         if (!R.send || st.over) return;
         if (!R.heard) { setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
