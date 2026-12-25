@@ -275,7 +275,7 @@
     st.lastReq = null;
     (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
-  function base(o) { o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
+  function base(o) { o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
   function card(cls, label, inner) { return '<section class="tu-k ' + cls + '"><p class="tu-kl">' + label + '</p>' + inner + '</section>'; }
   function netFail(r, op, data, cb) {
     st.lastReq = [op, data, cb]; setState('net');
