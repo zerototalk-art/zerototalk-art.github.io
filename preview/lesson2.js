@@ -4440,7 +4440,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (l && l.showEn) h = h.replace('<p class="l2-q">Таны ээлж:</p>', '<p class="l2-q">Таны ээлж:</p><p class="t7-faint" lang="en">' + rich(l.en) + '</p>');
       return h;
     }
-    STEP.roleplay = function (s) { return t7RoleHtml(s); };
+    STEP.roleplay = function (s) { return t7RoleHtml(s) + (R.exam ? '' : '<div class="l2-card ux-talk"><h3>Кристатай энэ нөхцөлөөр ярих</h3><p>Энэ хичээлийн хэллэг, дүрмээр Криста тантай ярьж, алдааг тань тэр дор нь засна.</p><a class="l2-wide l2-btnlink" href="tutor.html#lesson=' + esc(R.L.id || '') + '">📞 Кристатай ярьж дадлагажих</a></div>'); };
 
     /* ---------- shop: лангуу (ойр) ба тавиур (хол) ---------- */
     function t7Pos(st0, it) { return (st0.pos && st0.pos[it.id]) || it.pos; }
