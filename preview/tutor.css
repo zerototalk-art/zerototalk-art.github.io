@@ -59,3 +59,46 @@
 .tu-hero svg{width:120px;height:auto;flex:0 0 auto;border-radius:20px}
 .tu-hero .tu-p{margin:0}
 @media (max-width:520px){.tu-hero{flex-direction:column;align-items:flex-start}.tu-hero svg{width:110px}}
+/* v3 (12-25): горим, төлөв, тусдаа картууд, тайлан */
+.tu-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media (max-width:520px){.tu-modes{grid-template-columns:1fr}}
+.tu-main button.tu-mode{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff!important;border:2px solid #DCE3F0!important;border-radius:16px;padding:14px;cursor:pointer;font:500 14px/1.4 Montserrat,system-ui,sans-serif;color:#1F2340!important;box-shadow:none}
+.tu-main button.tu-mode.on{border-color:#2563EB!important;background:#EEF4FF!important}
+.tu-mode b{display:block;font-size:16px;font-weight:800;margin-bottom:2px}
+.tu-mode small{display:block;font-size:13.5px;color:#4A5070;font-weight:500}
+.tu-mi{font-size:26px;line-height:1}
+.tu-lvl{display:block;margin:4px 0 12px;font:600 15px Montserrat,system-ui,sans-serif}
+.tu-lvl select{font:500 15px Montserrat,system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid #C9D5EE;margin-left:6px}
+.tu-main button.tu-chip[aria-pressed="true"]{background:#2563EB!important;color:#fff!important;border-color:#2563EB!important}
+.tu-call .tu-face{flex:0 0 auto;flex-direction:column;gap:6px;padding:4px 16px 2px}
+.tu-call .tu-face svg{max-height:24vh}
+.tu-pill{margin:0;padding:6px 14px;border-radius:999px;background:#22305A;color:#DCE6FF;font:700 14px Montserrat,system-ui,sans-serif}
+.tu-pill[data-s="speak"]{background:#1D4ED8;color:#fff}
+.tu-pill[data-s="listen"]{background:#16A34A;color:#fff}
+.tu-pill[data-s="work"]{background:#7C3AED;color:#fff}
+.tu-pill[data-s="retry"]{background:#D97706;color:#fff}
+.tu-pill[data-s="net"]{background:#DC2626;color:#fff}
+.tu-cards{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 16px 4px;display:flex;flex-direction:column;gap:8px}
+.tu-k{border-radius:14px;padding:10px 12px;background:#18224A;border-left:4px solid #60A5FA}
+.tu-k p{margin:0;font-size:16px;line-height:1.45}
+.tu-kl{font-size:12.5px!important;font-weight:700;color:#93A4CF;margin:0 0 4px!important}
+.tu-ka{background:#1B2750;border-left-color:#A78BFA}
+.tu-kc{background:#3A2412;border-left-color:#F59E0B}
+.tu-kc .tu-kl{color:#FCD34D}
+.tu-kg{background:#14321F;border-left-color:#4ADE80}
+.tu-kq{background:#0B1226;border-left-color:#5EE7F5}
+.tu-kq .tu-en{font-size:20px;font-weight:600;color:#5EE7F5}
+.tu-kn{background:#3B1D24;border-left-color:#F87171}
+.tu-kn .tu-btn{margin-top:8px}
+.tu-why{margin-top:6px!important;color:#F5E6CC}
+.tu-fx2 b{color:#FDE68A;font-size:18px}
+.tu-call button.tu-ib{background:none!important;border:0!important;color:#fff;font-size:18px;padding:0 4px;min-height:0;cursor:pointer;box-shadow:none;vertical-align:middle}
+.tu-call button.tu-rb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tu-call button.tu-rb span{font-size:11px;margin-top:3px;font-weight:600}
+.tu-call button.tu-rb:disabled{opacity:.45}
+.tu-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+@media (max-width:520px){.tu-stats{grid-template-columns:1fr 1fr}}
+.tu-stats p{margin:0;background:#fff;border:1px solid #DCE3F0;border-radius:14px;padding:12px;text-align:center}
+.tu-stats b{display:block;font-size:26px;font-weight:800;color:#2563EB}
+.tu-stats span{font-size:13px;color:#4A5070}
+.tu-ph{margin:0;padding-left:20px;font-size:16px;line-height:1.6}

@@ -1,10 +1,14 @@
-/* Zero to Talk — «AI Tutor — ярианы багш» (tutor.js v2, 2026-12-25 12:25 эзэн: сэдэв, шат сонгохгүй, чөлөөт яриа; дуу бичлэгээр — iPhone-д ч; сервер tutor.gs, action 'tutor').
-   Видео дуудлага шиг: багшийн хөдөлдөг нүүр, хадмал, багш ярьж дуусмагц микрофон өөрөө асна, «Хэлж үзээрэй» 2 жишээ, засвар монгол тайлбартай.
-   Хоолой: хөтчийн англи хоолой (speechSynthesis), яриа таних: хөтчийн SpeechRecognition (en-US). ES5. Түлхүүр энд байхгүй. */
+/* Zero to Talk — «AI Tutor — ярианы багш» (tutor.js v3, 2026-12-25 14:12 эзэн «neg l goyo tsegtstei um»; ZTT AI Tutor UX spec-ийн 1–2-р ээлж).
+   4 горим: Хичээлээ бататгая · Чөлөөтэй ярилцъя · Бодит нөхцөлд ярья · Алдаагаа засъя (нэг сервер tutor.gs, mode).
+   Дэлгэц: багшийн асуулт, таны хариулт, засвар тусдаа карт; төлөв тод; засварын дараа зөв өгүүлбэрийг дахин хэлүүлнэ (expect, tries).
+   Дуу: MediaRecorder → сервер (Gemini сонсоно); багшийн хоолой: хөтчийн англи хоолой. Тайлан зөвхөн бодит тооноос. ES5. Түлхүүр энд байхгүй. */
 (function (g) {
   'use strict';
-  var doc = g.document, C = g.ZTT_CONFIG || {}, root, me = null;
-  var st = { lv: 'auto', tp: 'free', hist: [], busy: false, auto: true, rec: null, t0: 0, tick: null, over: false, last: '' };
+  var doc = g.document, C = g.ZTT_CONFIG || {}, root, me = null, SCN = null;
+  var MODES = { lesson: 'Хичээлээ бататгая', free: 'Чөлөөтэй ярилцъя', scene: 'Бодит нөхцөлд ярья', fix: 'Алдаагаа засъя' };
+  var LVS = [['auto', 'Миа өөрөө тогтооно'], ['A1', 'Анхан (A1)'], ['A2', 'Суурь (A2)'], ['B1', 'Дунд (B1)'], ['B2', 'Ахисан (B2)']];
+  var st = { lv: 'auto', tp: 'free', mode: 'free', scene: '', lesson: '', hist: [], busy: false, auto: true, rec: null, t0: 0, tick: null, over: false, last: '', study: null,
+    expect: '', tries: 0, stats: null, lastReq: null };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function rich(v) { return esc(v).replace(/\*\*([^*]{1,80})\*\*/g, '<b lang="en">$1</b>').replace(/\*\*/g, ''); }
   function ls(k) { try { return JSON.parse(g.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -15,9 +19,12 @@
     if (!C.API_URL) return Promise.resolve({ ok: false, message: 'Тохиргоо дутуу байна.' });
     var body = { action: 'tutor', op: op, token: token() }; Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
     return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.text(); }).then(function (t) {
-      try { var j = JSON.parse(t); if (j && j.error === 'auth') { try { g.localStorage.removeItem('ztt:token'); } catch (e) {} } return j; } catch (e) { return { ok: false, message: 'Түр ачаалалтай байна. Хэсэг хүлээгээд дахин оролдоорой.' }; }
-    }, function () { return { ok: false, message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+      try { var j = JSON.parse(t); if (j && j.error === 'auth') { try { g.localStorage.removeItem('ztt:token'); } catch (e) {} } return j; } catch (e) { return { ok: false, net: true, message: 'Түр ачаалалтай байна.' }; }
+    }, function () { return { ok: false, net: true, message: 'Интернэт холболт тасарлаа.' }; });
   }
+  /* ---------- төлөв (spec 6) ---------- */
+  var STATE = { ready: 'Бэлэн', speak: 'Миа ярьж байна…', listen: 'Сонсож байна…', work: 'Боловсруулж байна…', retry: 'Дахин хэлээд үзээрэй', net: 'Холболт сэргээж байна…', end: 'Яриа дууслаа' };
+  function setState(k) { var p = $('tu-pill'); if (p) { p.textContent = STATE[k] || ''; p.setAttribute('data-s', k); } var m = $('tu-mic'); if (m) m.disabled = (k === 'speak' || k === 'work' || k === 'end'); }
   /* ---------- хоолой ---------- */
   var VOICE = null;
   function pickVoice() {
@@ -32,7 +39,7 @@
   var flap = null;
   function mouth(n) { var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (+ms[i].getAttribute('data-m') === n ? ' on' : '')); }
   function talking(on) {
-    var c = $('tu-call'); if (c) c.className = 'tu-call' + (on ? ' talking' : '');
+    var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
     if (on) { var k = 0; flap = g.setInterval(function () { k++; mouth(k % 3 === 0 ? 0 : (k % 2 ? 2 : 1)); }, 130); } else mouth(0);
   }
@@ -70,14 +77,14 @@
       try { if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
       var mime = pickMime(), mr; try { mr = mime ? new MR(stream, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MR(stream); } catch (e) { try { mr = new MR(stream); } catch (e2) { kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); return; } }
       var R = { mr: mr, chunks: [], send: true, t0: Date.now(), heard: false, last: Date.now(), timer: null, max: 0, dead: false };
-      st.rec = R; $('tu-call').className = 'tu-call listening'; status('Таныг сонсож байна… Ярьж дуусаад түр завсарлахад өөрөө илгээнэ.');
+      st.rec = R; $('tu-call').className = 'tu-call listening'; setState('listen'); status('Ярьж дуусаад түр завсарлахад өөрөө илгээнэ.');
       mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
       mr.onstop = function () {
-        g.clearInterval(R.timer); st.rec = null; var c = $('tu-call'); if (c) c.className = 'tu-call';
+        g.clearInterval(R.timer); st.rec = null; var c = $('tu-call'); if (c) c.className = 'tu-call'; if (!R.send) setState(st.expect ? 'retry' : 'ready');
         if (!R.send || st.over) return;
-        if (!R.heard) { status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
+        if (!R.heard) { setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
         var blob = new Blob(R.chunks, { type: (mr.mimeType || mime || 'audio/webm').split(';')[0] });
-        if (blob.size < 1500) { status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
+        if (blob.size < 1500) { setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
         var fr = new FileReader(); fr.onload = function () { sendAudio(String(fr.result).split(',')[1] || '', blob.type); }; fr.readAsDataURL(blob);
       };
       var buf = mic.an ? new Uint8Array(mic.an.fftSize) : null;
@@ -93,7 +100,6 @@
       try { mr.start(250); } catch (e) { g.clearInterval(R.timer); st.rec = null; kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); }
     }, function () { st.auto = false; kb(true); status('Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрөөд микрофон дээр дарна уу, эсвэл бичээрэй.'); });
   }
-  function kb(on) { var k = $('tu-kb'); if (!k) return; k.className = 'tu-kb' + (on ? ' on' : ''); if (on) { try { $('tu-tx').focus(); } catch (e) {} } }
   /* ---------- сүүлд үзсэн хичээл + хичээлийн алдаа (эзэн 12:35: эхлээд түүнийг дадлагажуулна) ---------- */
   function studyLoad() {
     var prog = ls('ztt:l2:prog') || {}, done = prog.done || {}, ids = Object.keys(done).filter(function (k) { return done[k]; });
@@ -116,7 +122,6 @@
       st.study = { lessons: lessons, miss: miss };
     }, function () { st.study = { lessons: [], miss: miss }; });
   }
-  /* ---------- багшийн нүүр (өөрийн зурсан дүр) ---------- */
   function face() {
     return '<svg viewBox="0 0 300 340" role="img" aria-label="Багш Миа"><defs><linearGradient id="miaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8FF"/><stop offset="1" stop-color="#B9CCF5"/></linearGradient></defs>' +
       '<rect width="300" height="340" fill="url(#miaBg)"/><rect x="0" y="250" width="300" height="90" fill="#8FB0EC" opacity=".35"/>' +
@@ -136,35 +141,58 @@
       '<g class="mia-m" data-m="2"><path d="M134 192 Q150 188 166 192 Q164 220 150 222 Q136 220 134 192 Z" fill="#8E2F3A"/><path d="M139 194 Q150 192 161 194 L159 199 Q150 197 141 199 Z" fill="#fff"/><ellipse cx="150" cy="214" rx="9" ry="5" fill="#E07A86"/></g>' +
       '</svg>';
   }
-  /* ---------- эхлэх дэлгэц ---------- */
+  /* ---------- эхлэх дэлгэц: 4 горим ---------- */
+  function lessonTitle() { return st.study && st.study.lessons && st.study.lessons[0] ? st.study.lessons[0].t : ''; }
   function home(msg) {
-    var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p"><b>Миа</b> бол таны хувийн англи хэлний багш. Видео дуудлага шиг шууд ярилцана. Сэдэв, шат сонгох шаардлагагүй: Миа эхлээд таны сүүлд үзсэн хичээл, алдсан үгийг ярианд дадлагажуулж тайлбарлаад, дараа нь таны түвшинд тааруулан бусад сэдвээр найз шиг чөлөөтэй ярина. Алдааг тань тэр дор нь засаж, монголоор тайлбарлана. Таны тухай болон гаргасан алдааг тань санаж, дараагийн удаа үргэлжлүүлнэ.</p></div>';
+    var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p"><b>Миа</b> бол таны хувийн англи хэлний багш. Видео дуудлага шиг шууд ярилцана. Алдааг тань тэр дор нь засаж, монголоор тайлбарлаад, зөв өгүүлбэрийг дахин хэлүүлнэ. Таны үзсэн хичээл, өмнөх алдааг санаж ярина.</p></div>';
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
     if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
-    var pn = me && me.past && me.past.n;
+    var lt = lessonTitle(), nf = (me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0);
+    var cards = [
+      ['lesson', '📘', MODES.lesson, lt ? '«' + lt + '» хичээлийн үг, дүрмийг ярианд хэрэглэнэ.' : 'Сүүлд үзсэн хичээлийнхээ үг, дүрмийг ярианд хэрэглэнэ.'],
+      ['free', '💬', MODES.free, 'Өөрийн амьдрал, сонирхлынхоо тухай чөлөөтэй ярина.'],
+      ['scene', '🚕', MODES.scene, 'Такси, ресторан, банк гэх мэт 20 нөхцөлд дүрд тоглоно.'],
+      ['fix', '✏️', MODES.fix, nf ? 'Өмнө гаргасан алдаагаа ярианд дахин зөв хэлж бататгана.' : 'Алдаа хадгалагдмагц энд давтана. Одоохондоо чөлөөт яриа болно.']];
+    h += '<div class="tu-modes" role="list">' + cards.map(function (c) { return '<button type="button" role="listitem" class="tu-mode' + (st.mode === c[0] ? ' on' : '') + '" data-mode="' + c[0] + '"><span class="tu-mi" aria-hidden="true">' + c[1] + '</span><span><b>' + esc(c[2]) + '</b><small>' + esc(c[3]) + '</small></span></button>'; }).join('') + '</div>';
+    h += '<div id="tu-scn"></div>';
+    h += '<label class="tu-lvl">Шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<button type="button" class="tu-go" id="tu-go">📞 Миатай ярьж эхлэх</button>';
-    h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Миатай ' + pn + ' удаа ярилцсан. Миа таныг санаж байгаа. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
+    var pn = me && me.past && me.past.n;
+    h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Миатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Миа ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
-    put(h);
-    root.onclick = function (e) { var b = e.target.closest && e.target.closest('#tu-go'); if (b) start(); };
+    put(h); if (st.mode === 'scene') scenes();
+    $('tu-lv').onchange = function () { st.lv = this.value; lset('ztt:tutor:lv', st.lv); };
+    root.onclick = function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
+      else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); }
+      else if (b.id === 'tu-go') { if (st.mode === 'scene' && !st.scene) { var f = root.querySelector('[data-sc]'); if (f) { st.scene = f.getAttribute('data-sc'); f.setAttribute('aria-pressed', 'true'); } } start(); }
+    };
   }
-  function sel(a, v) { var bs = root.querySelectorAll('[' + a + ']'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute(a) === v)); }
+  function scenes() {
+    var box = $('tu-scn'); if (!box) return;
+    var draw = function () { box.innerHTML = '<div class="tu-card"><h2>Нөхцөлөө сонгоорой</h2><div class="tu-tp">' + (SCN || []).map(function (x) { return '<button type="button" class="tu-chip" data-sc="' + esc(x.id) + '" aria-pressed="' + (x.id === st.scene) + '" title="' + esc(x.goal) + '">' + esc(x.t) + '</button>'; }).join('') + '</div></div>'; };
+    if (SCN) return draw();
+    box.innerHTML = '<p class="tu-mute">Ачаалж байна…</p>';
+    fetch('tutor_scenes.json').then(function (r) { return r.json(); }).then(function (d) { SCN = d.scenes || []; draw(); }, function () { SCN = []; box.innerHTML = '<p class="tu-note">Нөхцөлүүдийг ачаалж чадсангүй. Хуудсаа шинэчилнэ үү.</p>'; });
+  }
   function put(h) { root.innerHTML = h; }
   /* ---------- дуудлага ---------- */
   function clock() { var s = Math.floor((Date.now() - st.t0) / 1000), el = $('tu-time'); if (el) el.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function kb(on) { var k = $('tu-kb'); if (!k) return; k.className = 'tu-kb' + (on ? ' on' : ''); if (on) { try { $('tu-tx').focus(); } catch (e) {} } }
+  function scTitle() { var x = (SCN || []).filter(function (s) { return s.id === st.scene; })[0]; return x ? x.t : ''; }
   function start() {
     try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ
-    st.hist = []; st.over = false; st.busy = true; st.auto = true; st.study = null;
-    try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}   // iOS: товшилтоор нээнэ
-
+    st.hist = []; st.over = false; st.busy = true; st.auto = true; st.expect = ''; st.tries = 0; st.stats = { turns: 0, fixes: 0, again: 0 };
+    try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
+    var sub = st.mode === 'scene' ? scTitle() : st.mode === 'lesson' ? lessonTitle() : '';
     var c = doc.createElement('div'); c.id = 'tu-call'; c.className = 'tu-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Миатай ярилцаж байна');
-    c.innerHTML = '<div class="tu-top"><span><b>Миа</b> · ярианы багш</span><span id="tu-time">0:00</span></div>' +
-      '<div class="tu-face">' + face() + '<div class="tu-me" aria-hidden="true">Та 🎙</div></div>' +
-      '<div class="tu-cap"><p class="tu-en" id="tu-en" lang="en" aria-live="polite">…</p><p class="tu-mn" id="tu-mn" hidden></p><button type="button" class="tu-tr" id="tu-trb">Орчуулга харах</button></div>' +
-      '<div class="tu-low" id="tu-low"></div><p class="tu-st" id="tu-st" role="status" aria-live="polite">Миа холбогдож байна…</p>' +
+    c.innerHTML = '<div class="tu-top"><span><b>Миа</b> · ' + esc(MODES[st.mode]) + (sub ? ' · ' + esc(sub) : '') + '</span><span id="tu-time">0:00</span></div>' +
+      '<div class="tu-face">' + face() + '<p class="tu-pill" id="tu-pill" role="status" aria-live="polite" data-s="work">Холбогдож байна…</p></div>' +
+      '<div class="tu-cards" id="tu-cards"></div><p class="tu-st" id="tu-st" aria-live="polite"></p>' +
       '<div class="tu-kb" id="tu-kb"><input id="tu-tx" type="text" maxlength="300" autocomplete="off" lang="en" placeholder="Англиар бичээрэй"><button type="button" class="tu-btn tu-pri" id="tu-send">Илгээх</button></div>' +
-      '<div class="tu-bar"><button type="button" class="tu-rb" id="tu-kbb" aria-label="Бичиж хариулах">⌨️</button><button type="button" class="tu-rb tu-mic" id="tu-mic" aria-label="Хэлэх">🎤</button><button type="button" class="tu-rb tu-hang" id="tu-hang" aria-label="Дуусгах">📞</button></div>';
+      '<div class="tu-bar"><button type="button" class="tu-rb" id="tu-kbb" aria-label="Бичиж хариулах">⌨️<span>Бичих</span></button><button type="button" class="tu-rb tu-mic" id="tu-mic" aria-label="Хэлэх">🎤<span>Хэлэх</span></button><button type="button" class="tu-rb tu-hang" id="tu-hang" aria-label="Яриаг дуусгах">📞<span>Дуусгах</span></button></div>';
     doc.body.appendChild(c); doc.body.style.overflow = 'hidden';
     st.t0 = Date.now(); st.tick = g.setInterval(clock, 1000);
     $('tu-mic').onclick = function () { if (st.rec) stopRec(true); else { st.auto = true; listen(); } };
@@ -172,86 +200,112 @@
     $('tu-kbb').onclick = function () { var k = $('tu-kb'); kb(!/on/.test(k.className)); };
     $('tu-send').onclick = function () { send($('tu-tx').value); };
     $('tu-tx').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); send(this.value); } };
-    $('tu-trb').onclick = function () { var m = $('tu-mn'); m.hidden = !m.hidden; this.textContent = m.hidden ? 'Орчуулга харах' : 'Орчуулга нуух'; };
-    $('tu-en').onclick = function () { if (st.last) say(st.last); };
-    $('tu-low').onclick = function (e) { var b = e.target.closest && e.target.closest('.tu-idea'); if (b) { stopRec(false); say(b.getAttribute('data-t'), function () { if (st.auto) listen(); }); } };
-    (st.study ? Promise.resolve() : studyLoad()).then(function () { return api('start', { level: st.lv, topic: st.tp, study: st.study }); }).then(function (r) { st.busy = false; show(r); });
+    $('tu-cards').onclick = function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.getAttribute('data-say')) { stopRec(false); say(b.getAttribute('data-say'), function () { if (st.auto && !st.busy) listen(); }); }
+      else if (b.id === 'tu-trb') { var m = $('tu-mn'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'Орчуулга' : 'Орчуулга нуух'; }
+      else if (b.id === 'tu-again') { var q = st.lastReq; if (q) { st.busy = true; setState('work'); api(q[0], q[1]).then(q[2]); } }
+    };
+    var go = function () { api('start', base({})).then(function (r) { st.busy = false; show(r, null); }); };
+    st.lastReq = null;
+    (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
-  function show(r) {
+  function base(o) { o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.lesson = st.lesson; o.study = st.study; return o; }
+  function card(cls, label, inner) { return '<section class="tu-k ' + cls + '"><p class="tu-kl">' + label + '</p>' + inner + '</section>'; }
+  function netFail(r, op, data, cb) {
+    st.lastReq = [op, data, cb]; setState('net');
+    $('tu-cards').insertAdjacentHTML('beforeend', card('tu-kn', 'Холболт', '<p>' + esc((r && r.message) || 'Холболт тасарлаа.') + '</p><button type="button" class="tu-btn tu-pri" id="tu-again">Дахин оролдох</button>'));
+  }
+  function show(r, said) {
     if (!$('tu-call')) return;
+    var cards = $('tu-cards');
     if (!r || !r.ok) {
-      status((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.');
-      if (r && (r.error === 'day' || r.error === 'no')) { st.over = true; }
+      if (r && r.net) return netFail(r, st.hist.length ? 'turn' : 'start', null, null);
+      setState('ready'); $('tu-st').textContent = (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.';
+      if (r && (r.error === 'day' || r.error === 'no')) { st.over = true; setState('end'); }
       if (r && r.error === 'end') hang();
       return;
     }
+    if (said != null || r.said) { st.stats.turns++; }
+    var heard = r.said || said;
+    if (st.expect && r.retryOk) st.stats.again++;
+    if (r.fix && !(st.expect && r.fix === st.expect)) st.stats.fixes++;
+    if (r.retry) { st.tries = st.expect === r.fix ? st.tries + 1 : 1; st.expect = r.fix; } else { st.expect = ''; st.tries = 0; }
     st.hist.push({ r: 'ai', t: r.reply }); st.last = r.reply;
-    $('tu-en').textContent = r.reply; var m = $('tu-mn'); m.textContent = r.mn || ''; if (!r.mn) m.hidden = true;
-    var h = r.said ? '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: <span lang="en">' + esc(r.said) + '</span></div>' : '';
-    if (r.fix) h += '<div class="tu-fix">Зөв хэлбэр: <b lang="en">' + esc(r.fix) + '</b>' + (r.hint ? '<br>' + rich(r.hint) : '') + '</div>';
-    else if (r.hint) h += '<div class="tu-good">' + rich(r.hint) + '</div>';
-    if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-say">Хэлж үзээрэй:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
-    $('tu-low').innerHTML = h; $('tu-low').scrollTop = 0;
-    status('Миа ярьж байна…');
+    var h = '';
+    if (heard) h += card('tu-ka', 'Таны хариулт', '<p lang="en">' + esc(heard) + '</p>');
+    if (r.fix) h += card('tu-kc', r.retry ? 'Зөв хувилбар — одоо дахин хэлээд үзээрэй' : 'Зөв хувилбар', '<p class="tu-fx2"><b lang="en">' + esc(r.fix) + '</b> <button type="button" class="tu-ib" data-say="' + esc(r.fix) + '" aria-label="Зөв өгүүлбэрийг сонсох">🔊</button></p>' + (r.hint ? '<p class="tu-why"><b>Яагаад?</b> ' + rich(r.hint) + '</p>' : ''));
+    else if (r.hint) h += card('tu-kg', st.hist.length > 1 ? (r.retryOk ? 'Зөв хэллээ!' : 'Зөвлөгөө') : 'Зөвлөгөө', '<p>' + rich(r.hint) + '</p>');
+    h += card('tu-kq', 'Миа', '<p class="tu-en" lang="en">' + esc(r.reply) + ' <button type="button" class="tu-ib" data-say="' + esc(r.reply) + '" aria-label="Дахин сонсох">🔊</button></p>' + (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p><button type="button" class="tu-tr" id="tu-trb">Орчуулга</button>' : ''));
+    if (r.ideas && r.ideas.length && !r.end && !r.retry) h += '<p class="tu-say">Хэлж үзээрэй:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
+    cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = '';
+    setState('speak');
     say(r.reply, function () {
-      if (r.end) { status('Ярилцлага дууслаа.'); g.setTimeout(hang, 900); return; }
-      status(recOk() ? '' : 'Хариултаа бичээрэй.');
-      if (st.auto && recOk()) listen(); else if (!recOk()) kb(true);
+      if (r.end) { setState('end'); g.setTimeout(hang, 900); return; }
+      setState(r.retry ? 'retry' : 'ready');
+      if (!recOk()) { kb(true); return; }
+      if (st.auto) listen();
     });
+  }
+  function turnData(o) { o = base(o); o.hist = st.hist.slice(); if (st.expect) { o.expect = st.expect; o.tries = st.tries; } return o; }
+  function sendAudio(b64, mime) {
+    if (st.busy || st.over || !b64) return;
+    st.busy = true; setState('work');
+    var data = turnData({ audio: b64, mimeType: mime });
+    var cb = function (r) {
+      st.busy = false;
+      if (r && r.net) return netFail(r, 'turn', data, cb);
+      if (r && r.ok && r.said) st.hist.push({ r: 'me', t: r.said });
+      if (r && !r.ok && r.error === 'quiet') { setState(st.expect ? 'retry' : 'ready'); $('tu-st').textContent = r.message; return; }
+      show(r, null);
+    };
+    api('turn', data).then(cb);
   }
   function send(text) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (st.busy || st.over || !text) return;
     var i = $('tu-tx'); if (i) i.value = '';
-    st.busy = true; stopRec(false);
-    $('tu-low').innerHTML = '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: <span lang="en">' + esc(text) + '</span></div>';
-    status('Миа бодож байна…');
-    var h = st.hist.slice();
-    api('turn', { level: st.lv, topic: st.tp, hist: h, text: text, study: st.study }).then(function (r) {
+    st.busy = true; stopRec(false); setState('work');
+    var data = turnData({ text: text });
+    var cb = function (r) {
       st.busy = false;
+      if (r && r.net) return netFail(r, 'turn', data, cb);
       if (r && r.ok) st.hist.push({ r: 'me', t: text });
-      show(r);
-    });
-  }
-  function sendAudio(b64, mime) {
-    if (st.busy || st.over || !b64) return;
-    st.busy = true;
-    $('tu-low').innerHTML = '<div class="tu-good" style="background:#1B2750;border-color:#60A5FA">Та: …</div>';
-    status('Миа сонсож байна…');
-    api('turn', { level: st.lv, topic: st.tp, hist: st.hist.slice(), audio: b64, mimeType: mime, study: st.study }).then(function (r) {
-      st.busy = false;
-      if (r && r.ok && r.said) st.hist.push({ r: 'me', t: r.said });
-      if (r && !r.ok && r.error === 'quiet') { status(r.message); $('tu-low').innerHTML = ''; return; }
-      show(r);
-    });
+      show(r, text);
+    };
+    api('turn', data).then(cb);
   }
   function close() { stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
   function hang() {
-    st.over = true; var said = st.hist.some(function (x) { return x.r === 'me'; }); var h = st.hist.slice(1);
+    if (st.over && !$('tu-call')) return;
+    st.over = true; var said = st.hist.some(function (x) { return x.r === 'me'; }), S = st.stats || { turns: 0, fixes: 0, again: 0 }, mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));
     close();
     if (!said) return home();
     var s = doc.createElement('div'); s.className = 'tu-sum'; s.id = 'tu-sum';
-    s.innerHTML = '<div class="tu-in"><h1 class="tu-h">Ярилцлагын дүгнэлт</h1><p class="tu-p" id="tu-sl">Миа дүгнэлт бичиж байна…</p></div>';
+    s.innerHTML = '<div class="tu-in"><h1 class="tu-h">Ярианы тайлан</h1><p class="tu-p">Миа тайлан бичиж байна…</p></div>';
     doc.body.appendChild(s);
-    api('end', { level: st.lv, topic: st.tp, hist: st.hist }).then(function (r) {
-      var b = s.querySelector('.tu-in'), n = h.filter(function (x) { return x.r === 'me'; }).length;
-      var x = '<h1 class="tu-h">Ярилцлагын дүгнэлт</h1><p class="tu-p">Та ' + n + ' удаа хариулж, ' + $tm() + ' ярилцлаа.</p>';
-      if (!r || !r.ok) x += '<p class="tu-note">' + esc((r && r.message) || 'Дүгнэлт гаргаж чадсангүй.') + '</p>';
+    api('end', base({ hist: st.hist })).then(function (r) {
+      var b = s.querySelector('.tu-in');
+      var x = '<h1 class="tu-h">Ярианы тайлан</h1><div class="tu-stats">' +
+        [[S.turns, 'удаа хариулсан'], [mins, 'минут ярилцсан'], [S.fixes, 'алдаа зассан'], [S.again, 'удаа дахин зөв хэлсэн']].map(function (q) { return '<p><b>' + q[0] + '</b><span>' + q[1] + '</span></p>'; }).join('') + '</div>';
+      if (!r || !r.ok) x += '<p class="tu-note">' + esc((r && r.message) || 'Тайлан гаргаж чадсангүй.') + '</p>';
       else {
         if (r.good) x += '<div class="tu-card"><h2>Сайн болсон</h2><p class="tu-p" style="margin:0">' + rich(r.good) + '</p></div>';
         if (r.fixes && r.fixes.length) x += '<div class="tu-card"><h2>Засвар</h2>' + r.fixes.map(function (f) { return '<div class="tu-fx">' + (f.wrong ? '<s lang="en">' + esc(f.wrong) + '</s><br>' : '') + '<b lang="en">' + esc(f.right) + '</b><br>' + rich(f.why) + '</div>'; }).join('') + '</div>';
+        if (r.phrases && r.phrases.length) x += '<div class="tu-card"><h2>Энэ ярианд хэрэглэсэн хэллэг</h2><ul class="tu-ph">' + r.phrases.map(function (p) { return '<li lang="en">' + esc(p) + '</li>'; }).join('') + '</ul></div>';
         if (r.next) x += '<div class="tu-card"><h2>Дараагийн удаа</h2><p class="tu-p" style="margin:0">' + rich(r.next) + '</p></div>';
       }
-      x += '<button type="button" class="tu-go" id="tu-again">📞 Дахин ярилцах</button>';
-      b.innerHTML = x; $('tu-again').onclick = function () { s.parentNode.removeChild(s); home(); g.scrollTo(0, 0); };
+      x += '<button type="button" class="tu-go" id="tu-again2">📞 Дахин ярилцах</button><p style="text-align:center;margin-top:12px"><a class="tu-btn" href="learn.html">Хичээл рүү буцах</a></p>';
+      b.innerHTML = x; $('tu-again2').onclick = function () { s.parentNode.removeChild(s); st.study = null; studyLoad().then(function () { home(); g.scrollTo(0, 0); }); };
     });
   }
-  function $tm() { var s = Math.max(1, Math.round((Date.now() - st.t0) / 60000)); return s + ' минут'; }
   function init() {
     root = $('tu'); if (!root) return;
+    var lv = ls('ztt:tutor:lv'); if (LVS.some(function (x) { return x[0] === lv; })) st.lv = lv;
+    var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''); if (hm) { st.mode = 'lesson'; if (hm[1] === 'lesson') st.lesson = hm[2]; }
     if (!token()) return home();
     put('<p class="tu-mute">Ачаалж байна…</p>');
-    api('me').then(function (r) { me = r && r.ok ? r : { allowed: true }; home(r && !r.ok ? r.message : ''); });
+    Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (!hm && st.study && st.study.lessons.length) st.mode = 'lesson'; home(r && !r.ok ? r.message : ''); });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);
