@@ -46,14 +46,14 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', cdg: 'icons/crysta_cdg.webp', mbp: 'icons/crysta_mbp.webp', fv: 'icons/crysta_fv.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', think: 'icons/crysta_think.webp', care: 'icons/crysta_care.webp', brow: 'icons/crysta_brow.webp' };   // v4.17 (эзэн 12-29 18:13): ChatGPT-ийн 16 нүдтэй хүүхэлдэйн дүр, бүгдийг нэг байрлалд тааруулсан
-  var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ah', oh: 'ah', oo: 'oh', mbp: 'rest', fv: 'rest', l: 'ah', cdg: 'ah', sh: 'cdg', smile: 'rest', laugh: 'ah', surprise: 'rest', think: 'rest' };
+  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
+  var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ee', oh: 'oh', oo: 'oo', mbp: 'mbp', fv: 'mbp', l: 'l', cdg: 'ee', sh: 'ee', smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'smile', care: 'care', brow: 'smile' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { if (GLX.ok) { var fr = /^(smile|laugh|surprise|think)$/.test(v || ''); glTarget(fr ? 'rest' : (v || 'rest')); var fc = root ? doc.querySelectorAll('.cr-face') : []; for (var j = 0; j < fc.length; j++) fc[j].classList[fr ? 'add' : 'remove']('fr'); if (!fr) v = 'rest'; } v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
   var EMO = 'rest';   // ярианы завсар, төгсгөлд харагдах нүүр
   /* v4.11 (эзэн 12-29 17:00 «сэтгэл хөдлөл олон, ам хурдан хөдлөөд байна»): ам үе (syllable) бүрт нэг л хэлбэр, хамгийн богино 80 мс, секундэд ~4–5 хэлбэр;
      нүд/хөмсөг амнаас тусдаа давхарга (7 төрх) — ярьж байхдаа ч инээмсэглэх, гайхах, бодох, хөмсөг өргөх, өрөвдөх; толгой дохих, хазайх. */
-  var EYE_HAVE = { soft: 1, happy: 1, wide: 1, up: 1, shut: 1, brow: 1, care: 1 };
+  var EYE_HAVE = { soft: 1, happy: 1, wide: 1, shut: 1, care: 1 };
   var EMO_EYE = { smile: 'soft', laugh: 'happy', surprise: 'wide', think: 'soft', care: 'care', brow: 'soft', rest: '' };   // v4.21 (эзэн 18:45): дээш харах, хөмсөг өргөхгүй
   var eyeNow = '', eyeHold = 0;
   function eyes(k) { eyeNow = k || ''; if (eyeHold > Date.now()) return; eyeSet(eyeNow); }
@@ -171,7 +171,7 @@
           else if (pi === 0 && /^(th|l)/.test(p)) v = 'l'; else if (/sh|ch|^r|^j/.test(p)) v = 'sh';
           else v = (p.length >= 2 || (pi > 0 && pi < parts.length - 1)) ? 'cdg' : '';   // эгшиг хоорондын гийгүүлэгч: хагас нээлттэй; ганц эхний/төгсгөлийн үсэг хөршид нийлнэ
           var isV = /^[aeiouy]+$/.test(p), amp = wa * (isV ? (vi++ === 0 ? 1 : 0.8) : 1) * (0.88 + Math.random() * 0.24);
-          raw.push({ v: GLX.ok ? v : (CALM[v] || v), d: d, a: amp, m: wm });
+          raw.push({ v: GLX.ok ? v : (v ? vis(v) : v), d: d, a: amp, m: wm });   // v4.22: байхгүй хэлбэрийг төлөвлөх үед нь орлуулна
         });
         t += len * per;
       } else if (m[2]) { var sub = s.slice(sent, i0 + len); raw.push({ v: 'emo', d: per * 4, e: emoOf(sub) }); ev.push({ t: t + per * 4, k: 'sent', e: emoOf(s.slice(i0 + len)) }); sent = i0 + len; t += per * 4; }
@@ -193,7 +193,7 @@
       var A = out[Math.min(bi, tg)], B = out[Math.max(bi, tg)];
       out.splice(Math.min(bi, tg), 2, { v: (PRI[B.v] || 0) > (PRI[A.v] || 0) ? B.v : A.v, s: A.s, e: B.e, a: Math.max(A.a || 1, B.a || 1), m: A.m || B.m });
     }
-    for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: X.v === 'cdg' ? 'rest' : 'cdg', s: X.s, e: mid, a: X.a, m: X.m }, { v: X.v, s: mid, e: X.e, a: X.a, m: X.m }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
+    for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: 'rest', s: X.s, e: mid, a: X.a, m: X.m }, { v: X.v, s: mid, e: X.e, a: X.a, m: X.m }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
     return { segs: out, pos: pos, end: t, ev: ev };
   }
   function talking(on, text, rate) {
@@ -214,7 +214,7 @@
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg && GLX.ok && sg.v !== 'emo') { mouth(sg.v); var t0 = VT[sg.v] || VT.rest, mb = sg.m === 'smile' || sg.m === 'laugh' ? 0.45 : sg.m === 'care' ? -0.25 : 0.1; GLX.t = [t0[0] * (sg.a || 1), t0[1], Math.max(-0.4, Math.min(1.3, t0[2] + mb))]; return; }   // v4.16: үг бүр өөр хэмжээгээр, баярласан бол инээмсэглэж ярина
-      if (sg && sg.v !== 'emo' && (sg.a || 1) < 0.75) { mouth({ ah: 'l', oh: 'oo', ee: 'cdg' }[sg.v] || sg.v); return; }   // жижиг үгэнд ам бага ангайна
+      if (sg && sg.v !== 'emo' && (sg.a || 1) < 0.75) { mouth({ ah: 'l', oh: 'oo' }[sg.v] || sg.v); return; }   // жижиг үгэнд ам бага ангайна
       if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
       else { lip.k++; mouth(lip.k % 8 < 4 ? 'cdg' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
