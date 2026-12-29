@@ -1,0 +1,82 @@
+/* ds3.css — бүх хуудасны нэгдсэн цэнхэр-цагаан загвар (2026-12-30, эзний «All Pages Design»).
+   Зөвхөн харагдац: бүтэц, текст, id, үйлдэл өөрчлөгдөхгүй. Хуудас бүрийн хамгийн сүүлд ачаална. */
+:root{--d3-navy:#102859;--d3-ink:#0F1F4B;--d3-blue:#1265E8;--d3-blue-h:#1550C8;--d3-sky:#EAF2FF;--d3-sky2:#DCE8FF;--d3-line:#D9E5FB;--d3-txt:#42526E;--d3-bg:#F5F8FF;
+  --d3-sh:0 1px 2px rgba(15,31,75,.04),0 10px 26px rgba(29,99,237,.08);--d3-sh-h:0 2px 4px rgba(15,31,75,.05),0 16px 32px rgba(29,99,237,.14)}
+
+/* ── Суурь ── */
+html body:not(#d3a):not(#d3b).ds,html body:not(#d3a):not(#d3b).l2,html body:not(#d3a):not(#d3b).pg-soril{background:var(--d3-bg)!important;color:var(--d3-ink)}
+body.ds h1,body.l2 h1,body.pg-soril h1{color:var(--d3-navy)!important;letter-spacing:-.01em}
+body.ds h2,body.l2 h2,body.pg-soril h2{color:var(--d3-navy)}
+
+/* ── Буцах товч ── */
+html body:not(#d3a):not(#d3b) .zt-back{display:inline-flex!important;align-items:center;gap:6px;min-height:40px;padding:0 16px!important;border-radius:999px!important;background:#fff!important;border:1px solid var(--d3-line)!important;color:var(--d3-blue)!important;font-weight:700!important;box-shadow:0 4px 12px rgba(29,99,237,.08)!important}
+html body:not(#d3a):not(#d3b) .zt-back:hover{background:var(--d3-sky)!important}
+
+/* ── Хуудасны гарчиг (зүүн карт, хуудасны h1) ── */
+html body:not(#d3a):not(#d3b) .u8-card h1,html body:not(#d3a):not(#d3b) .nv-h,html body:not(#d3a):not(#d3b) .l2-card>h1,html body:not(#d3a):not(#d3b) .ol-h1,html body:not(#d3a):not(#d3b) .gm-h1,html body:not(#d3a):not(#d3b) .mb-main>h1,html body:not(#d3a):not(#d3b).pg-tutor .tu-h{font-family:Montserrat,system-ui,sans-serif!important;font-weight:800!important;color:var(--d3-navy)!important}
+html body:not(#d3a):not(#d3b) .u8-card h1::after,html body:not(#d3a):not(#d3b) .nv-h::after,html body:not(#d3a):not(#d3b) .ol-h1::after{content:"";display:block;width:64px;height:5px;margin-top:8px;border-radius:5px;background:linear-gradient(90deg,var(--d3-blue),#8DBBFF)}
+html body:not(#d3a):not(#d3b) .ol-about{border-left-color:var(--d3-blue)!important;color:var(--d3-txt)!important}
+
+/* ── Карт ── */
+html body:not(#d3a):not(#d3b) .u8-card,html body:not(#d3a):not(#d3b) .l2-card,html body:not(#d3a):not(#d3b) .mb-card,html body:not(#d3a):not(#d3b) .tu-card,html body:not(#d3a):not(#d3b) .gm-card,html body:not(#d3a):not(#d3b) .sgv-stage,html body:not(#d3a):not(#d3b) .nv-card,html body:not(#d3a):not(#d3b) .zl-item,html body:not(#d3a):not(#d3b) .l2-li,html body:not(#d3a):not(#d3b) .wp-band,html body:not(#d3a):not(#d3b) .sr-hist{background:#fff!important;border:1px solid var(--d3-line)!important;border-radius:18px!important;box-shadow:var(--d3-sh)!important}
+html body:not(#d3a):not(#d3b) a.nv-card,html body:not(#d3a):not(#d3b) a.zl-item,html body:not(#d3a):not(#d3b) .zl-item>a,html body:not(#d3a):not(#d3b) a.gm-card{transition:transform .15s,box-shadow .15s}
+html body:not(#d3a):not(#d3b) a.nv-card:hover,html body:not(#d3a):not(#d3b) a.zl-item:hover,html body:not(#d3a):not(#d3b) a.gm-card:hover{transform:translateY(-2px);box-shadow:var(--d3-sh-h)!important;border-color:#BFD5FB!important}
+html body:not(#d3a):not(#d3b) .zl-item h3,html body:not(#d3a):not(#d3b) .zl-item b,html body:not(#d3a):not(#d3b) .nv-n{color:var(--d3-navy)!important}
+/* түгжээтэй зүйл: цөцгий өнгө биш, цайвар саарал-цэнхэр */
+html body:not(#d3a):not(#d3b) .zl-locked,html body:not(#d3a):not(#d3b) .zl-item.zl-locked{background:#F7F9FD!important;border-style:dashed!important;box-shadow:none!important}
+html body:not(#d3a):not(#d3b) .zl-locked h3,html body:not(#d3a):not(#d3b) .zl-locked b{color:#3B4A6B!important}
+
+/* «Бүх хэсэг» дүрстэй картууд */
+html body:not(#d3a):not(#d3b) .nv-card{padding:16px!important}
+html body:not(#d3a):not(#d3b) .nv-ic{display:inline-grid!important;place-items:center;width:46px!important;height:46px!important;border-radius:14px!important;background:var(--d3-sky)!important;color:var(--d3-blue)!important}
+html body:not(#d3a):not(#d3b) .nv-ic svg{width:26px!important;height:26px!important}
+html body:not(#d3a):not(#d3b) .nv-soril .nv-ic{background:#FFF1E6!important;color:#EA6A1A!important}
+html body:not(#d3a):not(#d3b) .nv-vocab .nv-ic{background:#E7F8F1!important;color:#109868!important}
+html body:not(#d3a):not(#d3b) .nv-dict .nv-ic,html body:not(#d3a):not(#d3b) .nv-grammar .nv-ic{background:#F1EBFF!important;color:#7C4DDB!important}
+html body:not(#d3a):not(#d3b) .nv-game .nv-ic{background:#FFF6E0!important;color:#D98A00!important}
+
+/* ── Шат сонгох (Анхан/Суурь/Дунд/Ахисан) ── */
+html body:not(#d3a):not(#d3b) .u8-lvs>button,html body:not(#d3a):not(#d3b) .ol-lvs>button,html body:not(#d3a):not(#d3b) .zl-tab{border-radius:999px!important;border:1px solid var(--d3-line)!important;background:#fff!important;color:var(--d3-ink)!important;font-weight:700!important;box-shadow:0 2px 6px rgba(29,99,237,.05)!important}
+html body:not(#d3a):not(#d3b) .u8-lvs>button:hover,html body:not(#d3a):not(#d3b) .ol-lvs>button:hover,html body:not(#d3a):not(#d3b) .zl-tab:hover{border-color:#A9C6FA!important;background:var(--d3-sky)!important}
+html body:not(#d3a):not(#d3b) .u8-lvs>button[aria-pressed="true"],html body:not(#d3a):not(#d3b) .ol-lvs>button[aria-pressed="true"],html body:not(#d3a):not(#d3b) .zl-tab.zl-on,html body:not(#d3a):not(#d3b) .zl-tab[aria-selected="true"]{background:linear-gradient(90deg,var(--d3-blue),#3B82F6)!important;border-color:var(--d3-blue)!important;color:#fff!important;box-shadow:0 6px 14px rgba(29,99,237,.28)!important}
+html body:not(#d3a):not(#d3b) .zl-tab.zl-on *,html body:not(#d3a):not(#d3b) .zl-tab[aria-selected="true"] *{color:#fff!important}
+html body:not(#d3a):not(#d3b) .u8-lvs>button:focus-visible,html body:not(#d3a):not(#d3b) .ol-lvs>button:focus-visible,html body:not(#d3a):not(#d3b) .zl-tab:focus-visible{outline:3px solid #93C0FF!important;outline-offset:2px}
+
+/* ── Үндсэн товч ── */
+html body:not(#d3a):not(#d3b) .l2-primary,html body:not(#d3a):not(#d3b) .tu-pri,html body:not(#d3a):not(#d3b) .mb-pri,html body:not(#d3a):not(#d3b) .sr-btn,html body:not(#d3a):not(#d3b) .gm-btn,html body:not(#d3a):not(#d3b) .zml-go{background:linear-gradient(90deg,var(--d3-blue),#2F7BFF)!important;border:0!important;border-radius:999px!important;color:#fff!important;font-weight:800!important;box-shadow:0 8px 18px rgba(29,99,237,.26)!important}
+html body:not(#d3a):not(#d3b) .l2-primary:hover,html body:not(#d3a):not(#d3b) .tu-pri:hover,html body:not(#d3a):not(#d3b) .mb-pri:hover,html body:not(#d3a):not(#d3b) .sr-btn:hover,html body:not(#d3a):not(#d3b) .gm-btn:hover{background:linear-gradient(90deg,var(--d3-blue-h),#1F6BEE)!important}
+html body:not(#d3a):not(#d3b) .l2-wide:not(.l2-primary),html body:not(#d3a):not(#d3b) .mb-btn:not(.mb-pri),html body:not(#d3a):not(#d3b) .tu-btn:not(.tu-pri){border-radius:999px!important;border:1.5px solid var(--d3-blue)!important;background:#fff!important;color:var(--d3-blue)!important;font-weight:700!important}
+html body:not(#d3a):not(#d3b) .l2-primary:focus-visible,html body:not(#d3a):not(#d3b) .tu-pri:focus-visible,html body:not(#d3a):not(#d3b) .mb-pri:focus-visible,html body:not(#d3a):not(#d3b) .gm-btn:focus-visible,html body:not(#d3a):not(#d3b) .l2-wide:focus-visible,html body:not(#d3a):not(#d3b) .mb-btn:focus-visible{outline:3px solid #93C0FF!important;outline-offset:3px}
+
+/* ── Хичээлүүд: бүлгийн мөр, хичээлийн мөр ── */
+html body:not(#d3a):not(#d3b) .l2-unith{background:#fff!important;border:1px solid var(--d3-line)!important;border-radius:16px!important;box-shadow:var(--d3-sh)!important;color:var(--d3-navy)!important}
+html body:not(#d3a):not(#d3b) .l2-unith[aria-expanded="true"],html body:not(#d3a):not(#d3b) .l2-unith.dv2-on{background:linear-gradient(90deg,#fff,var(--d3-sky))!important;border-color:#BFD5FB!important}
+html body:not(#d3a):not(#d3b) .l2-li{border-radius:14px!important}
+html body:not(#d3a):not(#d3b) .l2-code{background:var(--d3-sky)!important;color:var(--d3-blue)!important;border-radius:10px!important;font-weight:800!important}
+
+/* ── Мэдээллийн тэмдэг ── */
+html body:not(#d3a):not(#d3b) .zs-legend{background:#fff!important;border:1px solid var(--d3-line)!important;border-radius:14px!important}
+html body:not(#d3a):not(#d3b) .zl-free,html body:not(#d3a):not(#d3b) .l2-soft{background:var(--d3-sky)!important;border:1px solid var(--d3-line)!important;border-radius:14px!important;color:var(--d3-ink)!important}
+
+/* ── Оролт, хайлт ── */
+html body:not(#d3a):not(#d3b).ds input[type="email"],html body:not(#d3a):not(#d3b).ds input[type="text"],html body:not(#d3a):not(#d3b).ds input[type="search"],html body:not(#d3a):not(#d3b).l2 input[type="email"],html body:not(#d3a):not(#d3b).l2 input[type="text"],html body:not(#d3a):not(#d3b).l2 input[type="search"]{border:1px solid var(--d3-line)!important;border-radius:14px!important;background:#fff;min-height:46px}
+html body:not(#d3a):not(#d3b).ds input:focus-visible,html body:not(#d3a):not(#d3b).l2 input:focus-visible{outline:3px solid #93C0FF!important;outline-offset:1px;border-color:var(--d3-blue)!important}
+
+/* ── Нээгддэг хэсгүүд (details) ── */
+html body:not(#d3a):not(#d3b).ds main details,html body:not(#d3a):not(#d3b).l2 main details{border-radius:14px}
+html body:not(#d3a):not(#d3b).ds main details>summary,html body:not(#d3a):not(#d3b).l2 main details>summary{color:var(--d3-navy)}
+
+/* ── AI Tutor ── */
+html body:not(#d3a):not(#d3b).pg-tutor .tu-hero{background:linear-gradient(120deg,#fff,var(--d3-sky))!important;border:1px solid var(--d3-line);border-radius:22px!important;box-shadow:var(--d3-sh)}
+html body:not(#d3a):not(#d3b).pg-tutor .tu-card{border-radius:20px!important}
+
+/* ── Тоглоом ── */
+html body:not(#d3a):not(#d3b) .gm-hero{border-radius:22px!important;box-shadow:var(--d3-sh)!important}
+html body:not(#d3a):not(#d3b) .gm-ic{border-radius:14px}
+
+/* ── Утас ── */
+@media (max-width:599px){
+  html body:not(#d3a):not(#d3b) .zt-back{min-height:38px;padding:0 14px!important}
+  html body:not(#d3a):not(#d3b) .nv-card{padding:12px!important}
+}
+@media (prefers-reduced-motion:reduce){html body:not(#d3a):not(#d3b) a.nv-card,html body:not(#d3a):not(#d3b) a.zl-item,html body:not(#d3a):not(#d3b) a.gm-card{transition:none}html body:not(#d3a):not(#d3b) a.nv-card:hover,html body:not(#d3a):not(#d3b) a.zl-item:hover,html body:not(#d3a):not(#d3b) a.gm-card:hover{transform:none}}
