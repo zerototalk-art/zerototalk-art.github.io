@@ -693,7 +693,7 @@
     var dy = /[#&]daily\b/.test(location.hash || ''); st.hashMode = hm ? 'lesson' : dy ? 'daily' : '';
     if (!token()) return home();
     put('<p class="tu-mute">Ачаалж байна…</p>');
-    Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (dy) st.mode = 'daily'; home(r && !r.ok ? r.message : ''); });
+    Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (dy) st.mode = 'daily'; home(r && !r.ok ? r.message : ''); if (/[#&]prog\b/.test(location.hash || '')) progress(); });   // v4.34: Миний булангаас «Дэлгэрэнгүй»
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);
