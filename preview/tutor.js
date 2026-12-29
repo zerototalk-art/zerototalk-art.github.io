@@ -587,7 +587,8 @@
     if (st.expect && r.retryOk) st.stats.again++;
     if (r.fix && !(st.expect && r.fix === st.expect)) st.stats.fixes++;
     // v4.26 (эзэн 19:12): алдаатай бол Криста зөв хувилбарыг заавал давтуулна (2 оролдлого хүртэл)
-    var rt = !!r.retry || !!(r.fix && !r.retryOk && !r.end && !r.trialEnd && !(st.expect === r.fix && st.tries >= 2));
+    var talkFree = st.mode === 'free' || st.mode === 'scene';   // v4.34 (эзэн 12-30 07:46 «өгүүлбэр хэлүүлж алдаа засдаг биш, илүү сонирхол татахуйц»): чөлөөт ярианд давтуулахгүй — засвар зөвхөн ногоон картаар, яриа үргэлжилнэ
+    var rt = talkFree ? false : (!!r.retry || !!(r.fix && !r.retryOk && !r.end && !r.trialEnd && !(st.expect === r.fix && st.tries >= 2)));
     if (rt && r.fix && String(r.reply).toLowerCase().indexOf(String(r.fix).toLowerCase().replace(/[.!?]+$/, '')) < 0) r.reply = String(r.reply).replace(/\s*$/, '') + ' Can you say: ' + r.fix;
     if (rt) { st.tries = st.expect === r.fix ? st.tries + 1 : 1; st.expect = r.fix; } else { st.expect = ''; st.tries = 0; }
     st.hist.push({ r: 'ai', t: r.reply }); st.last = r.reply;
