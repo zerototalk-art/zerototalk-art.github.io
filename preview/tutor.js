@@ -392,7 +392,7 @@
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
     var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="295" height="200">'; }).join('');
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-fix" aria-hidden="true"></div><div class="cr-cap" aria-hidden="true"></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
@@ -529,6 +529,7 @@
     var c = doc.createElement('div'); c.id = 'tu-call'; c.className = 'tu-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Кристатай ярилцаж байна');
     c.innerHTML = '<div class="tu-top"><span><b>Криста</b> · ' + esc(MODES[st.mode]) + (sub ? ' · ' + esc(sub) : '') + '</span><span id="tu-time">0:00</span></div>' +
       '<div class="tu-face">' + face() + '<p class="tu-pill" id="tu-pill" role="status" aria-live="polite" data-s="work">Холбогдож байна…</p></div>' +
+      '<div class="tu-subs" aria-live="polite"><div class="cr-cap"></div><div class="cr-fix"></div></div>' +   // v4.27 (эзэн 19:15): бичиг нүүрний доор
       '<div class="tu-cards" id="tu-cards"></div><p class="tu-st" id="tu-st" aria-live="polite"></p>' +
       '<div class="tu-kb" id="tu-kb"><input id="tu-tx" type="text" maxlength="300" autocomplete="off" lang="en" placeholder="Англиар бичээрэй"><button type="button" class="tu-btn tu-pri" id="tu-send">Илгээх</button></div>' +
       '<div class="tu-bar"><button type="button" class="tu-rb" id="tu-kbb" aria-label="Бичиж хариулах">⌨️<span>Бичих</span></button><button type="button" class="tu-rb tu-mic" id="tu-mic" aria-label="Хэлэх">🎤<span>Хэлэх</span></button><button type="button" class="tu-rb tu-hang" id="tu-hang" aria-label="Яриаг дуусгах">📞<span>Дуусгах</span></button></div>';
@@ -582,7 +583,7 @@
     st.hist.push({ r: 'ai', t: r.reply }); st.last = r.reply;
     var h = '';
     if (heard) h += card('tu-ka', 'Таны хариулт', '<p lang="en">' + esc(heard) + '</p>');
-    if (r.fix) h += card('tu-kc', rt ? 'Зөв хувилбар — одоо дахин хэлээд үзээрэй' : 'Зөв хувилбар', '<p class="tu-fx2"><b lang="en">' + esc(r.fix) + '</b> <button type="button" class="tu-ib" data-say="' + esc(r.fix) + '" aria-label="Зөв өгүүлбэрийг сонсох">▶</button></p>' + (r.hint ? '<p class="tu-why"><b>Яагаад?</b> ' + rich(r.hint) + '</p>' : ''));
+    if (r.fix) h += card('tu-kc', rt ? 'Дээрх ногоон өгүүлбэрийг дахин хэлээрэй' : 'Тайлбар', (r.hint ? '<p class="tu-why">' + rich(r.hint) + '</p>' : '') + '<p><button type="button" class="tu-ib" data-say="' + esc(r.fix) + '" aria-label="Зөв өгүүлбэрийг сонсох">▶ Сонсох</button></p>');
     else if (r.hint) h += card('tu-kg', st.hist.length > 1 ? (r.retryOk ? 'Зөв хэллээ!' : 'Зөвлөгөө') : 'Зөвлөгөө', '<p>' + rich(r.hint) + '</p>');
     h += card('tu-kq', 'Криста', '<p class="tu-en" lang="en">' + esc(r.reply) + ' <button type="button" class="tu-ib" data-say="' + esc(r.reply) + '" aria-label="Дахин сонсох">▶</button></p>' + (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p><button type="button" class="tu-tr" id="tu-trb">Орчуулга</button>' : ''));
     if (rt) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';

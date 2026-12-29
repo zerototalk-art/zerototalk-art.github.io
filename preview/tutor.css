@@ -227,3 +227,10 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .tu-hero .cr-fix{display:none}
 /* v4.26 (12-29 19:12): алдаатай үг улаанаар */
 .cr-cap b.bad{background:#FEE2E2;color:#B91C1C;border-radius:5px;padding:0 4px;font-weight:800}
+/* v4.27 (12-29 19:15): бичиг нүүрний доор, нэг дор */
+.tu-subs{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 14px 2px;min-height:40px}
+.tu-subs .cr-cap,.tu-subs .cr-fix{position:static;transform:none;left:auto;bottom:auto;max-width:100%;width:auto;display:none;opacity:1}
+.tu-subs .cr-cap.on,.tu-subs .cr-fix.on{display:block}
+.tu-subs .cr-cap{font-size:17px;padding:7px 13px}
+.tu-subs .cr-fix{font-size:16px;padding:6px 12px}
+.tu-subs .cr-cap .cr-mk{position:static;transform:none;display:inline-block;width:20px;height:20px;line-height:20px;margin-right:6px;vertical-align:-3px;font-size:12px}
