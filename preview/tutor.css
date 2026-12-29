@@ -212,8 +212,8 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .cr-face img.mia-m{transition:opacity .1s ease-in-out}
 /* v4.24 (эзэн 12-29 19:05, Praktika шиг): ярилцах дэлгэц — Криста том, бичиг нүүрэн дээр, товч доор */
 .tu-call .tu-face{flex:1 1 auto;min-height:0;padding:6px 12px 4px;position:relative;justify-content:center}
-.tu-call .tu-face .cr-face{flex:1 1 auto;min-height:0;height:auto;max-height:64vh;aspect-ratio:1/1;width:auto;max-width:100%;border-radius:26px}
-@media (min-width:900px){.tu-call .tu-face .cr-face{height:auto;max-height:66vh}}
+.tu-call .tu-face .cr-face{flex:0 0 auto;width:min(100%,56vh);height:auto;max-height:none;aspect-ratio:1/1;border-radius:26px}
+@media (min-width:900px){.tu-call .tu-face .cr-face{height:auto;width:min(100%,60vh)}}
 .tu-call .tu-pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;font-size:13px;padding:5px 12px;white-space:nowrap}
 .tu-call .tu-cards{flex:0 1 auto;max-height:26vh;overflow:auto}
 .tu-call .tu-ka{display:none}
