@@ -198,6 +198,7 @@
   }
   /* v4.23 (эзэн 18:54, Praktika-ийн бичлэг): ярих үед үг нүүрний доор хэсэг хэсгээр, хүүхдийн хэлсэн нь ✓/✗-тэй */
   function capSet(t, kind, mark) { var cs = root ? doc.querySelectorAll('#tu-call .cr-cap') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-cap' + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + esc(t); } }
+  function fixSet(t) { var cs = root ? doc.querySelectorAll('#tu-call .cr-fix') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-fix' + (t ? ' on' : ''); if (t) cs[i].innerHTML = '<i>✓</i> ' + esc(t); } }
   function capChunks(text) { var out = [], cur = null, n = 0, re = /\S+/g, m; while ((m = re.exec(text))) { if (!cur) { cur = { i: m.index, t: '' }; n = 0; } cur.t += (cur.t ? ' ' : '') + m[0]; n++; if (n >= 5 || /[.,!?;:]$/.test(m[0])) { out.push(cur); cur = null; } } if (cur) out.push(cur); return out; }
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
@@ -288,9 +289,42 @@
     try { if (mic.src) mic.src.disconnect(); } catch (e) {} try { if (mic.stream) mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} mic.stream = null; mic.src = null; mic.an = null;
   }
   function micClose() { try { if (mic.stream) mic.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} try { if (mic.ctx) mic.ctx.close(); } catch (e) {} mic = { stream: null, ctx: null, an: null }; }
-  function stopRec(send) { var r = st.rec; if (!r) return; r.send = !!send; try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {} }
+  function stopRec(send) { var r = st.rec; if (!r) return; r.send = !!send; if (r.sr) { try { if (send) r.sr.stop(); else r.sr.abort(); } catch (e) {} return; } try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {} }
+  /* v4.25 (эзэн 19:10 «ярингуут л бичгээр гараад»): хөтчийн яриа таних (үнэгүй) — ярих зуур үг нүүрэн дээр бичигдэж, дуусмагц текстээр шууд илгээнэ.
+     Хөтөч дэмжихгүй эсвэл алдаа гарвал хуучин дуу бичлэгийн арга руу шилжинэ. */
+  var SR = g.SpeechRecognition || g.webkitSpeechRecognition;
+  function listenSR() {
+    var rec; try { rec = new SR(); } catch (e) { st.noSR = true; return listen(); }
+    rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = !/Android/i.test(navigator.userAgent || '');   // Android-д continuous давхардуулдаг rec.maxAlternatives = 1;
+    var R = { sr: rec, send: true, t0: Date.now(), last: Date.now(), text: '', fin: '', timer: null, err: '' };
+    st.rec = R; $('tu-call').className = 'tu-call listening'; mouth('smile'); eyes('soft'); head('nod', 420);
+    setState('listen'); micLabel(true); status('Англиар яриарай. Дуусмагц өөрөө илгээнэ.'); capSet('', '');
+    rec.onresult = function (e) {
+      var fin = '', tmp = '';
+      for (var i = 0; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else tmp += t; }
+      R.fin = fin; R.text = (fin + ' ' + tmp).replace(/\s+/g, ' ').trim(); R.last = Date.now();
+      if (R.text) capSet(R.text, 'me');   // ярих зуур бичигдэнэ
+    };
+    rec.onerror = function (e) { R.err = (e && e.error) || 'x'; };
+    rec.onend = function () {
+      g.clearInterval(R.timer); if (st.rec === R) st.rec = null; micLabel(false); var c = $('tu-call'); if (c) c.className = 'tu-call';
+      if (R.err === 'not-allowed' || R.err === 'service-not-allowed' || R.err === 'audio-capture') { st.noSR = true; if (R.send && !st.over) return listen(); }
+      var txt = R.text.trim();
+      if (!R.send || st.over) { setState(st.expect ? 'retry' : 'ready'); return; }
+      if (!txt) { capSet('', ''); setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
+      send(txt);
+    };
+    R.timer = g.setInterval(function () {
+      var now = Date.now();
+      if (R.text && now - R.last > (st.lv === 'A1' || st.lv === 'auto' ? 1700 : 1400)) stopRec(true);   // ярьж дуусаад богино чимээгүй → илгээнэ
+      else if (!R.text && now - R.t0 > 9000) { R.send = false; stopRec(false); status('Сонсогдсонгүй. Микрофон дээр дарж хэлээрэй.'); }
+      else if (now - R.t0 > 30000) stopRec(true);
+    }, 100);
+    try { rec.start(); } catch (e) { g.clearInterval(R.timer); st.rec = null; st.noSR = true; listen(); }
+  }
   function listen() {
     if (st.busy || st.over || st.rec) return;
+    if (SR && !st.noSR) { try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); return listenSR(); }
     if (!recOk()) { kb(true); status('Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
     try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
     micOpen().then(function (stream) {
@@ -353,7 +387,7 @@
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
     var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="295" height="200">'; }).join('');
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-cap" aria-hidden="true"></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-fix" aria-hidden="true"></div><div class="cr-cap" aria-hidden="true"></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
@@ -554,6 +588,7 @@
     END_FACE = !!(r.end || r.trialEnd);   // яриа дуусахад инээгээд дуусгана
     if (first) { mouth('smile'); eyes('soft'); head('nod', 500); }
     if (heard) capSet(heard, 'me', r.fix && !r.retryOk ? 'no' : 'ok');   // хүүхдийн хэлсэн үг ✓/✗
+    fixSet(r.fix && !(st.expect && r.retryOk) ? r.fix : '');   // зөв хувилбар — нүүрэн дээр ногооноор
     g.setTimeout(function () { say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
       if (r.end) { setState('end'); g.setTimeout(hang, 1900); return; }
@@ -565,7 +600,7 @@
   function turnData(o) { o = base(o); o.hist = st.hist.slice(); if (st.expect) { o.expect = st.expect; o.tries = st.tries; } return o; }
   function sendAudio(b64, mime) {
     if (st.busy || st.over || !b64) return;
-    st.busy = true; setState('work'); capSet('• • •', 'me');   // бодож байна
+    st.busy = true; setState('work'); capSet('• • •', 'me'); fixSet('');   // бодож байна
     var data = turnData({ audio: b64, mimeType: mime });
     var cb = function (r) {
       st.busy = false;
@@ -580,7 +615,7 @@
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (st.busy || st.over || !text) return;
     var i = $('tu-tx'); if (i) i.value = '';
-    st.busy = true; stopRec(false); setState('work'); capSet(text, 'me');
+    st.busy = true; stopRec(false); setState('work'); capSet(text, 'me'); fixSet('');
     var data = turnData({ text: text });
     var cb = function (r) {
       st.busy = false;
