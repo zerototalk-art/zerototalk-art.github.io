@@ -36,6 +36,10 @@
   function pickVoice() {
     try {
       var vs = g.speechSynthesis.getVoices().filter(function (v) { return /^en[-_](US|GB|AU|CA)/i.test(v.lang); }); if (!vs.length) return;
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {   // v4.31 (эзэн 20:11 «Android болж байна», iPhone дуугүй): татагдаагүй Premium/Enhanced хоолой дуугүй уншдаг — үргэлж байдаг Samantha
+        var safe = vs.filter(function (v) { return v.localService !== false && !/enhanced|premium|siri|eloquence|novelty/i.test(v.name); });
+        VOICE = safe.filter(function (v) { return /^samantha$/i.test(v.name); })[0] || safe.filter(function (v) { return /samantha/i.test(v.name); })[0] || null; return;
+      }
       var pref = [/(aria|jenny|ava|emma|sonia|libby|natasha).*(natural|online|neural)/i, /(natural|neural)/i, /google uk english female/i, /google us english/i, /samantha|ava|allison|serena|karen|moira|kate|susan|tessa/i, /zira|hazel|female|woman/i];   // v4.6 (эзэн 12-29 «хямдаар гоё»): үнэгүй байгалийн (Natural) хоолойг эхэлж сонгоно
       for (var i = 0; i < pref.length; i++) { var f = vs.filter(function (v) { return pref[i].test(v.name); })[0]; if (f) { VOICE = f; return; } }
       VOICE = vs[0];
