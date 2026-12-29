@@ -184,7 +184,7 @@
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) { p.e += r.d; if (r.a > (p.a || 0)) p.a = r.a; } else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e, a: r.a, m: r.m }); tt += r.d; });
     var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
-      var bi = -1, bd = 165;   // v4.19 (эзэн 18:31 «ам арай хурдан, дундаж»)
+      var bi = -1, bd = 200;   // v4.24 (эзэн 19:05 «ам арай хурдан»)   // v4.19 (эзэн 18:31 «ам арай хурдан, дундаж»)
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
       if (bi < 0) break;
       var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
@@ -316,7 +316,7 @@
         if (buf && !R.dead) { mic.an.getByteTimeDomainData(buf); var sum = 0; for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; } var rms = Math.sqrt(sum / buf.length); if (rms > R.max) R.max = rms; if (rms > 0.02) { R.heard = true; R.last = now; }
           if (now - R.t0 > 1500 && R.max < 0.002) { R.dead = true; R.heard = true; status('Таныг сонсож байна… Ярьж дуусаад микрофон дээр дарна уу.'); } }   // дуу хэмжигч ажиллахгүй (зарим утас): гараар эсвэл 15 сек
         if (!buf) { R.dead = true; R.heard = true; }
-        if (!R.dead && R.heard && now - R.last > (st.lv === 'A1' || st.lv === 'auto' ? 3000 : 2500)) stopRec(true);   // түгдрэхэд таслахгүй (эзний PDF II.1)
+        if (!R.dead && R.heard && now - R.last > (st.lv === 'A1' || st.lv === 'auto' ? 2200 : 1800)) stopRec(true);   // v4.24: хүлээлт богиносов   // түгдрэхэд таслахгүй (эзний PDF II.1)
         else if (!R.dead && !R.heard && now - R.t0 > 9000) { R.send = false; stopRec(false); status('Сонсогдсонгүй. Микрофон дээр дарж хэлээрэй.'); }
         else if (now - R.t0 > (R.dead ? 15000 : 30000)) stopRec(true);
       }, 100);
@@ -560,12 +560,12 @@
       setState(r.retry ? 'retry' : 'ready');
       if (!recOk()) { kb(true); return; }
       if (st.auto) listen();
-    }); }, heard ? 1100 : 0);
+    }); }, heard ? 500 : 0);
   }
   function turnData(o) { o = base(o); o.hist = st.hist.slice(); if (st.expect) { o.expect = st.expect; o.tries = st.tries; } return o; }
   function sendAudio(b64, mime) {
     if (st.busy || st.over || !b64) return;
-    st.busy = true; setState('work');
+    st.busy = true; setState('work'); capSet('• • •', 'me');   // бодож байна
     var data = turnData({ audio: b64, mimeType: mime });
     var cb = function (r) {
       st.busy = false;
@@ -580,7 +580,7 @@
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (st.busy || st.over || !text) return;
     var i = $('tu-tx'); if (i) i.value = '';
-    st.busy = true; stopRec(false); setState('work');
+    st.busy = true; stopRec(false); setState('work'); capSet(text, 'me');
     var data = turnData({ text: text });
     var cb = function (r) {
       st.busy = false;
