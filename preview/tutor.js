@@ -63,7 +63,7 @@
   (function blinkLoop() {   // 2.5–5.5 секунд тутамд нүдээ анина (ярьж байхад ч)
     g.setTimeout(function () { if (root && doc.querySelector('.cr-eye') && eyeNow !== 'happy') eyeFlash('shut', 140); blinkLoop(); }, 2500 + Math.random() * 3000);
   })();
-  var USER_MOOD = '';
+  var USER_MOOD = '', END_FACE = false;
   function moodOf(t) { t = String(t || '').toLowerCase(); if (/\b(sad|tired|sick|bad|angry|bored|sorry|lost|cry|miss|hard|difficult|worried|scared|alone)\b|don't know|can't/.test(t)) return 'care'; if (/\b(happy|great|love|like|fun|good|won|win|excited|birthday|holiday|nice|cool|best)\b/.test(t)) return 'laugh'; if (/\?\s*$/.test(t)) return 'think'; return 'smile'; }
   function react(t, f) { USER_MOOD = f ? ({ happy: 'laugh', sad: 'care', unsure: 'care', neutral: 'smile' })[f] || 'smile' : moodOf(t); var e = USER_MOOD === 'care' ? 'care' : USER_MOOD === 'laugh' ? 'happy' : USER_MOOD === 'think' ? 'brow' : 'soft'; eyes(e); head(USER_MOOD === 'care' ? 'tilt' : 'nod', 900); if (USER_MOOD === 'laugh') mouth('smile'); }
   (function lifeLoop() {   // v4.16 (эзэн 17:49 «сонсож байхдаа хөдөлгөөнгүй»): сонсох, бодох, хүлээх үеийн амьд хөдөлгөөн
@@ -71,11 +71,10 @@
       try {
         if (root && doc.querySelector('#tu-call .cr-eye') && !lip) {
           var k = Math.random();
-          if (st.rec) {
-            if (k < 0.35) head('nod', 420); else if (k < 0.65) head(Math.random() < 0.5 ? 'tl' : 'tr', 1400);
-            if (Math.random() < 0.55) eyes(['soft', 'brow', '', 'soft', 'happy'][Math.floor(Math.random() * 5)]);
-            if (Math.random() < 0.25) { mouth('smile'); g.setTimeout(function () { if (st.rec && !lip) mouth('rest'); }, 1500); }
-          } else if (st.busy) { eyes(k < 0.6 ? 'up' : 'soft'); head(k < 0.5 ? 'tilt' : 'tr', 1300); }
+          if (st.rec) {   // v4.18: сонсож байхдаа толгой дохиж, бага зэрэг инээмсэглэнэ
+            if (k < 0.55) head('nod', 420); else if (k < 0.8) head(Math.random() < 0.5 ? 'tl' : 'tr', 1400);
+            mouth('smile'); eyes(Math.random() < 0.8 ? 'soft' : '');
+          } else if (st.busy) { mouth('rest'); eyes(k < 0.6 ? 'up' : 'soft'); head(k < 0.5 ? 'tilt' : 'tr', 1300); }
           else if (k < 0.35) { head(Math.random() < 0.5 ? 'tl' : 'tr', 1500); if (Math.random() < 0.4) eyeFlash(Math.random() < 0.5 ? 'brow' : 'soft', 900); }
         }
       } catch (x) {}
@@ -191,7 +190,8 @@
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700); if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
+    if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700);
+      if (had && END_FACE) { END_FACE = false; mouth('laugh'); eyes('happy'); head('nod', 500); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes('soft'); } }, 1400); return; } if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) glInit();
     if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
@@ -285,7 +285,8 @@
       try { if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
       var mime = pickMime(), mr; try { mr = mime ? new MR(stream, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MR(stream); } catch (e) { try { mr = new MR(stream); } catch (e2) { kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); return; } }
       var R = { mr: mr, chunks: [], send: true, t0: Date.now(), heard: false, last: Date.now(), timer: null, max: 0, dead: false };
-      st.rec = R; $('tu-call').className = 'tu-call listening'; setState('listen'); micLabel(true); status('Ярьж дуусаад «Илгээх» товч дарна уу. Түр чимээгүй болоход ч өөрөө илгээнэ.');
+      st.rec = R; $('tu-call').className = 'tu-call listening'; mouth('smile'); eyes('soft'); head('nod', 420);   // сонсож эхлэхдээ инээмсэглэж дохино
+      setState('listen'); micLabel(true); status('Ярьж дуусаад «Илгээх» товч дарна уу. Түр чимээгүй болоход ч өөрөө илгээнэ.');
       mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
       mr.onstop = function () {
         micStop();   // iPhone: микрофон нээлттэй байхад дуу чихний жижиг чанга яригч руу шилжиж намсдаг (эзэн 15:32) — бичлэг бүрийн дараа хаана
@@ -455,7 +456,7 @@
     if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
     var cards = $('tu-cards'); if (!cards) return;
     cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 3 минут дууслаа', '<p lang="en">' + esc(TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 3 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (pay ? '<a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Гишүүн болох</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
-    setState('speak'); say(TRIAL_CLOSE, function () { setState('end'); });
+    setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(TRIAL_CLOSE, function () { setState('end'); });
   }
   /* ---------- дуудлага ---------- */
   function clock() {
@@ -534,10 +535,14 @@
     cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = (st.iosHint && !st.stats.turns) ? st.iosHint : '';
     st.pcm = r.pcm || null; st.pcmFor = r.reply; st.pcmRate = r.rate || 24000;
     setState('speak');
+    var first = !st.hist.some(function (x) { return x.r === 'me'; });
     AI_MOOD = MOOD_MAP[r.mood] || '';
+    if (first && !/^(laugh|surprise)$/.test(AI_MOOD)) AI_MOOD = 'smile';   // v4.18 (эзэн 18:30): яриа эхлэхэд эелдгээр инээмсэглэнэ
+    END_FACE = !!(r.end || r.trialEnd);   // яриа дуусахад инээгээд дуусгана
+    if (first) { mouth('smile'); eyes('soft'); head('nod', 500); }
     say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
-      if (r.end) { setState('end'); g.setTimeout(hang, 900); return; }
+      if (r.end) { setState('end'); g.setTimeout(hang, 1900); return; }
       setState(r.retry ? 'retry' : 'ready');
       if (!recOk()) { kb(true); return; }
       if (st.auto) listen();
