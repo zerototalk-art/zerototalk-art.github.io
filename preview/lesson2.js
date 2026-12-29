@@ -5554,8 +5554,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             return '<button type="button" class="v3-wd' + (bad ? ' wrong' : '') + '" data-a="v3-word" data-k="' + esc(key) + '" data-v="' + esc(c) + '"' + (bad ? ' disabled' : '') + '>' + esc(t) + '</button>';
           }).join(' ') + '</div>';
         } else {
+          var apos = v3APos(it, toks);
           h += '<p class="v3-fxdone" lang="en">' + toks.map(function (t, j) {
             var c = v3Clean(t);
+            if (apos[j]) return '<s class="v3-del">' + esc(t) + '</s>';
             if (c !== it.a) return esc(t);
             var rep = fix && fix.word ? '<ins class="v3-ins">' + esc(t.replace(c, fix.word)) + '</ins>' : '';
             return '<s class="v3-del">' + esc(t) + '</s>' + (rep ? ' ' + rep : '');
@@ -5584,6 +5586,12 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     // Олдохгүй бол зөвхөн буруу үгийг зураасаар дарж, тайлбар (why) засварыг хэлнэ.
     function v3Toks(s) {   // монгол үг «#» болж үлдэнэ: англи үгсийн хөрш нь жинхэнэ хөрш байна
       return String(s || '').replace(/\*\*/g, ' ').replace(/…/g, ' … ').split(/\s+/).filter(Boolean).map(function (x) { var c = v3Clean(x); return /^[A-Za-z][A-Za-z']*$/.test(c) ? c : '#'; });
+    }
+    function v3APos(it, toks) {   // fix15: олон үгтэй хариултын байрлал
+      var A = String(it.a || '').trim().split(/\s+/).map(v3Clean), C = toks.map(v3Clean), r = {};
+      if (A.length < 2) return r;
+      for (var i = 0; i + A.length <= C.length; i++) { var ok = true; for (var j = 0; j < A.length; j++) if (C[i + j] !== A[j]) { ok = false; break; } if (ok) { for (j = 0; j < A.length; j++) r[i + j] = 1; return r; } }
+      return r;
     }
     function v3FixOf(it, sent) {
       var O = sent.split(/\s+/), oc = O.map(function (x) { return v3Clean(x).toLowerCase(); }), w = oc.indexOf(String(it.a).toLowerCase());
@@ -5617,7 +5625,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     };
     ACT['v3-word'] = function (b) {
       var key = b.getAttribute('data-k'), it = R.items[key], s = S(key); if (!it || s.done) return;
-      var v = b.getAttribute('data-v'), ok = v === it.a;
+      var v = b.getAttribute('data-v'), ok = v === it.a || (/\s/.test(String(it.a || '').trim()) && String(it.a).trim().split(/\s+/).map(v3Clean).indexOf(v) >= 0);
       if (ok) { s.ok = true; s.done = true; }
       else { if (s.wrong.indexOf(v) < 0) s.wrong.push(v); s.tries++; if (s.tries >= maxTries()) { s.reveal = true; s.done = true; } }
       v3Tick(ok);
