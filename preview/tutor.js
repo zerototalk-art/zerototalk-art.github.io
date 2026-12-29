@@ -54,7 +54,7 @@
   /* v4.11 (эзэн 12-29 17:00 «сэтгэл хөдлөл олон, ам хурдан хөдлөөд байна»): ам үе (syllable) бүрт нэг л хэлбэр, хамгийн богино 80 мс, секундэд ~4–5 хэлбэр;
      нүд/хөмсөг амнаас тусдаа давхарга (7 төрх) — ярьж байхдаа ч инээмсэглэх, гайхах, бодох, хөмсөг өргөх, өрөвдөх; толгой дохих, хазайх. */
   var EYE_HAVE = { soft: 1, happy: 1, wide: 1, up: 1, shut: 1, brow: 1, care: 1 };
-  var EMO_EYE = { smile: 'soft', laugh: 'happy', surprise: 'wide', think: 'brow', care: 'care', brow: 'brow', rest: '' };
+  var EMO_EYE = { smile: 'soft', laugh: 'happy', surprise: 'wide', think: 'soft', care: 'care', brow: 'soft', rest: '' };   // v4.21 (эзэн 18:45): дээш харах, хөмсөг өргөхгүй
   var eyeNow = '', eyeHold = 0;
   function eyes(k) { eyeNow = k || ''; if (eyeHold > Date.now()) return; eyeSet(eyeNow); }
   function eyeSet(k) { var es = root ? doc.querySelectorAll('.cr-eye') : []; for (var i = 0; i < es.length; i++) es[i].setAttribute('class', 'cr-eye' + (es[i].getAttribute('data-e') === k ? ' on' : '')); }
@@ -65,7 +65,7 @@
   })();
   var USER_MOOD = '', END_FACE = false;
   function moodOf(t) { t = String(t || '').toLowerCase(); if (/\b(sad|tired|sick|bad|angry|bored|sorry|lost|cry|miss|hard|difficult|worried|scared|alone)\b|don't know|can't/.test(t)) return 'care'; if (/\b(happy|great|love|like|fun|good|won|win|excited|birthday|holiday|nice|cool|best)\b/.test(t)) return 'laugh'; if (/\?\s*$/.test(t)) return 'think'; return 'smile'; }
-  function react(t, f) { USER_MOOD = f ? ({ happy: 'laugh', sad: 'care', unsure: 'care', neutral: 'smile' })[f] || 'smile' : moodOf(t); var e = USER_MOOD === 'care' ? 'care' : USER_MOOD === 'laugh' ? 'happy' : USER_MOOD === 'think' ? 'brow' : 'soft'; eyes(e); head(USER_MOOD === 'care' ? 'tilt' : 'nod', 900); if (USER_MOOD === 'laugh') mouth('smile'); }
+  function react(t, f) { USER_MOOD = f ? ({ happy: 'laugh', sad: 'care', unsure: 'care', neutral: 'smile' })[f] || 'smile' : moodOf(t); var e = USER_MOOD === 'care' ? 'care' : USER_MOOD === 'laugh' ? 'happy' : 'soft'; eyes(e); head('nod', 900); if (USER_MOOD === 'laugh') mouth('smile'); }
   (function lifeLoop() {   // v4.20: удаан, зорилготой, давтамж багатай сонсох/бодох хөдөлгөөн
     g.setTimeout(function () {
       try {
@@ -79,12 +79,11 @@
             eyes('soft');
           } else if (st.busy) {
             mouth('rest');
-            if (k < 0.28) { eyes('up'); head('tilt', 1000); }
-            else eyes('soft');
+            eyes('soft'); if (k < 0.3) head('nod', 520);
           } else if (k < 0.18) {
             head(Math.random() < 0.5 ? 'tl' : 'tr', 1100);
           } else if (k < 0.25) {
-            eyeFlash('brow', 650);
+            head('nod', 520);
           }
         }
       } catch (x) {}
@@ -92,7 +91,7 @@
     }, 2600 + Math.random() * 2200);
   })();
   var AI_MOOD = '';   // v4.17 (эзэн 18:20 «утгаасаа хамаарч»): сервер (Gemini) хариултын утгаас Кристагийн нүүрийг сонгоно; түлхүүр үг байхгүй өгүүлбэрт энэ нь үндсэн
-  var MOOD_MAP = { smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'think', care: 'care', interest: 'brow', calm: 'rest' };
+  var MOOD_MAP = { smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'smile', care: 'care', interest: 'smile', calm: 'smile' };
   function emoOf(t) { return emoKw(t) || AI_MOOD || 'smile'; }
   function emoKw(t) {   // Кристагийн хэлсэн үгнээс сэтгэл хөдлөл (түлхүүр үг)
     t = String(t || '');
@@ -100,7 +99,7 @@
     if (/\b(wow|really\?|no way|what a surprise|oh!)/i.test(t)) return 'surprise';
     if (/\b(sorry|not quite|almost|don't worry|no problem|try again|mistake|careful|hmm)\b/i.test(t)) return 'care';
     if (/\b(great|well done|excellent|perfect|good job|wonderful|amazing|awesome|nice|fantastic|brilliant|exactly|correct|that's right|beautiful|congratulations)\b/i.test(t)) return 'smile';
-    if (/\?\s*$/.test(t)) return AI_MOOD === 'care' ? 'care' : 'think';
+    if (/\?\s*$/.test(t)) return AI_MOOD === 'care' ? 'care' : 'smile';
     return '';
   }
   var EMPH = /^(really|very|so|great|wow|important|remember|exactly|now|why|what|how|never|always|best|love|amazing|perfect|yes|no)$/i;
@@ -163,7 +162,7 @@
       for (var j = 0; j < len; j++) pos[i0 + j] = t + j * per;
       if (m[1]) {
         var w = m[1].toLowerCase().replace(/'/g, ''), parts = w.match(/[aeiouy]+|[^aeiouy]+/g) || [];
-        if (EMPH.test(w)) ev.push({ t: t, k: 'brow' }); if (NOD.test(w)) ev.push({ t: t, k: 'nod' });
+        if (NOD.test(w)) ev.push({ t: t, k: 'nod' });
         var vi = 0, wa = FW.test(w) ? 0.6 : EMPH.test(w) ? 1.25 : 1, wm = emAt(i0);
         parts.forEach(function (p, pi) {
           var d = p.length * per, v;
@@ -201,7 +200,7 @@
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
     if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700);
-      if (had && END_FACE) { END_FACE = false; mouth('laugh'); eyes('happy'); head('nod', 500); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes('soft'); } }, 1400); return; } if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
+      if (had && END_FACE) { END_FACE = false; mouth('laugh'); eyes('happy'); head('nod', 500); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes('soft'); } }, 1400); return; } if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) glInit();
     if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
@@ -210,7 +209,7 @@
         var x = P.ev[lip.ei++];
         if (x.k === 'brow') eyeFlash(eyeNow === 'happy' ? 'happy' : 'brow', 450);
         else if (x.k === 'nod') head('nod', 420);
-        else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || ''); head(x.e === 'think' ? 'tilt' : (Math.random() < 0.5 ? 'tl' : 'tr'), 1600); }
+        else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || 'soft'); head('nod', 520); }
       }
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
