@@ -191,4 +191,4 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .cr-face.gl .cr-wave{display:none}
 /* v4.17 (12-29 18:13): хүүхэлдэйн дүр — нүдний давхаргын байрлал, кадр хурдан солигдоно */
 .cr-face img.cr-eye{left:28.125%;top:23.4375%;width:46.09375%;height:31.25%}
-.cr-face img.mia-m{transition:opacity .05s linear}
+.cr-face img.mia-m{transition:opacity .08s ease-in-out}

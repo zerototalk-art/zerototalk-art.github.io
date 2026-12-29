@@ -175,7 +175,7 @@
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) { p.e += r.d; if (r.a > (p.a || 0)) p.a = r.a; } else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e, a: r.a, m: r.m }); tt += r.d; });
     var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
-      var bi = -1, bd = 90;
+      var bi = -1, bd = 130;   // v4.19 (эзэн 18:31 «ам арай хурдан, дундаж»)
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
       if (bi < 0) break;
       var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
