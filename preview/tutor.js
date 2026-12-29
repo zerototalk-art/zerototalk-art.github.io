@@ -184,7 +184,7 @@
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) { p.e += r.d; if (r.a > (p.a || 0)) p.a = r.a; } else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e, a: r.a, m: r.m }); tt += r.d; });
     var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
-      var bi = -1, bd = 130;   // v4.19 (эзэн 18:31 «ам арай хурдан, дундаж»)
+      var bi = -1, bd = 165;   // v4.19 (эзэн 18:31 «ам арай хурдан, дундаж»)
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
       if (bi < 0) break;
       var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
@@ -196,13 +196,16 @@
     for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: 'rest', s: X.s, e: mid, a: X.a, m: X.m }, { v: X.v, s: mid, e: X.e, a: X.a, m: X.m }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
     return { segs: out, pos: pos, end: t, ev: ev };
   }
+  /* v4.23 (эзэн 18:54, Praktika-ийн бичлэг): ярих үед үг нүүрний доор хэсэг хэсгээр, хүүхдийн хэлсэн нь ✓/✗-тэй */
+  function capSet(t, kind, mark) { var cs = root ? doc.querySelectorAll('#tu-call .cr-cap') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-cap' + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + esc(t); } }
+  function capChunks(text) { var out = [], cur = null, n = 0, re = /\S+/g, m; while ((m = re.exec(text))) { if (!cur) { cur = { i: m.index, t: '' }; n = 0; } cur.t += (cur.t ? ' ' : '') + m[0]; n++; if (n >= 5 || /[.,!?;:]$/.test(m[0])) { out.push(cur); cur = null; } } if (cur) out.push(cur); return out; }
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700);
+    if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) capSet(''); }, 900); g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700);
       if (had && END_FACE) { END_FACE = false; mouth('laugh'); eyes('happy'); head('nod', 500); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes('soft'); } }, 1400); return; } if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) glInit();
-    if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
+    if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0, ch: capChunks(String(text)), ci: -1 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
       if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
       while (lip.ei < P.ev.length && P.ev[lip.ei].t <= e) {   // нүд, толгойн үйл явдал
@@ -211,6 +214,7 @@
         else if (x.k === 'nod') head('nod', 420);
         else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || 'soft'); head('nod', 520); }
       }
+      if (lip.ch) { var cj = 0; for (var c2 = 0; c2 < lip.ch.length; c2++) if ((P.pos[lip.ch[c2].i] || 0) <= e) cj = c2; if (cj !== lip.ci) { lip.ci = cj; capSet(lip.ch[cj].t, ''); } }   // хадмал
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg && GLX.ok && sg.v !== 'emo') { mouth(sg.v); var t0 = VT[sg.v] || VT.rest, mb = sg.m === 'smile' || sg.m === 'laugh' ? 0.45 : sg.m === 'care' ? -0.25 : 0.1; GLX.t = [t0[0] * (sg.a || 1), t0[1], Math.max(-0.4, Math.min(1.3, t0[2] + mb))]; return; }   // v4.16: үг бүр өөр хэмжээгээр, баярласан бол инээмсэглэж ярина
@@ -349,7 +353,7 @@
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
     var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="295" height="200">'; }).join('');
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-cap" aria-hidden="true"></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
@@ -549,13 +553,14 @@
     if (first && !/^(laugh|surprise)$/.test(AI_MOOD)) AI_MOOD = 'smile';   // v4.18 (эзэн 18:30): яриа эхлэхэд эелдгээр инээмсэглэнэ
     END_FACE = !!(r.end || r.trialEnd);   // яриа дуусахад инээгээд дуусгана
     if (first) { mouth('smile'); eyes('soft'); head('nod', 500); }
-    say(r.reply, function () {
+    if (heard) capSet(heard, 'me', r.fix && !r.retryOk ? 'no' : 'ok');   // хүүхдийн хэлсэн үг ✓/✗
+    g.setTimeout(function () { say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
       if (r.end) { setState('end'); g.setTimeout(hang, 1900); return; }
       setState(r.retry ? 'retry' : 'ready');
       if (!recOk()) { kb(true); return; }
       if (st.auto) listen();
-    });
+    }); }, heard ? 1100 : 0);
   }
   function turnData(o) { o = base(o); o.hist = st.hist.slice(); if (st.expect) { o.expect = st.expect; o.tries = st.tries; } return o; }
   function sendAudio(b64, mime) {
