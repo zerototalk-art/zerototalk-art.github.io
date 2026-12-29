@@ -51,45 +51,86 @@
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
   var EMO = 'rest';   // ярианы завсар, төгсгөлд харагдах нүүр
+  /* v4.11 (эзэн 12-29 17:00 «сэтгэл хөдлөл олон, ам хурдан хөдлөөд байна»): ам үе (syllable) бүрт нэг л хэлбэр, хамгийн богино 80 мс, секундэд ~4–5 хэлбэр;
+     нүд/хөмсөг амнаас тусдаа давхарга (7 төрх) — ярьж байхдаа ч инээмсэглэх, гайхах, бодох, хөмсөг өргөх, өрөвдөх; толгой дохих, хазайх. */
+  var EYE_HAVE = { soft: 1, happy: 1, wide: 1, up: 1, shut: 1, brow: 1, care: 1 };
+  var EMO_EYE = { smile: 'soft', laugh: 'happy', surprise: 'wide', think: 'brow', care: 'care', rest: '' };
+  var eyeNow = '', eyeHold = 0;
+  function eyes(k) { eyeNow = k || ''; if (eyeHold > Date.now()) return; eyeSet(eyeNow); }
+  function eyeSet(k) { var es = root ? doc.querySelectorAll('.cr-eye') : []; for (var i = 0; i < es.length; i++) es[i].setAttribute('class', 'cr-eye' + (es[i].getAttribute('data-e') === k ? ' on' : '')); }
+  function eyeFlash(k, ms) { eyeSet(k); eyeHold = Date.now() + ms; g.setTimeout(function () { if (eyeHold <= Date.now()) eyeSet(eyeNow); }, ms + 10); }
+  function head(cls, ms) { var h = root ? doc.querySelector('.cr-hd') : null; if (!h) return; h.setAttribute('class', 'cr-hd ' + cls); if (ms) g.setTimeout(function () { if (h.getAttribute('class') === 'cr-hd ' + cls) h.setAttribute('class', 'cr-hd'); }, ms); }
+  (function blinkLoop() {   // 2.5–5.5 секунд тутамд нүдээ анина (ярьж байхад ч)
+    g.setTimeout(function () { if (root && doc.querySelector('.cr-eye') && eyeNow !== 'happy') eyeFlash('shut', 140); try { if (st.rec && Math.random() < 0.6) { head('nod', 420); eyes('soft'); } } catch (x) {} blinkLoop(); }, 2500 + Math.random() * 3000);
+  })();
   function emoOf(t) {   // Кристагийн хэлсэн үгнээс сэтгэл хөдлөл
     t = String(t || '');
     if (/\b(haha|ha ha|funny|joke|lol)\b/i.test(t)) return 'laugh';
     if (/\b(wow|really\?|no way|what a surprise|oh!)/i.test(t)) return 'surprise';
+    if (/\b(sorry|not quite|almost|don't worry|no problem|try again|mistake|careful|hmm)\b/i.test(t)) return 'care';
     if (/\b(great|well done|excellent|perfect|good job|wonderful|amazing|awesome|nice|fantastic|brilliant|exactly|correct|that's right|beautiful|congratulations)\b/i.test(t)) return 'smile';
     if (/\?\s*$/.test(t)) return 'think';
     return 'smile';
   }
-  function letterVis(c, n) {   // 26 үсэг → амны 10 хэлбэр
-    if ((c === 't' && n === 'h') || c === 'l') return 'l';
-    if ((c === 's' || c === 'c') && n === 'h') return 'sh';
-    if (/[ai]/.test(c)) return 'ah'; if (/[ey]/.test(c)) return 'ee'; if (c === 'o') return 'oh'; if (/[uwq]/.test(c)) return 'oo';
-    if (/[mbp]/.test(c)) return 'mbp'; if (/[fv]/.test(c)) return 'fv'; if (/[rj]/.test(c)) return 'sh';
-    if (/[cdgknstxzh]/.test(c)) return 'cdg'; return 'rest';
-  }
-  function lipPlan(text, rate) {   // бичвэрээс амны дараалал: үсэг бүрт ойролцоо хугацаа (секундэд ~14 үсэг × хурд)
-    var per = 1000 / (14 * (rate || 0.9)), segs = [], pos = [], t = 0, s = String(text || '');
-    for (var i = 0; i < s.length; i++) {
-      var c = s.charAt(i).toLowerCase(), n = s.charAt(i + 1).toLowerCase(), v, d = per;
-      pos[i] = t;
-      if (/[.!?]/.test(c)) { v = 'emo'; d = per * 4; } else if (/[,;:\u2014-]/.test(c)) { v = 'rest'; d = per * 2.5; } else if (/\s/.test(c)) { v = 'rest'; d = per * 0.5; }
-      else if (/[a-z]/.test(c)) { v = letterVis(c, n); if ((v === 'l' && c === 't') || v === 'sh' && /[sc]/.test(c)) { pos[i + 1] = t; i++; } }
-      else { v = 'rest'; d = per * 0.5; }
-      var last = segs[segs.length - 1]; if (last && last.v === v) last.e += d; else segs.push({ v: v, s: t, e: t + d });
-      t += d;
+  var EMPH = /^(really|very|so|great|wow|important|remember|exactly|now|why|what|how|never|always|best|love|amazing|perfect|yes|no)$/i;
+  var NOD = /^(yes|yeah|right|good|great|exactly|correct|perfect|ok|okay|sure|done)$/i;
+  function vowVis(g0) { var c = g0.charAt(0); return c === 'o' ? (g0 === 'oo' ? 'oo' : 'oh') : c === 'u' ? 'oo' : (c === 'e' || c === 'y' || g0 === 'i') ? 'ee' : 'ah'; }
+  function lipPlan(text, rate) {   // үгийг үе үеэр нь: эгшгийн бүлэг = ам нээх, m/b/p = уруул нийлэх, f/v = доод уруул
+    var per = 1000 / (13 * (rate || 0.9)), s = String(text || ''), pos = [], raw = [], ev = [], t = 0, sent = 0;
+    var re = /([A-Za-z']+)|([.!?]+)|([,;:\u2014-]+)|(\s+)|([^A-Za-z\s.!?,;:\u2014-]+)/g, m;
+    while ((m = re.exec(s))) {
+      var i0 = m.index, len = m[0].length;
+      for (var j = 0; j < len; j++) pos[i0 + j] = t + j * per;
+      if (m[1]) {
+        var w = m[1].toLowerCase().replace(/'/g, ''), parts = w.match(/[aeiouy]+|[^aeiouy]+/g) || [];
+        if (EMPH.test(w)) ev.push({ t: t, k: 'brow' }); if (NOD.test(w)) ev.push({ t: t, k: 'nod' });
+        parts.forEach(function (p, pi) {
+          var d = p.length * per, v;
+          if (/^[aeiouy]+$/.test(p) && !(p === 'y' && pi === 0)) v = vowVis(p);
+          else if (/[mbp]/.test(p)) v = 'mbp'; else if (/[fv]/.test(p)) v = 'fv';
+          else if (pi === 0 && /^(th|l)/.test(p)) v = 'l'; else if (/sh|ch|^r|^j/.test(p)) v = 'sh';
+          else v = (p.length >= 2 || (pi > 0 && pi < parts.length - 1)) ? 'cdg' : '';   // эгшиг хоорондын гийгүүлэгч: хагас нээлттэй; ганц эхний/төгсгөлийн үсэг хөршид нийлнэ
+          raw.push({ v: v, d: d });
+        });
+        t += len * per;
+      } else if (m[2]) { var sub = s.slice(sent, i0 + len); raw.push({ v: 'emo', d: per * 4, e: emoOf(sub) }); ev.push({ t: t + per * 4, k: 'sent', e: emoOf(s.slice(i0 + len)) }); sent = i0 + len; t += per * 4; }
+      else if (m[3]) { raw.push({ v: 'rest', d: per * 2.5 }); t += per * 2.5; }
+      else if (m[4]) { raw.push({ v: '', d: per * 0.6 }); t += per * 0.6; }
+      else { raw.push({ v: '', d: len * per * 0.5 }); t += len * per * 0.5; }
     }
-    var sm = [];   // v4.10 (эзэн 16:57 «зардалгүй»): ам жигд хөдөлнө
-    segs.forEach(function (g0) { var p = sm[sm.length - 1]; if (p && p.v !== 'emo' && (p.v === g0.v || (g0.v === 'rest' && g0.e - g0.s < 60))) p.e = g0.e; else sm.push({ v: g0.v, s: g0.s, e: g0.e }); });   // үгийн хоорондох богино завсрыг өмнөх хэлбэрт нийлүүлнэ
-    return { segs: sm, pos: pos, end: t };
+    pos[s.length] = t;
+    var segs = [], tt = 0;   // хэлбэргүй хэсгийг өмнөх хэлбэрт, 110 мс-ээс богиныг хөршид нь нийлүүлнэ
+    raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) p.e += r.d; else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e }); tt += r.d; });
+    var PRI = { mbp: 4.5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, l: 3, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
+    for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
+      var bi = -1, bd = 130;
+      for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
+      if (bi < 0) break;
+      var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
+      if (L0 && L0.v !== 'emo' && (!R0 || R0.v === 'emo' || (L0.e - L0.s) <= (R0.e - R0.s))) tg = bi - 1; else if (R0 && R0.v !== 'emo') tg = bi + 1;
+      if (tg === null) { out[bi].e = out[bi].s + 130; continue; }
+      var A = out[Math.min(bi, tg)], B = out[Math.max(bi, tg)];
+      out.splice(Math.min(bi, tg), 2, { v: (PRI[B.v] || 0) > (PRI[A.v] || 0) ? B.v : A.v, s: A.s, e: B.e });
+    }
+    for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: X.v === 'mbp' ? 'ah' : 'cdg', s: X.s, e: mid }, { v: X.v, s: mid, e: X.e }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
+    return { segs: out, pos: pos, end: t, ev: ev };
   }
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { var had = !!lip; lip = null; if (!had) return mouth('rest'); mouth(EMO); g.setTimeout(function () { if (!lip) mouth(EMO === 'think' ? 'think' : 'rest'); }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
-    if (text != null) lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0 };
+    if (!on) { var had = !!lip; lip = null; if (!had) { eyes(''); return mouth('rest'); } mouth(EMO === 'care' ? 'rest' : EMO); eyes(EMO === 'care' ? 'care' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
+    if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
       if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
+      while (lip.ei < P.ev.length && P.ev[lip.ei].t <= e) {   // нүд, толгойн үйл явдал
+        var x = P.ev[lip.ei++];
+        if (x.k === 'brow') eyeFlash(eyeNow === 'happy' ? 'happy' : 'brow', 450);
+        else if (x.k === 'nod') head('nod', 420);
+        else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || ''); head(x.e === 'think' ? 'tilt' : (Math.random() < 0.5 ? 'tl' : 'tr'), 1600); }
+      }
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
-      if (sg) mouth(sg.v === 'emo' ? EMO : sg.v); else { lip.k++; mouth(lip.k % 4 < 2 ? 'small' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
+      if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
+      else { lip.k++; mouth(lip.k % 8 < 4 ? 'ah' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
   }
   /* v4.9 (эзэн 12-29 16:40 «хамгийн оновчтой арга»): Simli — хариулт бүрт үгтэйгээ тохирсон бодит ярьдаг нүүр.
@@ -220,7 +261,8 @@
   }
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in">' + im + '<img class="cr-blink" src="icons/crysta_blink.webp" alt="" width="640" height="640"></div></div>';
+    var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="320" height="170">'; }).join('');
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + ey + '</div></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
