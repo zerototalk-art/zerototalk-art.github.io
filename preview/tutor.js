@@ -282,6 +282,7 @@
     doc.body.appendChild(c); doc.body.style.overflow = 'hidden';
     var vv = g.visualViewport; st.vvf = function () { var el = $('tu-call'); if (el && vv) { el.style.height = vv.height + 'px'; el.style.top = vv.offsetTop + 'px'; el.style.bottom = 'auto'; } }; if (vv) { vv.addEventListener('resize', st.vvf); vv.addEventListener('scroll', st.vvf); }   // утасны гар гарахад карт харагдана (эзний PDF II.3)
     st.t0 = Date.now(); st.tick = g.setInterval(clock, 1000);
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent || '')) { var ios = $('tu-st'); st.iosHint = 'Кристагийн дуу сонсогдохгүй бол утасныхаа дуугүй горимыг унтраагаад, дууг чангалаарай.'; if (ios) ios.textContent = st.iosHint; }   // v4.7 (эзэн 12-29 16:01): iPhone дуугүй горимд хөтчийн хоолой гардаггүй
     $('tu-mic').onclick = function () { if (st.rec) stopRec(true); else { st.auto = true; listen(); } };
     $('tu-hang').onclick = hang;
     $('tu-kbb').onclick = function () { var k = $('tu-kb'); kb(!/on/.test(k.className)); };
@@ -330,7 +331,7 @@
     h += card('tu-kq', 'Криста', '<p class="tu-en" lang="en">' + esc(r.reply) + ' <button type="button" class="tu-ib" data-say="' + esc(r.reply) + '" aria-label="Дахин сонсох">▶</button></p>' + (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p><button type="button" class="tu-tr" id="tu-trb">Орчуулга</button>' : ''));
     if (r.retry) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';
     else if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-skipw"><button type="button" class="tu-hintb" id="tu-hint">💡 Санаа авах</button></p><div id="tu-ideas" hidden><p class="tu-say">Ингэж хариулж болно:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
-    cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = '';
+    cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = (st.iosHint && !st.stats.turns) ? st.iosHint : '';
     setState('speak');
     say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
