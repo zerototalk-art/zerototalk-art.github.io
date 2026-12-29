@@ -31,17 +31,17 @@
 
   var MSG = {
     queued: 'Таны бичлэгийг хүлээн авлаа. Хиймэл оюун одоо завгүй байна. 1 цагийн дотор шалгана. Хариу энэ хичээлийн хуудсанд гарна. Энэ хооронд дараагийн хичээлээ үргэлжлүүлж болно.',
-    failed: 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийгээд илгээж болно. Эсвэл жишээг сонсоод өөрөө харьцуулж шалгана уу.',
-    net: 'Интернэт холболтоо шалгаад дахин илгээнэ үү.',
-    server: 'Цахим хуудас түр ажиллахгүй байна. Түр хүлээгээд дахин илгээнэ үү.',
-    auth: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрсний дараа бичлэгээ дахин илгээнэ үү.',
-    norec: 'Илгээх бичлэг байхгүй байна. Эхлээд бичлэг хийнэ үү.',
-    big: 'Бичлэг хэт урт байна. Арай богино ярьж дахин бичлэг хийнэ үү.',
-    read: 'Бичлэгийг уншиж чадсангүй. Дахин бичлэг хийнэ үү.',
-    sendFail: 'Илгээж чадсангүй. Дахин илгээнэ үү.',
-    wait: 'Хиймэл оюун таны бичлэгийг шалгаж байна. 30 секунд орчим хүлээнэ үү.',
-    slow: 'Шалгах ажил удаж байна. Хуудсаа хаалгүй түр хүлээнэ үү.',
-    playFail: 'Дуу тоглуулж чадсангүй. Утасныхаа дууг чангалаад дахин дарна уу.',
+    failed: 'Хиймэл оюун энэ бичлэгийг шалгаж чадсангүй. Дахин бичлэг хийгээд илгээж болно. Эсвэл жишээг сонсоод өөрөө харьцуулж шалгаарай.',
+    net: 'Интернэт холболтоо шалгаад дахин илгээгээрэй.',
+    server: 'Сервер түр ажиллахгүй байна. Түр хүлээгээд дахин илгээгээрэй.',
+    auth: 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрсний дараа бичлэгээ дахин илгээгээрэй.',
+    norec: 'Илгээх бичлэг байхгүй байна. Эхлээд бичлэг хийгээрэй.',
+    big: 'Бичлэг хэт урт байна. Арай богино ярьж дахин бичлэг хийгээрэй.',
+    read: 'Бичлэгийг уншиж чадсангүй. Дахин бичлэг хийгээрэй.',
+    sendFail: 'Илгээж чадсангүй. Дахин илгээгээрэй.',
+    wait: 'Хиймэл оюун таны бичлэгийг шалгаж байна. 30 секунд орчим хүлээгээрэй.',
+    slow: 'Шалгах ажил удаж байна. Хуудсаа хаалгүй түр хүлээгээрэй.',
+    playFail: 'Дуу тоглуулж чадсангүй. Утасныхаа дууг чангалаад дахин дараарай.',
     playing: 'Тоглуулж байна… (дарвал зогсоно)'
   };
 
@@ -122,24 +122,24 @@
   /* ---------------- Загвар (CSS нэг удаа) ---------------- */
   var BTN = '.ztr-box button,.ztr-box .ztr-btn,.ztr-inl button';
   var CSS = '.ztr-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(8,14,32,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}' +
-    '.ztr-box{background:var(--card,#fff);color:var(--ink,#14213D);width:100%;max-width:560px;max-height:100%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));font:16px/1.5 Montserrat,system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.25)}' +
+    '.ztr-box{background:var(--card,#fff);color:var(--ink,#1E2140);width:100%;max-width:560px;max-height:100%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));font:16px/1.5 Montserrat,system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.25)}' +
     '.ztr-full{align-items:stretch}.ztr-full .ztr-box{border-radius:0;max-width:none;min-height:100%;padding-top:calc(24px + env(safe-area-inset-top))}' +
     '.ztr-box h2{font-size:20px;margin:0 0 8px;line-height:1.25}.ztr-box p{margin:0 0 10px}' +
-    '.ztr-mute{color:#4A5468;font-size:14px}.ztr-ins{color:var(--ink,#14213D);font-size:16px}' +
-    BTN + '{font:inherit;font-size:16px;font-weight:600;min-height:48px;border-radius:14px;border:1px solid var(--line,#DCE3F2);background:var(--card,#fff);color:var(--ink,#14213D);padding:8px 14px;width:100%;margin:8px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}' +
+    '.ztr-mute{color:#55566E;font-size:14px}.ztr-ins{color:var(--ink,#1E2140);font-size:16px}' +
+    BTN + '{font:inherit;font-size:16px;font-weight:600;min-height:48px;border-radius:14px;border:1px solid var(--line,#E2E8F0);background:var(--card,#fff);color:var(--ink,#1E2140);padding:8px 14px;width:100%;margin:8px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}' +
     '.ztr-box button:disabled,.ztr-inl button:disabled{opacity:.6;cursor:default}' +
     '.ztr-box .ztr-pri,.ztr-inl .ztr-pri{background:var(--blue,#2563EB);border-color:var(--blue,#2563EB);color:#fff}.ztr-box .ztr-rec,.ztr-inl .ztr-rec{background:var(--coral,#FF5A36);border-color:var(--coral,#FF5A36);color:#fff}' +
     '.ztr-box .ztr-link,.ztr-inl .ztr-link{border:0;background:none;color:var(--blue-ink,#1D4ED8);text-decoration:underline;min-height:48px}' +
-    '.ztr-model{background:var(--soft,#E8EFFF);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:600}' +
+    '.ztr-model{background:var(--soft,#EFF4FF);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:600}' +
     '.ztr-time{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}' +
-    '.ztr-bar{height:8px;border-radius:4px;background:var(--line,#DCE3F2);overflow:hidden;margin:6px 0 12px}.ztr-bar i{display:block;height:100%;width:0;background:var(--coral,#FF5A36)}' +
-    '.ztr-lvl{height:14px;border-radius:7px;background:var(--line,#DCE3F2);overflow:hidden;margin:8px 0 4px}.ztr-lvl i{display:block;height:100%;width:0;background:var(--ok,#0F7A4F);transition:width .08s}' +
+    '.ztr-bar{height:8px;border-radius:4px;background:var(--line,#E2E8F0);overflow:hidden;margin:6px 0 12px}.ztr-bar i{display:block;height:100%;width:0;background:var(--coral,#FF5A36)}' +
+    '.ztr-lvl{height:14px;border-radius:7px;background:var(--line,#E2E8F0);overflow:hidden;margin:8px 0 4px}.ztr-lvl i{display:block;height:100%;width:0;background:var(--ok,#2E7D32);transition:width .08s}' +
     '.ztr-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral,#FF5A36);margin-right:8px;animation:ztrb 1s infinite}@keyframes ztrb{50%{opacity:.25}}' +
     '@media (prefers-reduced-motion:reduce){.ztr-dot{animation:none}.ztr-lvl i{transition:none}}' +
-    '.ztr-warn{background:var(--warn,#FFF1EC);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}.ztr-bad{color:var(--bad,#B42318)}.ztr-ok{color:var(--ok,#0F7A4F)}' +
-    '.ztr-wait{background:var(--soft,#E8EFFF);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}' +
+    '.ztr-warn{background:var(--warn,#FFF1EC);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}.ztr-bad{color:var(--bad,#B42318)}.ztr-calm{color:inherit}.ztr-how summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.ztr-ok{color:var(--ok,#2E7D32)}' +
+    '.ztr-wait{background:var(--soft,#EFF4FF);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}' +
     '.ztr-steps{margin:8px 0 14px;padding-left:22px;font-size:16px}.ztr-steps li{margin:6px 0}' +
-    '.ztr-url{width:100%;font:16px monospace;padding:8px;border-radius:10px;border:1px solid var(--line,#DCE3F2);box-sizing:border-box;margin:4px 0;-webkit-user-select:all;user-select:all}' +
+    '.ztr-url{width:100%;font:16px monospace;padding:8px;border-radius:10px;border:1px solid var(--line,#E2E8F0);box-sizing:border-box;margin:4px 0;-webkit-user-select:all;user-select:all}' +
     '.ztr-g{margin:8px 0}.ztr-g ul{margin:4px 0 10px;padding-left:20px}.ztr-score{font-size:30px;font-weight:800}';
   function ensureCss() {
     if (doc.getElementById('ztr-css')) return;
@@ -151,33 +151,47 @@
   // { msg, steps[] } — steps-ийг дугаартай жагсаалтаар харуулна
   function micErr(err, E) {
     var n = (err && (err.name || err.code)) || String(err || '');
-    if (n === 'insecure') return { msg: 'Энэ холбоосоор бичлэг хийх боломжгүй. Цахим хуудсыг «https://» гэж эхэлсэн хаягаар нээнэ үү.', steps: [] };
+    if (n === 'insecure') return { msg: 'Энэ холбоосоор бичлэг хийх боломжгүй. Цахим хуудсыг «https://» гэж эхэлсэн хаягаар нээгээрэй.', steps: [] };
     if (n === 'nomr' || n === 'nogum') {
-      if (E.inApp) return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome-оор' : E.ios ? 'Safari-аар' : 'Chrome эсвэл Safari-аар') + ' нээнэ үү.', steps: [] };
-      if (E.ios) return { msg: 'Таны iPhone-ы програм хангамж хуучин тул бичлэг хийх боломжгүй. Settings → General → Software Update хэсгээс шинэчилж болно. Одоохондоо микрофонгүйгээр дасгалаа үргэлжлүүлнэ үү.', steps: [] };
-      return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome-оор' : 'Chrome эсвэл Safari-аар') + ' нээнэ үү.', steps: [] };
+      if (E.inApp) return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : E.ios ? 'Safari хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
+      if (E.ios) return { msg: 'Таны iPhone утасны програм хангамж хуучин тул бичлэг хийх боломжгүй. Settings → General → Software Update хэсгээс шинэчилж болно. Одоохондоо микрофонгүйгээр дасгалаа үргэлжлүүлээрэй.', steps: [] };
+      return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
     }
+    if (/\bClaude\/\d/.test(String((global.navigator && global.navigator.userAgent) || '')) && !E.mobile && (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError' || n === 'nogum' || n === 'nomr'))   // fix10
+      return { msg: 'Claude програмын доторх хөтөч микрофоныг хаадаг тул энд бичлэг хийх боломжгүй.', steps: ['Энэ хуудсыг компьютерийнхээ Chrome эсвэл Edge хөтчөөр нээгээрэй.', 'Асуухад «Зөвшөөрөх» (Allow) товчийг дараарай.'] };
     if (n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') {
-      var no = 'Микрофоны зөвшөөрөл өгөөгүй байна.';
+      var no = 'Микрофон ашиглах зөвшөөрөл алга. Санаа зоволтгүй — микрофонгүйгээр үргэлжлүүлж болно.';   // lesson_fix2_patch
+      if (E.inApp) return { msg: no, steps: [
+        'Фэйсбүүк, Мессенжер доторх хөтөч микрофоныг ихэвчлэн зөвшөөрдөггүй.',
+        'Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» (Open in browser) гэснийг сонгоорой.',
+        (E.ios ? 'Safari' : 'Chrome') + ' хөтөч дээр асуухад «Allow» (Зөвшөөрөх) товчийг дараарай.'] };
       if (E.ios && E.chromeIos) return { msg: no, steps: [
-        'Утасныхаа Settings → Apps → Chrome хэсэгт орж «Microphone»-ыг асаана уу. iOS 17 болон түүнээс хуучин бол Settings → Chrome гэж байна.',
+        'Утасныхаа Settings → Apps → Chrome хэсэгт орж «Microphone» гэснийг асаагаарай. iOS 17 болон түүнээс хуучин бол Settings → Chrome гэж байна.',
         RELOAD] };
       if (E.ios) return { msg: no, steps: [
-        'Хуудсаа дахин ачаалаад (хаягийн мөрний ↻ тэмдэг), асуухад «Allow»-г дарна уу.',
-        'Дахин асуухгүй бол: Settings → Apps → Safari → Microphone хэсэгт орж «Allow»-г сонгоно уу. Хуучин iPhone дээр Settings → Safari → Microphone гэж байна.']
-        .concat(E.standalone ? ['Нүүр дэлгэцээс нээсэн бол Safari-аар нээж оролдоно уу.'] : []) };
+        'Хуудсаа дахин ачаалаад (хаягийн мөрний ↻ тэмдэг), асуухад «Allow» товчийг дараарай.',
+        'Дахин асуухгүй бол: Settings → Apps → Safari → Microphone хэсэгт орж «Allow» гэснийг сонгоорой. Хуучин iPhone дээр Settings → Safari → Microphone гэж байна.']
+        .concat(E.standalone ? ['Нүүр дэлгэцээс нээсэн бол Safari хөтчөөр нээж үзээрэй.'] : []) };
       if (E.android) return { msg: no, steps: [
-        'Хаягийн мөрний зүүн талын жижиг тэмдгийг дарна уу.',
-        'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон)-ыг асаана уу.',
+        'Хаягийн мөрний зүүн талын жижиг тэмдгийг дараарай.',
+        'Гарч ирсэн цонхны «Permissions» (Зөвшөөрөл) хэсгээс «Microphone» (Микрофон) гэснийг асаагаарай.',
         RELOAD,
-        'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app»-ыг сонгоно уу.'] };
-      return { msg: no + ' Хаягийн мөрний зүүн талын тэмдгийг дарж микрофоныг зөвшөөрөөд дахин оролдоно уу.', steps: [] };
+        'Дээрх хэсэгт «Microphone» байхгүй бол: утасны Settings → Apps → Chrome → Permissions → Microphone хэсэгт орж «Allow only while using the app» гэснийг сонгоорой.'] };
+      var mac = /Mac/.test((global.navigator && global.navigator.platform) || ''), sys = /system/i.test(String((err && err.message) || ''));   /* mic_desk_v1 */
+      var osStep = mac ? 'Компьютерийн тохиргоо: System Settings → Privacy & Security → Microphone хэсэгт хөтчөө (Chrome) асаагаарай. Дараа нь хөтчөө хаагаад дахин нээгээрэй.'
+        : 'Компьютерийн тохиргоо: Settings → Privacy & security → Microphone хэсэгт «Microphone access» ба «Let desktop apps access your microphone»-ыг асаагаарай. Дараа нь хөтчөө хаагаад дахин нээгээрэй.';
+      if (sys) return { msg: 'Компьютерийн тохиргоо хөтчид микрофон ашиглахыг хориглосон байна.', steps: [osStep, RELOAD] };
+      return { msg: no, steps: [
+        'Хаягийн мөрний зүүн талын тэмдгийг (ⓘ эсвэл тохиргооны дүрс) дараарай.',
+        '«Микрофон» (Microphone) гэснийг «Зөвшөөрөх» (Allow) болгоорой. Асуултыг хэд хэдэн удаа хаасан бол хөтөч дахин асуухгүй тул эндээс өөрөө зөвшөөрнө.',
+        RELOAD,
+        'Тэгээд ч ажиллахгүй бол: ' + osStep] };
     }
     if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError')
-      return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоно уу.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоно уу.', steps: [] };
+      return { msg: E.mobile ? 'Утасны микрофон олдсонгүй. Чихэвч залгасан бол салгаад дахин оролдоорой.' : 'Микрофон олдсонгүй. Микрофоноо залгаад дахин оролдоорой.', steps: [] };
     if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError')
-      return { msg: 'Микрофоныг өөр апп ашиглаж байна. Утсаар ярьж байгаа бол дуусгаад, дуу бичдэг бусад аппаа хаагаад дахин оролдоно уу.', steps: [] };
-    return { msg: 'Бичлэг хийж чадсангүй. Дахин оролдоно уу.', steps: [] };
+      return { msg: 'Микрофоныг өөр хэрэглүүр ашиглаж байна. Утсаар ярьж байгаа бол дуусгаад, дуу бичдэг бусад хэрэглүүрээ хаагаад дахин оролдоорой.', steps: [] };
+    return { msg: 'Бичлэг хийж чадсангүй. Дахин оролдоорой.', steps: [] };
   }
   function micErrMsg(err, E) { var m = micErr(err, E || env()); return [m.msg].concat(m.steps).join(' '); }
 
@@ -239,9 +253,9 @@
   function copyAndTell(O, url) {
     copyText(url).then(function (ok) {
       var p = O.box && O.box.querySelector('#ztr-cp'); if (!p) return;
-      if (ok) { p.className = 'ztr-ins ztr-ok'; p.textContent = 'Холбоос хуулагдлаа. Одоо Safari эсвэл Chrome-оо нээгээд хаягийн мөрийг удаан дарна уу. Гарч ирсэн «Paste and Go» эсвэл «Paste» (Буулгах)-ыг сонгоно уу.'; return; }
+      if (ok) { p.className = 'ztr-ins ztr-ok'; p.textContent = 'Холбоос хуулагдлаа. Одоо Safari эсвэл Chrome хөтчөө нээгээд хаягийн мөрийг удаан дараарай. Гарч ирсэн «Paste and Go» эсвэл «Paste» (Буулгах) гэснийг сонгоорой.'; return; }
       p.className = 'ztr-ins';
-      p.innerHTML = 'Доорх холбоосыг удаан дараад «Copy» (Хуулах)-ыг сонгоно уу:<textarea class="ztr-url" rows="2" spellcheck="false" autocapitalize="off">' + esc(url) + '</textarea>';
+      p.innerHTML = 'Доорх холбоосыг удаан дараад «Copy» (Хуулах) гэснийг сонгоорой:<textarea class="ztr-url" rows="2" spellcheck="false" autocapitalize="off">' + esc(url) + '</textarea>';
       var ta = p.querySelector('textarea');
       if (ta) ta.addEventListener('focus', function () { try { ta.select(); ta.setSelectionRange(0, url.length); } catch (e) {} });
     });
@@ -250,20 +264,20 @@
   /* ---------------- Апп доторх хөтчийн анхааруулга ---------------- */
   function inAppHtml(E, url) {
     var base = url.split('#')[0];
-    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр апп дотроос нээсэн байна.';
-    var title = E.ios ? 'Энэ хуудсыг Safari-аар нээнэ үү' : E.android ? 'Энэ хуудсыг Chrome-оор нээнэ үү' : 'Энэ хуудсыг Safari эсвэл Chrome-оор нээнэ үү';
+    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] || E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр хэрэглүүр дотроос нээсэн байна.';
+    var title = E.ios ? 'Энэ хуудсыг Safari хөтчөөр нээгээрэй' : E.android ? 'Энэ хуудсыг Chrome хөтчөөр нээгээрэй' : 'Энэ хуудсыг Safari эсвэл Chrome хөтчөөр нээгээрэй';
     var direct = '';
     if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
-      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome-оор шууд нээх</a>';
-    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" href="x-safari-' + esc(url) + '">Safari-аар шууд нээх</a>';
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome хөтчөөр шууд нээх</a>';
+    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" href="x-safari-' + esc(url) + '">Safari хөтчөөр шууд нээх</a>';
     return '<h2 id="ztr-h">' + title + '</h2>' +
       '<p class="ztr-ins">' + where + ' Энд микрофон болон нэвтрэх товч ажиллахгүй байж магадгүй.</p>' +
       direct + (direct ? '<p class="ztr-ins">Товч ажиллахгүй бол:</p>' : '') +
-      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дарна уу.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоно уу. Facebook монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоно уу.</li></ol>') +
-      (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна уу.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоно уу.</li></ol>') +
+      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дараарай.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоорой. Фэйсбүүк монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоорой.</li></ol>') +
+      (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дараарай.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоорой.</li></ol>') +
       '<button type="button" data-z="copy"' + (direct ? '' : ' class="ztr-pri" data-focus') + '>Холбоосыг хуулах</button>' +
       '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
-      '<button type="button" data-z="self">Сонсоод өөрөө шалгах</button>' +
+      '<button type="button" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
       '<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>';
   }
   // Бие даасан хэрэглээ: хуудас нээгдэхэд дуудаж болно. onContinue() — «Энд үргэлжлүүлэх»
@@ -275,7 +289,7 @@
     var E = env(), url = opts.url || global.location.href;
     emit('inapp', { app: E.inAppName });
     var O = card = new Overlay(true);
-    O.set(inAppHtml(E, url).replace('Сонсоод өөрөө шалгах', 'Энд үргэлжлүүлэх').replace('<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>', ''), 'Хөтөч солих');
+    O.set(inAppHtml(E, url).replace('Микрофонгүйгээр үргэлжлүүлэх', 'Энд үргэлжлүүлэх').replace('<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>', ''), 'Хөтөч солих');
     O.on(function (z, b, e) {
       if (z === 'copy') return copyAndTell(O, url);
       if (z === 'self') { O.close(); card = null; if (opts.onContinue) opts.onContinue(); }
@@ -299,6 +313,8 @@
     var doneLabel = opts.doneLabel || 'Үргэлжлүүлэх';
     var askMs = Number(opts.askMs) || ASK_MS;
     var useSR = opts.transcript === true || (opts.transcript !== false && E.hasSR && !E.mobile && E.chromium);
+    // §26 (нэг даралт): autoStop — ярианы дараа silenceMs (анхдагч 2,5 с) чимээгүй болоход өөрөө зогсоно; autoDone — бичлэг хэвийн бол «Үргэлжлүүлэх» дэлгэцгүйгээр шууд өгнө
+    var autoStop = opts.autoStop === true, autoDone = opts.autoDone === true, silenceMs = Math.max(1000, Number(opts.silenceMs) || 2500);
     var O = new Overlay(false);
     var S = { stream: null, mr: null, chunks: [], t0: 0, t1: 0, tick: null, raf: null, ctx: null, an: null, peak: 0, metered: false,
       blob: null, url: '', audio: null, mAudio: null, sr: null, srEnded: true, srWait: null, text: '', interim: '', done: false, stopping: false,
@@ -361,34 +377,35 @@
     function viewIntro() {
       O.full(false);
       show('intro', head() + modelBox() + (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
-        '<p class="ztr-ins">Бэлэн болмогц «Бичлэг хийх»-ийг дарна уу. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
-        ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + '-ийг дарна уу.</p>' +
+        '<p class="ztr-ins">Бэлэн болсон үедээ «Бичлэг хийх» товчийг дараарай. Анх удаа ' + (E.mobile ? 'утас тань' : 'хөтөч') +
+        ' микрофон ашиглах зөвшөөрөл асууна. Тэр үед ' + allowWord + ' товчийг дараарай.</p>' +
         '<button type="button" class="ztr-rec" data-z="start" data-focus>Бичлэг хийх</button>' +
-        '<button type="button" class="ztr-link" data-z="self">Сонсоод өөрөө шалгах</button>' + closeBtn);
+        '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn);
     }
     function viewAsking() {
       // Android-ийн зөвшөөрлийн цонх доороос гарч ирдэг тул зааврыг хамгийн дээр байрлуулна
       O.full(false);
       show('asking', '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Микрофон ашиглах зөвшөөрөл хүсэж байна.</b></p>' +
-        '<p class="ztr-ins">Дэлгэц дээр гарч ирсэн цонхонд ' + allowWord + '-ийг дарна уу.</p>' + head(true) +
+        '<p class="ztr-ins">Дэлгэц дээр гарч ирсэн цонхонд ' + allowWord + ' товчийг дараарай.</p>' + head(true) +
         '<div id="ztr-stuck" aria-live="polite"></div>' + closeBtn);
     }
     function showStuck() {
       var el = O.box && O.box.querySelector('#ztr-stuck'); if (!el) return;
       emit('mic_stuck', { ios: E.ios, android: E.android, inApp: E.inAppName });
-      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл «Сонсоод өөрөө шалгах» товчийг дарна уу.</div>' +
-        '<button type="button" class="ztr-pri" data-z="self">Сонсоод өөрөө шалгах</button>' +
+      el.innerHTML = '<div class="ztr-warn">Зөвшөөрөл асуух цонх гарч ирэхгүй байна уу? Хуудсаа дахин ачаалаад оролдоно уу, эсвэл микрофонгүйгээр үргэлжлүүлээрэй.</div>' +
+        '<button type="button" class="ztr-pri" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
         '<button type="button" data-z="start">Дахин оролдох</button>';
     }
     function viewRec() {
-      show('rec', head(true) + modelBox() +
-        '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Бичлэг хийж байна.</b> Англиар чанга, тод ярина уу.</p>' +
+      show('rec', head(!!modelText) + modelBox() +
+        '<p class="ztr-ins" role="status"><span class="ztr-dot"></span><b>Бичлэг хийж байна.</b> Англиар чанга, тод яриарай.</p>' +
         '<div class="ztr-time" id="ztr-t" aria-live="off">0:00 / ' + mmss(maxSec) + '</div><div class="ztr-bar"><i id="ztr-b"></i></div>' +
-        '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.</p>' +
+        '<div class="ztr-lvl" aria-hidden="true"><i id="ztr-l"></i></div><p class="ztr-ins">Таныг ярихад ногоон зураас хөдөлнө.' + (autoStop ? '<span id="ztr-as" hidden> Ярьж дуусаад «Дууслаа» товчийг дарна. Дарахгүй бол таныг чимээгүй болоход бичлэг өөрөө зогсоно.</span>' : '') + '</p>' +
         '<p class="ztr-ins" id="ztr-w" aria-live="polite"></p>' +
-        (S.sr ? '<p class="ztr-ins">Таны хэлснийг ингэж таньж байна:</p><p id="ztr-tr" lang="en"></p>' : '') +
-        '<button type="button" class="ztr-pri" data-z="stop" data-focus>Зогсоох</button>');
+        (S.sr ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньж байна:</p><p id="ztr-tr" lang="en"></p>' : '') +
+        '<button type="button" class="ztr-pri" data-z="stop" data-focus>' + (autoStop ? '<span aria-hidden="true">■</span> Дууслаа' : 'Зогсоох') + '</button>');
     }
+    function doneRes() { return { ok: true, blob: S.blob, url: S.url, mimeType: S.blob.type || baseMime(S.mime), durationSec: S.dur, transcript: S.text || '', quiet: isQuiet(), selfCheck: false, autoStopped: !!S.auto }; }
     function isShort() { return S.dur < 0.8 || !S.blob || S.blob.size < 200; }
     function isQuiet() { return S.metered && S.peak < 0.02; }
     function hasRecording() { return !!S.blob && !isShort() && (S.view === 'review' || S.view === 'confirm'); }
@@ -399,16 +416,16 @@
       var listen = short ? '' : '<button type="button" data-z="play">Өөрийнхөө бичлэгийг сонсох</button>' +
         (hasModel ? '<button type="button" data-z="compare">Жишээтэй харьцуулж сонсох</button>' : '');
       var hint = '';
-      if (!short && E.ios && !iosHintShown) { iosHintShown = true; hint = '<p class="ztr-mute">Дуу сул сонсогдвол утасныхаа дууг чангална уу.</p>'; }
+      if (!short && E.ios && !iosHintShown) { iosHintShown = true; hint = '<p class="ztr-mute">Дуу сул сонсогдвол утасныхаа дууг чангалаарай.</p>'; }
       var html = head(true) + modelBox();
       if (short) {
-        html += '<div class="ztr-warn" role="alert">Бичлэг хэт богино байна. «Дахин бичлэг хийх»-ийг дараад ярьж эхэлнэ үү.</div>' +
-          again(true) + '<button type="button" class="ztr-link" data-z="self">Сонсоод өөрөө шалгах</button>' + closeBtn;
+        html += '<div class="ztr-warn" role="alert">Бичлэг хэт богино байна. «Дахин бичлэг хийх» товчийг дараад ярьж эхлээрэй.</div>' +
+          again(true) + '<button type="button" class="ztr-link" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' + closeBtn;
       } else {
-        html += '<p class="ztr-ins ztr-ok"><b>Бичлэг бэлэн боллоо</b> (' + mmss(S.dur) + '). Бичлэгээ сонсож шалгаад «' + esc(doneLabel) + '»-ийг дарна уу.</p>' +
-          (quiet ? '<div class="ztr-warn" role="alert">Таны дуу бараг сонсогдсонгүй. Утасны доод хэсэгт байдаг микрофоныг хуруугаараа таглаагүй эсэхээ шалгана уу. Дараа нь утсаа ойртуулж, чанга ярьж дахин бичлэг хийнэ үү.' +
-            (E.android ? '<br>Утасны дээд цэсний «Microphone access» унтарсан бол асаана уу.' : '') + '</div>' : '') +
-          (S.text ? '<p class="ztr-ins">Таны хэлснийг ингэж таньлаа:</p><p lang="en">«' + esc(S.text) + '»</p>' : '') +
+        html += '<p class="ztr-ins ztr-ok"><b>Бичлэг бэлэн боллоо</b> (' + mmss(S.dur) + '). Бичлэгээ сонсож шалгаад «' + esc(doneLabel) + '» товчийг дараарай.</p>' +
+          (quiet ? '<div class="ztr-warn" role="alert">Таны дуу бараг сонсогдсонгүй. Утасны доод хэсэгт байдаг микрофоныг хуруугаараа таглаагүй эсэхээ шалгаарай. Дараа нь утсаа ойртуулж, чанга ярьж дахин бичлэг хийгээрэй.' +
+            (E.android ? '<br>Утасны дээд цэсний «Microphone access» унтарсан бол асаагаарай.' : '') + '</div>' : '') +
+          (S.text ? '<p class="ztr-ins">Хөтөч таны яриаг ингэж таньлаа:</p><p lang="en">«' + esc(S.text) + '»</p>' : '') +
           '<p class="ztr-ins ztr-bad" id="ztr-pm" aria-live="polite"></p>' +
           (quiet ? again(true) + listen + '<button type="button" data-z="done">' + esc(doneLabel) + '</button>'
                  : '<button type="button" class="ztr-pri" data-z="done" data-focus>' + esc(doneLabel) + '</button>' + listen + again(false)) +
@@ -425,18 +442,19 @@
     function viewError(err) {
       O.full(false);
       var m = micErr(err, E);
-      show('error', head(true) + '<div class="ztr-warn ztr-bad" role="alert">' + esc(m.msg) + '</div>' +
-        (m.steps.length ? '<ol class="ztr-steps">' + m.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
-        '<button type="button" class="ztr-pri" data-z="self" data-focus>Сонсоод өөрөө шалгах</button>' +
+      var calm = /Санаа зоволтгүй/.test(m.msg);   // C-D17: зөвшөөрөлгүй бол тайван мэдэгдэл (улаан алдаа биш)
+      show('error', head(true) + '<div class="ztr-warn' + (calm ? ' ztr-calm' : ' ztr-bad') + '" role="' + (calm ? 'status' : 'alert') + '">' + esc(m.msg) + '</div>' +
+        '<button type="button" class="ztr-pri" data-z="self" data-focus>Микрофонгүйгээр үргэлжлүүлэх</button>' +   // lesson_fix2_patch: зам эхэнд, заавар эвхэгдэнэ
+        (m.steps.length ? '<details class="ztr-how"><summary>Зөвшөөрөл яаж өгөх вэ?</summary><ol class="ztr-steps">' + m.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>' : '') +
         '<button type="button" data-z="start">Дахин оролдох</button>' + closeBtn);
     }
     function viewSelf() {
       O.full(false);
-      show('self', '<h2 id="ztr-h">Сонсоод өөрөө шалгах</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
-        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлнэ үү. Дараа нь «Би чангаар хэлсэн»-ийг дарна уу.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн»-ийг дарна уу.') + '</p>' +
+      show('self', '<h2 id="ztr-h">Микрофонгүйгээр дасгал хийх</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
+        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлээрэй. Дараа нь «Би чангаар хэлсэн» товчийг дараарай.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн» товчийг дараарай.') + '</p>' +
         (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
         '<button type="button" class="ztr-pri" data-z="said" data-focus>Би чангаар хэлсэн</button>' +
-        (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Сонсоод өөрөө шалгах');
+        (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
     }
     function viewInApp() { O.full(true); show('inapp', inAppHtml(E, opts.url || global.location.href) + closeBtn, 'Хөтөч солих'); }
     function askClose() {
@@ -537,6 +555,17 @@
           var rms = Math.sqrt(sum / buf.length);
           // Зөвхөн ажиллаж буй, бодит дуу авч буй үед тооцно: эс бөгөөс «дуу сонсогдсонгүй» гэж буруу анхааруулна
           if (ctx.state === 'running' && nz) { S.metered = true; if (rms > S.peak) S.peak = rms; }
+          if (autoStop && ctx.state === 'running' && nz && recording() && !S.stopping && S.t0) {   // §26: ярьж дуусахад өөрөө зогсоно
+            var now = Date.now(), el = now - S.t0, dt = S.lt ? Math.min(200, now - S.lt) : 0; S.lt = now;
+            if (!S.asShown) { S.asShown = true; var asl = O.box && O.box.querySelector('#ztr-as'); if (asl) asl.hidden = false; }
+            var thr = Math.max(0.012, Math.min(0.045, (S.floor === 1 ? Math.min(rms, 0.01) : S.floor) * 3));   // нам дуунд (onetap_elt 5, code 9)
+            if (!S.voiced && rms < S.floor) S.floor = rms;   // ярихаас өмнөх чимээ
+            if (rms > thr) { S.voiced += dt; S.lastVoice = now; }
+            else if (S.voiced && rms > thr * 0.6) S.lastVoice = now;   // гистерезис: сул төгсгөл ч яриа
+            var we = O.box && O.box.querySelector('#ztr-w'), quietMs = S.lastVoice ? now - S.lastVoice : 0;
+            if (we && S.voiced >= 400) we.textContent = quietMs > Math.min(1500, silenceMs / 2) ? 'Зогсох гэж байна… Үргэлжлүүлэн ярьвал бичлэг үргэлжилнэ.' : '';
+            if (S.voiced >= 400 && el >= 4000 && quietMs >= silenceMs) { S.auto = true; stop(); return; }
+          }
           var l = O.box && O.box.querySelector('#ztr-l'); if (l) l.style.width = Math.min(100, Math.round(rms * 400)) + '%';
           S.raf = RAF(loop);
         };
@@ -581,6 +610,7 @@
       S.audio = null;
       S.mr = null; S.blob = null; S.chunks = []; S.peak = 0; S.metered = false; S.text = ''; S.interim = ''; S.stopping = false;
       S.sr = null; S.srEnded = true; S.srWait = null; S.failed = false; S.dur = 0;
+      S.voiced = 0; S.lastVoice = 0; S.floor = 1; S.lt = 0; S.auto = false; S.asShown = false;
       if (!E.secure) return fail({ name: 'insecure' });
       if (!E.hasGUM) return fail({ name: 'nogum' });
       if (!E.hasMR) return fail({ name: 'nomr' });
@@ -597,7 +627,7 @@
         try {
           stream.getAudioTracks().forEach(function (t) {
             t.onended = function () { if (my === gen && recording()) stop(); };
-            t.onmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = 'Микрофон түр тасарлаа. Зогсоогоод дахин бичлэг хийнэ үү.'; };
+            t.onmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = 'Микрофон түр тасарлаа. Зогсоогоод дахин бичлэг хийгээрэй.'; };
             t.onunmute = function () { var w = O.box && O.box.querySelector('#ztr-w'); if (w && my === gen) w.textContent = ''; };
           });
         } catch (e) {}
@@ -618,7 +648,8 @@
             if (!S.text && S.interim) S.text = S.interim.trim();
             cleanupRec(); sess('playback');
             try { S.url = URL.createObjectURL(S.blob); } catch (e) { S.url = ''; }
-            emit('recorded', { dur: S.dur, mime: S.blob.type, size: S.blob.size, quiet: isQuiet(), metered: S.metered });
+            emit('recorded', { dur: S.dur, mime: S.blob.type, size: S.blob.size, quiet: isQuiet(), metered: S.metered, auto: S.auto });
+            if (autoDone && !isShort() && !isQuiet()) return finish(doneRes());   // §26: богино, чимээгүй бичлэг, хиймэл оюуны бичлэг л шалгах дэлгэцтэй
             viewReview();
           });
         };
@@ -661,7 +692,7 @@
       if (z === 'said') { emit('selfcheck', {}); return finish({ ok: true, selfCheck: true, said: true, blob: null }); }
       if (z === 'copy') { if (e && e.preventDefault) e.preventDefault(); return copyAndTell(O, opts.url || global.location.href); }
       if (z === 'chrome' || z === 'safari') { emit('inapp_open', { via: z }); return; }
-      if (z === 'done') return finish({ ok: true, blob: S.blob, url: S.url, mimeType: S.blob.type || baseMime(S.mime), durationSec: S.dur, transcript: S.text || '', quiet: isQuiet(), selfCheck: false });
+      if (z === 'done') return finish(doneRes());
     });
 
     if (E.inApp && !opts.ignoreInApp) { emit('inapp', { app: E.inAppName }); viewInApp(); }
@@ -754,10 +785,10 @@
     return new Promise(function (ok) {
       setTimeout(function () {
         if (mode === 'queued') return ok({ ok: true, queued: true, id: 'MOCK-1', mock: true, message: MSG.queued });
-        ok({ ok: true, queued: false, mock: true, result: { score: 78, fluency: 70, heard: (rec && rec.transcript) || 'Hello, I am Bold. I am teacher.',
+        ok({ ok: true, queued: false, mock: true, result: { score: 78, fluency: 70, corrected: 'Hello, I am Bold. I am a teacher.', heard: (rec && rec.transcript) || 'Hello, I am Bold. I am teacher.',
           pronunciation_notes: ['«teacher» үгийн «ch» авиаг «ч» гэж тод хэлээрэй.'],
           grammar_advice: ['«I am teacher» биш «I am a teacher» гэж хэлнэ. Мэргэжлийн өмнө «a» тавьдаг.'],
-          feedback_mn: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцууллаа. Мэргэжлээ хэлэхдээ «a»-г бүү мартаарай.' } });
+          feedback_mn: 'Сайн байна! Та өөрийгөө ойлгомжтой танилцууллаа. Мэргэжлээ хэлэхдээ a гэдэг үгийг бүү мартаарай.' } });
       }, 600);
     });
   }
@@ -777,7 +808,7 @@
       .then(function (x) {
         if (x.b64.length > MAX_B64) return { ok: false, error: 'big', message: MSG.big };
         return post(url, { action: 'speakGrade', token: token, clientId: rec.clientId, audio: x.b64, mimeType: x.a.mimeType, durationSec: x.a.durationSec || rec.durationSec,
-          task: o.task || '', model: o.model || '', need: o.need || [], n: o.n || '', kind: o.kind || '' }, o.timeoutMs || UPLOAD_MS);
+          task: o.task || '', model: o.model || '', need: o.need || [], n: o.n || '', kind: o.kind || '', anon: o.anon || undefined, deviceId: o.deviceId || undefined, step: o.step || undefined }, o.timeoutMs || UPLOAD_MS);   // try7a: нэвтрэлтгүй туршилтын хичээл
       }, function () { return { ok: false, error: 'read', message: MSG.read }; });
   }
   function check(id, o) {
@@ -799,6 +830,7 @@
       (zero ? '' : '<div class="ztr-score">Оноо: ' + esc(r.score) + ' / 100</div>' +
         '<p class="ztr-ins">Саадгүй ярих: ' + esc(r.fluency) + ' / 100</p>') +
       (r.heard ? '<p class="ztr-mute">Хиймэл оюун таны яриаг ингэж сонслоо:</p><p lang="en">«' + esc(r.heard) + '»</p>' : '') +
+      (r.corrected && r.heard && String(r.corrected).replace(/[^a-z0-9]/gi, '').toLowerCase() !== String(r.heard).replace(/[^a-z0-9]/gi, '').toLowerCase() ? '<p class="ztr-mute">Зөв хувилбар:</p><p lang="en"><b>«' + esc(r.corrected) + '»</b></p>' : '') +   /* speak_fix_v1 */
       (r.pronunciation_notes && r.pronunciation_notes.length ? '<b>Дуудлага</b><ul>' + li(r.pronunciation_notes) + '</ul>' : '') +
       (r.grammar_advice && r.grammar_advice.length ? '<b>Дүрмийн зөвлөгөө</b><ul>' + li(r.grammar_advice) + '</ul>' : '') + '</div>';
   }

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Zero to Talk">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:title" content="Zero to Talk — англи хэлний сургалтыг туршиж, санал өгөөрэй">
+<meta property="og:description" content="Англи хэлний шинэ онлайн сургалтыг нээхээс өмнө туршиж үзээд санал хэлээрэй. Үнэгүй, 20–30 минут. Нэрээ бичээд шууд эхэлнэ.">
+<meta property="og:image" content="https://zerototalk.mn/preview/icons/tester-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://zerototalk.mn/preview/shalgagch.html">
+<meta property="og:type" content="website">
+<meta name="description" content="Англи хэлний шинэ онлайн сургалтыг нээхээс өмнө туршиж үзээд санал хэлээрэй. Үнэгүй, 20–30 минут.">
+<title>Шалгагчийн хуудас — Zero to Talk</title>
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fb3.css?v=85c69904">
+<style>
+.sg{max-width:760px;margin:0 auto;padding:20px 16px 80px;color:#0F1B33;font-size:16px;line-height:1.55}
+.sg h1{font-size:26px;margin:8px 0 6px}.sg h2{font-size:19px;margin:0 0 4px}
+.sg-lead{color:#475569;margin:0 0 16px}
+.sg-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.sg-card.done{border-color:#A7F3D0;background:#F6FFFA}
+.sg-num{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#EFF4FF;color:#1E3A8A;font-weight:700;margin-right:8px}
+.sg-card.done .sg-num{background:#047857;color:#fff}
+.sg-do{margin:6px 0 10px}.sg-do li{margin:0 0 4px}
+.sg-go{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:12px;background:#2563EB;color:#fff;font-weight:700;text-decoration:none;margin:0 8px 8px 0}
+.sg-go.sec{background:#fff;color:#1E3A8A;border:1px solid #CBD5E1}
+.sg-q{font-weight:700;margin:12px 0 6px}
+.sg-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sg-opts button{min-height:42px;padding:6px 14px;border:1px solid #CBD5E1;border-radius:999px;background:#fff;font:inherit;font-size:15px;color:#0F1B33;cursor:pointer}
+.sg-opts button[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}
+.sg-lab{display:block;color:#475569;font-size:15px;margin:10px 0}
+.sg-lab textarea,.sg-lab input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px}
+.sg-send{min-height:46px;padding:0 22px;border:0;border-radius:12px;background:#2563EB;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+.sg-send:disabled{opacity:.6}
+.sg-ok{color:#047857;font-weight:700;margin:8px 0 0}.sg-err{color:#B91C1C;margin:8px 0 0}
+.sg-bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin:0 0 18px}.sg-bar i{display:block;height:100%;background:#2563EB;width:0}
+.sg button:focus-visible,.sg a:focus-visible,.sg input:focus-visible,.sg textarea:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="sg" id="sg">
+<h1>Шалгагчийн хуудас</h1>
+<p class="sg-lead">Zero to Talk-ийг нийтэд гаргахаас өмнө туршиж өгч байгаад баярлалаа. Та <b>1 хичээл</b> ба сайтын <b>1 хэсгийг</b> эхнээс нь дуустал үзэж үнэлнэ. Нийт 20–30 минут. Шалгагч бүр өөр хичээл үнэлдэг тул таны хариулт маш чухал. Таны санал сургалтыг бүх насныханд илүү ойлгомжтой болгоход шууд ашиглагдана.</p>
+<div class="sg-card" id="sg-name">
+<h2>Эхлээд: нэрээ бичээд «Эхлэх» товчийг дарна уу</h2>
+<label class="sg-lab">Таны нэр (зөвхөн нэр, хариултыг ялгахад хэрэгтэй):<input type="text" maxlength="30" id="sg-nm" autocomplete="given-name"></label>
+<div id="sg-login"></div>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">«Эхлэх» товчийг дармагц шалгагчийн эрх нээгдэж, бүх хичээл, сорил, ярилцах хэсэг үнэгүй нээлттэй болно. Google-ээр нэвтэрсэн бол таны и-мэйлийг зөвхөн энэ эрхийг нээхэд хадгалж, туршилт дуусмагц устгана.</p>
+<p class="sg-lead" style="margin:8px 0 0;font-size:15px">Сайтын аль ч хуудсанд баруун доод буланд «⚑ Алдаа хэлэх» товч гарна. Хичээлийн алхам бүрийн доор «⚑ Алдаа, санал хэлэх» товч байна. Алдаа, ойлгомжгүй зүйл, хэцүү үг харвал тэр дор нь дараад хэлээрэй. Аль хуудас, аль асуулт болохыг сайт өөрөө хадгална.</p>
+</div>
+<div id="sg-list"></div>
+</main>
+<script src="config.js"></script>
+<script src="iab.js?v=3" defer></script>
+<script src="mlogin.js?v=b283c35c"></script><script src="membership.js?v=859c80a4" defer></script>
+<script>
+(function () {
+  'use strict';
+  var REWARD = '';   // эзэн 16:00: урамшуулалгүй
+  var LESSONS = {"u0_1":"Танилцах, англи цагаан толгой","u0_2":"Тоо: утасны дугаар, өрөө, үнэ","u1_1":"Хаанахын хүн бэ? Ямар зорилгоор ирсэн бэ?","u1_2":"Энэ хэн бэ?","u1_3":"Өдөр тутмын англи хэл: Мэндлэх, салахдаа хэлэх үг","u1_4":"Дадлага: Миний товч танилцуулга","u2_1":"Ажил, мэргэжил","u2_2":"Хэдэн настай вэ? Цүнхэнд юу байна?","u2_3":"Өдөр тутмын англи хэл: Нэрээ үсэглэх, цахим шуудангийн хаягаа хэлэх","u2_4":"Дадлага: Маягт бөглөх","d1":"Давтлагын хичээл (0–2-р бүлэг)","u3_1":"Та юунд дуртай вэ?","u3_2":"Хоолны дадал, цаг хэлэх","u3_3":"Өдөр тутмын англи хэл: Кафед","u3_4":"Дадлага: Цэс ба зурвас","u4_1":"Та хаана амьдардаг, ажилладаг вэ?","u4_2":"Миний гэр бүл","u4_3":"Өдөр тутмын англи хэл: Зураг үзүүлж ярих","u4_4":"Дадлага: Гэр бүлийн зураг","d2":"Давтлагын хичээл (3–4-р бүлэг)","u5_1":"Миний хот","u5_2":"Зочид буудалд юу байна?","u5_3":"Өдөр тутмын англи хэл: Зам асуух","u5_4":"Дадлага: Миний амьдардаг газар","u6_1":"Тэр амралтын өдөр ажилладаггүй","u6_2":"Өдрийн хуваарь","u6_3":"Өдөр тутмын англи хэл: Санал болгох, хүлээн авах","u6_4":"Дадлага: Миний ажлын өдөр","d3":"Давтлагын хичээл (5–6-р бүлэг)","u7_1":"Энэ хэд вэ?","u7_2":"Хэний цүнх вэ? Хувцас ба өнгө","u7_3":"Өдөр тутмын англи хэл: Дэлгүүрт","u7_4":"Дадлага: Хүсэлтийн захидал","u8_1":"Өчигдөр хаана байсан бэ?","u8_2":"Амралтын өдөр","u8_3":"Өдөр тутмын англи хэл: Санал тавих","u8_4":"Дадлага: Талархлын захидал","d4":"Давтлагын хичээл (7–8-р бүлэг)","u9_1":"Би онгоцоор яваагүй","u9_2":"Аялал ба цаг агаар","u9_3":"Өдөр тутмын англи хэл: Зочид буудалд","u9_4":"Дадлага: Аяллын тухай нийтлэл","u10_1":"Гэрт хэн юу хийж байна?","u10_2":"Юу хийж байна? Юм хаана байна?","u10_3":"Өдөр тутмын англи хэл: Аяллын мэдээлэл асуух","u10_4":"Дадлага: Мэдээлэл асуусан зурвас","d5":"Давтлагын хичээл (9–10-р бүлэг)","u11_1":"Миний амьдралын түүх","u11_2":"Та юу хийж чаддаг вэ?","u11_3":"Өдөр тутмын англи хэл: Санал бодлоо хэлэх","u11_4":"Дадлага: Найздаа бичих захидал","u12_1":"Ирээдүйн төлөвлөгөө, төрсөн өдөр","u12_2":"Та юу хийх гэж байна?","u12_3":"Өдөр тутмын англи хэл: Урих, урилгад хариулах","u12_4":"Дадлага: Урилгад хариу бичих","d6":"Давтлагын хичээл (11–12-р бүлэг, бүх сургалт)","a2_u0_1":"Анхан шатаа сэргээе","a2_u0_2":"Асуулт асуух, хичээлийн хэллэг","a2_u1_1":"Ямар хүн бэ?","a2_u1_2":"Ямар төрхтэй вэ?","a2_u1_3":"Өдөр тутмын англи хэл: Мэдээлэл тодруулах","a2_u1_4":"Дадлага: Шинэ ажилтны танилцуулга","a2_u2_1":"Үргэлж хийдэг үү, одоо хийж байна уу?","a2_u2_2":"Төлөвлөгөө, зорилго","a2_u2_3":"Өдөр тутмын англи хэл: Ажил дээр эелдгээр хүсэх","a2_u2_4":"Дадлага: Сургалтад бүртгүүлэх","a2_d1":"Давтлага (1–2-р бүлэг)","a2_u3_1":"Хэрхэн ажилладаг, яаж хийдэг вэ?","a2_u3_2":"Ирэх долоо хоногийн товлол","a2_u3_3":"Өдөр тутмын англи хэл: Уулзалт товлох","a2_u3_4":"Дадлага: Урилгаас эелдгээр татгалзах","a2_u4_1":"Хуушуурт юу хэрэгтэй вэ?","a2_u4_2":"Хэр их хэрэгтэй вэ? Хоол хийх үйл үг","a2_u4_3":"Өдөр тутмын англи хэл: Зоогийн газарт","a2_u4_4":"Дадлага: Жор бичих","a2_d2":"Давтлага (3–4-р бүлэг)","a2_u5_1":"Таны байр хотын хаана байдаг вэ?","a2_u5_2":"Энэ таных уу, минийх үү?","a2_u5_3":"Өдөр тутмын англи хэл: Зочинд зам заах","a2_u5_4":"Дадлага: Байр түрээслэх зар бичих","a2_u6_1":"Та хэдэн онд сургуулиа төгссөн бэ?","a2_u6_2":"Утас дуугарахад та юу хийж байсан бэ?","a2_u6_3":"Өдөр тутмын англи хэл: Утсаар захиас үлдээх","a2_u6_4":"Дадлага: Алдартай хүний намтар бичих","a2_d3":"Давтлага (5–6-р бүлэг)","a2_u7_1":"Та юугаар аялах дуртай вэ?","a2_u7_2":"Урт замд уйдсан уу?","a2_u7_3":"Өдөр тутмын англи хэл: Хоцорсноо тайлбарлах","a2_u7_4":"Дадлага: Аяллын тэмдэглэл бичих","a2_u8_1":"Бага байхдаа сэлж чаддаг байсан уу?","a2_u8_2":"Дүрэм журам: юу хийх ёстой вэ?","a2_u8_3":"Өдөр тутмын англи хэл: Эмийн санд","a2_u8_4":"Дадлага: Сонирхлынхоо тухай асуултад хариулах","a2_d4":"Давтлага (7–8-р бүлэг)","a2_u9_1":"Ямар нэг юм хайж байна уу?","a2_u9_2":"Энэ гутал хэтэрхий том уу?","a2_u9_3":"Өдөр тутмын англи хэл: Хувцас солиулах, буцаах","a2_u9_4":"Дадлага: Албан ба энгийн захидлаар талархах","a2_u10_1":"Аль утас илүү хямд вэ?","a2_u10_2":"Хамгийн ашигтай багц аль нь вэ?","a2_u10_3":"Өдөр тутмын англи хэл: Туслах, тусламж хүсэх","a2_u10_4":"Дадлага: Хоёр цахим хуудсыг харьцуулах","a2_d5":"Давтлага (9–10-р бүлэг)","a2_u11_1":"Хэзээ нэгэн цагт морь унаж үзсэн үү?","a2_u11_2":"Тэр тоглолтыг хэзээ үзсэн бэ?","a2_u11_3":"Өдөр тутмын англи хэл: Бусдын бодолд хариулах","a2_u11_4":"Дадлага: Үзсэн тоглолтынхоо талаар сэтгэгдэл бичих","a2_u12_1":"Ирээдүйн таамаг ба цаг агаар","a2_u12_2":"Хөвсгөлд очвол юу хийх хэрэгтэй вэ?","a2_u12_3":"Өдөр тутмын англи хэл: Буудалд гарсан асуудал","a2_u12_4":"Дадлага: Очсон газраа найздаа санал болгох","a2_d6":"Давтлагын хичээл (11–12-р бүлэг, бүх сургалт)","b1_u0_1":"Суурь шатаа сэргээе","b1_u0_2":"Үгийн утга таах ба суурь дүрэм","b1_u1_1":"Танд хэн залгасан бэ?","b1_u1_2":"Сүүлийн үед юу хийж байгаа вэ?","b1_u1_3":"Өдөр тутмын англи хэл: Хүлээн авалтад танилцах","b1_u1_4":"Дадлага: Хувийн захидал бичиж, алдаагаа засах","b1_u2_1":"Замд юу тохиолдсон бэ?","b1_u2_2":"Намайг очиход онгоц ниссэн байлаа","b1_u2_3":"Өдөр тутмын англи хэл: Нисэх буудалд лавлах","b1_u2_4":"Дадлага: Аялалд тохиолдсон явдлаа бичих","b1_d1":"Давтлага (1–2-р бүлэг)","b1_u3_1":"Та төлбөрөө төлчихсөн үү?","b1_u3_2":"Та хэдэн жил мөнгө хуримтлуулж байна?","b1_u3_3":"Өдөр тутмын англи хэл: Кассад төлөх үеийн асуудал","b1_u3_4":"Дадлага: Хамт ажилладаг хүмүүстээ явцаа мэдээлэх","b1_u4_1":"Баасан гарагт хаана уулзах вэ?","b1_u4_2":"Маргааш энэ үед юу хийж байх вэ?","b1_u4_3":"Өдөр тутмын англи хэл: Өдөр, цагаа баталгаажуулах","b1_u4_4":"Дадлага: Хамт олондоо урилга илгээх","b1_d2":"Давтлага (3–4-р бүлэг)","b1_u5_1":"Ажлын цагаар утсаа хэрэглэж болох уу?","b1_u5_2":"Тэр хүн хэн байх бол?","b1_u5_3":"Өдөр тутмын англи хэл: Ажилдаа санал тавих","b1_u5_4":"Дадлага: Ажлын байранд өргөдөл бичих","b1_u6_1":"Би яах ёстой вэ?","b1_u6_2":"Эцэст нь юу хийхээр шийдсэн бэ?","b1_u6_3":"Өдөр тутмын англи хэл: Найздаа зөвлөх","b1_u6_4":"Дадлага: Гадаадад ажиллах гэж буй найздаа бичих","b1_d3":"Давтлага (5–6-р бүлэг)","b1_u7_1":"Өмнөхөөсөө хамаагүй эрүүл болсон","b1_u7_2":"Та өмнө нь тамхи татдаг байсан уу?","b1_u7_3":"Өдөр тутмын англи хэл: Гадаадад эмчид үзүүлэх","b1_u7_4":"Дадлага: Амьдралаа хэрхэн өөрчилснөө бичих","b1_u8_1":"Хэзээ баригдсан бэ? (Урлаг ба дурсгал)","b1_u8_2":"Ямар шинэ зүйлд суралцаж эхэлсэн бэ?","b1_u8_3":"Өдөр тутмын англи хэл: Мартсандаа уучлал гуйх","b1_u8_4":"Дадлага: Уншсан номдоо шүүмж бичих","b1_d4":"Давтлага (7–8-р бүлэг)","b1_u9_1":"Шалгалтад тэнцвэл юу хийх вэ?","b1_u9_2":"Цаг байсан бол юу сурах байсан бэ?","b1_u9_3":"Өдөр тутмын англи хэл: Их сургуульд утасдах","b1_u9_4":"Дадлага: Элсэлтийн маягтад өөрийгөө танилцуулах","b1_u10_1":"Ихэнх нь гэмтэлтэй ирсэн","b1_u10_2":"Шалгаад авах ёстой байсан","b1_u10_3":"Өдөр тутмын англи хэл: Мөнгөө буцааж авах","b1_u10_4":"Дадлага: Үйлчлүүлэгчээс албан ёсоор хүлцэл өчих","b1_d5":"Давтлага (9–10-р бүлэг)","b1_u11_1":"Үүнийг зохион бүтээсэн хүн хэн бэ?","b1_u11_2":"Газрын нэрийн өмнөх «the»","b1_u11_3":"Өдөр тутмын англи хэл: Том байранд төөрөх","b1_u11_4":"Дадлага: Шинэ бүтээлийн ач тусыг бичих","b1_u12_1":"Зан чанар ба бусдын үгийг дамжуулах","b1_u12_2":"Түүнээс өмнө юу болсон байсан бэ?","b1_u12_3":"Өдөр тутмын англи хэл: Хуралд эелдгээр маргах","b1_u12_4":"Дадлага: Богино өгүүллэг бичих","b1_d6":"Давтлага (11–12-р бүлэг), эцсийн шалгалт","b2_u0_1":"Үг бүтээх ба хүчтэй тэмдэг нэр","b2_u0_2":"Эцэст нь чадсан уу?","b2_u1_1":"Тэр хүн ямар замыг туулсан бэ?","b2_u1_2":"Хаанаас ирснийг тань асууж болох уу?","b2_u1_3":"Өдөр тутмын англи хэл: Ойлгосон эсэхийг нягтлах","b2_u1_4":"Дадлага: Бахархдаг хүнийхээ тухай нийтлэл бичих","b2_u2_1":"Зургаан цаг явж байтал машин эвдэрчээ","b2_u2_2":"Бэлтгэлтэй л бол айх зүйлгүй","b2_u2_3":"Өдөр тутмын англи хэл: Магтах, магтаалд хариулах","b2_u2_4":"Дадлага: Жолооч нарт өвлийн зөвлөмж бичих","b2_d1":"Давтлага (1–2-р бүлэг)","b2_u3_1":"Та хэзээ бууж өгмөөр санагдсан бэ?","b2_u3_2":"Хэдэн жил бэлтгэл хийж, юу амжуулсан бэ?","b2_u3_3":"Өдөр тутмын англи хэл: Сэдвээсээ хазайхгүй ярих","b2_u3_4":"Дадлага: Судалгааны дүнг тайлбарлах","b2_u4_1":"Шинэ орчиндоо дасаж байна уу?","b2_u4_2":"Заавал албан хувцастай ирэх ёстой юу?","b2_u4_3":"Өдөр тутмын англи хэл: Зөөлнөөр санал зөрөх","b2_u4_4":"Дадлага: Өөрийгөө ажил олгогчид санал болгох","b2_d2":"Давтлага (3–4-р бүлэг)","b2_u5_1":"Үнэ дахиад өсөх нь лавтай","b2_u5_2":"Таван жилийн дараа юу хийсэн байх вэ?","b2_u5_3":"Өдөр тутмын англи хэл: Давуу, сул тал","b2_u5_4":"Дадлага: Дэмжих, эсэргүүцэх үндэслэлээ бичих","b2_u6_1":"Бичиг баримтаа авахаа санасан уу?","b2_u6_2":"Тэнд аюултай гэж ярьдаг","b2_u6_3":"Өдөр тутмын англи хэл: Хүсэлт тавих, талархах","b2_u6_4":"Дадлага: Дахин очсон газраа дүрслэх","b2_d3":"Давтлага (5–6-р бүлэг)","b2_u7_1":"Агаар яагаад ийм бохир байдаг вэ?","b2_u7_2":"Цонхоо хэнээр засуулах вэ?","b2_u7_3":"Өдөр тутмын англи хэл: Ойролцоогоор, барагцаалж ярих","b2_u7_4":"Дадлага: Барилгын байгууллагад гомдол бичих","b2_u8_1":"Тэр үед өөрөөр шийдсэн бол?","b2_u8_2":"Алдаа ба цахим луйвар","b2_u8_3":"Өдөр тутмын англи хэл: Хамтрагчдаа урам өгөх","b2_u8_4":"Дадлага: Үйлчилгээний талаар үнэлгээ бичих","b2_d4":"Давтлага (7–8-р бүлэг)","b2_u9_1":"Миний хэлсэн хүн тэр биш","b2_u9_2":"Тэр алдаагаа хүлээсэн үү?","b2_u9_3":"Өдөр тутмын англи хэл: Буруу ойлголт засах","b2_u9_4":"Дадлага: Байр сууриа үндэслэн бичих","b2_u10_1":"Ачаа гаальд саатсан байх","b2_u10_2":"Хүсэл, харамсал ба тууштай байдал","b2_u10_3":"Өдөр тутмын англи хэл: Сайхан мэдээ дуулгах","b2_u10_4":"Дадлага: Санаанд оромгүй төгсгөлтэй өгүүллэг","b2_d5":"Давтлага (9–10-р бүлэг)","b2_u11_1":"Туршлага багатай ч гэсэн хурдан сурдаг","b2_u11_2":"Гадаадад ажилладаг монголчуудын түүх","b2_u11_3":"Өдөр тутмын англи хэл: Ярилцлагад өөрийгөө илэрхийлэх","b2_u11_4":"Дадлага: Сургалтын үр дүнгийн тайлан бичих","b2_u12_1":"Хоёр мэдээний аль нь үнэн бэ?","b2_u12_2":"Товчхондоо юу гэсэн үг вэ?","b2_u12_3":"Өдөр тутмын англи хэл: Хэлэлцүүлэг удирдах","b2_u12_4":"Дадлага: Хоёр эх сурвалжийг нэгтгэн дүгнэх","b2_d6":"Давтлага (1–12-р бүлэг), эцсийн шалгалт"};   /* 12-23: бүх 224 хичээл */
+  var LVN = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' };
+  var SITES = {
+    home: { h: 'Нүүр хуудас', go: [['Нүүр хуудсыг нээх', './']], do: ['Нүүр хуудсыг дээрээс нь доош хүртэл бүтэн уншаарай. Товч, холбоосуудыг дарж үзээрэй.', 'Энэ сайт юу хийдэг, хэнд зориулсан, юунаас эхлэх хэрэгтэйг ойлгосон уу?'] },
+    trial: { h: 'Туршилтын хичээл', go: [['Хичээлийг нээх', 'lesson2.html#u0_0']], do: ['Сайтад анх орсон хүн хамгийн түрүүнд энэ үнэгүй хичээлийг үздэг. Эхнээс нь дуустал бүтэн хийгээрэй.', 'Энэ хичээлийг үзээд цааш суралцах хүсэл төрсөн үү?'] },
+    place: { h: 'Түвшин тогтоох сорил', go: [['Сорилыг нээх', 'place.html']], do: ['Сорилыг эхнээс нь дуустал бүтэн өгөөд дүнгээ үзээрэй.', 'Гарсан түвшин тань өөрийн мэдлэгтэй тохирч байна уу?'] },
+    soril: { h: 'Дасгал', go: [['Сорил дадлагыг нээх', 'soril.html']], do: ['Нэг сорилыг сонгоод эхнээс нь дуустал бүтэн өгч, дүн, тайлбараа үзээрэй.', 'Асуулт, тайлбар ойлгомжтой байсан уу?'] },
+    game: { h: 'Тоглоом', go: [['Тоглоомыг нээх', 'game.html']], do: ['Хоёр өөр тоглоомыг эхнээс нь дуустал тоглож, дүнгээ үзээрэй.', 'Тоглоом ойлгомжтой, хөгжилтэй байсан уу?'] },
+    vocab: { h: 'Үгийн сан', go: [['Үгийн санг нээх', 'learn.html#vocab']], do: ['Нэг сэдэв сонгоод бүх үгийг нь сонсож, тухайн сэдвийн дасгалыг дуустал хийгээрэй.', 'Үг цээжлэхэд тус болсон уу?'] },
+    talk: { h: 'Хиймэл оюунтай ярилцах', go: [['Ярилцах хэсгийг нээх', 'talk.html']], do: ['Нэг сэдэв сонгоод ярилцлагыг эхнээс нь дуустал хийж, төгсгөлийн «Дүгнэлт»-ийг уншаарай.', 'Хиймэл оюун таныг ойлгосон уу, засвар нь хэрэгтэй байсан уу?'] },
+    member: { h: 'Миний булан', go: [['Миний буланг нээх', 'member.html']], do: ['«Миний булан»-ыг бүхэлд нь үзээрэй: ахиц, өдрийн төлөвлөгөө, эрх.', 'Ахицаа харж, дараа нь юу хийхээ ойлгож чадсан уу?'] }
+  };
+  var DONE = [['yes', 'Тийм, өөрөө'], ['help', 'Тусламжтай'], ['no', 'Чадаагүй']];
+  var EASE = [['1', '1 · Маш хэцүү'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 · Маш амархан']];
+  var BLOCK = [['unclear', 'Заавар ойлгомжгүй'], ['error', 'Алдаа олсон'], ['broken', 'Товч, дуу ажиллаагүй'], ['layout', 'Муу харагдсан'], ['missing', 'Байх ёстой зүйл алга'], ['words', 'Үг хэцүү, ойлгомжгүй'], ['long', 'Хэт урт'], ['hard', 'Хэт хэцүү'], ['none', 'Саад байгаагүй']];
+  var AGE = [['a1', '13–17'], ['a2', '18–24'], ['a3', '25–34'], ['a4', '35–49'], ['a5', '50–64'], ['a6', '65+']];
+  var LVL = [['l0', 'Огт мэдэхгүй'], ['l1', 'Хэдэн үг мэднэ'], ['l2', 'Энгийн өгүүлбэр хэлж чадна'], ['l3', 'Энгийн яриа өрнүүлж чадна'], ['l4', 'Чөлөөтэй ярина']];
+  var C = window.ZTT_CONFIG || {}, doc = document;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var state = {}; try { state = JSON.parse(ls('ztt:sg2') || '{}') || {}; } catch (e) { state = {}; }
+  function save() { ls('ztt:sg2', JSON.stringify(state)); }
+  var nm = doc.getElementById('sg-nm'); nm.value = ls('ztt:tester') && ls('ztt:tester') !== 'шалгагч' ? ls('ztt:tester') : '';
+  nm.addEventListener('input', function () { ls('ztt:tester', nm.value.trim().slice(0, 30) || 'шалгагч'); });
+  if (!ls('ztt:tester')) ls('ztt:tester', 'шалгагч');   // шалгагчийн горим (хөвөгч «Алдаа хэлэх» товч)
+  function tok() { try { var t = JSON.parse(localStorage.getItem('ztt:token') || 'null'); return typeof t === 'string' && t.length >= 30 ? t : null; } catch (e) { return null; } }
+  function dev() { try { return window.ZTTFb4 ? ZTTFb4.device() : ''; } catch (e) { return ''; } }
+  function api(body) {
+    if (!C.API_URL) return Promise.resolve({ ok: false, message: 'Тохиргоо дутуу байна.' });
+    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'net', message: 'Интернэт холболтоо шалгаад дахин оролдоорой.' }; });
+  }
+  function opts(key, list, multi) {
+    return '<div class="sg-opts" data-k="' + key + '"' + (multi ? ' data-multi="1"' : '') + ' role="group">' + list.map(function (o) { return '<button type="button" aria-pressed="false" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+  }
+  function card(id, num, h, inner, done) {
+    return '<section class="sg-card' + (done ? ' done' : '') + '" id="' + id + '"><h2><span class="sg-num">' + (done ? '✓' : num) + '</span>' + esc(h) + '</h2>' + inner + '</section>';
+  }
+  function taskQs(id) {
+    return '<p class="sg-q">1. Бүтэн хийж чадсан уу?</p>' + opts('done', DONE) +
+      '<p class="sg-q">2. Хэр амархан байсан бэ?</p>' + opts('ease', EASE) +
+      '<p class="sg-q">3. Юу саад болсон бэ? <span style="font-weight:400;color:#475569">(хэд хэдийг сонгож болно)</span></p>' + opts('block', BLOCK, 1) +
+      '<label class="sg-lab">4. Анзаарсан зүйлээ бичээрэй: аль хэсэг, ямар үг хэцүү, юу дутуу байсан (заавал биш):<textarea rows="3" maxlength="800" data-k="text"></textarea></label>' +
+      '<button type="button" class="sg-send" data-id="' + id + '">Илгээх</button><p class="sg-err" role="alert" hidden></p>';
+  }
+  function draw() {
+    var P = state.pack, html = '';
+    var d0 = state.p0 && state.p0.sent;
+    html += card('p0', '0', 'Өөрийн тухай', d0 ? '<p class="sg-ok">Илгээгдсэн. Баярлалаа!</p>' :
+      '<p class="sg-lead" style="margin:0">Таны нас, англи хэлний түвшинд тохирох хичээлийг сайт өөрөө сонгож өгнө.</p>' +
+      '<p class="sg-q">1. Таны нас:</p>' + opts('age', AGE) +
+      '<p class="sg-q">2. Англи хэлний түвшин тань (өөрийнхөө үнэлгээгээр):</p>' + opts('lvl', LVL) +
+      '<p class="sg-q">3. Өмнө нь онлайнаар англи хэл сурч байсан уу?</p>' + opts('before', [['yes', 'Тийм'], ['no', 'Үгүй']]) +
+      '<label class="sg-lab">4. Англи хэлийг юунд хэрэглэхийг хүсэж байна вэ? (заавал биш)<textarea rows="2" maxlength="300" data-k="text"></textarea></label>' +
+      '<button type="button" class="sg-send" data-id="p0">Илгээх</button><p class="sg-err" role="alert" hidden></p>', d0);
+    if (d0 && !P) html += '<section class="sg-card"><p class="sg-lead" id="pk-msg">Танд тохирох хичээлийг сонгож байна…</p></section>';
+    if (P) {
+      var dl = state.L && state.L.sent, ds = state.S && state.S.sent, S = SITES[P.site] || SITES.home;
+      html += card('L', '1', 'Хичээл: ' + (LESSONS[P.lesson] || P.lesson) + ' (' + (LVN[P.lv] || '') + ')',
+        '<ul class="sg-do"><li>Хичээлийг эхнээс нь дуустал бүтэн хийгээрэй: дуу сонсох, ярих, бичих дасгалуудыг бүгдийг нь.</li><li>Хэцүү үг, ойлгомжгүй заавар, алдаа харвал алхмын доорх «⚑ Алдаа, санал хэлэх» товчоор тэр дор нь хэлээрэй.</li><li>Хичээлийн төгсгөлийн асуулгад бас хариулаарай.</li></ul>' +
+        '<a class="sg-go" href="lesson2.html#' + esc(P.lesson) + '">Хичээлийг нээх</a>' + (dl ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' : taskQs('L')), dl);
+      html += card('S', '2', S.h, '<ul class="sg-do">' + S.do.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        S.go.map(function (g) { return '<a class="sg-go" href="' + esc(g[1]) + '">' + esc(g[0]) + '</a>'; }).join('') + (ds ? '<p class="sg-ok">Хариулт илгээгдсэн. Баярлалаа!</p>' : taskQs('S')), ds);
+      var fd = state.final && state.final.sent;
+      html += card('final', '3', 'Төгсгөлд', fd ? '<p class="sg-ok">Бүх хариулт илгээгдсэн. Цаг гаргаж туршсанд маш их баярлалаа! Таны саналаар сургалтаа сайжруулна.</p>' :
+        '<p class="sg-q">Энэ сайтыг найз, танилдаа санал болгох уу? (0 = огт үгүй, 10 = заавал)</p>' + opts('nps', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), String(n)]; })) +
+        '<p class="sg-q">Насан туршийн эрхийг санал болгосон үнээр авах уу?</p>' + opts('pay', [['yes', 'Тийм'], ['maybe', 'Магадгүй'], ['no', 'Үгүй']]) +
+        '<label class="sg-lab">Хамгийн их таалагдсан зүйл:<textarea rows="2" maxlength="800" data-k="best"></textarea></label>' +
+        '<label class="sg-lab">Хамгийн их таалагдаагүй эсвэл саад болсон зүйл:<textarea rows="2" maxlength="800" data-k="worst"></textarea></label>' +
+        '<button type="button" class="sg-send" data-id="final">Илгээх</button><p class="sg-err" role="alert" hidden></p>', fd);
+    }
+    doc.getElementById('sg-list').innerHTML = html;
+    if (d0 && !P) getPack();
+  }
+  function getPack() {
+    var t = tok(); if (!t) return;
+    api({ action: 'testerPack', token: t, lvl: state.lvl || '', who: (nm.value || '').trim().slice(0, 30) }).then(function (r) {
+      if (r && r.ok && r.pack) { state.pack = r.pack; save(); draw(); return; }
+      var m = doc.getElementById('pk-msg');
+      if (r && (r.error === 'busy' || r.error === 'net') && (getPack.n = (getPack.n || 0) + 1) <= 6) { if (m) m.textContent = 'Танд тохирох хичээлийг сонгож байна… (' + getPack.n + ')'; return setTimeout(getPack, 6000); }
+      if (m) { m.className = 'sg-err'; m.innerHTML = esc((r && r.message) || 'Хичээл сонгож чадсангүй.') + ' <button type="button" class="sg-send" id="pk-re">Дахин оролдох</button>'; var bb = doc.getElementById('pk-re'); if (bb) bb.onclick = function () { getPack.n = 0; m.className = 'sg-lead'; m.textContent = 'Танд тохирох хичээлийг сонгож байна…'; getPack(); }; }
+    });
+  }
+  doc.getElementById('sg-list').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    var grp = b.parentNode;
+    if (grp.classList.contains('sg-opts')) {
+      var multi = grp.hasAttribute('data-multi'), on = b.getAttribute('aria-pressed') !== 'true';
+      if (!multi) grp.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      if (multi && on && b.getAttribute('data-v') === 'none') grp.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      if (multi && on && b.getAttribute('data-v') !== 'none') { var nb = grp.querySelector('[data-v="none"]'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
+      b.setAttribute('aria-pressed', String(on)); return;
+    }
+    if (!b.classList.contains('sg-send')) return;
+    var id = b.getAttribute('data-id'), sec = doc.getElementById(id), er = sec.querySelector('.sg-err');
+    function pick(k) { return [].slice.call(sec.querySelectorAll('.sg-opts[data-k="' + k + '"] [aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-v'); }); }
+    function txt(k) { var t = sec.querySelector('textarea[data-k="' + k + '"]'); return t ? String(t.value || '').trim() : ''; }
+    function err(m) { er.hidden = false; er.textContent = m; }
+    var body = { action: 'fbTest', token: tok() || '', who: (nm.value || '').trim().slice(0, 30), task: id, dv: dev(), d: ls('ztt:fbdev') || '' };
+    if (!body.who) { err('Хуудасны дээд хэсэгт нэрээ бичнэ үү.'); nm.focus(); return; }
+    if (!body.token) { err('Эхлээд хуудасны дээд хэсэгт нэвтэрнэ үү.'); return; }
+    if (id === 'p0') { body.age = pick('age')[0] || ''; body.lvl = pick('lvl')[0] || ''; body.before = pick('before')[0] || ''; body.t = txt('text').slice(0, 300); if (!body.age || !body.lvl) return err('1, 2-р асуултад хариулна уу.'); }
+    else if (id === 'final') { body.nps = pick('nps')[0] || ''; body.pay = pick('pay')[0] || ''; body.t = ('Таалагдсан: ' + txt('best') + ' | Таалагдаагүй: ' + txt('worst')).slice(0, 1600); if (!body.nps) return err('0–10-аас нэгийг сонгоно уу.'); }
+    else { body.done = pick('done')[0] || ''; body.ease = pick('ease')[0] || ''; body.block = pick('block'); body.t = txt('text').slice(0, 800); if (!body.done || !body.ease) return err('1, 2-р асуултад хариулна уу.'); }
+    b.disabled = true; b.textContent = 'Илгээж байна…';
+    api(body).then(function (r) {
+      if (r && r.ok) { state[id] = { sent: Date.now() }; if (id === 'p0') state.lvl = body.lvl; save(); draw(); var nx = doc.getElementById(id); nx = nx && nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      b.disabled = false; b.textContent = 'Дахин илгээх'; err((r && r.message) || 'Илгээж чадсангүй. Интернэтээ шалгаад «Дахин илгээх» товчийг дарна уу.');
+    });
+  });
+  // Урамшуулал (сервер testerReward)
+  function reward() {
+    var box = doc.getElementById('rw-body'); if (!box) return;
+    var t = tok(); if (!t) { box.innerHTML = '<p class="sg-err">Хуудасны дээд хэсэгт дахин нэвтэрнэ үү.</p>'; return; }
+    api({ action: 'testerReward', op: 'status', token: t }).then(function (r) {
+      var P = r && r.progress;
+      if (!r || !r.ok || !P) { box.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Шалгаж чадсангүй.') + '</p><button type="button" class="sg-send" id="rw-re">Дахин шалгах</button>'; doc.getElementById('rw-re').onclick = reward; return; }
+      if (P.claimed) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
+      if (P.missing.length) { box.innerHTML = '<p class="sg-lead">Дараах хариулт серверт ирээгүй байна. Тухайн хэсгийг дахин илгээнэ үү:</p><ul class="sg-do">' + P.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'; return; }
+      if (P.minutes < (r.minMinutes || 20)) { box.innerHTML = '<p class="sg-lead">Туршилтыг дор хаяж ' + (r.minMinutes || 20) + ' минут хийх шаардлагатай (одоо ' + P.minutes + ' минут). Хичээлээ дахин нэг үзээд, хэсэг хугацааны дараа энэ хуудсыг шинэчлээрэй.</p>'; return; }
+      box.innerHTML = '<p class="sg-ok">Бүгдийг дуусгасанд баярлалаа! Урамшуулал авах дансаа бичнэ үү.</p>' +
+        '<label class="sg-lab">Банк:<input type="text" maxlength="40" id="rw-bank" placeholder="Жишээ: Хаан банк"></label>' +
+        '<label class="sg-lab">Дансны дугаар:<input type="text" inputmode="numeric" maxlength="20" id="rw-acct"></label>' +
+        '<label class="sg-lab">Данс эзэмшигчийн нэр:<input type="text" maxlength="60" id="rw-holder"></label>' +
+        '<p class="sg-lead" style="font-size:14px">Дансны мэдээллийг зөвхөн урамшуулал шилжүүлэхэд ашиглаж, шилжүүлсний дараа устгана. 18 хүрээгүй бол эцэг эхийнхээ дансыг бичнэ үү.</p>' +
+        '<button type="button" class="sg-send" id="rw-send">Илгээх</button><p class="sg-err" id="rw-err" hidden></p>';
+      doc.getElementById('rw-send').onclick = function () {
+        var bt = this, er = doc.getElementById('rw-err'), v = function (id) { return String(doc.getElementById(id).value || '').trim(); };
+        if (!v('rw-bank') || v('rw-acct').replace(/\D/g, '').length < 6 || !v('rw-holder')) { er.hidden = false; er.textContent = 'Банк, дансны дугаар, эзэмшигчийн нэрийг бүрэн бичнэ үү.'; return; }
+        bt.disabled = true; bt.textContent = 'Илгээж байна…';
+        api({ action: 'testerReward', op: 'claim', token: t, who: (nm.value || '').trim().slice(0, 30), bank: v('rw-bank'), acct: v('rw-acct'), holder: v('rw-holder') }).then(function (q) {
+          if (q && q.ok) { box.innerHTML = '<p class="sg-ok">Баярлалаа! Таны дансны мэдээллийг хүлээн авлаа. Урамшууллыг ойрын хоногт шилжүүлнэ.</p>'; return; }
+          bt.disabled = false; bt.textContent = 'Дахин илгээх'; er.hidden = false; er.textContent = (q && q.message) || 'Илгээж чадсангүй.';
+        });
+      };
+    });
+  }
+  // Нэвтрэх → шалгагчийн эрх (сервер testerJoin)
+  var lg = doc.getElementById('sg-login');
+  function msg(t, cls) { lg.innerHTML = '<p class="' + (cls || 'sg-ok') + '">' + esc(t) + '</p>'; }
+  function join() {
+    var t = tok(); if (!t) return login();
+    msg('Шалгагчийн эрхийг нээж байна…', 'sg-lead');
+    api({ action: 'testerJoin', token: t, who: (nm.value || '').trim().slice(0, 30) }).then(function (r) {
+      if (r && r.ok) { try { localStorage.removeItem('ztt:mb'); } catch (e) {} if (r.pack && !state.pack) { state.pack = r.pack; save(); draw(); } return msg('✓ Нэвтэрсэн. Шалгагчийн эрх нээгдлээ' + (r.until ? ' (' + r.until + ' хүртэл)' : '') + '. Доорх «Өөрийн тухай» хэсгээс эхэлнэ үү.'); }
+      if (r && r.error === 'auth') { try { localStorage.removeItem('ztt:token'); } catch (e) {} return login(); }
+      lg.innerHTML = '<p class="sg-err">' + esc((r && r.message) || 'Интернэт холболтоо шалгаад дахин оролдоорой.') + '</p><button type="button" class="sg-send" id="sg-retry">Дахин оролдох</button>';
+      doc.getElementById('sg-retry').onclick = join;
+    });
+  }
+  // 12-24: Facebook доторх хөтчөөр Google нэвтрэлт ажилладаггүй тул нэрээрээ шууд эхэлнэ (сервер testerJoin anon)
+  function anon() {
+    var who = (nm.value || '').trim().slice(0, 30), b = doc.getElementById('sg-anon'), er = doc.getElementById('sg-anon-err');
+    if (who.length < 2) { er.hidden = false; er.textContent = 'Дээрх нүдэнд нэрээ бичнэ үү.'; nm.focus(); return; }
+    er.hidden = true; b.disabled = true; b.textContent = 'Эхэлж байна…';
+    api({ action: 'testerJoin', anon: 1, who: who, d: ls('ztt:fbdev') || '' }).then(function (r) {
+      if (r && r.ok && r.token) { try { localStorage.setItem('ztt:token', JSON.stringify(r.token)); } catch (e) {} return join(); }
+      b.disabled = false; b.textContent = 'Дахин оролдох'; er.hidden = false; er.textContent = (r && r.message) || 'Интернэт холболтоо шалгаад дахин оролдоорой.';
+    });
+  }
+  function login() {
+    lg.innerHTML = '<button type="button" class="sg-send" id="sg-anon">Эхлэх</button><p class="sg-err" id="sg-anon-err" hidden></p>' +
+      '<p class="sg-lead" style="font-size:15px">Google бүртгэл шаардлагагүй. Дээр нэрээ бичээд «Эхлэх» товчийг дарна уу.</p>' +
+      '<details style="margin-top:6px"><summary style="cursor:pointer;color:#475569">Google-ээр нэвтрэх (заавал биш)</summary><div id="sg-gsi" style="margin-top:8px"></div></details>';
+    doc.getElementById('sg-anon').onclick = anon;
+    var g = doc.getElementById('sg-gsi');
+    if (window.ZTTMember && ZTTMember.signIn) ZTTMember.signIn(g, join);
+    else g.innerHTML = '<p class="sg-lead">Google товч ачаалагдсангүй. Дээрх «Эхлэх» товчийг ашиглана уу.</p>';
+  }
+  if (tok()) join(); else if (doc.readyState === 'complete') login(); else window.addEventListener('load', login);
+  draw();
+})();
+</script>
+<script src="fb4.js?v=7f7af6df" defer></script>
+</body>
+</html>

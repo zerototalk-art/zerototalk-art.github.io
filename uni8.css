@@ -1,0 +1,77 @@
+/* uni8 (2026-12-23, эзэн: «яг Хичээлүүд шиг: зүүн талд шатууд, баруун талд шатны доторх зүйлс»).
+   Сурах хэсэг бүр (Дүрэм, Уншлага, Сонсох, Тоглоом, Ярилцах, Сорил, Үгийн сан, Толь бичиг) — «Хичээлүүд» (lesson2.html .ol-top)-тэй ижил
+   зүүн карт: гарчиг, тайлбар, 2×2 шатны товч, төлөвийн мөр. Утга нь lesson2.css + design_v2.css-ийн тооцоолсон утгаас хуулсан.
+   «html body:not(#u8z)» = id-ийн жин (design_v2-ийн !important дүрмүүдээс давна). */
+html body:not(#u8z) .u8-card{display:block;background:#fff;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,51,.04),0 8px 24px rgba(37,99,235,.06);padding:16px!important;margin:0 0 16px!important;box-sizing:border-box;color:#172554;min-width:0;max-width:none;width:auto;text-align:left}
+html body:not(#u8z) .u8-card>h1{display:block!important;font:800 28px/1.25 Inter,"Noto Sans",system-ui,sans-serif!important;letter-spacing:normal!important;color:#172554!important;margin:0 0 6px!important;padding:0!important;text-align:left!important;border:0!important;background:none!important}
+html body:not(#u8z) .u8-card>h1::after{content:""!important;display:block!important;width:48px!important;height:5px!important;margin:12px 0 2px!important;border-radius:3px!important;background:#2563EB!important;position:static!important}
+html body:not(#u8z) .u8-card>h1::before{content:none!important}
+html body:not(#u8z) .u8-card>.ol-about:not([hidden]){display:block!important;font:500 16px/1.55 Inter,"Noto Sans",system-ui,sans-serif!important;color:#64748B!important;border-left:4px solid #1677E8!important;padding:0 0 0 12px!important;margin:12px 0!important;max-width:none!important;box-sizing:border-box;position:static!important;text-align:left}
+html body:not(#u8z) .u8-lvs{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0!important;padding:0!important;border:0!important;background:none!important}
+html body:not(#u8z) .u8-lvs>button{display:block;width:100%!important;min-width:0;min-height:46px!important;height:auto;margin:0!important;padding:4px 6px!important;border:1px solid #E2E8F0!important;border-radius:12px!important;background:#fff!important;color:#1E2140!important;font:700 16px/1.2 Inter,"Noto Sans",system-ui,sans-serif!important;text-align:center;cursor:pointer;box-shadow:none!important;text-decoration:none;-webkit-tap-highlight-color:transparent}
+html body:not(#u8z) .u8-lvs>button:hover{border-color:#BFD3FB!important}
+html body:not(#u8z) .u8-lvs>button[aria-pressed="true"]{border-color:#2563EB!important;background:#DBE6FE!important;color:#1D4ED8!important}
+html body:not(#u8z) .u8-lvs>button:focus-visible{outline:3px solid #C2410C;outline-offset:2px}
+html body:not(#u8z) .u8-card>.u8-st{display:block;margin:12px 0 6px!important;padding:0!important;font:700 16px/1.6 Inter,"Noto Sans",system-ui,sans-serif!important;color:#172554!important}
+html body:not(#u8z) .u8-card>.u8-st[hidden],html body:not(#u8z) .u8-soon[hidden]{display:none!important}
+html body:not(#u8z) .u8-soon{display:block;border:1px dashed #CBD5E1;border-radius:14px;padding:12px 14px;margin:0 0 16px;background:#fff;box-sizing:border-box}
+html body:not(#u8z) .u8-soon>h2{font:800 18px/1.3 Inter,"Noto Sans",system-ui,sans-serif!important;color:#172554!important;margin:0 0 6px!important}
+html body:not(#u8z) .u8-soon>p{margin:0!important;font-size:16px;line-height:1.55;color:#475569}
+@media (min-width:600px) and (max-width:1039px){html body:not(#u8z) .u8-lvs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:759px){html body:not(#u8z) .u8-card{padding:12px!important}}
+@media (max-width:640px){html body:not(#u8z) .u8-card>h1{font-size:26px!important}}
+@media (min-width:1040px){
+  html body:not(#u8z) .u8-card>h1{font-size:30px!important}
+  html body:not(#u8z) .u8-lvs{gap:8px}
+}
+
+/* 1. Дүрмийн сан, Уншлагын сан, Сонсох сан (libs.js): хуучин таб (A1/A2…) → зүүн картын товч */
+html body:not(#u8z) #zl-app.u8-on .zl-tabs{display:none!important}
+html body:not(#u8z) main.zl-main:has(#zl-dh)>.u8-card{display:none!important}
+@media (min-width:1040px){
+  html body:not(#u8z) main.zl-main>.u8-card{grid-column:1;grid-row:1/4;position:sticky;top:88px;margin:0!important}
+  html body:not(#u8z) main.zl-main>#zl-app{grid-column:2;grid-row:1/4}
+}
+
+/* 2. Тоглоом (game.js): зүүн багана (.gm-hub-a) = карт, шатны товч тайлбарын доор; баруун талд тоглоомууд */
+html body:not(#u8z) main.gm-hub.u8-on .gm-hub-b>.gm-lv{display:none!important}
+html body:not(#u8z) main.gm-hub.u8-on .gm-hub-a.u8-card>.ol-about{margin:12px 0!important}
+html body:not(#u8z) main.gm-hub.u8-on[data-u8soon] .gm-hub-b>:not(.gm-h2):not(.u8-soon){display:none!important}
+@media (max-width:1039px){html body:not(#u8z).pg-game main.gm.gm-hub.u8-on{display:block!important}}
+@media (min-width:1040px){
+  html body:not(#u8z).pg-game main.gm.gm-hub.u8-on{grid-template-columns:340px minmax(0,1fr)!important;grid-column-gap:24px!important;column-gap:24px!important;max-width:1320px!important;width:100%!important;box-sizing:border-box!important;padding:8px 24px 64px!important;margin-left:auto!important;margin-right:auto!important}
+  html body:not(#u8z) main.gm-hub.u8-on>.gm-hub-a.u8-card{position:sticky;top:88px;margin:0!important}
+}
+
+/* 3. Хиймэл оюунтай ярилцах (talk.js): сонгосон шатны хэсгүүд л харагдана */
+html body:not(#u8z) #tk[data-u8cur="A1"] [data-u8lv]:not([data-u8lv="A1"]),
+html body:not(#u8z) #tk[data-u8cur="A2"] [data-u8lv]:not([data-u8lv="A2"]),
+html body:not(#u8z) #tk[data-u8cur="B1"] [data-u8lv]:not([data-u8lv="B1"]),
+html body:not(#u8z) #tk[data-u8cur="B2"] [data-u8lv]:not([data-u8lv="B2"]){display:none!important}
+html body:not(#u8z) #tk .zt-side>.u8-card{margin:0 0 14px!important}
+html body:not(#u8z) #tk .zt-side>.tk-login{margin-top:0}
+
+/* 4. Сорил дадлага (soril.js): «Түвшин сонгох» → зүүн картын товч */
+html body:not(#u8z) #sr.u8-on .ol-lvlist,html body:not(#u8z) #sr.u8-on .sgv-lvcard{display:none!important}
+@media (min-width:1040px){
+  html body:not(#u8z) #sr.u8-on{display:grid!important;grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}
+  html body:not(#u8z) #sr.u8-on>*{grid-column:2;min-width:0;max-width:none!important;margin-left:0!important;margin-right:0!important}
+  html body:not(#u8z) #sr.u8-on>.u8-card{grid-column:1;grid-row:1/span 20;position:sticky;top:88px;margin:0!important}
+}
+
+html body:not(#u8z) #sr.u8-on .l2-card>.ol-lvlist:first-child+*{margin-top:0!important}
+
+/* 5–6. Үгийн сан (#vocab), Толь бичиг (#dict) — learn.html */
+html body:not(#u8z) #u8-vc,html body:not(#u8z) #u8-dc{display:none}
+html body:not(#u8z).nv-vocab .lr-side,html body:not(#u8z).nv-dict .lr-side{overflow:visible!important;max-height:none!important}
+html body:not(#u8z).nv-vocab .lr-side>#u8-vc,html body:not(#u8z).nv-dict .lr-side>#u8-dc{display:block!important}
+html body:not(#u8z) #vocab[data-u8cur="A1"]>[data-u8lv]:not([data-u8lv="A1"]),
+html body:not(#u8z) #vocab[data-u8cur="A2"]>[data-u8lv]:not([data-u8lv="A2"]),
+html body:not(#u8z) #vocab[data-u8cur="B1"]>[data-u8lv]:not([data-u8lv="B1"]),
+html body:not(#u8z) #vocab[data-u8cur="B2"]>[data-u8lv]:not([data-u8lv="B2"]){display:none!important}
+@media (min-width:1040px){
+  html body:not(#u8z).nv-vocab .lr-grid,html body:not(#u8z).nv-dict .lr-grid{max-width:1320px!important}
+  html body:not(#u8z).nv-vocab .lr-side>#u8-vc,html body:not(#u8z).nv-dict .lr-side>#u8-dc{display:grid!important;grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}
+  html body:not(#u8z) .u8-split>.u8-card{position:sticky;top:88px;margin:0!important}
+  html body:not(#u8z) .u8-split>#vocab,html body:not(#u8z) .u8-split>#dict{margin-top:0!important;min-width:0;max-width:none!important}
+}

@@ -1,0 +1,222 @@
+/* Zero to Talk — design v2 (эзэн 2026-12-20 15:47: «агуулгыг өөрчлөхгүй, харагдах байдлыг ойлгомжтой болго»).
+   Шинэ нүүр хуудастай (hv3.css) нэг өнгө: үндсэн цэнхэр #2563EB, гүн #1E3A8A, дэвсгэр #F8FAFC. design_v1.css-ийн ДАРАА холбогдоно.
+   Бүтэц, бичвэр, товч, холбоос өөрчлөхгүй — зөвхөн өнгө, үсэг, цэсний харагдац. review/skin_v2/ */
+:root{
+  --v-ink:#0F1B33;--v-mute:#475569;--v-line:#E2E8F0;--v-line-2:#EEF2F7;--v-ctl:#94A3B8;
+  --v-bg:#F8FAFC;--v-card:#FFFFFF;
+  --v-oyu:#2563EB;--v-oyu-ink:#1D4ED8;--v-oyu-deep:#1E3A8A;--v-oyu-50:#EFF4FF;--v-oyu-100:#DBE6FE;
+  --v-focus:#1D4ED8;
+  --v-shadow:0 1px 2px rgba(15,27,51,.05),0 6px 18px rgba(37,99,235,.06);
+  --v-sash:linear-gradient(90deg,#2563EB,#2563EB);
+  --v-font:Inter,Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+}
+body{font-family:Inter,Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.l2 h1,.l2 h2{font-family:Montserrat,Inter,system-ui,sans-serif}
+
+/* ---- компьютерийн дээд цэс: нүүр хуудастай адил нэг мөр + «Бусад хэсгүүд» ---- */
+html body.zt-v2 .ds-bar{background:rgba(255,255,255,.97);border-bottom:1px solid #E2E8F0;box-shadow:none}
+html body.zt-v2 .ds-bar .ds-bar-in{flex-wrap:nowrap;max-width:1320px;min-height:68px;padding:0 20px;gap:14px}
+html body.zt-v2 .ds-bar .ds-logo{display:flex!important;gap:10px;font:800 20px Montserrat,system-ui,sans-serif;color:#2563EB}
+html body.zt-v2 .ds-bar .ds-logo span{font-size:20px}
+html body.zt-v2 .ds-bar .ds-slogan{display:none!important}
+html body.zt-v2 .ds-bar .ds-nav{flex:1 1 auto;flex-wrap:nowrap;gap:0;padding:0;justify-content:center;overflow:visible;min-width:0}
+html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{flex:none;min-width:0;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:#0F1B33;font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer;list-style:none}
+html body.zt-v2 .ds-bar .ds-nav>a:hover,html body.zt-v2 .ds-bar .zt-more>summary:hover{color:#2563EB;background:transparent}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#2563EB;background:transparent;box-shadow:inset 0 -3px 0 #2563EB;font-weight:700}
+html body.zt-v2 .ds-bar .zt-more{position:relative}
+html body.zt-v2 .ds-bar .zt-more>summary::-webkit-details-marker{display:none}
+html body.zt-v2 .ds-bar .zt-more>summary::after{content:"";width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+html body.zt-v2 .ds-bar .zt-more.zt-on>summary{color:#2563EB;box-shadow:inset 0 -3px 0 #2563EB}
+html body.zt-v2 .ds-bar .zt-moremenu{position:absolute;top:calc(100% + 6px);right:0;min-width:240px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 12px 32px rgba(15,27,51,.14);padding:6px;z-index:60}
+html body.zt-v2 .ds-bar .zt-moremenu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#0F1B33;font:500 15.5px/1.2 Inter,system-ui,sans-serif;justify-content:flex-start;text-decoration:none;white-space:nowrap}
+html body.zt-v2 .ds-bar .zt-moremenu a:hover,html body.zt-v2 .ds-bar .zt-moremenu a[aria-current="page"]{background:#EFF4FF;color:#1D4ED8}
+html body.zt-v2 .ds-bar .zt-login{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#2563EB;color:#fff;text-decoration:none;font:700 15.5px/1 Inter,system-ui,sans-serif}
+html body.zt-v2 .ds-bar .zt-login:hover{background:#1D4ED8}
+@media (max-width:1279px){html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{padding:0 7px;font-size:14px}}
+@media (min-width:960px) and (max-width:1139px){html body.zt-v2 .ds-bar .ds-nav>a[href="./"]{display:none}html body.zt-v2 .ds-bar .ds-logo span{display:none!important}}
+html body.zt-v2 .ds-bar .ds-logo{align-items:center}
+html body.zt-v2 .ds-bar .ds-logo span,html body.zt-v2 .ds-bar .ds-logo svg{align-self:center!important}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{background:transparent!important;color:#2563EB!important;box-shadow:inset 0 -3px 0 #2563EB!important;border:0!important}
+html body.zt-v2 .ds-bar .ds-nav>a{border:0!important;background:transparent!important}
+
+/* ---- v2.1 (эзний 9 дэлгэцийн загвар): нэг өнгийн үндсэн товч, өргөн самбар ---- */
+html body.zt-v2 .ds-bar .zt-more>summary::before{display:none!important;content:none!important}
+/* алтан үндсэн товч → цэнхэр (загварт бүх үндсэн товч цэнхэр) */
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#2563EB!important;border:1px solid #2563EB!important;color:#fff!important;font-weight:700!important}
+html body.zt-v2 .l2 a.zt-cta:hover,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"]:hover,html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]:hover{background:#1D4ED8!important;border-color:#1D4ED8!important}
+/* «← Буцах» */
+html body.zt-v2 #nv-back,html body.zt-v2 .nv-back{border-color:#BFD3FB!important;color:#1D4ED8!important}
+/* карт */
+html body.zt-v2 .l2-card{border-color:#E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(15,27,51,.04),0 8px 22px rgba(37,99,235,.06)}
+/* «Миний булан» — компьютерт өргөн, хоёр баганат самбар (ахиц | өнөөдрийн төлөвлөгөө) */
+@media (min-width:1040px){
+  html body.zt-v2.pg-member{max-width:1120px!important}
+  html body.zt-v2.pg-member main#app{max-width:1120px!important}
+  html body.zt-v2 #ux-mb{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  html body.zt-v2 #ux-mb>section{margin:0!important}
+}
+
+/* ---- v2.1 (эзэн 16:35/16:41: 9 дэлгэцийн загвар) — нэг үндсэн өнгө: алтан товч → цэнхэр ---- */
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#2563EB!important;border:1px solid #2563EB!important;color:#fff!important;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+html body.zt-v2 .l2 a.zt-cta:hover,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"]:hover,html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]:hover{background:#1D4ED8!important;border-color:#1D4ED8!important}
+html body.zt-v2 .ds-bar .zt-more>summary::before{content:none!important;display:none!important}
+/* карт: зөөлөн сүүдэр, дугуй булан */
+html body.zt-v2 .l2-card{border-color:#E2E8F0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(15,27,51,.04),0 8px 24px rgba(37,99,235,.06)!important}
+/* ---- Миний булан: компьютер дээр 2 баганат самбар ---- */
+@media (min-width:1040px){
+  html body.zt-v2.pg-member main,html body.zt-v2 main:has(#ux-mb){max-width:1120px!important}
+  html body.zt-v2 #ux-mb{display:grid!important;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  html body.zt-v2 #ux-mb>.l2-card{margin:0!important}
+}
+/* ---- Хичээлүүд: илүү өргөн ---- */
+@media (min-width:1040px){html body.zt-v2 main:has(#ol-list){max-width:1120px!important}}
+
+/* ---- v2.2 Хичээлүүд (эзэн 17:19 «урт хэвээрээ, загвараас санаа ав»): компьютерт зүүн самбар + баруун талд нягт жагсаалт, утсанд 2 баганат жижиг карт ---- */
+html body.zt-v2 .l2-li.lock small{display:none!important}
+html body.zt-v2 .l2-li.lock{position:relative}
+html body.zt-v2 .l2-li.lock::after{content:"🔒";position:absolute;top:8px;right:10px;font-size:13px;opacity:.7}
+html body.zt-v2 .l2-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-items:stretch}
+html body.zt-v2 .l2-list>.l2-unith{grid-column:1/-1!important;margin:14px 0 0!important;padding:0!important;min-height:0!important;font-size:16px!important;color:#1E3A8A!important;width:auto!important}
+html body.zt-v2 .l2-list>.l2-li{margin:0!important;min-height:0!important;width:auto!important;padding:10px 12px!important;border-radius:14px!important;border:1px solid #E2E8F0!important;background:#fff!important;box-shadow:0 1px 2px rgba(15,27,51,.04)!important;align-items:center}
+html body.zt-v2 .l2-list>.l2-li .l2-code{width:34px!important;height:34px!important;min-width:34px!important;font-size:14px!important;border-radius:10px!important}
+html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:14.5px!important;line-height:1.3!important}
+@media (min-width:760px){html body.zt-v2 .l2-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1040px){
+  html body.zt-v2 main:has(#ol-list){display:grid!important;grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}
+  html body.zt-v2 main:has(#ol-list)>*{grid-column:1/-1}
+  html body.zt-v2 main:has(#ol-list)>.ol-top{grid-column:1;grid-row:1/span 3;position:sticky;top:88px;margin:0!important}
+  html body.zt-v2 main:has(#ol-list)>.ol-top+.l2-card{grid-column:1;grid-row:4;margin:16px 0 0!important}
+  html body.zt-v2 main:has(#ol-list)>#ol-list{grid-column:2;grid-row:1;margin-top:0!important}
+  html body.zt-v2 main:has(#ol-list)>.zs-legend{grid-column:2;grid-row:2}
+  html body.zt-v2 main:has(#ol-list)>.l2-list{grid-column:2;grid-row:3/span 3}
+  html body.zt-v2 .ol-top .ol-lvs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  html body.zt-v2 .ol-top .ol-btns{display:grid!important;grid-template-columns:1fr;gap:8px}
+  html body.zt-v2 .ol-top .ol-btns>button{width:100%!important}
+  html body.zt-v2 .ol-top .ol-h1{font-size:30px!important}
+}
+html body.zt-v2 .l2-list{grid-template-columns:1fr}
+@media (min-width:760px){html body.zt-v2 .l2-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){html body.zt-v2 .l2-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body.zt-v2 .l2-list>.l2-li{padding:8px 34px 8px 10px!important;gap:10px!important}
+html body.zt-v2 .l2-list>.l2-li .l2-code{width:auto!important;min-width:34px!important;padding:0 6px!important;white-space:nowrap;font-size:13px!important}
+@media (max-width:759px){html body.zt-v2 .l2-list{gap:8px!important}html body.zt-v2 .l2-list>.l2-unith{margin-top:10px!important;font-size:15px!important}}
+html body.zt-v2 .l2-list>.dv2-hid{display:none!important}
+html body.zt-v2 .l2-list>.l2-unith[data-dv2]{display:flex!important;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px!important;margin:8px 0 0!important;user-select:none}
+html body.zt-v2 .l2-list>.l2-unith[data-dv2]:hover{border-color:#BFD3FB}
+html body.zt-v2 .l2-list>.l2-unith .dv2-n{flex:none;font:500 13px/1 Inter,system-ui,sans-serif;color:#475569;display:inline-flex;align-items:center;gap:8px}
+html body.zt-v2 .l2-list>.l2-unith .dv2-n::after{content:"";width:8px;height:8px;border-right:2px solid #475569;border-bottom:2px solid #475569;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+html body.zt-v2 .l2-list>.l2-unith.dv2-on .dv2-n::after{transform:rotate(-135deg)}
+html body.zt-v2 .l2-list>.l2-unith.dv2-on{background:#EFF4FF;border-color:#BFD3FB}
+
+/* ---- v2.3 «ZERO TO TALK — UI DESIGN SPECIFICATION» (эзэн 17:33): нэг typography, spacing систем бүх 9 хэсэгт ---- */
+:root{--v-ink:#172554;--v-mute:#64748B;--v-bg:#F4F8FE;--v-oyu:#1677E8;--v-oyu-ink:#1265C8;--v-oyu-50:#EAF4FF;--v-oyu-100:#D6E9FF;--v-r-card:14px;--v-r-btn:12px;
+  --v-h1:24px;--v-h2:20px;--v-h3:16px;--v-lead:15px}
+html body.zt-v2{background:#F4F8FE!important;color:#172554;font-family:Inter,"Noto Sans",system-ui,sans-serif!important;font-size:14px}
+html body.zt-v2 :is(h1,h2,h3,h4,p,li,button,a,label,summary,small,span,input,textarea,select,td,th){font-family:Inter,"Noto Sans",system-ui,sans-serif!important}
+html body.zt-v2 main{padding-left:24px!important;padding-right:24px!important}
+html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:24px!important;line-height:1.25!important;font-weight:800!important;color:#172554!important}
+html body.zt-v2 main h2{font-size:19px!important;line-height:1.3!important;font-weight:700!important;color:#172554!important}
+html body.zt-v2 main h3{font-size:16px!important;line-height:1.35!important;font-weight:700!important}
+html body.zt-v2 main p,html body.zt-v2 main li{font-size:14px;line-height:1.55}
+html body.zt-v2 .ol-about,html body.zt-v2 main small,html body.zt-v2 .l2-mute{color:#64748B!important}
+html body.zt-v2 .ol-about{font-size:14px!important;line-height:1.55!important;border-left-color:#1677E8!important}
+html body.zt-v2 .l2-card{padding:16px!important;border-radius:14px!important;margin-bottom:16px!important}
+html body.zt-v2 .l2-card>*+*{margin-top:12px}
+html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){min-height:44px;border-radius:12px!important;font-size:14.5px!important}
+html body.zt-v2 main :is(input[type="text"],input[type="search"],input[type="email"],textarea,select){min-height:44px;border-radius:12px!important;font-size:14px!important}
+html body.zt-v2 .ds-bar .zt-login,html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#fff}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#1677E8!important;box-shadow:inset 0 -3px 0 #1677E8!important}
+html body.zt-v2 .ds-bar .zt-login{background:#1677E8}
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#1677E8!important;border-color:#1677E8!important}
+/* гар утас: padding 16, карт 12; уншихад 15px (эзний насанд хүрсэн суралцагчид утсаар ихэвчлэн уншина) */
+@media (max-width:759px){
+  html body.zt-v2 main{padding-left:16px!important;padding-right:16px!important}
+  html body.zt-v2 .l2-card{padding:12px!important}
+  html body.zt-v2 main p,html body.zt-v2 main li{font-size:15px}
+  html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:22px!important}
+  html body.zt-v2 main h2{font-size:18px!important}
+  html body.zt-v2 main :is(button,a.mb-btn,.lp-btn){min-height:46px}
+}
+
+/* компьютер: дотоод хуудсууд өргөн (олон баганатай), хичээлийн дотор уншихад тохиромжтой 820px */
+@media (min-width:1040px){html body.zt-v2 main{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important}html body.zt-v2 main:has(> .l2-step),html body.zt-v2 main:has(> .l2-top){max-width:820px!important}html body.zt-v2.l2:not(:has(main > .l2-step)):not(:has(main > .l2-top)){max-width:none!important}html body.zt-v2.pg-talk main,html body.zt-v2.pg-lib main{max-width:1000px!important}}
+/* хэсэг бүрийн хэмжээ (spec): сорилын сонголт 44px+, 15px */
+html body.zt-v2 .sr-opt{min-height:44px;font-size:15px!important;border-radius:12px!important}
+html body.zt-v2 .l2-prog{height:7px!important;border-radius:7px!important}
+/* v2.4 (эзний стандарт 17:33): Уншлага 15–16/1.6, AI ярианы бөмбөлөг 14px дотор зай 12–14 */
+body.zt-v2 .zl-text p{font-size:16px;line-height:1.6}
+body.zt-v2 .zl-text .zl-ptr{font-size:14px}
+body.zt-v2 .tk-b{padding:12px 14px;font-size:14px;line-height:1.5}
+/* v2.5 (эзэн 20:21 «бичиг нь арай жижиг болчихжээ»): бүх үсгийг 1–2px томруулав */
+html body.zt-v2{font-size:16px}
+html body.zt-v2 main p,html body.zt-v2 main li{font-size:16px;line-height:1.6}
+html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:28px!important}
+html body.zt-v2 main h2{font-size:21px!important}
+html body.zt-v2 main h3{font-size:18px!important}
+html body.zt-v2 .ol-about{font-size:16px!important}
+html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){font-size:16px!important;min-height:46px}
+html body.zt-v2 main :is(input[type="text"],input[type="search"],input[type="email"],textarea,select){font-size:16px!important}
+html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:16px!important}
+html body.zt-v2 .l2-list>.l2-unith{font-size:18px!important}
+html body.zt-v2 .ds-bar .ds-nav>a,html body.zt-v2 .ds-bar .zt-more>summary{font-size:15px}
+html body.zt-v2 .zl-text p{font-size:18px;line-height:1.65}
+html body.zt-v2 .tk-b{font-size:16px}
+@media (max-width:640px){
+  html body.zt-v2,html body.zt-v2 main p,html body.zt-v2 main li{font-size:17px}
+  html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:26px!important}
+  html body.zt-v2 main h2{font-size:20px!important}
+  html body.zt-v2 .l2-list>.l2-li .l2-lit b{font-size:16.5px!important}
+}
+/* v2.6 (эзэн 21:18 «дизайнаа янзлаач»): Хиймэл оюунтай ярилцах — сэдвүүд компьютер дээр 3, таблет дээр 2 багана, авсаархан карт */
+html body.zt-v2 .tk-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){html body.zt-v2 .tk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){html body.zt-v2 .tk-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body.zt-v2 .tk-list>.tk-card{margin:0!important;padding:16px!important;border-radius:14px!important;display:flex;flex-direction:column;gap:6px}
+html body.zt-v2 .tk-list>.tk-card h3{font-size:17px!important;margin:0!important}
+html body.zt-v2 .tk-list>.tk-card p{margin:0!important;font-size:15px}
+html body.zt-v2 .tk-list>.tk-card>:last-child{margin-top:auto!important}
+html body.zt-v2 .tk-list>.dv2t-more{grid-column:1/-1;list-style:none;display:flex;justify-content:center}
+html body.zt-v2 .tk-list>.dv2t-more>button{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid #1677E8;background:#fff;color:#1677E8;font-weight:700;font-size:15px;cursor:pointer}
+/* v2.6b: Сангууд (дүрэм, сонсох, уншлага) — утсан дээр 2 багана, авсаархан карт; дуудлагын хүснэгт 2 багана */
+@media (max-width:640px){
+  html body.zt-v2 .zl-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html body.zt-v2 .zl-list>*{margin:0!important;padding:12px!important;min-width:0}
+  html body.zt-v2 .zl-list .zl-t,html body.zt-v2 .zl-list b{font-size:15px!important;line-height:1.3!important}
+  html body.zt-v2 .zl-list .zl-mn,html body.zt-v2 .zl-list small{font-size:13.5px!important}
+  html body.zt-v2 .zl-ipal{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important}
+  html body.zt-v2 .zl-ipal>li{margin:0!important;min-width:0}
+}
+/* v2.7 (эзэн 21:27 сорилын хуудас): дээд талын «Сорил дадлага» шошго нуух, «хэрхэн явагдах» жагсаалт авсаархан,
+   доод «Шатууд» → дээрх шиг нэг мөр товчнууд */
+html body.zt-v2 .hdr .sr-tag{display:none}
+html body.zt-v2 .sgv-how{margin:6px 0 0!important;padding-left:20px!important}
+html body.zt-v2 .sgv-how>li{font-size:15px!important;line-height:1.5!important;margin:0 0 4px!important}
+html body.zt-v2 .ol-lvlist{max-width:1120px!important;margin:18px auto 30px!important;padding:16px 18px!important;border-radius:14px!important}
+html body.zt-v2 .ol-lvlist ul,html body.zt-v2 .ol-lvlist ol{list-style:none!important;padding:0!important;margin:8px 0 0!important;display:flex!important;flex-wrap:wrap;gap:10px}
+html body.zt-v2 .ol-lvlist li{border:0!important;padding:0!important;margin:0!important}
+html body.zt-v2 .ol-lvlist li a,html body.zt-v2 .ol-lvlist li>span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #CFE0F7;background:#fff;color:#1677E8!important;font-weight:700;text-decoration:none!important}
+html body.zt-v2 .ol-lvlist li a:hover{background:#EAF4FF}
+/* v2.8 (эзэн 21:35 «бүх хэсэг Хичээлүүдтэй ижил дизайн»): нэг бүтэц — компьютер дээр зүүн талд гарчиг+тайлбар, баруун талд жагсаалт */
+html body.zt-v2 .vc-grid>.zs-legend{grid-column:1/-1;flex-wrap:wrap}
+@media (min-width:1040px){
+  html body.zt-v2 main.zl-main{display:grid!important;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-items:start;max-width:1240px!important}
+  html body.zt-v2 main.zl-main>*{grid-column:2}
+  html body.zt-v2 main.zl-main>h1{grid-column:1;grid-row:1;margin-top:0!important}
+  html body.zt-v2 main.zl-main>.ol-about{grid-column:1;grid-row:2;position:sticky;top:88px}
+  html body.zt-v2 main.zl-main>#zl-app{grid-column:2;grid-row:1/4}
+  html body.zt-v2 main.zl-main .zl-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body.zt-v2 .zt-split{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}
+  html body.zt-v2 .zt-split>.zt-side{position:sticky;top:88px}
+  html body.zt-v2 .zt-split>.zt-side .tk-login{margin-top:14px}
+  html body.zt-v2 main.tk-main{max-width:1240px!important}
+}
+
+/* ===== ux1 layout (эзэн 2026-12-21 08:23): компьютерт бүх хэсгийн өргөн нэг стандарт — нүүр хуудастай ижил (1320px) ===== */
+@media (min-width: 1040px) {
+  html body.zt-v2 main, html body.zt-v2 main.zl-main, html body.zt-v2 main.tk-main, html body.zt-v2.pg-member main#app, html body.zt-v2.pg-member main, html body.zt-v2 main:has(#ux-mb), html body.zt-v2 main:has(#ol-list) { max-width: 1320px !important; width: 100% !important; box-sizing: border-box; margin-left: auto !important; margin-right: auto !important; }
+  html body.zt-v2 main#pl > .l2-card { max-width: none; }
+  /* Хичээлийн алхам: утасных шиг нарийн биш, гэхдээ уншихад тохиромжтой */
+  html body.zt-v2 main#l2.l2, html body.zt-v2 main#l2.l2.l2-ot, html body.zt-v2 main#l2:has(#l2-body) { max-width: 1320px !important; width: 100% !important; }
+}
+/* Асуултын зураг (газрын зураг): харьцаа алдагдахгүй, том */
+#l2 .l2-qimg img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 520px !important; display: block; margin: 0 auto; object-fit: contain; }

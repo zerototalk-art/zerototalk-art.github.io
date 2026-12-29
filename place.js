@@ -21,8 +21,8 @@
   var ORDER = ['pre', 'A1', 'A2', 'B1', 'B2'];
   var LVL = { 'pre-A1': 0, A1: 1, A2: 2, B1: 3, B2: 4 };
   var FLOOR = { low: 'pre', mid: 'pre', high: 'A2' };
-  var BAND_MN = { pre: 'A1-ээс өмнөх', A1: 'A1', A2: 'A2', B1: 'B1', B2: 'B2' };
-  var BETWEEN_MN = { 'pre/A1': 'A1-д ойрхон', 'A1/A2': 'A1, A2 хоёрын хооронд', 'A2/B1': 'A2, B1 хоёрын хооронд', 'B1/B2': 'B1, B2 хоёрын хооронд' };
+  var BAND_MN = { pre: 'A1 хүрээгүй', A1: 'A1', A2: 'A2', B1: 'B1', B2: 'B2' };
+  var BETWEEN_MN = { 'pre/A1': 'A1 түвшинд ойр', 'A1/A2': 'A1, A2 хоёрын хооронд', 'A2/B1': 'A2, B1 хоёрын хооронд', 'B1/B2': 'B1, B2 хоёрын хооронд' };
   var CAN = {
     pre: 'Та англи хэлний цөөн үг таньж байна. Одоо эхнээс нь дэс дараатай сурч эхлэхэд яг тохиромжтой.',
     A1: 'Та энгийн асуулт, богино бичвэрийг ойлгож, өөрийгөө товч танилцуулж чадна. Одоо өдөр тутмын ярианд хэрэгтэй бэлэн хэллэгээ нэмэх нь чухал.',
@@ -44,7 +44,7 @@
          'Доорх тайлбараас алдсан дүрэм, үгээ уншаад, жишээ өгүүлбэр бүрийг өөрийнхөөрөө дахин бичээрэй.',
          'Доорх тайлбараас алдсан дүрэм, үгээ уншаад, жишээ өгүүлбэр бүрийг өөрийнхөөрөө дахин бичээрэй.'],
     sp: 'Сурсан хэллэгээ чанга хэлж, утсандаа бичлэг хийн сонсож дадаарай.',
-    more: [['Өдөр бүр 20 минут дэс дараатай хичээллээрэй. 1А хичээлээс эхлээрэй, үнэгүй.', 'Шинэ үгээ өдөр бүр чанга хэлж давтаарай.'],
+    more: [['Өдөр бүр 20 минут тогтмол хичээллээрэй. Анхан шатны сургалтыг эхнээс нь үзээрэй.', 'Шинэ үгээ өдөр бүр чанга хэлж давтаарай.'],
            ['Долоо хоногт 3 удаа 20 минут англиар уншиж, сонсоорой.', 'Шинэ үг, хэллэгээ дэвтэртээ тэмдэглээд дараа өдөр нь давтаарай.'],
            ['Долоо хоногт 3 удаа 20 минут англиар уншиж, сонсоорой.', 'Шинэ үг, хэллэгээ дэвтэртээ тэмдэглээд дараа өдөр нь давтаарай.']]
   };
@@ -203,8 +203,8 @@
   function scaled(ids, of) { var l = live(ids); return l.length ? Math.round(raw(l) * of / l.length) : 0; }
   function n2() { return st.items.length - st.n1; }
 
-  function finish() {
-    var ids = st.items, total = scaled(ids, 28);
+  function finish(quick) {
+    var ids = quick ? st.items.slice(0, st.n1) : st.items, total = scaled(ids, 28);
     var band = 'pre', between = null, t = TABLE[st.route];
     for (var i = 0; i < t.length; i++) if (total <= t[i][0]) { band = t[i][1]; break; }
     if (band.indexOf('/') > 0) { between = band; band = band.split('/')[0]; }
@@ -219,7 +219,9 @@
     }
     var weak = ['ls', 'rd', 'gv'].filter(function (g) { return pct[g] !== null && pct[g] < 80; })
       .sort(function (a, b) { return pct[a] - pct[b]; });
-    st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, nols: sk.ls[1] === 0, t1: Date.now() };
+    try { global.localStorage.setItem('ztt:level', JSON.stringify(band === 'B2' ? 'B2' : band === 'B1' ? 'B1' : 'A1')); } catch (e) {}   // core4: Анхан шат = A1   // offer_v2: шат → «Дасгал», «Миний булан»
+    try { var tk0 = JSON.parse(global.localStorage.getItem('ztt:token') || 'null'); if (API && tk0) fetch(API, { method: 'POST', body: JSON.stringify({ action: 'offer', op: 'level', token: tk0, band: between || band }) }).catch(function () {}); } catch (e) {}
+    st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, nols: sk.ls[1] === 0, t1: Date.now(), quick: !!quick };
     if (st.forms.indexOf(st.form) < 0) st.forms.push(st.form);
     st.last = { band: band, t: Date.now(), form: st.form };
     st.stage = 3; save();
@@ -241,16 +243,16 @@
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
   function chromeLink() {
     if (!AND) return null;
-    var href = 'intent://' + global.location.host + global.location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
-    return el('a', { class: 'pl-btn l2-primary', href: href, text: 'Chrome-д нээх', on: { click: function () { stat('pt_inapp', { to: 'chrome' }); } } });
+    var href = 'intent://' + global.location.host + global.location.pathname + global.location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(global.location.href) + ';end';
+    return el('a', { class: 'pl-btn l2-primary', href: href, text: 'Chrome хөтчөөр нээх', on: { click: function () { stat('pt_inapp', { to: 'chrome' }); } } });
   }
   // Дуугүй хөтөч эсвэл дотоод хөтөч: «Эхлэх»-ээс ДЭЭР (pp_personas C2).
   function audioGate(onStart) {
     var nos = !say.ok;
     if (!INAPP && !nos) return null;
     var box = el('div', { class: 'l2-note pl-gate', role: 'note' });
-    box.appendChild(el('p', { html: INAPP ? '<b>Та энэ хуудсыг ' + esc(appName()) + ' дотор нээсэн байна.</b> Сонсох асуулт дуугарахгүй байж магадгүй. Эхлэхээсээ өмнө баруун дээд буланд байгаа <b>⋯</b> товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх»-ийг сонгоорой.'
-      : '<b>Энэ хөтөч англи дуу тоглуулж чадахгүй байна.</b> Сорилоо Chrome эсвэл Safari-д нээгээрэй.' }));
+    box.appendChild(el('p', { html: INAPP ? '<b>Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[appName()] || appName()) + ' дотор нээсэн байна.</b> Сонсох асуулт дуугарахгүй байж магадгүй. Эхлэхээсээ өмнө баруун дээд буланд байгаа <b>⋯</b> товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'
+      : '<b>Энэ хөтөч англи дуу тоглуулж чадахгүй байна.</b> Сорилоо Chrome эсвэл Safari хөтчөөр нээгээрэй.' }));
     var c = chromeLink(); if (c) box.appendChild(c);
     if (nos) box.appendChild(el('button', { type: 'button', class: 'l2-link', text: 'Сонсох асуултгүйгээр үргэлжлүүлэх', on: { click: function () { onStart(true); } } }));
     return box;
@@ -264,13 +266,13 @@
       stat('pt_start', { inapp: INAPP ? 1 : 0, tts: say.ok ? 1 : 0, noaudio: noaudio ? 1 : 0 });
       question();
     };
-    var kids = [el('h1', { class: 'l2-h pl-h1', text: 'Таны англи хэл ямар түвшинд байна вэ?' }), audioGate(begin)];
+    var kids = [el('h1', { class: 'l2-h pl-h1', text: 'Таны англи хэл ямар түвшинд байна вэ?' })];
     kids.push(el('div', { class: 'l2-card' }, [
-      el('p', { html: '<b>12 минут орчим үргэлжилнэ. Үнэгүй, бүртгүүлэх шаардлагагүй.</b>' }),
+      el('p', { html: '<b>4–12 минут үргэлжилнэ. Үнэгүй, бүртгүүлэх шаардлагагүй.</b> Англи хэлийг дөнгөж эхэлж байгаа бол 4 минут орчим болно.' }),
       el('ul', { class: 'pl-ul' }, [
-        el('li', { text: 'Сонсох, унших, дүрэм ба үгийн сангийн 28 асуулт. Асуултууд хөнгөнөөс хүнд рүү явна. Бүгдийг мэдэх шаардлагагүй.' }),
+        el('li', { text: 'Сонсох, унших, дүрэм ба үгийн сангийн 12–28 асуулт. Асуултууд хөнгөнөөс хүнд рүү явна. Бүгдийг мэдэх шаардлагагүй.' }),
         el('li', { text: 'Хариултаа сонгомогц дараагийн асуулт гарна. Буцаж засах боломжгүй.' }),
-        el('li', { text: 'Мэдэхгүй бол таамаглахын оронд «Мэдэхгүй байна»-г дараарай. Тэгвэл таны түвшин илүү үнэн гарна.' }),
+        el('li', { text: 'Мэдэхгүй бол таамаглахын оронд «Мэдэхгүй байна» гэсэн товчийг дараарай. Тэгвэл таны түвшин илүү үнэн гарна.' }),
         el('li', { text: 'Чихэвч зүүж, чимээгүй газар хийхийг зөвлөж байна.' })
       ]),
       el('button', { class: 'l2-primary l2-wide', type: 'button', text: resume ? 'Үргэлжлүүлэх' : 'Эхлэх', on: { click: function () {
@@ -282,6 +284,7 @@
       } } }) : null,
       el('p', { class: 'l2-mute', text: 'Энэ сорил таны ойролцоо түвшинг тогтооно. Албан ёсны шалгалтын дүн биш.' })
     ]));
+    kids.push(audioGate(begin));
     if (prev && prev.last && !resume) {
       var nextOk = prev.last.t + 7 * 864e5;
       kids.push(el('div', { class: 'l2-card l2-soft' }, [
@@ -336,6 +339,8 @@
     kids.push(card);
     shell(kids);
     lockUntil = Date.now() + 400;
+    // нэг даралт: өмнөх товчны дараа сонсох асуултын дуу өөрөө нэг удаа тоглоно (try_place_patch.py)
+    if (it.say && !st.plays[it.id] && say.ok && !st.noaudio && btn) setTimeout(function () { if (btn.isConnected) btn.click(); }, 350);
   }
   // Сонгосон хариултыг 250 мс тодруулаад дараагийнх руу шилжинэ (pp_personas I10, pp_fe 4).
   function pickAns(it, o, b) {
@@ -361,7 +366,10 @@
         var s = scaled(st.items.slice(0, st.n1), 12);
         st.route = s <= 4 ? 'low' : s <= 8 ? 'mid' : 'high';
         st.items = st.items.slice(0, st.n1).concat(itemsOf(BLOCK[st.route]));
-        st.stage = 2; st.j = 0; save(); stat('pt_s1', { route: st.route }); midway(); return;
+        st.stage = 2; st.j = 0; save(); stat('pt_s1', { route: st.route });
+        // try_place_patch.py: эхний хэсгээр «low» бол дүнг шууд гаргана (бүх мөр нь A2 ба түүнээс доош = Анхан шат). 2-р хэсэг сонголтоор.
+        if (st.route === 'low') { stat('pt_quick'); finish(true); result(); return; }
+        midway(); return;
       }
     } else if (st.j >= n2()) { stat('pt_s2'); finish(); result(); return; }
     save(); question();
@@ -382,24 +390,124 @@
 
   function bandWord(p) { return p === null ? 'дүнгүй' : p >= 80 ? 'Сайн' : p >= 50 ? 'Дунд' : 'Илүү анхаарах'; }
 
+  // try_place_patch.py: нэг шатлал (эзэн 2026-12-06 22:44, core4) — Анхан A1, Суурь A2, Дунд B1, Ахисан B2. Үнэ, бэлэн хичээлийн тоо, буцаалтгүй;
+  // төлбөр нээгдээгүй бол жинхэнэ цахим шуудангийн маягт; Facebook доторх хөтөчид төлбөрийн товчгүй (Chrome хөтчөөр нээх).
+  var NOTE_KEY = 'ztt:notify';
+  function triedTry() { try { return !!((JSON.parse(global.localStorage.getItem('ztt:l2:prog') || '{}').done || {}).u0_0); } catch (e) { return false; } }
+  function fromTry() { return /[?&]src=try\b/.test(global.location.search) || triedTry(); }
+  function chromeTo(path) {
+    if (!AND) return null;
+    var url = global.location.origin + global.location.pathname.replace(/[^/]*$/, '') + path;
+    var href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    return el('a', { class: 'pl-btn l2-primary', href: href, text: 'Chrome хөтчөөр нээх', on: { click: function () { stat('pt_inapp', { to: 'chrome' }); } } });
+  }
+  function idxInfo(cb) {   // нийтлэгдсэн сургалтын хичээлийн тоо, 7-р бүлэг нийтлэгдсэн эсэх
+    global.fetch('lessons2/index.json', { cache: 'no-cache' }).then(function (x) { return x.json(); }).then(function (ix) {
+      var o = ix.order || [];
+      cb(o.filter(function (id) { return /^u\d+_\d+$/.test(id); }).length, o.some(function (id) { return /^u7_/.test(id); }));
+    }).catch(function () {});
+  }
+  function notifyForm(band, label) {
+    var wrap = el('div', { class: 'pl-notify' });
+    var done = function () {
+      wrap.innerHTML = '';
+      wrap.appendChild(el('p', { class: 'l2-good', text: 'Бид таны цахим шуудангийн хаягийг хүлээн авлаа. Нээгдэхэд нь бид танд мэдэгдэнэ.' }));
+    };
+    var noted = false; try { noted = global.localStorage.getItem(NOTE_KEY) === '1'; } catch (e) {}
+    if (noted || (st && st.report)) { done(); return wrap; }
+    var f = el('form', { novalidate: true });
+    var inp = el('input', { type: 'email', id: 'pl-nmail', autocomplete: 'email', inputmode: 'email', autocapitalize: 'off', spellcheck: 'false', placeholder: 'bold@gmail.com' });
+    var hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', class: 'pl-hp', 'aria-hidden': 'true' });
+    var ok = el('input', { type: 'checkbox', id: 'pl-nok' });
+    var msg = el('p', { class: 'pl-err', role: 'alert' });
+    var btn = el('button', { class: 'pl-btn l2-primary', type: 'submit', text: label });
+    f.appendChild(el('label', { for: 'pl-nmail', class: 'pl-lab', text: 'Нээгдэхэд нь танд мэдэгдэхийн тулд цахим шуудангийн хаягаа үлдээгээрэй.' }));
+    f.appendChild(inp); f.appendChild(hp);
+    f.appendChild(el('label', { class: 'pl-check' }, [ok, el('span', { text: 'Zero to Talk сургалтын тухай мэдээг цахим шуудангаар авахыг зөвшөөрч байна. Хүссэн үедээ татгалзаж болно.' })]));
+    f.appendChild(msg); f.appendChild(btn);
+    var bad = function (t, x) { msg.textContent = t; x.focus(); }, clicked = false;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      if (!clicked) { clicked = true; stat('pt_notify_click', { to: 'email' }); }
+      var m = inp.value.trim();
+      if (/[^\x21-\x7E]/.test(m)) return bad('Хаягаа латин үсгээр бичээрэй. Гарын хэлээ англи болгоорой.', inp);
+      if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(m)) return bad('Цахим шуудангийн хаягаа зөв бичээрэй. Жишээ нь: bold@gmail.com', inp);
+      if (!ok.checked) return bad('Танд мэдэгдэхийн тулд зөвшөөрлийн нүдийг тэмдэглээрэй.', ok);
+      btn.disabled = true; btn.textContent = 'Илгээж байна…'; msg.textContent = '';
+      post({ action: 'placeLead', email: m, band: band, consent: true, hp: hp.value, src: 'notify' }).then(function (res) {
+        if (res && res.ok) { stat('pt_notify', { to: 'email' }); try { global.localStorage.setItem(NOTE_KEY, '1'); } catch (e2) {} done(); return; }
+        btn.disabled = false; btn.textContent = label;
+        bad(res && (res.error === 'email' || res.error === 'consent') ? 'Энэ хаягийг хүлээн авсангүй. Шалгаад дахин оролдоорой.' : 'Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоорой.', inp);
+      });
+    });
+    wrap.appendChild(f);
+    wrap.appendChild(el('a', { class: 'pl-btn pl-sec', href: 'https://m.me/zerototalk.mn', rel: 'noopener', text: 'Фэйсбүүк хуудсанд зурвас үлдээх', on: { click: function () { stat('pt_notify_click', { to: 'msg' }); } } }));
+    return wrap;
+  }
   function route(r) {
     var b = r.band, box = el('div', { class: 'l2-card l2-soft' });
-    var free = function (primary) {
-      return el('a', { class: 'pl-btn' + (primary ? ' l2-primary' : ' pl-sec'), href: 'lesson2.html', text: primary ? '1А хичээлийг үнэгүй үзэх' : 'Манай хичээлийг үнэгүй туршиж үзэх (1А)', on: { click: function () { stat('pt_buy_click', { to: 'course' }); } } });
+    var live = (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true, tried = triedTry();
+    var tryLink = function () {
+      return el('a', { class: 'pl-btn pl-sec', href: 'lesson2.html#u0_0', text: tried ? 'Туршилтын хичээлийг дахин үзэх' : 'Үнэгүй туршилтын хичээл үзэх · 5 минут', on: { click: function () { stat('pt_try_click'); } } });
     };
-    if (b === 'pre' || b === 'A1') {
-      box.appendChild(el('h2', { text: 'Танд Түвшин 1 «Анхан» сургалт тохирно' }));
-      box.appendChild(el('p', { text: 'Та утсаараа ярьж дасгал хийнэ. Хиймэл оюун таны яриаг сонсоод алдааг тань засна. Эхний хичээлүүд үнэгүй. Анхан түвшний бүх хичээл 29 900₮, эрх 6 сарын турш хүчинтэй.' }));
-      box.appendChild(free(true));
+    if (b === 'pre' || b === 'A1' || b === 'A2' || b === 'B1' || b === 'B2') {
+      box.appendChild(el('h2', { text: r.noTest ? 'Анхан шат (A1)' : ({ A2: 'Танд Суурь шат (A2) тохирно', B1: 'Танд Дунд шат (B1) тохирно', B2: 'Танд Ахисан шат (B2) тохирно' })[b] || 'Танд Анхан шатны сургалт тохирно' }));
+      if (!r.noTest && ({ A2: 1, B1: 1, B2: 1 })[b]) box.appendChild(el('p', { class: 'l2-note', text: ({ A2: 'Таны дүн A2 түвшинд хүрсэн байна. Суурь шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Анхан шатыг давтлага болгон үзэж ч болно.', B1: 'Таны дүн B1 түвшинд хүрсэн байна. Дунд шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Суурь шатыг давтлага болгон үзэж ч болно.', B2: 'Таны дүн B2 түвшинд хүрсэн байна. Ахисан шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Дунд шатыг давтлага болгон үзэж ч болно.' })[b] }));   // C-M8: сорил өгөөгүй хүнд «тохирно» гэхгүй
+      if (fromTry()) box.appendChild(el('p', { text: 'Сургалтын хичээл бүр туршилтын хичээлтэй адил явагдана. Та дүрмийг ойлгож, дадлага хийгээд, англиар ярьж бичлэг хийнэ.' }));
+      if (!({ A2: 1, B1: 1, B2: 1 })[b] || r.noTest) box.appendChild(el('p', { text: 'Анхан шат нь A1 түвшинд тохирно. Та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж сурна. Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.' }));
+      box.appendChild(el('p', { class: 'pl-price', html: '<b style="white-space:nowrap">39 900₮</b> · нэг удаа төлнө · насан туршийн эрх' }));
+      // «Яаж төлөх вэ?» (эзэн 2026-12-05): нэг эх бичвэр content2/tools/pay_copy.py
+      var pd = el('details', { class: 'pl-pay', id: 'pl-pay' }, [el('summary', { text: "Яаж төлөх вэ?" })]);
+      if (!live) pd.appendChild(el('p', { class: 'l2-mute', text: "Төлбөр удахгүй нээгдэнэ. Төлөх алхам, дансны мэдээлэл төлбөр нээгдмэгц энд гарна." }));   // дансны мэдээлэл зөвхөн төлбөр нээлттэй үед
+      if (live) pd.appendChild(el('ol', {}, ["«Эрх авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.", "Дэлгэцэнд таны захиалгын код, төлөх дүн гарна.", "Хаан банкны дансанд 39 900₮ шилжүүлнэ. Найзын урилгаар орсон бол 36 900₮. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээням Оюунтунгалаг.", "Гүйлгээний утгад зөвхөн захиалгын код, утсаа бичнэ.", "Бид төлбөрийг ихэвчлэн 1 цагийн дотор шалгаж баталгаажуулна (орой 22:00-аас хойш шилжүүлсэн бол маргааш өглөө). Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ."].map(function (t) { return el('li', { text: t }); })));
+      box.appendChild(pd);
+      // хичээлийн тоо бичихгүй (site_fix H2): Анхан шатны хичээлийн тоо нэг газар — нүүр хуудас, path.html «56 хичээл»
+      var u7 = el('p', { class: 'l2-mute' }); u7.hidden = true; box.appendChild(u7);
+      idxInfo(function (n, has7) {
+        if (!has7 && fromTry()) { u7.textContent = 'Туршилтын хичээл Анхан шатны 7-р бүлгийнх. 7-р бүлгийг удахгүй нийтэлнэ.'; u7.hidden = false; }
+      });
+      box.appendChild(el('p', { class: 'l2-mute', text: 'Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж шийдээрэй.' }));
+      if (live && INAPP) {
+        box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөр төлөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй.' + (r.noTest ? '' : ' Таны түвшин шинэ хөтөчид дамжина.') }));
+        var c = chromeTo(r.noTest ? 'place.html?lvl=1&src=try' : 'place.html?r=' + encodeURIComponent(b) + '&src=try');
+        box.appendChild(c || el('p', { text: 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.' }));
+      } else if (live) {
+        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'app.html#buy', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
+      } else {
+        box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));
+        // C-D13: тайлангийн маягт (gate) энэ хуудсанд байгаа бол хаягийг нэг л удаа асууна
+        box.appendChild(!r.noTest && st && st.res && !st.report ? el('p', { class: 'l2-mute', id: 'pl-once', text: 'Доорх «Тайлангаа нээх» хэсэгт цахим шуудангийн хаягаа үлдээвэл төлбөрийн хэсэг нээгдэхэд бид танд мэдэгдэнэ. Хаягаа нэг л удаа бичнэ.' }) : notifyForm(b, 'Төлбөрийн хэсэг нээгдэхэд надад мэдэгдээрэй'));
+      }
+      box.appendChild(el('p', { class: 'l2-mute', text: '«Дасгал»: Дүрмийн сорилын 1-р сорилыг нэг удаа үнэгүй өгч, дүрмээ шалгаарай.' }));
+      box.appendChild(tryLink());
     } else {
-      // TODO (Сорил нээгдэхэд): B1-д «B1 «Сорил дадлага» авах» → index.html#soril-buy?lvl=B1, stat('pt_buy_click',{to:'soril'}).
-      box.appendChild(el('h2', { text: b === 'B1' ? 'B1 түвшний «Сорил дадлага»-ыг бид бэлтгэж байна' : b + ' түвшний «Сорил дадлага» хараахан нээгдээгүй байна' }));
-      box.appendChild(el('p', { text: 'Бүтэн сорил бүр сонсох, унших, бичих, ярих хэсэгтэй. Алдаа бүрийн доор монгол тайлбар гарна. Таны бичсэн, ярьсныг хиймэл оюун шалгаж засна.' }));
-      if (b === 'A2') box.appendChild(el('p', { text: 'Ярианы дасгалтай Түвшин 2 сургалт нээгдэхэд бид танд хамгийн түрүүнд мэдэгдэнэ.' }));
-      box.appendChild(el('p', { text: 'Доор цахим шуудангаа үлдээвэл нээгдэхэд нь бид танд мэдэгдэнэ.' }));
-      box.appendChild(free(false));
+      var lvl = b === 'B1' ? 'Дунд' : 'Ахисан';
+      box.appendChild(el('h2', { text: 'Танд ' + lvl + ' шат (' + b + ') тохирно' }));
+      box.appendChild(el('p', { text: lvl + ' шатны сургалт, «Дасгал» хараахан нээгдээгүй байна. Нээгдэхэд нь бид танд хамгийн түрүүнд мэдэгдэнэ.' }));
+      box.appendChild(el('p', { text: '«Дасгал»-д дүрэм, үгийн хэрэглээгээ шат шатаар шалгаж, алдсан асуулт бүрийн монгол тайлбарыг уншина.' }));
+      box.appendChild(notifyForm(b, 'Нээгдэхэд надад мэдэгдээрэй'));
+      box.appendChild(tryLink());
     }
     return box;
+  }
+  // ?r=<band> (өөр хөтчөөс шилжсэн, сорил өгсөн) эсвэл ?lvl=1 (сорилгүйгээр Анхан шатны санал; түвшин гэж хэлэхгүй)
+  function offerOnly(band) {
+    shell([
+      el('h1', { class: 'l2-h pl-h1', text: band ? 'Таны ойролцоо түвшин: ' + BAND_MN[band] : 'Анхан шатны сургалт' }),
+      route({ band: band || 'pre', noTest: !band }),
+      el('div', { class: 'l2-card' }, [
+        el('p', { text: band ? 'Нарийвчилсан тайланг харах бол сорилоо энэ хөтөч дээр дахин өгөөрэй.' : 'Англи хэлээ бага зэрэг мэддэг бол эхлээд түвшингээ мэдээрэй.' }),
+        el('button', { type: 'button', class: 'pl-btn pl-sec', text: 'Түвшин тогтоох сорил өгөх', on: { click: intro } })
+      ])
+    ]);
+  }
+  function entry() {
+    var q = global.location.search, m = /[?&]r=(pre|A1|A2|B1|B2)\b/.exec(q), prev = load();
+    if (m && prev && prev.res) { st = prev; result(); return; }
+    if (m) { offerOnly(m[1]); return; }
+    if (/[?&]lvl=1\b/.test(q)) { offerOnly(null); return; }
+    intro();
   }
 
   function result() {
@@ -409,12 +517,35 @@
       el('p', { text: CAN[r.band] }),
       r.between ? el('p', { text: 'Таны дүн хоёр түвшний заагт байна. Тиймээс доод түвшнээс нь (' + BAND_MN[r.band] + ') эхлэхийг зөвлөж байна.' }) : null,
       r.lowered ? el('p', { text: 'Таны сонсох чадвар унших, дүрмийн чадвараас тань нэлээд доогуур байна. Тиймээс нэг түвшин доороос эхлэхийг зөвлөж байна.' }) : null,
-      r.nols ? el('p', { text: 'Таны сонсох чадварыг шалгасангүй, учир нь дуу тоглогдсонгүй. Дүнг унших, дүрэм ба үгийн сангийн асуултаар тооцлоо.' }) : null,
-      r.band === 'pre' ? el('p', { text: 'Одоогоор гурван чадвар тань ижил түвшинд байна. Эхнээс нь дэс дараатай сурахад хамгийн тохиромжтой.' })
+      r.nols ? el('p', { text: 'Дуу тоглогдоогүй тул сонсох чадварыг тань шалгаж чадсангүй. Дүнг унших, дүрэм ба үгийн сангийн асуултаар тооцлоо.' }) : null,
+      r.band === 'pre' ? null
         : r.weak.length ? el('p', { html: 'Илүү анхаарах чадвар: <b>' + esc(GROUP_MN[r.weak[0]]) + '</b>' }) : el('p', { text: 'Гурван чадвар тань жигд сайн байна.' }),
       el('p', { class: 'l2-mute', text: 'Манай сорилоор тооцсон дүн. Албан ёсны шалгалтын дүн биш.' })
     ]);
     kids.push(info, route(r));
+    if (r.quick) kids.push(el('div', { class: 'l2-card l2-soft' }, [
+      el('p', { class: 'l2-mute', text: 'Таны дүнг эхний хэсгийн ' + st.n1 + ' асуултаар тооцлоо. Анхан шат танд тохирох нь тодорхой байсан тул хоёр дахь хэсгийг алгаслаа.' }),
+      el('button', { type: 'button', class: 'l2-link', text: 'Нарийвчилсан дүн авах (' + n2() + ' асуулт, 6 минут орчим)', on: { click: function () { st.res = null; st.stage = 2; st.j = 0; save(); question(); } } })
+    ]));
+    // «Дасгал» (soril_patches p1): Анхан шат = A1 (core4). Үнэ, хугацаа, хиймэл оюуны хязгаарыг худалдан авахаас өмнө хэлнэ.
+    // Үнэ, «авах» товч зөвхөн «Дасгал» нээгдсэн үед: config.js SORIL_OPEN === true (байхгүй = хаалттай; review/site_fix_log.md H1).
+    (function (b) {
+      if (b !== 'A1' && b !== 'A2') return;
+      var open = (global.ZTT_CONFIG || {}).SORIL_OPEN === true;
+      var rb = kids[kids.length - 1];
+      if (rb && rb.querySelectorAll) Array.prototype.slice.call(rb.querySelectorAll('h2, p')).forEach(function (x) {
+        if (/«Дасгал».*(удахгүй нээгдэнэ|хараахан нээгдээгүй|бэлтгэж байна|нэг удаа үнэгүй)/.test(x.textContent) || /^Бүтэн сорил бүр /.test(x.textContent)) x.parentNode.removeChild(x);
+      });
+      var inapp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent || '');
+      var c = el('div', { class: 'l2-card', id: 'pl-soril' });   // v2_soril_talk: Дүрмийн сорил (SORIL_OPEN-оос үл хамаарна)
+      c.appendChild(el('h2', { text: 'Дүрмийн сорил: Анхан шатны «Дасгал» (A1)' }));
+      c.appendChild(el('p', { text: 'Дүрэм, үгийн хэрэглээний 25 асуулттай сорил: 1-р сорил (Хичээл 1–20), 2-р, 3-р сорил, дараа нь Холимог сорил. Оролдлого бүрт шинэ асуулт гарч, алдсан асуулт бүрт монгол зөвлөмж гарна.' }));
+      c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Шатандаа 80% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө.' }));
+      c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#?lvl=A1', text: '1-р сорилыг үнэгүй өгөх', on: { click: function () { stat('pt_buy_click', { to: 'soril_gv' }); } } }));
+      if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Нэвтэрч сорил өгөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
+      else if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'app.html#buy', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      kids.push(c);
+    })(r.band);
     kids.push(st.report ? report() : gate());
     kids.push(el('div', { class: 'l2-row' }, [
       el('button', { type: 'button', text: r.band === 'pre' && !r.between ? 'Би англи хэлээ эхнээс нь сурч эхэллээ: хуваалцах' : 'Үр дүнгээ хуваалцах', on: { click: share } }),
@@ -426,7 +557,7 @@
   }
 
   function gate() {
-    var r = st.res, soril = !(r.band === 'pre' || r.band === 'A1');
+    var r = st.res, soril = false;   // launch: «Дасгал» бүх шатанд нээлттэй   // Анхан (A1; A2 дүнтэй хүн ч Анхан шатаар давтана): «Дасгал» нээлттэй тул сургалтын мэдээ
     var box = el('form', { class: 'l2-card', novalidate: true });
     box.appendChild(el('h2', { text: 'Хаягаа үлдээгээд бүрэн тайлангаа яг одоо энд нээгээрэй' }));
     box.appendChild(el('p', { text: 'Тайланд чадвар бүрийн дүн, танд хамгийн хэрэгтэй 3 зүйл, алдсан асуулт бүрийн монгол тайлбар орно. Хаягаа үлдээмэгц тайлан энэ хуудсанд шууд нээгдэнэ.' }));
@@ -438,7 +569,7 @@
     box.appendChild(el('label', { for: 'pl-mail', class: 'pl-lab', text: 'Цахим шуудангийн хаяг' }));
     box.appendChild(inp); box.appendChild(hp);
     box.appendChild(el('label', { class: 'pl-check' }, [ok, el('span', { text: soril
-      ? 'Бидний бэлтгэж буй «Сорил дадлага»-ын тухай мэдээг цахим шуудангаар авахыг зөвшөөрч байна. Хүссэн үедээ татгалзаж болно.'
+      ? 'Бидний бэлтгэж буй «Дасгал» хэсгийн тухай мэдээг цахим шуудангаар авахыг зөвшөөрч байна. Хүссэн үедээ татгалзаж болно.'
       : 'Zero to Talk сургалтын тухай мэдээг цахим шуудангаар авахыг зөвшөөрч байна. Хүссэн үедээ татгалзаж болно.' })]));
     box.appendChild(msg); box.appendChild(btn);
     box.appendChild(el('p', { id: 'pl-mail-h', class: 'l2-mute', html: 'Бид таны хаягийг бусдад өгөхгүй, 12 сар хадгална. <a href="privacy.html">Нууцлалын бодлого</a>' }));
@@ -475,10 +606,10 @@
   }
 
   function report() {
-    var r = st.res, box = el('div', { class: 'l2-card', id: 'pl-report' }), soril = !(r.band === 'pre' || r.band === 'A1');
+    var r = st.res, box = el('div', { class: 'l2-card', id: 'pl-report' }), soril = false;   // launch: «Дасгал» бүх шатанд нээлттэй
     box.appendChild(el('h2', { text: 'Таны бүрэн тайлан' }));
     if (PREVIEW) box.appendChild(el('p', { class: 'l2-mute', text: 'Туршилтын горим: хаягийг хадгалаагүй.' }));
-    else if (st.mail) box.appendChild(el('p', { class: 'l2-mute', text: soril ? 'Таны хаягийг хүлээн авлаа. «Сорил дадлага» нээгдэхэд бид танд мэдэгдэнэ.' : 'Таны хаягийг хүлээн авлаа. Сургалтын шинэ мэдээг бид танд илгээнэ.' }));
+    else if (st.mail) box.appendChild(el('p', { class: 'l2-mute', text: soril ? 'Таны хаягийг хүлээн авлаа. «Дасгал» нээгдэхэд бид танд мэдэгдэнэ.' : 'Таны хаягийг хүлээн авлаа. Сургалтын шинэ мэдээг бид танд илгээнэ.' }));
     else box.appendChild(el('p', { class: 'l2-note', text: 'Таны хаягийг одоогоор хадгалж чадсангүй. Интернэт холбогдмогц бид дахин илгээнэ. Тайлан энэ төхөөрөмжид хадгалагдлаа.' }));
     if (st.stale) { box.appendChild(el('p', { text: 'Асуултууд шинэчлэгдсэн тул алдсан асуултын жагсаалтыг харуулах боломжгүй боллоо.' })); }
     var bars = el('div', { class: 'pl-skills' });
@@ -542,7 +673,7 @@
       g.fillStyle = '#2563EB'; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#FFFFFF'; g.textAlign = 'center';
       g.font = '600 56px ' + F; g.fillText('Миний англи хэл', 540, 380, 960);
       g.font = '800 ' + (big.length > 3 ? 104 : 200) + 'px ' + F; g.fillText(big, 540, 600, 980);
-      g.font = '600 46px ' + F; g.fillText('Zero to Talk · Англиар ярьж эхэлцгээе', 540, 820, 980);
+      g.font = '600 46px ' + F; g.fillText('Zero to Talk · Англиар ярьж сурцгаая', 540, 820, 980);
       if (c.toBlob) c.toBlob(function (b) { shareBlob = b; }, 'image/png');
     } catch (e) {}
   }
@@ -551,13 +682,14 @@
     stat('pt_share');
     try { if (shareBlob && global.File) file = new global.File([shareBlob], 'zero-to-talk.png', { type: 'image/png' }); } catch (e) {}
     var d = file && N.canShare && N.canShare({ files: [file] }) ? { files: [file], text: txt + ' ' + url } : { text: txt, url: url };
+    if (global.ZTTShare) { global.ZTTShare.open({ text: txt, url: url, file: file, src: 'place' }); return; }   // ux_1213
     if (N.share) N.share(d).catch(function (e) { if (!e || e.name !== 'AbortError') shareFallback(txt, url); });
     else shareFallback(txt, url);
   }
   function toast(t) { var p = el('p', { class: 'l2-note', role: 'status', text: t }); root.appendChild(p); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 6000); }
   function shareFallback(txt, url) {
     var s = txt + ' ' + url;
-    var done = function () { toast('Холбоосыг хууллаа. Facebook-т буулгаж нийтлээрэй.'); };
+    var done = function () { toast('Холбоосыг хууллаа. Фэйсбүүк хуудсандаа буулгаж нийтлээрэй.'); };
     if (global.navigator.clipboard && global.isSecureContext) global.navigator.clipboard.writeText(s).then(done, function () { global.prompt('Хуулж аваарай:', s); });
     else global.prompt('Хуулж аваарай:', s);
     if (shareBlob && !doc.getElementById('pl-shareimg')) {
@@ -580,7 +712,7 @@
       .then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         if (!d || !d.forms || !Object.keys(d.forms).some(function (f) { return d.forms[f] && d.forms[f].length; })) throw new Error('data');
-        data = d; intro(); flushLead();
+        data = d; entry(); flushLead();
         if (INAPP) stat('pt_inapp', { app: appName(), tts: say.ok ? 1 : 0 });
       })
       .catch(function () {

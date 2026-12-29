@@ -1,10 +1,10 @@
 /* Zero to Talk — Тоглоомын төв v2. lesson2.css-ийн өнгөний хувьсагчийг ашиглана (цайвар/бараан горим).
    320px дэлгэц, товч ≥48px, өнгөнөөс гадна ✓/✗ тэмдэг, prefers-reduced-motion-д хөдөлгөөнгүй. */
-html,body{margin:0;background:#F4F7FE}
-@media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+html,body{margin:0;background:#F8FAFC}
+@media (prefers-color-scheme:dark) and (max-width:0px){html,body{background:#0B1224}}
 .gm{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .l2{--gold:#92400E;--gold-bg:#FEF3C7;--fire:#C2410C}
-@media (prefers-color-scheme:dark){.l2{--gold:#FCD34D;--gold-bg:#3A2A0A;--fire:#FF9C85}}
+@media (prefers-color-scheme:dark) and (max-width:0px){.l2{--gold:#FCD34D;--gold-bg:#3A2A0A;--fire:#FF9C85}}
 .l2 .gm-brand{margin:0 0 2px;padding:10px 0;min-height:44px;box-sizing:border-box;font-weight:800;color:var(--blue-ink);font-size:18px;line-height:1.3;text-decoration:none;display:inline-block}
 .l2 .gm-h1{font-size:24px;line-height:1.25;margin:4px 0 6px}
 .l2 .gm-h2{font-size:19px;line-height:1.3;margin:18px 0 8px}
@@ -42,7 +42,7 @@ html,body{margin:0;background:#F4F7FE}
 .l2 .gm-daily p{color:#fff;margin:0 0 8px}
 .l2 .gm-daily .gm-grid{font-size:30px;letter-spacing:4px;margin:6px 0;color:#fff}
 .l2 .gm-daily .gm-btn{background:#fff;color:#1D4ED8;border-color:#fff}
-.l2 .gm-daily .gm-btn.sec{background:transparent;color:#fff;border-color:#C7D7FE}
+.l2 .gm-daily .gm-btn.sec{background:transparent;color:#fff;border-color:#A9D8D0}
 /* Урилга эсвэл өнгөрсөн өдрийн карт байхад «Өдрийн 5» хоёрдогч (design S10) */
 .l2 .gm-daily.sec{background:var(--card);color:var(--ink);border:2px solid var(--blue)}
 .l2 .gm-daily.sec h2,.l2 .gm-daily.sec p,.l2 .gm-daily.sec .gm-grid{color:var(--ink)}
@@ -199,3 +199,185 @@ html,body{margin:0;background:#F4F7FE}
   .l2 .gm-score{font-size:52px}
 }
 .l2 .gm-count.gm-timeup{font-size:44px}
+
+/* ===== design2 (2026-12-03): хөдөлгөөн, дүрс, компьютерийн загвар. game-fx.js ба game.js-ийн design2 засвартай хамт. =====
+   Хөдөлгөөн бүр хэрэглэгчийн үйлдэлд хариулна (зөв/буруу, дараалал, цаг). prefers-reduced-motion үед бүгд унтарна. */
+.l2{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* Тоглоомын жагсаалт: дүрс бүрийг өнгөт хавтан дээр (утсан дээр ч) */
+.l2 .gm-modes .gm-card b{display:flex;align-items:center}
+.l2 .gm-modes .gm-card b>span[aria-hidden]{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:12px;border-radius:14px 14px 14px 4px;font-size:22px;background:var(--soft)}
+.l2 .gm-modes .gm-card:nth-child(1) b>span[aria-hidden],.l2 .gm-modes .gm-card:nth-child(7) b>span[aria-hidden]{background:var(--gold-bg)}
+.l2 .gm-modes .gm-card:nth-child(2) b>span[aria-hidden],.l2 .gm-modes .gm-card:nth-child(5) b>span[aria-hidden]{background:var(--badbg)}
+.l2 .gm-modes .gm-card:nth-child(4) b>span[aria-hidden]{background:var(--okbg)}
+.l2 .gm-card{transition:border-color .12s,box-shadow .2s,transform .2s}
+.l2 .gm-card:not([aria-disabled="true"]):hover{border-color:var(--blue);box-shadow:0 10px 28px -14px rgba(14,122,114,.45)}
+.l2 .gm-card:not([aria-disabled="true"]):active{transform:scale(.985)}
+
+/* Тоглолтын дээд мөр: дууны товч, цагийн цагираг */
+.l2 .gm-snd{flex:none;min-width:48px;min-height:48px;padding:0;border-radius:12px;border:1px solid var(--ctl);background:var(--card);font-size:20px;cursor:pointer;line-height:1}
+.l2 .gm-snd[aria-pressed="false"]{opacity:.75}
+.l2 .gm-snd:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.l2 .gm-tring{flex:none;width:34px;height:34px;margin-right:6px!important}
+.l2 .gm-tring circle{fill:none;stroke-width:4}
+.l2 .gm-tring .bg{stroke:var(--soft)}
+.l2 .gm-tring .fg{stroke:var(--blue);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .25s linear,stroke .3s}
+.l2 .gm-tring.low .fg{stroke:var(--coral)}
+.l2 .gm-tring.low{animation:gm-beat 1s ease-in-out infinite}
+.l2 .gm-top .gm-lab{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l2 .gm-top>.gm-tring,.l2 .gm-top>.gm-snd,.l2 .gm-top>.gm-time,.l2 .gm-top>.gm-x{flex:none}
+/* Утсанд (<400px) оноо бүтэн харагдах зай: цагираг нуугдана (цаг, мөр хэвээр), хоосон торгуулийн нүд, дууны товч 44px (code 2) */
+@media (max-width:399px){.l2 .gm-tring{display:none}.l2 .gm-snd{min-width:44px;min-height:44px}.l2 .gm-pen:empty{display:none}.l2 .gm-float{top:-22px}}
+
+/* Үгийн дүрс: emoji эсвэл туг. Монгол утгын хажууд л (хариуг илчлэхгүй) */
+.l2 .gm-pic{display:inline-block;vertical-align:-.12em;margin-right:.45em;font-size:1.15em;line-height:1;font-style:normal}
+.l2 .gm-pic.flag{width:1.5em;height:1em;vertical-align:-.15em}
+.l2 .gm-pic.flag svg{display:block;width:100%;height:100%;border-radius:3px}
+.l2 .gm-pic.big{display:block;margin:6px auto 0;text-align:center;font-size:56px}
+.l2 .gm-pic.big.flag{width:84px;height:56px;font-size:16px}
+.l2 .gm-word .gm-pic.pop{position:absolute;margin-left:.3em;font-size:.9em;animation:gm-picpop .5s var(--spring) both}
+.l2 .gm-word .gm-pic.pop.flag{width:1.35em;height:.9em;margin-top:.12em}
+.l2 .gm-mc .gm-pic{margin-right:.35em}
+.l2 .gm-wl .gm-pic{margin-right:.4em}
+.l2 .gm-opts{position:relative}
+
+/* Дараалан зөв: туяа ба «×2» */
+.l2 .gm-streak.hot{display:table;margin:0 auto 4px;padding:4px 14px;border-radius:999px;background:var(--warn);box-shadow:0 0 0 2px var(--coral) inset;animation:gm-hot .5s var(--spring) both}
+.l2 .gm-streak.hot.x3{background:var(--gold-bg);box-shadow:0 0 0 2px var(--gold) inset,0 6px 22px -8px rgba(255,90,54,.6)}
+.l2 .gm-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.l2 .gm-burst .gm-rays{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,197,61,.55) 0deg 9deg,rgba(255,197,61,0) 9deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 26%,#000 28%,#000 60%,transparent 70%);mask:radial-gradient(circle,transparent 26%,#000 28%,#000 60%,transparent 70%);
+  animation:gm-rays 1s var(--ease) both}
+.l2 .gm-burst.hot .gm-rays{background:repeating-conic-gradient(rgba(255,90,54,.55) 0deg 9deg,rgba(255,90,54,0) 9deg 30deg)}
+.l2 .gm-burst b{position:absolute;left:-60px;width:120px;top:-.7em;text-align:center;font-size:40px;font-weight:800;color:var(--coral-ink);text-shadow:0 2px 0 var(--card),0 0 18px var(--card);animation:gm-x 1s var(--spring) both}
+
+/* Дэлгэц солигдох: асуулт гулсаж орж, сонголтууд ээлжлэн гарна */
+.gm-enter>.gm-q,.gm-enter>.gm-mnp,.gm-enter>.gm-hint,.gm-enter>.gm-plays,.gm-enter>.gm-text,.gm-enter>.gm-pic,.gm-enter>.gm-slots,.gm-enter>.gm-tiles,.gm-enter>.gm-ans,.gm-enter>.gm-say,.gm-enter>.gm-score-t{animation:gm-in .32s var(--ease) both}
+.gm-enter>.gm-word{animation:gm-flip .3s var(--ease) both;transform-origin:50% 60%}
+.gm-enter .gm-opt{animation:gm-in2 .18s var(--ease) both}
+.gm-enter .gm-mc{animation:gm-deal .26s var(--ease) both}
+.gm-enter .gm-mc:nth-child(2){animation-delay:.03s}.gm-enter .gm-mc:nth-child(3){animation-delay:.06s}.gm-enter .gm-mc:nth-child(4){animation-delay:.09s}.gm-enter .gm-mc:nth-child(5){animation-delay:.12s}
+.gm-enter .gm-tile{animation:gm-in2 .18s var(--ease) both}
+.gm-enter>.gm-count{animation:gm-countpop .6s var(--spring) both}
+/* Зөв/буруу (дээрх орох хөдөлгөөнөөс хүчтэй) */
+.l2 .gm-enter .gm-opt.ok,.l2 .gm-opt.ok{animation:gm-okpop .38s var(--spring) both;box-shadow:0 0 0 4px rgba(91,175,95,.18)}
+.l2 .gm-enter .gm-opt.bad,.l2 .gm-opt.bad{animation:gm-shake .3s linear both}
+.l2 .gm-enter .gm-mc.ok,.l2 .gm-enter .gm-mc.pop,.l2 .gm-mc.ok{animation:gm-okpop .3s var(--spring) both}
+.l2 .gm-enter .gm-mc.bad,.l2 .gm-mc.bad.shake{animation:gm-shake .3s linear both}
+.l2 .gm-mc.gone{opacity:0;transform:scale(.8);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.l2 .gm-mc[aria-pressed="true"]{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(14,122,114,.7)}
+.l2 .gm-tile:active{transform:translateY(2px)}
+.l2 .gm-tile.used{transition:none}
+.l2 .gm-slot.on{animation:gm-picpop .3s var(--spring) both}
+.l2 .gm-res.ok{animation:gm-in .25s var(--ease) both}
+.l2 .gm-score.gm-pop{animation:gm-countpop .7s var(--spring) both;font-variant-numeric:tabular-nums}
+.l2 .gm-float{font-size:22px}
+
+@keyframes gm-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes gm-in2{from{opacity:.35;transform:translateY(6px)}}
+@keyframes gm-flip{from{opacity:.3;transform:perspective(500px) rotateX(-60deg)}}
+@keyframes gm-deal{from{opacity:.4;transform:perspective(500px) rotateY(70deg) scale(.92)}}
+@keyframes gm-countpop{0%{opacity:0;transform:scale(.4)}60%{opacity:1}}
+@keyframes gm-okpop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes gm-picpop{0%{opacity:0;transform:scale(.2) rotate(-20deg)}}
+@keyframes gm-hot{0%{transform:scale(.6);opacity:0}}
+@keyframes gm-rays{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.35) rotate(40deg)}}
+@keyframes gm-x{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-24px)}}
+@keyframes gm-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* Компьютер (≥960px): тоглоомын төв 2 багана, тоглолт төвд том «тайз» дээр */
+@media (min-width:960px){
+  body.l2.pg-game{max-width:none;padding-bottom:0}
+  body.l2.pg-game{padding-top:0}
+  .pg-game .gm{padding-top:28px;max-width:1160px}
+  .l2.pg-game .gm-brand{display:none}
+  .pg-game .gm.gm-hub{max-width:1160px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-column-gap:40px;align-items:start;padding:36px 32px 64px}
+  .pg-game .gm-hub .gm-h1{font-size:39px;letter-spacing:-.02em;line-height:1.1;margin-top:0}
+  .pg-game .gm-hub .gm-lead{font-size:17px}
+  .pg-game .gm-hub-b>.gm-h2:first-child{margin-top:0;font-size:25px}
+  .pg-game .gm-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:16px;margin-bottom:16px}
+  .pg-game .gm-modes{align-items:start}
+  .pg-game .gm-modes .gm-card{margin:0;padding:20px 22px;border-radius:20px;align-self:stretch}
+  .pg-game .gm-modes .gm-card:first-child{grid-column:1 / -1;border:2px solid var(--blue)}
+  .pg-game .gm-hub-a .gm-row{margin-top:16px}
+  .pg-game .gm-stat b{font-size:22px}
+  .pg-game .gm-stat small{font-size:13px}
+  .pg-game .gm-modes .gm-card b{font-size:19px;margin-bottom:8px}
+  .pg-game .gm-modes .gm-card b>span[aria-hidden]{width:48px;height:48px;font-size:26px}
+  .pg-game .gm-daily{border-radius:24px;padding:24px}
+  .pg-game .gm-daily .gm-btn{max-width:none}
+  body.gm-on.pg-game .gm{max-width:960px;min-height:calc(100vh - var(--ds-bar-h,68px) - 64px);margin:32px auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 48px 40px;box-shadow:0 24px 48px -24px rgba(30,33,64,.35)}
+  body.gm-on.pg-game .gm-top{font-size:20px}
+  body.gm-on.pg-game .gm-tring{width:52px;height:52px}
+  body.gm-on.pg-game .gm-word{font-size:clamp(48px,5vw,72px);margin-top:28px}
+  body.gm-on.pg-game .gm-mnp{font-size:32px}
+  body.gm-on.pg-game .gm-opts{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px;margin-top:12px}
+  body.gm-on.pg-game .gm-opt{margin:0;min-height:88px;font-size:24px;padding:16px 24px}
+  body.gm-on.pg-game .gm-mc{min-height:80px;font-size:20px}
+  body.gm-on.pg-game .gm-score{font-size:96px}
+  body.gm-on.pg-game .gm-count{font-size:160px}
+  body.gm-on.pg-game .gm-btn{max-width:420px;margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .gm-enter *,.gm-enter>*,.l2 .gm-opt.ok,.l2 .gm-opt.bad,.l2 .gm-mc.ok,.l2 .gm-mc.bad,.l2 .gm-tring.low,.l2 .gm-streak.hot,.l2 .gm-score.gm-pop,.l2 .gm-slot.on,.l2 .gm-res.ok,.l2 .gm-pic.pop{animation:none!important}
+  .l2 .gm-burst{display:none}
+  .l2 .gm-mc.gone,.l2 .gm-tring .fg,.l2 .gm-card{transition:none}
+  .l2 .gm-card:active,.l2 .gm-mc[aria-pressed="true"]{transform:none}
+}
+
+/* ===== design2, засвар 2 ===== */
+/* Нэг улбар шар товч (visual 13): цагаан бичигтэй 4,77:1 */
+.l2 .gm-btn.coral,.l2 .gm-mic{background:#D23C1A;border-color:#D23C1A}
+/* Лого, фокус (visual 11, ux 9) */
+.l2 .gm-brand{display:inline-flex;align-items:center;min-height:48px}
+.l2 .gm-brand svg{flex:none;margin-right:8px}
+.l2 .gm-brand:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* Нэг төрлийн SVG дүрс: дууны товч, сонсох товч (visual 29) */
+.l2 .gm-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.l2 .gm-ic .f{fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.l2 .gm-snd{color:var(--ink)}
+.l2 .gm-play .gm-ic{width:28px;height:28px}
+.l2 .gm-tog{display:inline-flex;align-items:center}
+.l2 .gm-tog .gm-ic{width:20px;height:20px;margin-right:8px}
+/* Цээжилсэн үгийн мөр: гаа (ахиц), харагдахуйц зузаан (visual 12) */
+.l2 .gm-strength .gm-xpbar{height:10px}
+.l2 .gm-strength .gm-xpbar>span{background:#5BAF5F}
+/* Дүн: тооны ард нарны туяа (visual 24) */
+.l2 .gm-score.gm-pop{position:relative;z-index:0}
+.l2 .gm-score.gm-pop::before{content:"";position:absolute;left:50%;top:50%;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,197,61,.45) 0%,rgba(255,197,61,.18) 45%,rgba(255,197,61,0) 70%)}
+/* ===== game_cta v1 (2026-12-05, CONTENT_RULES §2в): тоглоомын уриа ба «юу хийж, юу авах» мөр. review/game_cta_patch.py хавсаргана. =====
+   design2-ийн өнгө (--coral-ink, --blue-ink, --soft), хэмжээ, булангийн радиус. Хөдөлгөөн нь зөвхөн prefers-reduced-motion: no-preference үед. */
+/* Уриа: богино, тод, шүрэн өнгөтэй. Үнэ цэнийн мөр: жижиг, «·»-ээр тусгаарласан. */
+.l2 .gm-card .gm-cta{display:block;margin:2px 0 2px;color:var(--coral-ink);font-size:16px;font-weight:700;line-height:1.35}
+.l2 .gm-card .gm-val{display:block;color:var(--mute);font-size:14px;font-weight:600;line-height:1.45}
+.l2 .gm-val{color:var(--mute);font-size:14px;font-weight:600;line-height:1.45;margin:-4px 0 10px}
+.l2 .gm-val b{color:var(--ink)}
+/* «Өдрийн 5» цэнхэр карт дээр */
+.l2 .gm-daily .gm-cta{color:#FFE29A;font-size:17px;font-weight:700;margin:0 0 2px}
+.l2 .gm-daily .gm-val{color:#EFF4FF;margin:0 0 8px}
+.l2 .gm-daily.sec .gm-cta{color:var(--coral-ink)}
+.l2 .gm-daily.sec .gm-val{color:var(--mute)}
+/* Эхлэх дэлгэц: уриа гарчиг, үнэ цэнийн мөр, жижиг «Дүрэм» гарчиг */
+.l2 .gm-cta-h{color:var(--ink);font-size:25px;line-height:1.25;margin:14px 0 6px}
+.l2 .gm-cta-h+.gm-val{font-size:15px;margin:0 0 14px}
+.l2 .gm-rules-h{font-size:15px;font-weight:700;color:var(--mute);margin:12px 0 2px;text-transform:none}
+/* Найзын урилгын карт */
+.l2 .gm-chal .gm-val{margin:0 0 4px}
+/* Дүнгийн дараах «дараагийн алхам» хэсэг */
+.l2 .gm-next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 6px;margin:14px 0 12px}
+.l2 .gm-next-h{font-size:20px;line-height:1.3;margin:2px 0 4px;color:var(--ink)}
+.l2 .gm-next .gm-btn{margin:10px 0 6px}
+.l2 .gm-next .gm-val{margin:0 0 8px;text-align:left}
+.l2 .gm-next .gm-share{margin:0}
+.l2 .gm-next .gm-other{margin:2px 0 6px}
+.l2 .gm-next .gm-count-dn{text-align:left}
+@media (prefers-reduced-motion:no-preference){
+  .l2 .gm-next{animation:gm-cta-in .35s var(--ease,ease-out) both}
+  @keyframes gm-cta-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media (min-width:960px){
+  .pg-game .gm-card .gm-cta{font-size:17px}
+  .pg-game .gm-next{padding:20px 24px 10px;border-radius:24px}
+}

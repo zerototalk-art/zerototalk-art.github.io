@@ -3,23 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <title>Урьдчилсан харагдац — шинэ хичээл (туршилт)</title>
 <link rel="stylesheet" href="lesson2.css">
 <style>
-  html,body{margin:0;background:#F4F7FE}
-  @media (prefers-color-scheme:dark){html,body{background:#0B1224}}
+  html,body{margin:0;background:#F8FAFC}
+  @media (prefers-color-scheme:dark) and (max-width:0px){html,body{background:#0B1224}}
   .wrap2{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-  #panel{max-width:680px;margin:0 auto 10px;background:#FFF4E5;border:2px dashed #FF5A36;border-radius:16px;padding:6px 14px;font:16px/1.5 system-ui,sans-serif;color:#14213D}
+  #panel{max-width:680px;margin:0 auto 10px;background:#FFF4E5;border:2px dashed #FF5A36;border-radius:16px;padding:6px 14px;font:16px/1.5 system-ui,sans-serif;color:#1E2140}
   #panel summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
   #panel label{display:flex;align-items:center;min-height:44px;margin:2px 0}
   #panel input[type=checkbox]{width:24px;height:24px;margin-right:10px}
-  #panel select,#panel button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid #C9D3E8;padding:6px 10px;margin:4px 6px 4px 0;background:#fff;color:#14213D}
+  #panel select,#panel button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid #C9D3E8;padding:6px 10px;margin:4px 6px 4px 0;background:#fff;color:#1E2140}
   #panel button.go{background:#2563EB;color:#fff;border-color:#2563EB}
-  #pnote{max-width:680px;margin:0 auto 8px;background:#FFF4E5;border-left:4px solid #C2410C;border-radius:10px;padding:8px 12px;font:16px/1.5 system-ui,sans-serif;color:#14213D}
+  #pnote{max-width:680px;margin:0 auto 8px;background:#FFF4E5;border-left:4px solid #C2410C;border-radius:10px;padding:8px 12px;font:16px/1.5 system-ui,sans-serif;color:#1E2140}
   #log{max-height:180px;overflow:auto;font:14px/1.4 ui-monospace,monospace;background:#fff;border-radius:10px;padding:6px;white-space:pre-wrap}
 </style>
 <script>window.ZTT_CONFIG = { API_URL: '', CLIENT_ID: '' };</script>
+<link rel="stylesheet" href="libs.css?v=c7921ffe" id="zlib">
+<link rel="stylesheet" href="ux.css?v=de51f420" id="zux">
+<link rel="stylesheet" href="design_v1.css?v=15a1e301" id="dv1">
+<link rel="stylesheet" href="design_v2.css?v=9da5b18d" id="dv2">
 </head>
 <body>
 <div class="wrap2">
@@ -41,13 +45,13 @@
       <button type="button" id="home">Нүүр</button>
       <button type="button" id="rev">Өдрийн давтлага</button>
       <button type="button" id="hw">Гэрийн даалгавар</button>
-      <button type="button" id="fin">Төгсгөлийн дэлгэц (1Г)</button>
+      <button type="button" id="fin">Төгсгөлийн дэлгэц (6-р хичээл)</button>
       <button type="button" id="reset">Явцыг арилгах</button>
     </div>
     <p><b>Хэмжсэн үнэлгээ</b> (хуурамч өгөгдөл)</p>
     <div>
       <button type="button" id="prog">Миний ахиц</button>
-      <button type="button" id="wtest">7 хоногийн шалгалт</button>
+      <button type="button" id="wtest">7 хоногийн сорил</button>
       <button type="button" id="d-new">Шинэ суралцагч</button>
       <button type="button" id="d-2w">2 долоо хоногийн өгөгдөлтэй</button>
     </div>
@@ -57,7 +61,7 @@
   <main id="l2" class="l2" tabindex="-1"><p>Ачаалж байна…</p></main>
 </div>
 <script src="rec.js"></script>
-<script src="lesson2.js"></script>
+<script src="lesson2.js?v=1068d40a"></script>
 <script>
 (function () {
   'use strict';
@@ -168,5 +172,8 @@
   route();
 })();
 </script>
+<script src="share.js?v=8fff2a20" defer></script>
+<script src="back.js?v=ee588f5c" defer></script>
+<link rel="stylesheet" href="fb3.css?v=85c69904"><script src="fb3.js?v=d2265e68" defer></script><script src="fb4.js?v=7f7af6df" defer></script>
 </body>
 </html>

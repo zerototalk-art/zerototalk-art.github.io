@@ -71,7 +71,7 @@
     order.forEach(function (x) { var k = norm(x[field]); if (out.length < n && !seen[k]) { seen[k] = 1; out.push(x[field]); } });
     return shuffle(out, rnd);
   }
-  // «Сонсоод таних»: дуудлага төстэй сонголтыг (sim) түрүүлнэ (design M8). simOnly: зөвхөн sim (Шат 5-аас)
+  // «Сонсоод ол»: дуудлага төстэй сонголтыг (sim) түрүүлнэ (design M8). simOnly: зөвхөн sim (Шат 5-аас)
   function listenOpts(w, n, words, rnd, simOnly) {
     rnd = rnd || Math.random; n = n || 4;
     var out = [w.en], seen = {}; seen[norm(w.en)] = 1;
@@ -246,7 +246,7 @@
   /* ---------- Өгүүлбэр угсрах ---------- */
   function sentTiles(s, rnd) {
     rnd = rnd || Math.random;
-    var all = s.t.concat([s.d]), t;
+    var all = s.t.concat([s.d], s.d2 ? [s.d2] : []), t;   // game_modes v1
     for (var k = 0; k < 6; k++) { t = shuffle(all, rnd); if (t.slice(0, s.t.length).join(' ') !== s.t.join(' ')) break; }
     return t.map(function (w, j) { return { w: w, id: j }; });
   }
@@ -365,23 +365,25 @@
   function gridScore(res) { return res.slice(0, D5_SCORED).filter(function (r) { return r === 'g' || r === 'y'; }).length; }
 
   /* ---------- Хуваалцах бичвэр (тооны ард нөхцөл залгахгүй: game_mn A1) ---------- */
-  var HOST = 'zerototalk-art.github.io/game.html';
+  var HOST = 'zerototalk.mn/game.html';
   function dailyShare(no, res, streak) {
     var t = 'Zero to Talk · Өдрийн 5 · №' + no + '\n' + grid(res.slice(0, D5_SCORED)) + '  ' + gridScore(res) + '/' + D5_SCORED + (spoke(res[D5_SCORED]) ? ' 🎤' : '');
     if (streak >= 2) t += '\n🔥 ' + streak + ' өдөр тасралтгүй';
     return t + '\n' + HOST + (no >= 1 ? '?d=' + no : '');
   }
   function own(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
-  var MODES = { race: 1, match: 1, spell: 1, sent: 1 };
-  var SMAX = { race: 3000, match: 9000, spell: 200, sent: 200 };
+  var MODES = { race: 1, match: 1, spell: 1, sent: 1, listen: 1, quiz: 1 };   // game_cta v1: сонсох, сорилд ч найзаа урина
+  var SMAX = { race: 3000, match: 9000, spell: 200, sent: 200, listen: ROUNDS * 10, quiz: ROUNDS * 10 };
   function lowerBetter(k) { return k === 'match'; }
   function secs(ds) { var s = Math.round(ds) / 10; return String(s).replace('.', ','); }   // 23,4 (аравтын таслал §12.1-8)
   function scoreText(k, s) { return k === 'match' ? secs(s) + ' секунд' : s + ' оноо'; }
   function shareText(k, s) {
-    if (!s) return 'Би Zero to Talk-ийн англи хэлний тоглоомыг тоглолоо. Та ч бас тоглоод үзээрэй!';
+    if (!s) return 'Би Zero to Talk сургалтын англи хэлний тоглоомыг тоглолоо. Та ч бас тоглоод үзээрэй!';
     var t = k === 'race' ? 'Би 1 минутын уралдаанд ' + s + ' оноо авлаа!'
       : k === 'match' ? 'Би англи, монгол үгийн 15 хосыг ' + secs(s) + ' секундэд оллоо!'
       : k === 'spell' ? 'Би англи үг угсрах тоглоомд ' + s + ' оноо авлаа!'
+      : k === 'listen' ? 'Би «Сонсоод ол» тоглоомд ' + s + ' оноо авлаа!'
+      : k === 'quiz' ? 'Би англи хэлний сорилд ' + s + ' оноо авлаа!'
       : 'Би англи өгүүлбэр угсрах тоглоомд ' + s + ' оноо авлаа!';
     return t + ' Та намайг давж чадах уу?';
   }
@@ -411,7 +413,7 @@
     if (k === 'match') s = Math.max(50, s);
     return base + '?ch=' + seed + '&k=' + k + '&s=' + s + (idx ? '&i=' + idx : '') + (n ? '&n=' + encodeURIComponent(n) : '');
   }
-  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах' };
+  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', listen: 'Сонсоод ол', quiz: 'Сорил' };
   function chalText(ch) {
     return (ch.n || 'Найз тань') + ' таныг «' + MODE_NAME[ch.k] + '» тоглоомд уралдахыг урьж байна. Түүний амжилт: ' + scoreText(ch.k, ch.s) + '. Та давж чадах уу?';
   }
