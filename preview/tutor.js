@@ -45,18 +45,35 @@
   var flap = null, lip = null;
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
+  // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
   var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_open.webp' };
-  var VIS_FB = { rest: 'rest', ah: 'ah', small: 'ah', o: 'ah', ee: 'ah', mbp: 'rest', fv: 'rest', l: 'ah' };
+  var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ah', oh: 'ah', oo: 'ah', mbp: 'rest', fv: 'rest', l: 'ah', cdg: 'ah', sh: 'ah', smile: 'rest', laugh: 'ah', surprise: 'rest', think: 'rest' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
+  var EMO = 'rest';   // ярианы завсар, төгсгөлд харагдах нүүр
+  function emoOf(t) {   // Кристагийн хэлсэн үгнээс сэтгэл хөдлөл
+    t = String(t || '');
+    if (/\b(haha|ha ha|funny|joke|lol)\b/i.test(t)) return 'laugh';
+    if (/\b(wow|really\?|no way|what a surprise|oh!)/i.test(t)) return 'surprise';
+    if (/\b(great|well done|excellent|perfect|good job|wonderful|amazing|awesome|nice|fantastic|brilliant|exactly|correct|that's right|beautiful|congratulations)\b/i.test(t)) return 'smile';
+    if (/\?\s*$/.test(t)) return 'think';
+    return 'smile';
+  }
+  function letterVis(c, n) {   // 26 үсэг → амны 10 хэлбэр
+    if ((c === 't' && n === 'h') || c === 'l') return 'l';
+    if ((c === 's' || c === 'c') && n === 'h') return 'sh';
+    if (/[ai]/.test(c)) return 'ah'; if (/[ey]/.test(c)) return 'ee'; if (c === 'o') return 'oh'; if (/[uwq]/.test(c)) return 'oo';
+    if (/[mbp]/.test(c)) return 'mbp'; if (/[fv]/.test(c)) return 'fv'; if (/[rj]/.test(c)) return 'sh';
+    if (/[cdgknstxzh]/.test(c)) return 'cdg'; return 'rest';
+  }
   function lipPlan(text, rate) {   // бичвэрээс амны дараалал: үсэг бүрт ойролцоо хугацаа (секундэд ~14 үсэг × хурд)
     var per = 1000 / (14 * (rate || 0.9)), segs = [], pos = [], t = 0, s = String(text || '');
     for (var i = 0; i < s.length; i++) {
-      var c = s.charAt(i).toLowerCase(), n = s.charAt(i + 1).toLowerCase(), v = 'small', d = per;
+      var c = s.charAt(i).toLowerCase(), n = s.charAt(i + 1).toLowerCase(), v, d = per;
       pos[i] = t;
-      if (/[.!?]/.test(c)) { v = 'rest'; d = per * 4; } else if (/[,;:\u2014-]/.test(c)) { v = 'rest'; d = per * 2.5; } else if (/\s/.test(c)) { v = 'rest'; d = per * 0.5; }
-      else if (c === 't' && n === 'h') { v = 'l'; } else if (/[ai]/.test(c) && c === 'a') { v = 'ah'; } else if (/[ou]|w/.test(c)) { v = 'o'; } else if (/[eiy]/.test(c)) { v = 'ee'; }
-      else if (/[mbp]/.test(c)) { v = 'mbp'; } else if (/[fv]/.test(c)) { v = 'fv'; } else if (/[ltdn]/.test(c)) { v = 'l'; } else if (!/[a-z]/.test(c)) { v = 'rest'; d = per * 0.5; }
+      if (/[.!?]/.test(c)) { v = 'emo'; d = per * 4; } else if (/[,;:\u2014-]/.test(c)) { v = 'rest'; d = per * 2.5; } else if (/\s/.test(c)) { v = 'rest'; d = per * 0.5; }
+      else if (/[a-z]/.test(c)) { v = letterVis(c, n); if ((v === 'l' && c === 't') || v === 'sh' && /[sc]/.test(c)) { pos[i + 1] = t; i++; } }
+      else { v = 'rest'; d = per * 0.5; }
       var last = segs[segs.length - 1]; if (last && last.v === v) last.e += d; else segs.push({ v: v, s: t, e: t + d });
       t += d;
     }
@@ -65,18 +82,18 @@
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { lip = null; return mouth('rest'); }
+    if (!on) { var had = !!lip; lip = null; if (!had) return mouth('rest'); mouth(EMO); g.setTimeout(function () { if (!lip) mouth(EMO === 'think' ? 'think' : 'rest'); }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0 };
     flap = g.setInterval(function () {
       if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
-      if (sg) mouth(sg.v); else { lip.k++; mouth(lip.k % 4 < 2 ? 'small' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
+      if (sg) mouth(sg.v === 'emo' ? EMO : sg.v); else { lip.k++; mouth(lip.k % 4 < 2 ? 'small' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
   }
   function say(text, then) {
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
-      g.speechSynthesis.cancel();
+      g.speechSynthesis.cancel(); EMO = emoOf(text);
       var u = new g.SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = st.lv === 'A1' ? 0.82 : st.lv === 'A2' ? 0.88 : 0.95; if (VOICE) { u.voice = VOICE; u.lang = VOICE.lang; } u.pitch = 1.05;
       u.onstart = function () { talking(true, text, u.rate); }; u.onend = fin; u.onerror = fin;
       u.onboundary = function (ev) { try { if (lip && ev && ev.name !== 'sentence' && lip.P.pos[ev.charIndex] != null) lip.t0 = Date.now() - lip.P.pos[ev.charIndex]; } catch (x) {} };   // үг бүрийн эхэнд амыг дахин тааруулна
