@@ -1616,7 +1616,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       type: function (it, key, s) {
         var h = '';
         if (it.mn) h += '<p class="l2-q">Англиар бичээрэй: <b>«' + fmt(it.mn) + '»</b></p>' + (it.hint && !s.done ? '<p class="l2-hint">Санамж: ' + fmt(it.hint) + '</p>' : '');   /* fix11 split mn */
-        else if (it.prompt) h += '<p class="l2-q">Ингэж бичээрэй: <b lang="en">' + esc(it.prompt) + '</b></p>';
+        else if (it.prompt) h += '<p class="l2-q">Ингэж бичээрэй: <b lang="en">' + fmt(it.prompt) + '</b></p>';
         if (it.say) h += playBtn({ say: it.say, aid: it.aid, en: '' }, null, T.listen);
         h += '<p><input class="l2-in l2-wide' + (s.ok || s.reveal ? ' good' : s.tries && !s.done ? ' bad' : '') + '" data-in="type" data-k="' + esc(key) + '" data-b="0" value="' + esc(s.vals[0] || '') + '" aria-label="Хариулт"' +
           ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"' + inputModeFor(it.a) + (s.done ? ' readonly' : '') + '></p>';
@@ -2028,7 +2028,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         return '<p class="ux-exl">' + (e.who ? '<b class="ux-who">' + esc(e.who) + ':</b> ' : '') + '<span lang="en">' + rich(e.en) + '</span> ' +
           (e.aid && player.hasFile(e.aid) ? playBtn({ en: e.en, say: e.en, aid: e.aid }, e.who === 'B' ? 'B' : 'N', '', 'ux-explay') :
           '<button type="button" class="l2-play ux-explay" data-a="tts" data-t="' + esc(e.en) + '" aria-label="Сонсох: ' + esc(e.en) + '"><span aria-hidden="true">▶</span></button>') +
-          (e.mn ? '<span class="l2-wmn ux-exmn">' + esc(e.mn) + '</span>' : '') + '</p>';
+          (e.mn ? '<span class="l2-wmn ux-exmn">' + fmt(e.mn) + '</span>' : '') + '</p>';
       }).join('') + '</details>';
     }
     function newHtml(s) {
@@ -2047,11 +2047,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var uxRg = words.filter(function (w) { return w.recog; }); if (uxRg.length) words = words.filter(function (w) { return !w.recog; });   /* fix4 Б */
       var uxRgH = uxRg.length ? '<h3>Таньж мэдэхэд хангалттай</h3><p class="l2-when">Эдгээр үгийг уншиж, сонсоод ойлгоход л хангалттай. Цээжлэх шаардлагагүй.</p><div class="l2-lines">' + uxRg.map(function (w) {
         return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
-          '<span class="l2-wmn">' + esc(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
+          '<span class="l2-wmn">' + fmt(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
       }).join('') + '</div>' : '';
       if (words.length) h += '<h3>' + (uxRg.length ? 'Цээжлэх үг' : 'Шинэ үг') + '</h3><div class="l2-lines">' + words.map(function (w) {
         return '<div class="l2-line"><div class="l2-lt"><span class="l2-w" lang="en">' + fmt(w.stress || w.en) + '</span>' + (w.approx ? ' <span class="l2-mute">[' + esc(w.approx) + ']</span>' : '') +
-          '<span class="l2-wmn">' + esc(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
+          '<span class="l2-wmn">' + fmt(w.mn) + '</span></div>' + playBtn(w, 'N', '') + uxEx(w) + '</div>';
       }).join('') + '</div>';
       if (phr.length) h += '<h3>Бэлэн хэллэг</h3><div class="l2-lines">' + phr.map(function (p) {
         return '<div class="l2-line"><div class="l2-lt"><span lang="en"><b>' + rich(p.en) + '</b></span>' + badges(p) + '<span class="l2-wmn">' + fmt(p.mn) + '</span>' +
@@ -2094,7 +2094,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     };
     function recallInner(x, k) {
       R.items[k] = { k: '_recall', x: x };
-      return '<p class="l2-mnq">' + (k.split('.').pop() * 1 + 1) + '. ' + esc(x.mn) + '</p>' +
+      return '<p class="l2-mnq">' + (k.split('.').pop() * 1 + 1) + '. ' + fmt(x.mn) + '</p>' +
         speakW(k, { model: x.en, po: { say: x.say || x.en, aid: x.aid, en: x.en }, need: [[x.en].concat(x.alt || [])], recall: true });
     }
     ITEM._recall = function (it, key) { return recallInner(it.x, key); };
@@ -3424,7 +3424,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       }
       var x = P.srs[R.keys[R.k]], key = 'rv.' + R.k;
       h += '<p class="l2-stepno">' + (R.k + 1) + ' / ' + R.keys.length + '</p><h2 class="l2-h" tabindex="-1">Монгол утгыг хараад англиар хэлээрэй.</h2>' +
-        '<div class="l2-card l2-recall" id="l2i-' + key + '" data-k="' + key + '" data-open="1"><p class="l2-mnq">' + esc(x.mn) + '</p>' + speakW(key, { model: x.en, po: { say: x.en, en: x.en }, need: [[x.en].concat(x.alt || [])], recall: true }) + '</div>';
+        '<div class="l2-card l2-recall" id="l2i-' + key + '" data-k="' + key + '" data-open="1"><p class="l2-mnq">' + fmt(x.mn) + '</p>' + speakW(key, { model: x.en, po: { say: x.en, en: x.en }, need: [[x.en].concat(x.alt || [])], recall: true }) + '</div>';
       root.innerHTML = h; focusHead();
     }
 
@@ -6514,7 +6514,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var el = doc.getElementById('l2i-' + k); if (!el) return redrawBody(focusSel);
       var it = R.items[k];
       if (it) return refresh(k, focusSel);
-      if (R.kind === 'review') { var x = P.srs[R.keys[R.k]]; el.innerHTML = '<p class="l2-mnq">' + esc(x.mn) + '</p>' + speakW(k, R.sw[k]); }
+      if (R.kind === 'review') { var x = P.srs[R.keys[R.k]]; el.innerHTML = '<p class="l2-mnq">' + fmt(x.mn) + '</p>' + speakW(k, R.sw[k]); }
       if (focusSel) { var f = el.querySelector(focusSel); if (f) f.focus(); }
     }
     function checkItem(key) {
