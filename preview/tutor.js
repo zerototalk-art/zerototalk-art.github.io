@@ -298,7 +298,8 @@
   function stopRec(send) { var r = st.rec; if (!r) return; r.send = !!send; if (r.sr) { try { if (send) r.sr.stop(); else r.sr.abort(); } catch (e) {} return; } try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {} }
   /* v4.25 (эзэн 19:10 «ярингуут л бичгээр гараад»): хөтчийн яриа таних (үнэгүй) — ярих зуур үг нүүрэн дээр бичигдэж, дуусмагц текстээр шууд илгээнэ.
      Хөтөч дэмжихгүй эсвэл алдаа гарвал хуучин дуу бичлэгийн арга руу шилжинэ. */
-  var SR = g.SpeechRecognition || g.webkitSpeechRecognition;
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var SR = IOS ? null : (g.SpeechRecognition || g.webkitSpeechRecognition);   // v4.29 (эзэн 19:27 «Криста ярьж байгаа боловч сонсогдохгүй»): iPhone-д яриа таних нь дууг чихний жижиг чанга яригч руу шилжүүлдэг — iPhone-д бичлэгийн арга
   function listenSR() {
     var rec; try { rec = new SR(); } catch (e) { st.noSR = true; return listen(); }
     rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = !/Android/i.test(navigator.userAgent || '');   // Android-д continuous давхардуулдаг rec.maxAlternatives = 1;
@@ -525,6 +526,7 @@
   function scTitle() { var x = (SCN || []).filter(function (s) { return s.id === st.scene; })[0]; return x ? x.t : ''; }
   function start() {
     try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ
+    keepAudio(true);   // v4.29: iPhone дуугүй горимд ч Кристагийн дуу сонсогдохоор (чимээгүй дуу тоглуулж «тоглуулах» горимд оруулна)
     st.hist = []; st.over = false; st.trialDone = false; st.trialAt = 0; st.busy = true; st.auto = true; st.expect = ''; st.tries = 0; st.stats = { turns: 0, fixes: 0, again: 0 };
     try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
     var sub = st.mode === 'scene' ? scTitle() : st.mode === 'lesson' ? lessonTitle() : '';
@@ -637,7 +639,19 @@
     };
     api('turn', data).then(cb);
   }
-  function close() { avStop(); try { if (g.visualViewport && st.vvf) { g.visualViewport.removeEventListener('resize', st.vvf); g.visualViewport.removeEventListener('scroll', st.vvf); } } catch (e) {} stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
+  function keepAudio(on) {
+    try {
+      if (!on) { if (st.ka) { st.ka.pause(); st.ka.removeAttribute('src'); st.ka.load(); } st.ka = null; return; }
+      if (st.ka) return;
+      var n = 8000, buf = new ArrayBuffer(44 + n), v = new DataView(buf), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+      for (var j = 0; j < n; j++) v.setUint8(44 + j, 128);
+      var a = doc.createElement('audio'); a.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })); a.loop = true; a.setAttribute('playsinline', ''); a.volume = 0.01;
+      var p = a.play(); if (p && p.catch) p.catch(function () {}); st.ka = a;
+    } catch (e) {}
+  }
+  function close() { keepAudio(false); avStop(); try { if (g.visualViewport && st.vvf) { g.visualViewport.removeEventListener('resize', st.vvf); g.visualViewport.removeEventListener('scroll', st.vvf); } } catch (e) {} stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
   function hang() {
     if (st.over && !$('tu-call')) return;
     st.over = true; var said = st.hist.some(function (x) { return x.r === 'me'; }), S = st.stats || { turns: 0, fixes: 0, again: 0 }, mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));
