@@ -76,17 +76,17 @@
   var NOD = /^(yes|yeah|right|good|great|exactly|correct|perfect|ok|okay|sure|done)$/i;
   /* v4.14 (эзэн 12-29 17:24 «амыг яг гоё тааруулаад хөдөлгө»): кадр солихгүй — нэг зургийг WebGL-ээр тасралтгүй гажуудуулж
      эрүү доошилж, уруул ангайж, бөөрөнхийлөгдөнө (o = ангайлт, r = бөөрөнхий, w = өргөн). Пүрш шиг зөөлөн хөдөлгөөн. WebGL байхгүй бол хуучнаараа. */
-  var VT = { rest: [0, 0, 0], mbp: [0, 0, 0], fv: [0.12, 0, 0.2], cdg: [0.3, 0, 0.2], l: [0.45, 0, 0], sh: [0.3, 0.6, 0], ee: [0.36, 0, 0.9], ah: [0.85, 0, 0], oh: [0.62, 0.6, 0], oo: [0.3, 1, 0] };
+  var VT = { rest: [0, 0, 0], mbp: [0, 0, 0], fv: [0.2, 0, 0.2], cdg: [0.42, 0, 0.2], l: [0.6, 0, 0], sh: [0.42, 0.6, 0], ee: [0.5, 0, 0.9], ah: [1, 0, 0], oh: [0.8, 0.6, 0], oo: [0.42, 1, 0] };   // v4.15 (эзэн 17:47 «бага хөдөлж байна»): ангайлт томорсон
   var GLS = [], GLX = { p: [0, 0, 0], v: [0, 0, 0], t: [0, 0, 0], raf: 0, last: 0, ok: null };
   var FS = 'precision highp float;uniform sampler2D T;uniform vec3 P;void main(){float x=gl_FragCoord.x-0.5,y=639.5-gl_FragCoord.y;' +
-    'float O=P.x*22.0,r=P.y,wd=P.z,hw=50.0*(1.0+0.12*wd-0.25*r),dx=x-320.0,cx=clamp(x,260.0,380.0),ln=349.0-4.0*pow((cx-320.0)/50.0,2.0);' +
+    'float O=P.x*30.0,r=P.y,wd=P.z,hw=50.0*(1.0+0.12*wd-0.25*r),dx=x-320.0,cx=clamp(x,260.0,380.0),ln=349.0-4.0*pow((cx-320.0)/50.0,2.0);' +
     'float dl=max(y-ln,0.0),du=max(ln-y,0.0),wyl=clamp(1.0-max(dl-22.0,0.0)/70.0,0.0,1.0),sD=0.44*hw+dl*0.7,D=0.66*O*exp(-(dx*dx)/(sD*sD))*wyl;' +
     'float sU=0.44*hw+du*0.8,U=0.34*O*exp(-(dx*dx)/(sU*sU))*clamp(1.0-du/26.0,0.0,1.0),sy=y>=ln?y-D:y+U;' +
     'float wg=exp(-pow((y-ln)/22.0,2.0))*exp(-pow(dx/95.0,2.0)),sx=320.0+dx*(1.0+0.28*r*wg-0.07*wd*wg);vec4 c=texture2D(T,(vec2(sx,sy)+0.5)/640.0);' +
     'float s0=0.44*hw,g0=exp(-(dx*dx)/(s0*s0)),tp=ln-0.34*O*g0,bt=ln+0.66*O*g0,gp=bt-tp,a=clamp(min(y-tp,bt-y)+0.5,0.0,1.0)*step(0.8,gp);' +
     'float md=clamp(1.0-abs((y-(tp+bt)*0.5)/max(gp*0.5,1.0)),0.0,1.0);vec3 inn=vec3(0.376,0.133,0.149)*(1.0-0.45*md);float tb=clamp(gp*0.24,0.0,4.2);' +
     'float th=clamp(min(y-tp,tp+tb-y)+0.5,0.0,1.0)*exp(-pow(dx/(0.5*hw),2.0)),shd=clamp((y-tp)/max(gp,1.0),0.0,1.0);' +
-    'inn=mix(inn,vec3(0.839,0.808,0.792)*(1.0-0.15*shd),th);gl_FragColor=vec4(mix(c.rgb,inn,a),1.0);}';
+    'inn=mix(inn,vec3(0.839,0.808,0.792)*(1.0-0.15*shd),th);float tg=clamp((shd-0.55)/0.45,0.0,1.0)*clamp((gp-8.0)/10.0,0.0,1.0)*exp(-pow(dx/(0.38*hw),2.0));inn=mix(inn,vec3(0.588,0.243,0.259),0.8*tg);gl_FragColor=vec4(mix(c.rgb,inn,a),1.0);}';
   function glInit() {
     if (GLX.ok === false) return false;
     var cs = root ? doc.querySelectorAll('canvas.cr-gl') : [];
@@ -111,7 +111,7 @@
   }
   function glDraw(cv) { var q = cv._g; if (!q || !q.ready) return; q.gx.viewport(0, 0, 640, 640); q.gx.uniform3f(q.P, GLX.p[0], GLX.p[1], GLX.p[2]); q.gx.drawArrays(q.gx.TRIANGLES, 0, 3); }
   function glTick(ts) {
-    var dt = Math.min(0.05, GLX.last ? (ts - GLX.last) / 1000 : 0.016); GLX.last = ts; var w = 26, moving = false;
+    var dt = Math.min(0.05, GLX.last ? (ts - GLX.last) / 1000 : 0.016); GLX.last = ts; var w = 38, moving = false;
     for (var k = 0; k < 3; k++) { var a = w * w * (GLX.t[k] - GLX.p[k]) - 2 * w * GLX.v[k]; GLX.v[k] += a * dt; GLX.p[k] += GLX.v[k] * dt; if (Math.abs(GLX.t[k] - GLX.p[k]) > 0.003 || Math.abs(GLX.v[k]) > 0.01) moving = true; }
     if (GLX.p[0] < 0) { GLX.p[0] = 0; GLX.v[0] = 0; }
     for (var i = 0; i < GLS.length; i++) glDraw(GLS[i]);
@@ -149,12 +149,12 @@
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) p.e += r.d; else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e }); tt += r.d; });
     var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
-      var bi = -1, bd = 130;
+      var bi = -1, bd = GLX.ok ? 85 : 130;
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
       if (bi < 0) break;
       var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
       if (L0 && L0.v !== 'emo' && (!R0 || R0.v === 'emo' || (L0.e - L0.s) <= (R0.e - R0.s))) tg = bi - 1; else if (R0 && R0.v !== 'emo') tg = bi + 1;
-      if (tg === null) { out[bi].e = out[bi].s + 130; continue; }
+      if (tg === null) { out[bi].e = out[bi].s + bd; continue; }
       var A = out[Math.min(bi, tg)], B = out[Math.max(bi, tg)];
       out.splice(Math.min(bi, tg), 2, { v: (PRI[B.v] || 0) > (PRI[A.v] || 0) ? B.v : A.v, s: A.s, e: B.e });
     }
