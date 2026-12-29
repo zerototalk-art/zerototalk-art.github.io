@@ -74,6 +74,7 @@
   }
   var EMPH = /^(really|very|so|great|wow|important|remember|exactly|now|why|what|how|never|always|best|love|amazing|perfect|yes|no)$/i;
   var NOD = /^(yes|yeah|right|good|great|exactly|correct|perfect|ok|okay|sure|done)$/i;
+  var LIPS_OFF = true;   // эзэн 12-29 17:22 «тэнэг» — кадр сольж ам хөдөлгөх нь хиймэл харагдана. Буцаах бол false.
   var CALM = { ah: 'l', oh: 'l', oo: 'cdg', ee: 'cdg', sh: 'cdg' };   // v4.12 (эзэн 17:19 «ам дэндүү хөдлөөд байна»): хэт ангайх, хэт жуулайх хэлбэрийг хэрэглэхгүй — хагас нээлттэй (l), бага нээлттэй (cdg), уруул нийлэх (mbp), f/v л үлдэнэ
   function vowVis(g0) { var c = g0.charAt(0); return c === 'o' ? (g0 === 'oo' ? 'oo' : 'oh') : c === 'u' ? 'oo' : (c === 'e' || c === 'y' || g0 === 'i') ? 'ee' : 'ah'; }
   function lipPlan(text, rate) {   // үгийг үе үеэр нь: эгшгийн бүлэг = ам нээх, m/b/p = уруул нийлэх, f/v = доод уруул
@@ -119,7 +120,7 @@
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { var had = !!lip; lip = null; if (!had) { eyes(''); return mouth('rest'); } mouth(EMO === 'care' ? 'rest' : EMO); eyes(EMO === 'care' ? 'care' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
+    if (!on) { var had = !!lip; lip = null; if (!had) { eyes(''); return mouth('rest'); } mouth(LIPS_OFF ? (EMO === 'smile' || EMO === 'laugh' ? 'smile' : EMO === 'think' ? 'think' : 'rest') : (EMO === 'care' ? 'rest' : EMO)); if (LIPS_OFF && EMO === 'surprise') eyes('wide'); eyes(EMO === 'care' ? 'care' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
       if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
@@ -130,6 +131,7 @@
         else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || ''); head(x.e === 'think' ? 'tilt' : (Math.random() < 0.5 ? 'tl' : 'tr'), 1600); }
       }
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
+      if (LIPS_OFF) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
       else { lip.k++; mouth(lip.k % 8 < 4 ? 'cdg' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
@@ -263,7 +265,7 @@
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
     var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="320" height="170">'; }).join('');
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + ey + '</div></div></div>';
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + ey + '</div></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }
