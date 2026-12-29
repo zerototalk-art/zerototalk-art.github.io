@@ -149,3 +149,31 @@
 @media (min-width:960px){
   .pg-home.hv5 .hv-art img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 9%);mask-composite:intersect}
 }
+/* 12-30 01:52: эзний загвар зургийн hero зураг — баруун талыг бүтэн дүүргэнэ */
+@media (min-width:960px){
+  .pg-home.hv5 .hv-hero>.hv-in:first-child{padding-top:0;align-items:stretch}
+  .pg-home.hv5 .hv-ht{padding-top:40px;align-self:center}
+  .pg-home.hv5 .hv-art{align-self:stretch;display:flex}
+  .pg-home.hv5 .hv-art img{height:100%;min-height:420px;object-fit:cover;object-position:30% center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%);-webkit-mask-composite:source-over;mask-composite:add}
+}
+@media (max-width:959px){
+  .pg-home.hv5 .hv-art img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%);mask-image:linear-gradient(180deg,transparent 0,#000 4%)}
+}
+@media (min-width:960px){.pg-home.hv5 .hv-art{margin-right:0}.pg-home.hv5 .hv-art img{object-position:right center}}
+@media (min-width:960px){
+  .pg-home.hv5 .hv-hero>.hv-in:first-child{grid-template-columns:minmax(380px,1fr) 1.3fr;align-items:center;padding-top:28px;padding-bottom:28px}
+  .pg-home.hv5 .hv-ht{padding:0}
+  .pg-home.hv5 .hv-art{align-self:center;display:block;min-width:0}
+  .pg-home.hv5 .hv-art img{height:auto;min-height:0;object-fit:fill;border-radius:22px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+}
+@media (min-width:960px) and (max-width:1199px){.pg-home.hv5 .hv-acts{flex-wrap:wrap}}
+/* 12-30 01:53: «Яагаад Zero to Talk?» — 5 дүрстэй мөр (эзний загвар) */
+.hm-why5{list-style:none;margin:0;padding:22px 10px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 8px;background:#fff;border:1px solid var(--hm-line);border-radius:22px;box-shadow:0 8px 22px rgba(29,99,237,.06)}
+.hm-why5 li{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 10px;font:700 16px/1.35 Inter,system-ui,sans-serif;color:var(--hm-navy)}
+.hm-why5 li:last-child{grid-column:1/-1}
+.hm-why5 svg{width:44px;height:44px;color:var(--hm-blue)}
+@media (min-width:900px){
+  .hm-why5{grid-template-columns:repeat(5,1fr);gap:0;padding:26px 8px}
+  .hm-why5 li:last-child{grid-column:auto}
+  .hm-why5 li+li{border-left:1px solid var(--hm-line)}
+}
