@@ -28,6 +28,7 @@
     var top = null; try { top = g.ZTTMistakes ? g.ZTTMistakes.top(1)[0] : null; } catch (e) {}
     if (top && !/^s:/.test(top.id)) out.push({ id: 'mist', t: t('mp.x.mist', { w: top.en }), b: t('mp.x.mistB'), h: '#cb-b5' });
     var L = g.ZTTLibs && g.ZTTLibs.stats ? g.ZTTLibs : null;
+    out.push({ id: 'daily', t: 'Кристатай өнөөдрийн 5 минут: өмнөх алдаагаа дахин зөв хэлж, өдрийнхөө тухай ярина.', b: 'Кристатай ярих', h: 'tutor.html#daily' });   // v4.6 (эзэн 12-29): «Өнөөдрийн 5 минут» Миний буланд
     if (L) { var gs = L.stats('g'), ls = L.stats('l'); out.push(gs.n <= ls.n ? { id: 'gram', t: t('mp.x.gram'), b: t('mp.x.gramB'), h: 'grammar.html' } : { id: 'lis', t: t('mp.x.lis'), b: t('mp.x.lisB'), h: 'listening.html' }); }
     return out;
   }

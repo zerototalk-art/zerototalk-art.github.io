@@ -7,8 +7,9 @@
 (function (g) {
   'use strict';
   var doc = g.document, C = g.ZTT_CONFIG || {}, root, me = null, SCN = null;
-  var MODES = { lesson: 'Хичээлээ бататгая', free: 'Чөлөөтэй ярилцъя', scene: 'Бодит нөхцөлд ярья', fix: 'Алдаагаа засъя', daily: 'Өнөөдрийн 5 минут' };
+  var MODES = { lesson: 'Хичээлээ бататгая', free: 'Чөлөөтэй ярья', scene: 'Бодит нөхцөлд ярья', fix: 'Алдаагаа засъя', daily: 'Өнөөдрийн 5 минут' };
   var DAILY_MS = 5 * 60000;
+  var TRIAL_CLOSE = 'Thank you for talking with me! If you want to keep learning, become a Zero to Talk member and we can talk every day.';   // v4.6 (эзэн 12-29 15:31)
   function whenMn(w) { return w === 'today' ? 'Өнөөдөр' : w === 'yesterday' ? 'Өчигдөр' : 'Сүүлийн ярилцлагад'; }
   var LVS = [['auto', 'Криста өөрөө тогтооно'], ['A1', 'Анхан (A1)'], ['A2', 'Суурь (A2)'], ['B1', 'Дунд (B1)'], ['B2', 'Ахисан (B2)']];
   var st = { lv: 'auto', tp: 'free', mode: 'free', scene: '', lesson: '', hist: [], busy: false, auto: true, rec: null, t0: 0, tick: null, over: false, last: '', study: null,
@@ -188,12 +189,13 @@
     if (me && me.trial && !me.left) return put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + (me.payOpen ? '<a class="tu-btn tu-pri" href="app.html#buy">Эрх авах</a>' : '') + '</div>');
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;
     if (sg && sg.type) h += '<div class="tu-sug" role="note"><p><b>Криста:</b> ' + whenMn(sg.when) + ' та «' + esc(sg.type) + '» дээр ' + sg.n + ' удаа алдаа гаргасан. Өнөөдөр хамтдаа давтах уу?</p><button type="button" class="tu-btn tu-pri" id="tu-sugo">Тийм, давтъя</button></div>';
-    h += '<button type="button" class="tu-daily' + (st.mode === 'daily' ? ' on' : '') + '" id="tu-daily"><span class="tu-dt">⏱️</span><span><b>Өнөөдрийн 5 минут</b><small>' + ((me && me.due) ? 'Давтах ' + me.due + ' өгүүлбэр' + (lt ? ' + «' + esc(lt) + '» хичээл' : '') : lt ? '«' + esc(lt) + '» хичээл + чөлөөт асуулт' : 'Өдөр бүрийн богино ярианы дадлага') + '</small></span></button>';
+    if (st.hashMode === 'daily') h += '<button type="button" class="tu-daily' + (st.mode === 'daily' ? ' on' : '') + '" id="tu-daily"><span class="tu-dt">⏱️</span><span><b>Өнөөдрийн 5 минут</b><small>' + ((me && me.due) ? 'Давтах ' + me.due + ' өгүүлбэр' + (lt ? ' + «' + esc(lt) + '» хичээл' : '') : lt ? '«' + esc(lt) + '» хичээл + чөлөөт асуулт' : 'Өдөр бүрийн богино ярианы дадлага') + '</small></span></button>';
     var cards = [
       ['lesson', '📘', MODES.lesson, lt ? 'Хичээлд сурснаа илүү гүнзгий дадлагажуулна: «' + lt + '» хичээлийн хэллэг, дүрмээр өөрийн амьдралын тухай урт ярина.' : 'Хичээл үзсэнийхээ дараа тэр хичээлээрээ Кристатай ярина. Одоогоор үзсэн хичээл алга.'],
       ['free', '💬', MODES.free, 'Сэдвээ өөрөө сонгоно: ажил, гэр бүл, хоол, аялал… Криста таны тухай асууж, та ч Кристагаас асууна.'],
       ['scene', '🚕', MODES.scene, 'Такси, ресторан, банк зэрэг 20 газар. Криста тэнд ажиллагч болж, та өөрөө үйлчлүүлэгч болно.'],
-      ['fix', '✏️', MODES.fix, nf ? 'Өмнө засуулсан ' + nf + ' өгүүлбэрээ Криста шинэ асуултаар зөв хэлүүлнэ.' : 'Кристатай ярихад гарсан алдаа энд хадгалагдаж, дараа нь давтана.']];
+      ['fix', '✏️', MODES.fix, nf ? 'Өмнө засуулсан ' + nf + ' өгүүлбэрээ Криста шинэ асуултаар зөв хэлүүлнэ.' : 'Кристатай ярихад гарсан алдаа энд хадгалагдаж, дараа нь давтана.']]
+      .filter(function (c) { return c[0] === 'free' || c[0] === 'fix' || c[0] === st.hashMode; });   // v4.6 (эзэн 12-29): энд 2 горим; хичээлийн горим хичээлээс (#lesson=) нээгдэнэ
     h += '<div class="tu-modes" role="list">' + cards.map(function (c) { return '<button type="button" role="listitem" class="tu-mode' + (st.mode === c[0] ? ' on' : '') + '" data-mode="' + c[0] + '"><span class="tu-mi" aria-hidden="true">' + c[1] + '</span><span><b>' + esc(c[2]) + (c[0] === 'fix' && nf ? ' <em class="tu-badge" aria-label="' + nf + ' алдаа">' + nf + '</em>' : '') + '</b><small>' + esc(c[0] === 'fix' && nf ? 'Танд засах ' + nf + ' алдаа хуримтлагдсан. Ярианд дахин зөв хэлж бататгана.' : c[3]) + '</small></span></button>'; }).join('') + '</div>';
     h += '<div id="tu-what" class="tu-what" aria-live="polite">' + whatHtml(lt) + '</div>';
     h += '<div id="tu-scn"></div>';
@@ -201,7 +203,7 @@
     h += '<button type="button" class="tu-go" id="tu-go">' + goLabel(lt) + '</button>';
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
-    if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + me.left + ' удаа хариулж ярилцах боломжтой. Насан туршийн эрхтэй бол өдөр бүр ярина.</p>';
+    if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 180 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '3 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Кристатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Криста ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
@@ -264,18 +266,27 @@
     fetch('tutor_scenes.json').then(function (r) { return r.json(); }).then(function (d) { SCN = d.scenes || []; draw(); }, function () { SCN = []; box.innerHTML = '<p class="tu-note">Нөхцөлүүдийг ачаалж чадсангүй. Хуудсаа шинэчилнэ үү.</p>'; });
   }
   function put(h) { root.innerHTML = h; }
+  function trialLeftMn(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' минут ' : '') + (x || !m ? x + ' секунд' : ''); }
+  function trialClose(msg, pay) {   // v4.6: үнэгүй 3 минут дуусахад Криста өөрөө урьж, яриаг үргэлжлүүлэхгүй
+    if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
+    var cards = $('tu-cards'); if (!cards) return;
+    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 3 минут дууслаа', '<p lang="en">' + esc(TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 3 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (pay ? '<a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Гишүүн болох</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
+    setState('speak'); say(TRIAL_CLOSE, function () { setState('end'); });
+  }
   /* ---------- дуудлага ---------- */
   function clock() {
     var ms = Date.now() - st.t0, el = $('tu-time');
     if (st.mode === 'daily') { var left = Math.max(0, DAILY_MS - ms), s2 = Math.ceil(left / 1000); if (el) el.textContent = '⏱️ ' + Math.floor(s2 / 60) + ':' + ('0' + s2 % 60).slice(-2);
       if (!left && !st.busy && !st.rec && !st.over) { var sp = false; try { sp = g.speechSynthesis.speaking; } catch (e) {} if (!sp && st.hist.some(function (x) { return x.r === 'me'; })) hang(); } return; }
+    if (st.trialAt) { var tl = Math.max(0, st.trialAt - Date.now()), s3 = Math.ceil(tl / 1000); if (el) el.textContent = 'Үнэгүй ' + Math.floor(s3 / 60) + ':' + ('0' + s3 % 60).slice(-2);
+      if (!tl && !st.busy && !st.over) { var sp3 = false; try { sp3 = g.speechSynthesis.speaking; } catch (e) {} if (!sp3) trialClose(st.trialMsg, st.trialPay); } return; }
     var s = Math.floor(ms / 1000); if (el) el.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
   }
   function kb(on) { var k = $('tu-kb'); if (!k) return; k.className = 'tu-kb' + (on ? ' on' : ''); if (on) { try { $('tu-tx').focus(); } catch (e) {} } }
   function scTitle() { var x = (SCN || []).filter(function (s) { return s.id === st.scene; })[0]; return x ? x.t : ''; }
   function start() {
     try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ
-    st.hist = []; st.over = false; st.busy = true; st.auto = true; st.expect = ''; st.tries = 0; st.stats = { turns: 0, fixes: 0, again: 0 };
+    st.hist = []; st.over = false; st.trialDone = false; st.trialAt = 0; st.busy = true; st.auto = true; st.expect = ''; st.tries = 0; st.stats = { turns: 0, fixes: 0, again: 0 };
     try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
     var sub = st.mode === 'scene' ? scTitle() : st.mode === 'lesson' ? lessonTitle() : '';
     var c = doc.createElement('div'); c.id = 'tu-call'; c.className = 'tu-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Кристатай ярилцаж байна');
@@ -316,10 +327,12 @@
     if (!r || !r.ok) {
       if (r && r.net) return netFail(r, st.hist.length ? 'turn' : 'start', null, null);
       setState('ready'); $('tu-st').textContent = (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.';
+      if (r && r.error === 'trial') return trialClose(r.message, r.payOpen);
       if (r && (r.error === 'day' || r.error === 'no' || r.error === 'trial' || r.error === 'tryday')) { st.over = true; setState('end'); if (r.error === 'trial' && r.payOpen) cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй туршилт дууслаа', '<p>' + esc(r.message) + '</p><a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Эрх авах</a>')); }
       if (r && r.error === 'end') hang();
       return;
     }
+    if (r.trial && r.secs != null) { st.trialAt = Date.now() + r.secs * 1000; st.trialPay = r.payOpen; st.trialMsg = r.trialMsg || ''; }
     if (said != null || r.said) { st.stats.turns++; }
     var heard = r.said || said;
     if (st.expect && r.retryOk) st.stats.again++;
@@ -336,6 +349,7 @@
     cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = '';
     setState('speak');
     say(r.reply, function () {
+      if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
       if (r.end) { setState('end'); g.setTimeout(hang, 900); return; }
       setState(r.retry ? 'retry' : 'ready');
       if (!recOk()) { kb(true); return; }
@@ -404,10 +418,10 @@
     root = $('tu'); if (!root) return;
     var lv = ls('ztt:tutor:lv'); if (LVS.some(function (x) { return x[0] === lv; })) st.lv = lv;
     var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''); if (hm) { st.mode = 'lesson'; if (hm[1] === 'lesson') st.lesson = hm[2]; }
-    var dy = /[#&]daily\b/.test(location.hash || '');
+    var dy = /[#&]daily\b/.test(location.hash || ''); st.hashMode = hm ? 'lesson' : dy ? 'daily' : '';
     if (!token()) return home();
     put('<p class="tu-mute">Ачаалж байна…</p>');
-    Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (!hm && st.study && st.study.lessons.length) st.mode = 'lesson'; if (dy) st.mode = 'daily'; home(r && !r.ok ? r.message : ''); });
+    Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (dy) st.mode = 'daily'; home(r && !r.ok ? r.message : ''); });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);
