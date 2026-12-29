@@ -74,6 +74,7 @@
   }
   var EMPH = /^(really|very|so|great|wow|important|remember|exactly|now|why|what|how|never|always|best|love|amazing|perfect|yes|no)$/i;
   var NOD = /^(yes|yeah|right|good|great|exactly|correct|perfect|ok|okay|sure|done)$/i;
+  var CALM = { ah: 'l', oh: 'l', oo: 'cdg', ee: 'cdg', sh: 'cdg' };   // v4.12 (эзэн 17:19 «ам дэндүү хөдлөөд байна»): хэт ангайх, хэт жуулайх хэлбэрийг хэрэглэхгүй — хагас нээлттэй (l), бага нээлттэй (cdg), уруул нийлэх (mbp), f/v л үлдэнэ
   function vowVis(g0) { var c = g0.charAt(0); return c === 'o' ? (g0 === 'oo' ? 'oo' : 'oh') : c === 'u' ? 'oo' : (c === 'e' || c === 'y' || g0 === 'i') ? 'ee' : 'ah'; }
   function lipPlan(text, rate) {   // үгийг үе үеэр нь: эгшгийн бүлэг = ам нээх, m/b/p = уруул нийлэх, f/v = доод уруул
     var per = 1000 / (13 * (rate || 0.9)), s = String(text || ''), pos = [], raw = [], ev = [], t = 0, sent = 0;
@@ -90,7 +91,7 @@
           else if (/[mbp]/.test(p)) v = 'mbp'; else if (/[fv]/.test(p)) v = 'fv';
           else if (pi === 0 && /^(th|l)/.test(p)) v = 'l'; else if (/sh|ch|^r|^j/.test(p)) v = 'sh';
           else v = (p.length >= 2 || (pi > 0 && pi < parts.length - 1)) ? 'cdg' : '';   // эгшиг хоорондын гийгүүлэгч: хагас нээлттэй; ганц эхний/төгсгөлийн үсэг хөршид нийлнэ
-          raw.push({ v: v, d: d });
+          raw.push({ v: CALM[v] || v, d: d });
         });
         t += len * per;
       } else if (m[2]) { var sub = s.slice(sent, i0 + len); raw.push({ v: 'emo', d: per * 4, e: emoOf(sub) }); ev.push({ t: t + per * 4, k: 'sent', e: emoOf(s.slice(i0 + len)) }); sent = i0 + len; t += per * 4; }
@@ -101,7 +102,7 @@
     pos[s.length] = t;
     var segs = [], tt = 0;   // хэлбэргүй хэсгийг өмнөх хэлбэрт, 110 мс-ээс богиныг хөршид нь нийлүүлнэ
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) p.e += r.d; else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e }); tt += r.d; });
-    var PRI = { mbp: 4.5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, l: 3, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
+    var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
       var bi = -1, bd = 130;
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
@@ -112,7 +113,7 @@
       var A = out[Math.min(bi, tg)], B = out[Math.max(bi, tg)];
       out.splice(Math.min(bi, tg), 2, { v: (PRI[B.v] || 0) > (PRI[A.v] || 0) ? B.v : A.v, s: A.s, e: B.e });
     }
-    for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: X.v === 'mbp' ? 'ah' : 'cdg', s: X.s, e: mid }, { v: X.v, s: mid, e: X.e }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
+    for (var q2 = out.length - 1; q2 > 0; q2--) { var X = out[q2]; if (X.v === out[q2 - 1].v && X.v !== 'emo' && X.v !== 'rest') { var mid = X.s + (X.e - X.s) * 0.45; out.splice(q2, 1, { v: X.v === 'cdg' ? 'rest' : 'cdg', s: X.s, e: mid }, { v: X.v, s: mid, e: X.e }); } }   // ижил хэлбэр дараалвал завсар нь хагас хаагдана
     return { segs: out, pos: pos, end: t, ev: ev };
   }
   function talking(on, text, rate) {
@@ -130,7 +131,7 @@
       }
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
-      else { lip.k++; mouth(lip.k % 8 < 4 ? 'ah' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
+      else { lip.k++; mouth(lip.k % 8 < 4 ? 'cdg' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
   }
   /* v4.9 (эзэн 12-29 16:40 «хамгийн оновчтой арга»): Simli — хариулт бүрт үгтэйгээ тохирсон бодит ярьдаг нүүр.
