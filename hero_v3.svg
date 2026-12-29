@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" role="img" aria-label="Чихэвчтэй суралцагч зөөврийн компьютерээр англиар ярилцаж байна">
+<defs><clipPath id="c"><rect x="0" y="0" width="600" height="460" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="600" height="460" fill="#DCE8FF"/>
+<rect x="0" y="0" width="600" height="300" fill="#E8F0FF"/>
+<!-- цонх, ургамал -->
+<rect x="40" y="40" width="170" height="190" rx="14" fill="#fff" opacity=".75"/>
+<line x1="125" y1="40" x2="125" y2="230" stroke="#DCE8FF" stroke-width="6"/><line x1="40" y1="135" x2="210" y2="135" stroke="#DCE8FF" stroke-width="6"/>
+<g transform="translate(-420 120)"><rect x="470" y="190" width="54" height="60" rx="8" fill="#F97316"/>
+<path d="M497 192 c-30 -30 -20 -70 0 -80 c20 10 30 50 0 80z" fill="#22A06B"/><path d="M497 192 c-40 -10 -56 -40 -46 -58 c22 0 44 24 46 58z" fill="#2FBF7F"/><path d="M497 192 c40 -10 56 -40 46 -58 c-22 0 -44 24 -46 58z" fill="#2FBF7F"/></g>
+<!-- ширээ -->
+<rect x="0" y="372" width="600" height="88" fill="#C98B5A"/><rect x="0" y="366" width="600" height="12" fill="#B57847"/>
+<g transform="translate(80 0)"><!-- бие -->
+<path d="M230 470 c0 -96 30 -150 110 -150 s112 54 112 150z" fill="#3B82F6"/>
+<path d="M300 326 q40 26 80 0" stroke="#2563EB" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="322" y="276" width="36" height="46" rx="14" fill="#F2BE97"/>
+<!-- үс (ар) -->
+<path d="M282 214 c-6 -70 40 -102 80 -100 c44 2 76 34 70 96 c-4 40 -14 66 -22 80 l-120 0 c-8 -18 -6 -50 -8 -76z" fill="#2B1E1A"/>
+<circle cx="372" cy="102" r="30" fill="#2B1E1A"/>
+<!-- нүүр -->
+<ellipse cx="340" cy="226" rx="54" ry="62" fill="#F7CFA9"/>
+<path d="M288 206 c10 -48 50 -66 92 -52 c-24 4 -58 22 -92 52z" fill="#2B1E1A"/>
+<path d="M300 178 c30 -40 80 -40 96 10 c-20 -22 -58 -28 -96 -10z" fill="#2B1E1A"/>
+<path d="M312 226 q10 -9 20 0" stroke="#2B1E1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M352 226 q10 -9 20 0" stroke="#2B1E1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M322 252 q20 20 40 0" fill="#fff" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="306" cy="246" r="9" fill="#F59E8B" opacity=".45"/><circle cx="378" cy="246" r="9" fill="#F59E8B" opacity=".45"/>
+<!-- чихэвч -->
+<path d="M282 222 c-4 -92 120 -92 116 0" stroke="#F8FAFC" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M282 222 c-4 -92 120 -92 116 0" stroke="#CBD5E1" stroke-width="3" fill="none"/>
+<rect x="268" y="204" width="26" height="46" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<rect x="386" y="204" width="26" height="46" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<!-- гар, эрүү -->
+<path d="M410 372 c-4 -40 -18 -70 -38 -86" stroke="#3B82F6" stroke-width="34" fill="none" stroke-linecap="round"/>
+<ellipse cx="368" cy="282" rx="22" ry="18" fill="#F7CFA9"/>
+</g><!-- зөөврийн компьютер -->
+<g transform="translate(-10 26) scale(1 .9)"><path d="M150 372 l40 -128 h170 l-40 128z" fill="#CBD5E1"/>
+<path d="M156 368 l38 -120 h160 l-38 120z" fill="#E2E8F0"/>
+<path d="M140 372 h230 v8 h-230z" fill="#94A3B8"/>
+<g transform="translate(244 300) skewX(-17)">
+<rect x="-26" y="-22" width="52" height="40" rx="12" fill="#2563EB"/><path d="M-12 18 l-6 12 16 -12z" fill="#2563EB"/>
+<circle cx="-11" cy="-2" r="4" fill="#fff"/><circle cx="0" cy="-2" r="4" fill="#fff"/><circle cx="11" cy="-2" r="4" fill="#fff"/>
+</g>
+</g>
+</g>
+<!-- ярианы бөмбөлөг -->
+<g>
+<path d="M60 70 c0 -26 22 -44 70 -44 h70 c48 0 70 18 70 44 v34 c0 26 -22 44 -70 44 h-62 l-30 26 4 -28 c-34 -6 -52 -22 -52 -42z" fill="#fff" stroke="#2563EB" stroke-width="3"/>
+<text x="165" y="80" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-style="italic" font-weight="700" font-size="25" fill="#1E3A8A">Let's speak</text>
+<text x="165" y="114" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-style="italic" font-weight="700" font-size="27" fill="#2563EB">English!</text>
+<path d="M256 50 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5z" fill="#F59E0B"/>
+</g>
+</svg>
