@@ -197,13 +197,14 @@
     return { segs: out, pos: pos, end: t, ev: ev };
   }
   /* v4.23 (эзэн 18:54, Praktika-ийн бичлэг): ярих үед үг нүүрний доор хэсэг хэсгээр, хүүхдийн хэлсэн нь ✓/✗-тэй */
-  function capSet(t, kind, mark, html) { var cs = root ? doc.querySelectorAll('#tu-call .cr-cap') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-cap' + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + (html || esc(t)); } }
+  function capSet(t, kind, mark, html) { var cl = kind === 'me' ? 'cr-me' : 'cr-cap'; var cs = root ? doc.querySelectorAll('#tu-call .' + cl) : []; for (var i = 0; i < cs.length; i++) { cs[i].className = cl + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + (html || esc(t)); } }
   function markBad(said, fix) {   // зөв хувилбарт байхгүй үгсийг улаанаар
     var nz = function (w) { return String(w).toLowerCase().replace(/[^a-z0-9']/g, ''); }, ok = {};
     String(fix).split(/\s+/).forEach(function (w) { ok[nz(w)] = 1; });
     return String(said).split(/\s+/).map(function (w) { return ok[nz(w)] || !nz(w) ? esc(w) : '<b class="bad">' + esc(w) + '</b>'; }).join(' ');
   }
   function fixSet(t) { var cs = root ? doc.querySelectorAll('#tu-call .cr-fix') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-fix' + (t ? ' on' : ''); if (t) cs[i].innerHTML = '<i>✓</i> ' + esc(t); } }
+  function fitFace() { var f = doc.querySelector('#tu-call .tu-face'), cf = f && f.querySelector('.cr-face'); if (!cf) return; var s = Math.floor(Math.min(f.clientWidth - 24, f.clientHeight - 8, 560)); s = Math.max(110, s); cf.style.width = s + 'px'; cf.style.height = s + 'px'; }
   function capChunks(text) { var out = [], cur = null, n = 0, re = /\S+/g, m; while ((m = re.exec(text))) { if (!cur) { cur = { i: m.index, t: '' }; n = 0; } cur.t += (cur.t ? ' ' : '') + m[0]; n++; if (n >= 5 || /[.,!?;:]$/.test(m[0])) { out.push(cur); cur = null; } } if (cur) out.push(cur); return out; }
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
@@ -303,7 +304,7 @@
     rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = !/Android/i.test(navigator.userAgent || '');   // Android-д continuous давхардуулдаг rec.maxAlternatives = 1;
     var R = { sr: rec, send: true, t0: Date.now(), last: Date.now(), text: '', fin: '', timer: null, err: '' };
     st.rec = R; $('tu-call').className = 'tu-call listening'; mouth('smile'); eyes('soft'); head('nod', 420);
-    setState('listen'); micLabel(true); status('Англиар яриарай. Дуусмагц өөрөө илгээнэ.'); capSet('', '');
+    setState('listen'); micLabel(true); status('Англиар яриарай. Дуусмагц өөрөө илгээнэ.'); capSet('', ''); capSet('', 'me');
     rec.onresult = function (e) {
       var fin = '', tmp = '';
       for (var i = 0; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else tmp += t; }
@@ -360,7 +361,7 @@
         else if (now - R.t0 > (R.dead ? 15000 : 30000)) stopRec(true);
       }, 100);
       try { mr.start(250); } catch (e) { g.clearInterval(R.timer); st.rec = null; kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); }
-    }, function () { st.auto = false; kb(true); status('Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрөөд микрофон дээр дарна уу, эсвэл бичээрэй.'); });
+    }, function () { st.auto = false; setState(st.expect ? 'retry' : 'ready'); kb(true); status('Микрофоны зөвшөөрөл өгөөгүй байна. Хөтчийн тохиргооноос зөвшөөрөөд микрофон дээр дарна уу, эсвэл бичээрэй.'); });
   }
   /* ---------- сүүлд үзсэн хичээл + хичээлийн алдаа (эзэн 12:35: эхлээд түүнийг дадлагажуулна) ---------- */
   function studyLoad() {
@@ -529,11 +530,12 @@
     var c = doc.createElement('div'); c.id = 'tu-call'; c.className = 'tu-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Кристатай ярилцаж байна');
     c.innerHTML = '<div class="tu-top"><span><b>Криста</b> · ' + esc(MODES[st.mode]) + (sub ? ' · ' + esc(sub) : '') + '</span><span id="tu-time">0:00</span></div>' +
       '<div class="tu-face">' + face() + '<p class="tu-pill" id="tu-pill" role="status" aria-live="polite" data-s="work">Холбогдож байна…</p></div>' +
-      '<div class="tu-subs" aria-live="polite"><div class="cr-cap"></div><div class="cr-fix"></div></div>' +   // v4.27 (эзэн 19:15): бичиг нүүрний доор
+      '<div class="tu-subs" aria-live="polite"><div class="cr-cap"></div><div class="cr-me"></div><div class="cr-fix"></div></div>' +   // v4.27 (эзэн 19:15): бичиг нүүрний доор
       '<div class="tu-cards" id="tu-cards"></div><p class="tu-st" id="tu-st" aria-live="polite"></p>' +
       '<div class="tu-kb" id="tu-kb"><input id="tu-tx" type="text" maxlength="300" autocomplete="off" lang="en" placeholder="Англиар бичээрэй"><button type="button" class="tu-btn tu-pri" id="tu-send">Илгээх</button></div>' +
       '<div class="tu-bar"><button type="button" class="tu-rb" id="tu-kbb" aria-label="Бичиж хариулах">⌨️<span>Бичих</span></button><button type="button" class="tu-rb tu-mic" id="tu-mic" aria-label="Хэлэх">🎤<span>Хэлэх</span></button><button type="button" class="tu-rb tu-hang" id="tu-hang" aria-label="Яриаг дуусгах">📞<span>Дуусгах</span></button></div>';
     doc.body.appendChild(c); doc.body.style.overflow = 'hidden';
+    fitFace(); try { if (g.ResizeObserver) { st.fro = new g.ResizeObserver(fitFace); st.fro.observe(c.querySelector('.tu-face')); } else g.addEventListener('resize', fitFace); } catch (e) {}   // v4.28: нүүр байгаа зайд багтана
     var vv = g.visualViewport; st.vvf = function () { var el = $('tu-call'); if (el && vv) { el.style.height = vv.height + 'px'; el.style.top = vv.offsetTop + 'px'; el.style.bottom = 'auto'; } }; if (vv) { vv.addEventListener('resize', st.vvf); vv.addEventListener('scroll', st.vvf); }   // утасны гар гарахад карт харагдана (эзний PDF II.3)
     st.t0 = Date.now(); st.tick = g.setInterval(clock, 1000);
     if (/iPhone|iPad|iPod/.test(navigator.userAgent || '')) { var ios = $('tu-st'); st.iosHint = 'Кристагийн дуу сонсогдохгүй бол утасныхаа дуугүй горимыг унтраагаад, дууг чангалаарай.'; if (ios) ios.textContent = st.iosHint; }   // v4.7 (эзэн 12-29 16:01): iPhone дуугүй горимд хөтчийн хоолой гардаггүй
