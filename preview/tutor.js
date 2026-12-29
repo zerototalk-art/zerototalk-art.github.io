@@ -42,20 +42,45 @@
     } catch (e) {}
   }
   try { pickVoice(); g.speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
-  var flap = null;
-  function mouth(n) { var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (+ms[i].getAttribute('data-m') === n ? ' on' : '')); }
-  function talking(on) {
+  var flap = null, lip = null;
+  /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
+     Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
+  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_open.webp' };
+  var VIS_FB = { rest: 'rest', ah: 'ah', small: 'ah', o: 'ah', ee: 'ah', mbp: 'rest', fv: 'rest', l: 'ah' };
+  function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
+  function mouth(v) { v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
+  function lipPlan(text, rate) {   // бичвэрээс амны дараалал: үсэг бүрт ойролцоо хугацаа (секундэд ~14 үсэг × хурд)
+    var per = 1000 / (14 * (rate || 0.9)), segs = [], pos = [], t = 0, s = String(text || '');
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i).toLowerCase(), n = s.charAt(i + 1).toLowerCase(), v = 'small', d = per;
+      pos[i] = t;
+      if (/[.!?]/.test(c)) { v = 'rest'; d = per * 4; } else if (/[,;:\u2014-]/.test(c)) { v = 'rest'; d = per * 2.5; } else if (/\s/.test(c)) { v = 'rest'; d = per * 0.5; }
+      else if (c === 't' && n === 'h') { v = 'l'; } else if (/[ai]/.test(c) && c === 'a') { v = 'ah'; } else if (/[ou]|w/.test(c)) { v = 'o'; } else if (/[eiy]/.test(c)) { v = 'ee'; }
+      else if (/[mbp]/.test(c)) { v = 'mbp'; } else if (/[fv]/.test(c)) { v = 'fv'; } else if (/[ltdn]/.test(c)) { v = 'l'; } else if (!/[a-z]/.test(c)) { v = 'rest'; d = per * 0.5; }
+      var last = segs[segs.length - 1]; if (last && last.v === v) last.e += d; else segs.push({ v: v, s: t, e: t + d });
+      t += d;
+    }
+    return { segs: segs, pos: pos, end: t };
+  }
+  function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (on) { var k = 0; flap = g.setInterval(function () { k++; mouth(k % 3 === 0 ? 0 : (k % 2 ? 2 : 1)); }, 130); } else mouth(0);
+    if (!on) { lip = null; return mouth('rest'); }
+    if (text != null) lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0 };
+    flap = g.setInterval(function () {
+      if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
+      for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
+      if (sg) mouth(sg.v); else { lip.k++; mouth(lip.k % 4 < 2 ? 'small' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
+    }, 40);
   }
   function say(text, then) {
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
       g.speechSynthesis.cancel();
       var u = new g.SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = st.lv === 'A1' ? 0.82 : st.lv === 'A2' ? 0.88 : 0.95; if (VOICE) { u.voice = VOICE; u.lang = VOICE.lang; } u.pitch = 1.05;
-      u.onstart = function () { talking(true); }; u.onend = fin; u.onerror = fin;
-      talking(true); g.speechSynthesis.speak(u);
+      u.onstart = function () { talking(true, text, u.rate); }; u.onend = fin; u.onerror = fin;
+      u.onboundary = function (ev) { try { if (lip && ev && ev.name !== 'sentence' && lip.P.pos[ev.charIndex] != null) lip.t0 = Date.now() - lip.P.pos[ev.charIndex]; } catch (x) {} };   // үг бүрийн эхэнд амыг дахин тааруулна
+      talking(true, text, u.rate); g.speechSynthesis.speak(u);
       var guard = function () { try { if (g.speechSynthesis.speaking) return g.setTimeout(guard, 400); } catch (e) {} fin(); };   // Криста ярьж байхад микрофон асахгүй (эзний PDF II.2)
       g.setTimeout(guard, 1500 + text.split(/\s+/).length * 520);   // onend ирэхгүй хөтөчид
     } catch (e) { fin(); }
@@ -138,8 +163,9 @@
       st.study = { lessons: lessons, miss: miss };
     }, function () { st.study = { lessons: [], miss: miss }; });
   }
-  function face() {   // v4.7 (эзэн 12-29 15:49): эзний төрхтэй Кристагийн зураг (ChatGPT-ээр эзэн хийлгэсэн 3 кадр): ам хөдөлж, нүд анивчина
-    return '<div class="cr-face" role="img" aria-label="Багш Криста"><img class="mia-m on" data-m="0" src="icons/crysta_idle.webp" alt="" width="640" height="640"><img class="mia-m" data-m="1" src="icons/crysta_idle.webp" alt="" width="640" height="640"><img class="mia-m" data-m="2" src="icons/crysta_open.webp" alt="" width="640" height="640"><img class="cr-blink" src="icons/crysta_blink.webp" alt="" width="640" height="640"></div>';
+  function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
+    var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
+    return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in">' + im + '<img class="cr-blink" src="icons/crysta_blink.webp" alt="" width="640" height="640"></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
   function lessonTitle() { var L0 = st.study && st.study.lessons ? st.study.lessons.filter(function (x) { return x.id; })[0] : null; return L0 ? L0.t : ''; }

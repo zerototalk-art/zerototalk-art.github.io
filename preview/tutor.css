@@ -146,3 +146,10 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 @media (min-width:900px){.tu-face .cr-face{height:52vh;max-height:52vh}.tu-call .tu-face .cr-face{height:24vh}}
 @media (max-width:520px){.tu-hero .cr-face{width:110px;height:110px}}
 @media (prefers-reduced-motion:reduce){.cr-face .cr-blink{animation:none}}
+
+/* v4.8: толгойн бага хөдөлгөөн (бүх кадр нэг дор хөдөлнө) */
+.cr-in{position:absolute;inset:0;transform-origin:50% 80%;animation:crBr 4.5s ease-in-out infinite}
+.tu-call.talking .cr-in{animation:crTk 3.2s ease-in-out infinite}
+@keyframes crBr{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-1px)}}
+@keyframes crTk{0%,100%{transform:rotate(0) translate(0,0) scale(1.01)}25%{transform:rotate(.7deg) translate(1px,-2px) scale(1.012)}50%{transform:rotate(-.4deg) translate(-1px,0) scale(1.01)}75%{transform:rotate(.4deg) translate(0,-1px) scale(1.014)}}
+@media (prefers-reduced-motion:reduce){.cr-in,.tu-call.talking .cr-in{animation:none}}
