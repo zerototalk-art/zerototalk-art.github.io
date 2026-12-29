@@ -159,3 +159,8 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .tu-face.av-on .cr-vid{display:block}
 .tu-face.av-on .cr-face{display:none}
 .tu-call.talking .cr-vid{box-shadow:0 0 0 6px rgba(96,165,250,.55)}
+
+/* v4.10: кадр солих үед огцом биш, зөөлөн шилжинэ (зардалгүй бодит харагдац) */
+.cr-face img.mia-m{display:block;opacity:0;transition:opacity .09s linear}
+.cr-face img.mia-m.on{opacity:1}
+.tu-call.talking .cr-in{animation:crTk 2.6s ease-in-out infinite}

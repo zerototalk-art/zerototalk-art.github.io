@@ -77,7 +77,9 @@
       var last = segs[segs.length - 1]; if (last && last.v === v) last.e += d; else segs.push({ v: v, s: t, e: t + d });
       t += d;
     }
-    return { segs: segs, pos: pos, end: t };
+    var sm = [];   // v4.10 (эзэн 16:57 «зардалгүй»): ам жигд хөдөлнө
+    segs.forEach(function (g0) { var p = sm[sm.length - 1]; if (p && p.v !== 'emo' && (p.v === g0.v || (g0.v === 'rest' && g0.e - g0.s < 60))) p.e = g0.e; else sm.push({ v: g0.v, s: g0.s, e: g0.e }); });   // үгийн хоорондох богино завсрыг өмнөх хэлбэрт нийлүүлнэ
+    return { segs: sm, pos: pos, end: t };
   }
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
