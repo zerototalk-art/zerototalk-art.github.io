@@ -314,8 +314,9 @@
     rec.onerror = function (e) { R.err = (e && e.error) || 'x'; };
     rec.onend = function () {
       g.clearInterval(R.timer); if (st.rec === R) st.rec = null; micLabel(false); var c = $('tu-call'); if (c) c.className = 'tu-call';
-      if (R.err === 'not-allowed' || R.err === 'service-not-allowed' || R.err === 'audio-capture') { st.noSR = true; if (R.send && !st.over) return listen(); }
       var txt = R.text.trim();
+      if (!txt) st.srMiss = (st.srMiss || 0) + 1; else st.srMiss = 0;
+      if ((R.err && R.err !== 'no-speech' && R.err !== 'aborted') || st.srMiss >= 2) { st.noSR = true; if (R.send && !st.over) { status(''); return listen(); } }   // v4.28: яриа таних ажиллахгүй бол дуу бичлэгийн арга руу
       if (!R.send || st.over) { setState(st.expect ? 'retry' : 'ready'); return; }
       if (!txt) { capSet('', ''); setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
       send(txt);
