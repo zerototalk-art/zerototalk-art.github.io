@@ -362,7 +362,7 @@
         if (buf && !R.dead) { mic.an.getByteTimeDomainData(buf); var sum = 0; for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; } var rms = Math.sqrt(sum / buf.length); if (rms > R.max) R.max = rms; if (rms > 0.02) { R.heard = true; R.last = now; }
           if (now - R.t0 > 1500 && R.max < 0.002) { R.dead = true; R.heard = true; status('Таныг сонсож байна… Ярьж дуусаад микрофон дээр дарна уу.'); } }   // дуу хэмжигч ажиллахгүй (зарим утас): гараар эсвэл 15 сек
         if (!buf) { R.dead = true; R.heard = true; }
-        if (!R.dead && R.heard && now - R.last > (st.lv === 'A1' || st.lv === 'auto' ? 2200 : 1800)) stopRec(true);   // v4.24: хүлээлт богиносов   // түгдрэхэд таслахгүй (эзний PDF II.1)
+        if (!R.dead && R.heard && now - R.last > (st.lv === 'A1' || st.lv === 'auto' ? 1800 : 1500)) stopRec(true);   // v4.32 (эзэн 20:46 «маш их хүлээж»)   // v4.24: хүлээлт богиносов   // түгдрэхэд таслахгүй (эзний PDF II.1)
         else if (!R.dead && !R.heard && now - R.t0 > 9000) { R.send = false; stopRec(false); status('Сонсогдсонгүй. Микрофон дээр дарж хэлээрэй.'); }
         else if (now - R.t0 > (R.dead ? 15000 : 30000)) stopRec(true);
       }, 100);
