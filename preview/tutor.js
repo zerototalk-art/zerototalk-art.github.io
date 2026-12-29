@@ -324,7 +324,7 @@
       if ((R.err && R.err !== 'no-speech' && R.err !== 'aborted') || st.srMiss >= 2) { st.noSR = true; if (R.send && !st.over) { status(''); return listen(); } }   // v4.28: яриа таних ажиллахгүй бол дуу бичлэгийн арга руу
       if (!R.send || st.over) { setState(st.expect ? 'retry' : 'ready'); return; }
       if (!txt) { capSet('', ''); setState(st.expect ? 'retry' : 'ready'); status('Сонсогдсонгүй. Микрофон дээр дарж дахин хэлээрэй.'); return; }
-      send(txt);
+      send(txt, true);
     };
     R.timer = g.setInterval(function () {
       var now = Date.now();
@@ -558,7 +558,9 @@
       else if (b.id === 'tu-skip') { stopRec(false); st.expect = ''; st.tries = 0; b.parentNode.removeChild(b); send('Let\'s continue, please.'); }
       else if (b.id === 'tu-again') { var q = st.lastReq; if (q) { st.busy = true; setState('work'); api(q[0], q[1]).then(q[2]); } }
     };
-    var go = function () { avStart().then(function () { api('start', base({})).then(function (r) { st.busy = false; show(r, null); }); }); };   // v4.9: эхлээд бодит нүүрийг холбоно
+    var greet = st.mode === 'free';   // v4.33 (эзэн 12-30 00:48 «шууд ярихгүй удаад байна»): Криста товшингуут шууд мэндэлнэ, сервер зэрэг асуултаа бэлдэнэ
+    if (greet) { st.greetDone = false; st.pendingShow = null; AI_MOOD = 'smile'; mouth('smile'); eyes('soft'); say('Hi! I\'m Crysta. Nice to see you!', function () { st.greetDone = true; var p = st.pendingShow; st.pendingShow = null; if (p) show(p, null); }); }
+    var go = function () { avStart().then(function () { api('start', base(greet ? { greeted: true } : {})).then(function (r) { st.busy = false; if (greet && !st.greetDone) st.pendingShow = r; else show(r, null); }); }); };   // v4.9: эхлээд бодит нүүрийг холбоно
     st.lastReq = null;
     (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
@@ -628,12 +630,12 @@
     };
     api('turn', data).then(cb);
   }
-  function send(text) {
+  function send(text, asr) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (st.busy || st.over || !text) return;
     var i = $('tu-tx'); if (i) i.value = '';
     st.busy = true; stopRec(false); setState('work'); capSet(text, 'me'); fixSet('');
-    var data = turnData({ text: text });
+    var data = turnData({ text: text, asr: !!asr });   // v4.33: хөтчийн яриа танилт — сервер сонсголын алдааг засахгүй
     var cb = function (r) {
       st.busy = false;
       if (r && r.net) return netFail(r, 'turn', data, cb);
