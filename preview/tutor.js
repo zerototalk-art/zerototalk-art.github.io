@@ -525,8 +525,7 @@
   function kb(on) { var k = $('tu-kb'); if (!k) return; k.className = 'tu-kb' + (on ? ' on' : ''); if (on) { try { $('tu-tx').focus(); } catch (e) {} } }
   function scTitle() { var x = (SCN || []).filter(function (s) { return s.id === st.scene; })[0]; return x ? x.t : ''; }
   function start() {
-    try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ
-    keepAudio(true);   // v4.29: iPhone дуугүй горимд ч Кристагийн дуу сонсогдохоор (чимээгүй дуу тоглуулж «тоглуулах» горимд оруулна)
+    try { var u0 = new g.SpeechSynthesisUtterance(''); g.speechSynthesis.speak(u0); } catch (e) {}   // iOS: дууг товшилтоор нээнэ   // v4.30 (эзэн 19:41 «дуугүй, чи буруу юм хийчихлээ»): чимээгүй <audio> давталтыг хассан — Кристагийн хоолойг хааж байсан
     st.hist = []; st.over = false; st.trialDone = false; st.trialAt = 0; st.busy = true; st.auto = true; st.expect = ''; st.tries = 0; st.stats = { turns: 0, fixes: 0, again: 0 };
     try { if (AC && !mic.ctx) { mic.ctx = new AC(); } if (mic.ctx && mic.ctx.state === 'suspended') mic.ctx.resume(); } catch (e) {}
     var sub = st.mode === 'scene' ? scTitle() : st.mode === 'lesson' ? lessonTitle() : '';
