@@ -90,7 +90,43 @@
       if (sg) mouth(sg.v === 'emo' ? EMO : sg.v); else { lip.k++; mouth(lip.k % 4 < 2 ? 'small' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
   }
+  /* v4.9 (эзэн 12-29 16:40 «хамгийн оновчтой арга»): Simli — хариулт бүрт үгтэйгээ тохирсон бодит ярьдаг нүүр.
+     Сервер SIMLI_API_KEY, SIMLI_FACE_ID-тэй үед л асна (me.avatar). Хоолой: сервер Gemini TTS (24 кГц) → энд 16 кГц болгож Simli руу.
+     Ямар нэг алдаа гарвал зураг + хөтчийн хоолой руу буцна. */
+  var AV = { on: false, client: null, video: null, audio: null };
+  function avStop() { try { if (AV.client) AV.client.stop(); } catch (e) {} AV.on = false; AV.client = null; }
+  function avStart() {
+    if (!me || !me.avatar || AV.client) return Promise.resolve(AV.on);
+    var imp = null; try { imp = new Function('u', 'return import(u)'); } catch (e) { return Promise.resolve(false); }   // хуучин хөтчид алдаа өгөхгүй
+    var tm = new Promise(function (res) { g.setTimeout(function () { res(false); }, 12000); });
+    var go = api('avatar', {}).then(function (r) {
+      if (!r || !r.ok || !r.token) return false;
+      return imp('https://cdn.jsdelivr.net/npm/simli-client@3/+esm').then(function (M) {
+        var box = doc.querySelector('#tu-call .tu-face'); if (!box) return false;
+        var v = doc.createElement('video'); v.className = 'cr-vid'; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.muted = false;
+        var a = doc.createElement('audio'); a.autoplay = true;
+        box.insertBefore(v, box.firstChild); box.appendChild(a);
+        AV.client = new M.SimliClient(r.token, v, a, null, M.LogLevel ? M.LogLevel.ERROR : undefined); AV.video = v; AV.audio = a;
+        return AV.client.start().then(function () { AV.on = true; box.className += ' av-on'; return true; });
+      });
+    }).then(null, function () { avStop(); return false; });
+    return Promise.race([go, tm]);
+  }
+  function avSay(b64, rate, then) {   // base64 PCM16 (rate) → 16 кГц PCM16 → Simli
+    try {
+      var bin = g.atob(b64), n = bin.length >> 1, src = new Int16Array(n);
+      for (var i = 0; i < n; i++) { var v0 = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); src[i] = v0 > 32767 ? v0 - 65536 : v0; }
+      var r = (rate || 24000) / 16000, m = Math.floor(n / r), out = new Int16Array(m);
+      for (var j = 0; j < m; j++) { var x = j * r, k = Math.floor(x), f = x - k, a0 = src[k] || 0, a1 = src[k + 1] || a0; out[j] = Math.round(a0 + (a1 - a0) * f); }
+      var bytes = new Uint8Array(out.buffer);
+      for (var p = 0; p < bytes.length; p += 6000) AV.client.sendAudioData(bytes.subarray(p, Math.min(bytes.length, p + 6000)));
+      var c = $('tu-call'); if (c) c.className = 'tu-call talking';
+      g.setTimeout(function () { var c2 = $('tu-call'); if (c2) c2.className = 'tu-call'; if (then) then(); }, Math.round(m / 16) + 700);
+      return true;
+    } catch (e) { return false; }
+  }
   function say(text, then) {
+    if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; if (avSay(pc, st.pcmRate, then)) return; }
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
       g.speechSynthesis.cancel(); EMO = emoOf(text);
@@ -339,11 +375,11 @@
       else if (b.id === 'tu-skip') { stopRec(false); st.expect = ''; st.tries = 0; b.parentNode.removeChild(b); send('Let\'s continue, please.'); }
       else if (b.id === 'tu-again') { var q = st.lastReq; if (q) { st.busy = true; setState('work'); api(q[0], q[1]).then(q[2]); } }
     };
-    var go = function () { api('start', base({})).then(function (r) { st.busy = false; show(r, null); }); };
+    var go = function () { avStart().then(function () { api('start', base({})).then(function (r) { st.busy = false; show(r, null); }); }); };   // v4.9: эхлээд бодит нүүрийг холбоно
     st.lastReq = null;
     (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
-  function base(o) { o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
+  function base(o) { if (AV.on) o.voice = 'simli'; o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
   function card(cls, label, inner) { return '<section class="tu-k ' + cls + '"><p class="tu-kl">' + label + '</p>' + inner + '</section>'; }
   function netFail(r, op, data, cb) {
     st.lastReq = [op, data, cb]; setState('net');
@@ -375,6 +411,7 @@
     if (r.retry) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';
     else if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-skipw"><button type="button" class="tu-hintb" id="tu-hint">💡 Санаа авах</button></p><div id="tu-ideas" hidden><p class="tu-say">Ингэж хариулж болно:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
     cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = (st.iosHint && !st.stats.turns) ? st.iosHint : '';
+    st.pcm = r.pcm || null; st.pcmFor = r.reply; st.pcmRate = r.rate || 24000;
     setState('speak');
     say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
@@ -412,7 +449,7 @@
     };
     api('turn', data).then(cb);
   }
-  function close() { try { if (g.visualViewport && st.vvf) { g.visualViewport.removeEventListener('resize', st.vvf); g.visualViewport.removeEventListener('scroll', st.vvf); } } catch (e) {} stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
+  function close() { avStop(); try { if (g.visualViewport && st.vvf) { g.visualViewport.removeEventListener('resize', st.vvf); g.visualViewport.removeEventListener('scroll', st.vvf); } } catch (e) {} stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
   function hang() {
     if (st.over && !$('tu-call')) return;
     st.over = true; var said = st.hist.some(function (x) { return x.r === 'me'; }), S = st.stats || { turns: 0, fixes: 0, again: 0 }, mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));

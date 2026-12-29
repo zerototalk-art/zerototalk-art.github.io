@@ -153,3 +153,9 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 @keyframes crBr{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-1px)}}
 @keyframes crTk{0%,100%{transform:rotate(0) translate(0,0) scale(1.01)}25%{transform:rotate(.7deg) translate(1px,-2px) scale(1.012)}50%{transform:rotate(-.4deg) translate(-1px,0) scale(1.01)}75%{transform:rotate(.4deg) translate(0,-1px) scale(1.014)}}
 @media (prefers-reduced-motion:reduce){.cr-in,.tu-call.talking .cr-in{animation:none}}
+
+/* v4.9: Simli бодит нүүр */
+.cr-vid{display:none;height:24vh;max-height:24vh;aspect-ratio:1/1;border-radius:28px;object-fit:cover;background:#D6E4FB}
+.tu-face.av-on .cr-vid{display:block}
+.tu-face.av-on .cr-face{display:none}
+.tu-call.talking .cr-vid{box-shadow:0 0 0 6px rgba(96,165,250,.55)}
