@@ -197,7 +197,12 @@
     return { segs: out, pos: pos, end: t, ev: ev };
   }
   /* v4.23 (эзэн 18:54, Praktika-ийн бичлэг): ярих үед үг нүүрний доор хэсэг хэсгээр, хүүхдийн хэлсэн нь ✓/✗-тэй */
-  function capSet(t, kind, mark) { var cs = root ? doc.querySelectorAll('#tu-call .cr-cap') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-cap' + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + esc(t); } }
+  function capSet(t, kind, mark, html) { var cs = root ? doc.querySelectorAll('#tu-call .cr-cap') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-cap' + (t ? ' on' : '') + (kind ? ' ' + kind : ''); if (t) cs[i].innerHTML = (mark ? '<i class="cr-mk ' + mark + '">' + (mark === 'ok' ? '✓' : '✗') + '</i>' : '') + (html || esc(t)); } }
+  function markBad(said, fix) {   // зөв хувилбарт байхгүй үгсийг улаанаар
+    var nz = function (w) { return String(w).toLowerCase().replace(/[^a-z0-9']/g, ''); }, ok = {};
+    String(fix).split(/\s+/).forEach(function (w) { ok[nz(w)] = 1; });
+    return String(said).split(/\s+/).map(function (w) { return ok[nz(w)] || !nz(w) ? esc(w) : '<b class="bad">' + esc(w) + '</b>'; }).join(' ');
+  }
   function fixSet(t) { var cs = root ? doc.querySelectorAll('#tu-call .cr-fix') : []; for (var i = 0; i < cs.length; i++) { cs[i].className = 'cr-fix' + (t ? ' on' : ''); if (t) cs[i].innerHTML = '<i>✓</i> ' + esc(t); } }
   function capChunks(text) { var out = [], cur = null, n = 0, re = /\S+/g, m; while ((m = re.exec(text))) { if (!cur) { cur = { i: m.index, t: '' }; n = 0; } cur.t += (cur.t ? ' ' : '') + m[0]; n++; if (n >= 5 || /[.,!?;:]$/.test(m[0])) { out.push(cur); cur = null; } } if (cur) out.push(cur); return out; }
   function talking(on, text, rate) {
@@ -570,14 +575,17 @@
     var heard = r.said || said;
     if (st.expect && r.retryOk) st.stats.again++;
     if (r.fix && !(st.expect && r.fix === st.expect)) st.stats.fixes++;
-    if (r.retry) { st.tries = st.expect === r.fix ? st.tries + 1 : 1; st.expect = r.fix; } else { st.expect = ''; st.tries = 0; }
+    // v4.26 (эзэн 19:12): алдаатай бол Криста зөв хувилбарыг заавал давтуулна (2 оролдлого хүртэл)
+    var rt = !!r.retry || !!(r.fix && !r.retryOk && !r.end && !r.trialEnd && !(st.expect === r.fix && st.tries >= 2));
+    if (rt && r.fix && String(r.reply).toLowerCase().indexOf(String(r.fix).toLowerCase().replace(/[.!?]+$/, '')) < 0) r.reply = String(r.reply).replace(/\s*$/, '') + ' Can you say: ' + r.fix;
+    if (rt) { st.tries = st.expect === r.fix ? st.tries + 1 : 1; st.expect = r.fix; } else { st.expect = ''; st.tries = 0; }
     st.hist.push({ r: 'ai', t: r.reply }); st.last = r.reply;
     var h = '';
     if (heard) h += card('tu-ka', 'Таны хариулт', '<p lang="en">' + esc(heard) + '</p>');
-    if (r.fix) h += card('tu-kc', r.retry ? 'Зөв хувилбар — одоо дахин хэлээд үзээрэй' : 'Зөв хувилбар', '<p class="tu-fx2"><b lang="en">' + esc(r.fix) + '</b> <button type="button" class="tu-ib" data-say="' + esc(r.fix) + '" aria-label="Зөв өгүүлбэрийг сонсох">▶</button></p>' + (r.hint ? '<p class="tu-why"><b>Яагаад?</b> ' + rich(r.hint) + '</p>' : ''));
+    if (r.fix) h += card('tu-kc', rt ? 'Зөв хувилбар — одоо дахин хэлээд үзээрэй' : 'Зөв хувилбар', '<p class="tu-fx2"><b lang="en">' + esc(r.fix) + '</b> <button type="button" class="tu-ib" data-say="' + esc(r.fix) + '" aria-label="Зөв өгүүлбэрийг сонсох">▶</button></p>' + (r.hint ? '<p class="tu-why"><b>Яагаад?</b> ' + rich(r.hint) + '</p>' : ''));
     else if (r.hint) h += card('tu-kg', st.hist.length > 1 ? (r.retryOk ? 'Зөв хэллээ!' : 'Зөвлөгөө') : 'Зөвлөгөө', '<p>' + rich(r.hint) + '</p>');
     h += card('tu-kq', 'Криста', '<p class="tu-en" lang="en">' + esc(r.reply) + ' <button type="button" class="tu-ib" data-say="' + esc(r.reply) + '" aria-label="Дахин сонсох">▶</button></p>' + (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p><button type="button" class="tu-tr" id="tu-trb">Орчуулга</button>' : ''));
-    if (r.retry) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';
+    if (rt) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';
     else if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-skipw"><button type="button" class="tu-hintb" id="tu-hint">💡 Санаа авах</button></p><div id="tu-ideas" hidden><p class="tu-say">Ингэж хариулж болно:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
     cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = (st.iosHint && !st.stats.turns) ? st.iosHint : '';
     st.pcm = r.pcm || null; st.pcmFor = r.reply; st.pcmRate = r.rate || 24000;
@@ -587,12 +595,12 @@
     if (first && !/^(laugh|surprise)$/.test(AI_MOOD)) AI_MOOD = 'smile';   // v4.18 (эзэн 18:30): яриа эхлэхэд эелдгээр инээмсэглэнэ
     END_FACE = !!(r.end || r.trialEnd);   // яриа дуусахад инээгээд дуусгана
     if (first) { mouth('smile'); eyes('soft'); head('nod', 500); }
-    if (heard) capSet(heard, 'me', r.fix && !r.retryOk ? 'no' : 'ok');   // хүүхдийн хэлсэн үг ✓/✗
+    if (heard) capSet(heard, 'me', r.fix && !r.retryOk ? 'no' : 'ok', r.fix && !r.retryOk ? markBad(heard, r.fix) : '');   // хүүхдийн хэлсэн үг ✓/✗
     fixSet(r.fix && !(st.expect && r.retryOk) ? r.fix : '');   // зөв хувилбар — нүүрэн дээр ногооноор
     g.setTimeout(function () { say(r.reply, function () {
       if (r.trialEnd) return trialClose(r.trialMsg, r.payOpen);
       if (r.end) { setState('end'); g.setTimeout(hang, 1900); return; }
-      setState(r.retry ? 'retry' : 'ready');
+      setState(rt ? 'retry' : 'ready');
       if (!recOk()) { kb(true); return; }
       if (st.auto) listen();
     }); }, heard ? 500 : 0);

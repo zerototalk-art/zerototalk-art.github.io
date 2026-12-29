@@ -225,3 +225,5 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .cr-fix.on{opacity:1}
 .cr-fix i{font-style:normal}
 .tu-hero .cr-fix{display:none}
+/* v4.26 (12-29 19:12): алдаатай үг улаанаар */
+.cr-cap b.bad{background:#FEE2E2;color:#B91C1C;border-radius:5px;padding:0 4px;font-weight:800}
