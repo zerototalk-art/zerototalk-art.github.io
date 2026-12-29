@@ -46,7 +46,7 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_open.webp' };
+  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', cdg: 'icons/crysta_cdg.webp', mbp: 'icons/crysta_mbp.webp', fv: 'icons/crysta_fv.webp', l: 'icons/crysta_l.webp', sh: 'icons/crysta_sh.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', think: 'icons/crysta_think.webp' };   // 12-29 16:31 эзний 14 кадр (нүүрийг энгийн кадртай тааруулж ам/нүдийг нийлүүлсэн)
   var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ah', oh: 'ah', oo: 'ah', mbp: 'rest', fv: 'rest', l: 'ah', cdg: 'ah', sh: 'ah', smile: 'rest', laugh: 'ah', surprise: 'rest', think: 'rest' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
