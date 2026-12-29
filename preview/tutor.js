@@ -46,8 +46,8 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', cdg: 'icons/crysta_cdg.webp', mbp: 'icons/crysta_mbp.webp', fv: 'icons/crysta_fv.webp', l: 'icons/crysta_l.webp', sh: 'icons/crysta_sh.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', think: 'icons/crysta_think.webp' };   // 12-29 16:31 эзний 14 кадр (нүүрийг энгийн кадртай тааруулж ам/нүдийг нийлүүлсэн)
-  var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ah', oh: 'ah', oo: 'ah', mbp: 'rest', fv: 'rest', l: 'ah', cdg: 'ah', sh: 'ah', smile: 'rest', laugh: 'ah', surprise: 'rest', think: 'rest' };
+  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', cdg: 'icons/crysta_cdg.webp', mbp: 'icons/crysta_mbp.webp', fv: 'icons/crysta_fv.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', think: 'icons/crysta_think.webp', care: 'icons/crysta_care.webp', brow: 'icons/crysta_brow.webp' };   // v4.17 (эзэн 12-29 18:13): ChatGPT-ийн 16 нүдтэй хүүхэлдэйн дүр, бүгдийг нэг байрлалд тааруулсан
+  var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ah', oh: 'ah', oo: 'oh', mbp: 'rest', fv: 'rest', l: 'ah', cdg: 'ah', sh: 'cdg', smile: 'rest', laugh: 'ah', surprise: 'rest', think: 'rest' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { if (GLX.ok) { var fr = /^(smile|laugh|surprise|think)$/.test(v || ''); glTarget(fr ? 'rest' : (v || 'rest')); var fc = root ? doc.querySelectorAll('.cr-face') : []; for (var j = 0; j < fc.length; j++) fc[j].classList[fr ? 'add' : 'remove']('fr'); if (!fr) v = 'rest'; } v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
   var EMO = 'rest';   // ярианы завсар, төгсгөлд харагдах нүүр
@@ -96,7 +96,7 @@
   /* v4.14 (эзэн 12-29 17:24 «амыг яг гоё тааруулаад хөдөлгө»): кадр солихгүй — нэг зургийг WebGL-ээр тасралтгүй гажуудуулж
      эрүү доошилж, уруул ангайж, бөөрөнхийлөгдөнө (o = ангайлт, r = бөөрөнхий, w = өргөн). Пүрш шиг зөөлөн хөдөлгөөн. WebGL байхгүй бол хуучнаараа. */
   var VT = { rest: [0, 0, 0], mbp: [0, 0, 0], fv: [0.2, 0, 0.2], cdg: [0.42, 0, 0.2], l: [0.6, 0, 0], sh: [0.42, 0.6, 0], ee: [0.5, 0, 0.9], ah: [1, 0, 0], oh: [0.8, 0.6, 0], oo: [0.42, 1, 0] };   // v4.15 (эзэн 17:47 «бага хөдөлж байна»): ангайлт томорсон
-  var GLS = [], GLX = { p: [0, 0, 0], v: [0, 0, 0], t: [0, 0, 0], raf: 0, last: 0, ok: null };
+  var GLS = [], GLX = { p: [0, 0, 0], v: [0, 0, 0], t: [0, 0, 0], raf: 0, last: 0, ok: false };   // v4.17: хүүхэлдэйн кадраар ам хөдөлнө (WebGL унтраатай)
   var FS = 'precision highp float;uniform sampler2D T;uniform vec3 P;void main(){float x=gl_FragCoord.x-0.5,y=639.5-gl_FragCoord.y;' +
     'float O=P.x*30.0,r=P.y,wd=P.z,hw=50.0*(1.0+0.12*wd-0.25*r),dx=x-320.0,cx=clamp(x,260.0,380.0),ln=349.0-4.0*pow((cx-320.0)/50.0,2.0);' +
     'float dl=max(y-ln,0.0),du=max(ln-y,0.0),wyl=clamp(1.0-max(dl-22.0,0.0)/70.0,0.0,1.0),sD=0.44*hw+dl*0.7,D=0.66*O*exp(-(dx*dx)/(sD*sD))*wyl;' +
@@ -137,8 +137,8 @@
     GLX.raf = (moving || lip) ? g.requestAnimationFrame(glTick) : 0; if (!GLX.raf) GLX.last = 0;
   }
   function glTarget(v) { var t = VT[v] || VT.rest; GLX.t = [t[0], t[1], t[2]]; if (!GLX.raf && g.requestAnimationFrame) GLX.raf = g.requestAnimationFrame(glTick); }
-  var LIPS_OFF = true;   // эзэн 12-29 17:22 «тэнэг» — кадр сольж ам хөдөлгөх нь хиймэл харагдана. Буцаах бол false.
-  var CALM = { ah: 'l', oh: 'l', oo: 'cdg', ee: 'cdg', sh: 'cdg' };   // v4.12 (эзэн 17:19 «ам дэндүү хөдлөөд байна»): хэт ангайх, хэт жуулайх хэлбэрийг хэрэглэхгүй — хагас нээлттэй (l), бага нээлттэй (cdg), уруул нийлэх (mbp), f/v л үлдэнэ
+  var LIPS_OFF = false;   // эзэн 12-29 17:22 «тэнэг» — кадр сольж ам хөдөлгөх нь хиймэл харагдана. Буцаах бол false.
+  var CALM = {};   // v4.12 (эзэн 17:19 «ам дэндүү хөдлөөд байна»): хэт ангайх, хэт жуулайх хэлбэрийг хэрэглэхгүй — хагас нээлттэй (l), бага нээлттэй (cdg), уруул нийлэх (mbp), f/v л үлдэнэ
   function vowVis(g0) { var c = g0.charAt(0); return c === 'o' ? (g0 === 'oo' ? 'oo' : 'oh') : c === 'u' ? 'oo' : (c === 'e' || c === 'y' || g0 === 'i') ? 'ee' : 'ah'; }
   function lipPlan(text, rate) {   // үгийг үе үеэр нь: эгшгийн бүлэг = ам нээх, m/b/p = уруул нийлэх, f/v = доод уруул
     var per = 1000 / (13 * (rate || 0.9)), s = String(text || ''), pos = [], raw = [], ev = [], t = 0, sent = 0;
@@ -173,7 +173,7 @@
     raw.forEach(function (r) { var p = segs[segs.length - 1]; if (!r.v || (p && p.v === r.v && r.v !== 'emo')) { if (p) { p.e += r.d; if (r.a > (p.a || 0)) p.a = r.a; } else segs.push({ v: 'rest', s: tt, e: tt + r.d }); } else segs.push({ v: r.v, s: tt, e: tt + r.d, emo: r.e, a: r.a, m: r.m }); tt += r.d; });
     var PRI = { mbp: 4.5, l: 5, ah: 5, oh: 5, oo: 5, ee: 5, fv: 4, sh: 3, cdg: 2, rest: 1 }, out = segs.slice();
     for (var guard = 0; guard < 400; guard++) {   // 130 мс-ээс богино хэлбэрийг хөршид нь нийлүүлнэ (чухал хэлбэр нь үлдэнэ) → секундэд ~4–5 хэлбэр
-      var bi = -1, bd = GLX.ok ? 85 : 130;
+      var bi = -1, bd = 90;
       for (var q = 0; q < out.length; q++) { var dq = out[q].e - out[q].s; if (out[q].v !== 'emo' && dq < bd) { bd = dq; bi = q; } }
       if (bi < 0) break;
       var L0 = out[bi - 1], R0 = out[bi + 1], tg = null;
@@ -188,7 +188,7 @@
   function talking(on, text, rate) {
     var c = $('tu-call'); if (c && !st.rec) c.className = 'tu-call' + (on ? ' talking' : '');
     if (flap) { g.clearInterval(flap); flap = null; }
-    if (!on) { var had = !!lip; lip = null; if (!had) { eyes(''); return mouth('rest'); } mouth(LIPS_OFF || GLX.ok ? (EMO === 'smile' || EMO === 'laugh' ? 'smile' : EMO === 'think' ? 'think' : 'rest') : (EMO === 'care' ? 'rest' : EMO)); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
+    if (!on) { var had = !!lip; lip = null; if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth(EMO === 'think' ? 'think' : 'rest'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) glInit();
     if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
@@ -202,6 +202,7 @@
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg && GLX.ok && sg.v !== 'emo') { mouth(sg.v); var t0 = VT[sg.v] || VT.rest, mb = sg.m === 'smile' || sg.m === 'laugh' ? 0.45 : sg.m === 'care' ? -0.25 : 0.1; GLX.t = [t0[0] * (sg.a || 1), t0[1], Math.max(-0.4, Math.min(1.3, t0[2] + mb))]; return; }   // v4.16: үг бүр өөр хэмжээгээр, баярласан бол инээмсэглэж ярина
+      if (sg && sg.v !== 'emo' && (sg.a || 1) < 0.75) { mouth({ ah: 'l', oh: 'oo', ee: 'cdg' }[sg.v] || sg.v); return; }   // жижиг үгэнд ам бага ангайна
       if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
       else { lip.k++; mouth(lip.k % 8 < 4 ? 'cdg' : 'rest'); }   // хоолой төсөөллөөс удаан бол зөөлөн хөдөлгөнө
     }, 40);
@@ -334,7 +335,7 @@
   }
   function face() {   // v4.8: эзний AI хувилбар «Криста» (эзэн 12-29 16:15), кадрууд FR_HAVE-ээс
     var im = Object.keys(FR_HAVE).map(function (k) { return '<img class="mia-m' + (k === 'rest' ? ' on' : '') + '" data-v="' + k + '" src="' + FR_HAVE[k] + '" alt="" width="640" height="640">'; }).join('');
-    var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="320" height="170">'; }).join('');
+    var ey = Object.keys(EYE_HAVE).map(function (k) { return '<img class="cr-eye" data-e="' + k + '" src="icons/crysta_e_' + k + '.webp" alt="" width="295" height="200">'; }).join('');
     return '<div class="cr-face" role="img" aria-label="Багш Криста"><div class="cr-in"><div class="cr-hd">' + im + '<canvas class="cr-gl" width="640" height="640"></canvas>' + ey + '</div></div><div class="cr-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
   }
   /* ---------- эхлэх дэлгэц: 4 горим ---------- */
