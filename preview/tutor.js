@@ -66,20 +66,30 @@
   var USER_MOOD = '', END_FACE = false;
   function moodOf(t) { t = String(t || '').toLowerCase(); if (/\b(sad|tired|sick|bad|angry|bored|sorry|lost|cry|miss|hard|difficult|worried|scared|alone)\b|don't know|can't/.test(t)) return 'care'; if (/\b(happy|great|love|like|fun|good|won|win|excited|birthday|holiday|nice|cool|best)\b/.test(t)) return 'laugh'; if (/\?\s*$/.test(t)) return 'think'; return 'smile'; }
   function react(t, f) { USER_MOOD = f ? ({ happy: 'laugh', sad: 'care', unsure: 'care', neutral: 'smile' })[f] || 'smile' : moodOf(t); var e = USER_MOOD === 'care' ? 'care' : USER_MOOD === 'laugh' ? 'happy' : USER_MOOD === 'think' ? 'brow' : 'soft'; eyes(e); head(USER_MOOD === 'care' ? 'tilt' : 'nod', 900); if (USER_MOOD === 'laugh') mouth('smile'); }
-  (function lifeLoop() {   // v4.16 (эзэн 17:49 «сонсож байхдаа хөдөлгөөнгүй»): сонсох, бодох, хүлээх үеийн амьд хөдөлгөөн
+  (function lifeLoop() {   // v4.20: удаан, зорилготой, давтамж багатай сонсох/бодох хөдөлгөөн
     g.setTimeout(function () {
       try {
         if (root && doc.querySelector('#tu-call .cr-eye') && !lip) {
           var k = Math.random();
-          if (st.rec) {   // v4.18: сонсож байхдаа толгой дохиж, бага зэрэг инээмсэглэнэ
-            if (k < 0.55) head('nod', 420); else if (k < 0.8) head(Math.random() < 0.5 ? 'tl' : 'tr', 1400);
-            mouth('smile'); eyes(Math.random() < 0.8 ? 'soft' : '');
-          } else if (st.busy) { mouth('rest'); eyes(k < 0.6 ? 'up' : 'soft'); head(k < 0.5 ? 'tilt' : 'tr', 1300); }
-          else if (k < 0.35) { head(Math.random() < 0.5 ? 'tl' : 'tr', 1500); if (Math.random() < 0.4) eyeFlash(Math.random() < 0.5 ? 'brow' : 'soft', 900); }
+          if (st.rec) {
+            // Сонсож байхдаа үндсэндээ тайван харна; хааяа л зөөлөн дохино.
+            if (k < 0.22) head('nod', 520);
+            else if (k < 0.34) head(Math.random() < 0.5 ? 'tl' : 'tr', 1100);
+            mouth('smile');
+            eyes('soft');
+          } else if (st.busy) {
+            mouth('rest');
+            if (k < 0.28) { eyes('up'); head('tilt', 1000); }
+            else eyes('soft');
+          } else if (k < 0.18) {
+            head(Math.random() < 0.5 ? 'tl' : 'tr', 1100);
+          } else if (k < 0.25) {
+            eyeFlash('brow', 650);
+          }
         }
       } catch (x) {}
       lifeLoop();
-    }, 900 + Math.random() * 1100);
+    }, 2600 + Math.random() * 2200);
   })();
   var AI_MOOD = '';   // v4.17 (эзэн 18:20 «утгаасаа хамаарч»): сервер (Gemini) хариултын утгаас Кристагийн нүүрийг сонгоно; түлхүүр үг байхгүй өгүүлбэрт энэ нь үндсэн
   var MOOD_MAP = { smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'think', care: 'care', interest: 'brow', calm: 'rest' };

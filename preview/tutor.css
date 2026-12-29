@@ -174,7 +174,12 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .cr-face img.cr-eye.on{opacity:1}
 .cr-face img.cr-eye[data-e="shut"]{transition:opacity .05s linear}
 .cr-face img.mia-m{transition:opacity .07s ease-in-out}
-.tu-call.talking .cr-in{animation:crTk 4.2s ease-in-out infinite}
+.tu-call.talking .cr-in{animation:crTalk 5.8s ease-in-out infinite}
+@keyframes crTalk{
+  0%,100%{transform:translateY(0) scale(1)}
+  28%{transform:translateY(-1px) scale(1.006)}
+  62%{transform:translateY(0) scale(1.003)}
+}
 @media (prefers-reduced-motion:reduce){.cr-hd{transition:none}}
 /* v4.13 (12-29 17:22): ам хөдөлгөхгүй — ярих үед дууны долгион */
 .cr-wave{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;height:28px;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.82);opacity:0;transition:opacity .25s}
@@ -192,3 +197,8 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 /* v4.17 (12-29 18:13): хүүхэлдэйн дүр — нүдний давхаргын байрлал, кадр хурдан солигдоно */
 .cr-face img.cr-eye{left:28.125%;top:23.4375%;width:46.09375%;height:31.25%}
 .cr-face img.mia-m{transition:opacity .08s ease-in-out}
+
+/* v4.20: reduced motion support for natural speaking movement */
+@media (prefers-reduced-motion:reduce){
+  .tu-call.talking .cr-in{animation:none}
+}
