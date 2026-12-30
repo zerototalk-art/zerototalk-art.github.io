@@ -76,7 +76,7 @@
       PROF.map(function (o) { return '<button type="button" class="a11y-pf" data-p="' + o[0] + '" aria-pressed="false"><span class="a11y-em" aria-hidden="true">' + o[1] + '</span>' + o[2] + '</button>'; }).join('') +
       '</div><h3 class="a11y-h3">Нэг нэгээр нь тохируулах</h3>' +
       OPTS.map(function (o) { return '<button type="button" class="a11y-opt" data-k="' + o[0] + '" aria-pressed="false"><b>' + o[1] + '</b><small>' + o[2] + '</small><span class="a11y-st"></span></button>'; }).join('') +
-      '<p class="a11y-note a11y-blindn" hidden><b>Хараагүй бол:</b> утасныхаа дэлгэц уншигчийг асаагаарай — iPhone: Тохиргоо → Хүртээмж → VoiceOver; Android: Тохиргоо → Хүртээмж → TalkBack. Сайтын товч бүр нэртэй, хичээлийн алхам, «Таны ээлж» зэргийг дуугаар уншина. Кристатай дуугаар ярилцаж болно.</p>' +
+      '<p class="a11y-note a11y-blindn" hidden><b>Хараагүй бол:</b> утасныхаа дэлгэц уншигчийг асаагаарай — iPhone: Тохиргоо → Хүртээмж → VoiceOver; Android: Тохиргоо → Хүртээмж → TalkBack. Монгол бичгийг дуугаар уншуулахын тулд үнэгүй «Chimege Sonur» хэрэглүүрийг суулгана. Сайтын товч бүр нэртэй, хичээлийн алхам, «Таны ээлж» зэргийг дуугаар уншина. Кристатай дуугаар ярилцаж болно.</p>' +
       '<p class="a11y-note"><b>Сонсголын бэрхшээлтэй бол:</b> «Сонсголгүй горим»-ыг асаагаарай. Ярих дасгалыг бичлэг хийлгүй «өөрөө шалгах» товчоор, сонсох яриаг бичвэрээр нь хийнэ. Кристатай бичгээр ярилцана, Криста хариултаа бичгээр харуулна.</p>' +
       (SIGN_VIDEO ? '<p class="a11y-note"><b>Дохионы хэлээр:</b> <a href="' + SIGN_VIDEO + '" target="_blank" rel="noopener">сайтын танилцуулгыг үзэх</a></p>' : '') +
       '<button type="button" class="a11y-reset">Бүгдийг анхны байдалд нь</button>';
