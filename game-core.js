@@ -372,8 +372,8 @@
     return t + '\n' + HOST + (no >= 1 ? '?d=' + no : '');
   }
   function own(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
-  var MODES = { race: 1, match: 1, spell: 1, sent: 1, listen: 1, quiz: 1 };   // game_cta v1: сонсох, сорилд ч найзаа урина
-  var SMAX = { race: 3000, match: 9000, spell: 200, sent: 200, listen: ROUNDS * 10, quiz: ROUNDS * 10 };
+  var MODES = { race: 1, match: 1, spell: 1, sent: 1, listen: 1, quiz: 1, fix: 1, reply: 1 };   // 12-30 эзэн: «Алдааг ол», «Хариугаа сонго»-д ч найзаа урина   // game_cta v1: сонсох, сорилд ч найзаа урина
+  var SMAX = { race: 3000, match: 9000, spell: 200, sent: 200, listen: ROUNDS * 10, quiz: ROUNDS * 10, fix: ROUNDS * 10, reply: ROUNDS * 10 };
   function lowerBetter(k) { return k === 'match'; }
   function secs(ds) { var s = Math.round(ds) / 10; return String(s).replace('.', ','); }   // 23,4 (аравтын таслал §12.1-8)
   function scoreText(k, s) { return k === 'match' ? secs(s) + ' секунд' : s + ' оноо'; }
@@ -384,6 +384,8 @@
       : k === 'spell' ? 'Би англи үг угсрах тоглоомд ' + s + ' оноо авлаа!'
       : k === 'listen' ? 'Би «Сонсоод ол» тоглоомд ' + s + ' оноо авлаа!'
       : k === 'quiz' ? 'Би англи хэлний сорилд ' + s + ' оноо авлаа!'
+      : k === 'fix' ? 'Би «Алдааг ол» тоглоомд ' + s + ' оноо авлаа!'
+      : k === 'reply' ? 'Би «Хариугаа сонго» тоглоомд ' + s + ' оноо авлаа!'
       : 'Би англи өгүүлбэр угсрах тоглоомд ' + s + ' оноо авлаа!';
     return t + ' Та намайг давж чадах уу?';
   }
@@ -413,7 +415,7 @@
     if (k === 'match') s = Math.max(50, s);
     return base + '?ch=' + seed + '&k=' + k + '&s=' + s + (idx ? '&i=' + idx : '') + (n ? '&n=' + encodeURIComponent(n) : '');
   }
-  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', listen: 'Сонсоод ол', quiz: 'Сорил' };
+  var MODE_NAME = { race: '1 минутын уралдаан', match: 'Хос олох уралдаан', spell: 'Үг угсрах', sent: 'Өгүүлбэр угсрах', listen: 'Сонсоод ол', quiz: 'Сорил', fix: 'Алдааг ол', reply: 'Хариугаа сонго' };
   function chalText(ch) {
     return (ch.n || 'Найз тань') + ' таныг «' + MODE_NAME[ch.k] + '» тоглоомд уралдахыг урьж байна. Түүний амжилт: ' + scoreText(ch.k, ch.s) + '. Та давж чадах уу?';
   }
