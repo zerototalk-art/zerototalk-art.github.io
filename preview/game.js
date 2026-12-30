@@ -1108,7 +1108,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   /* ---------- Өгүүлбэр угсрах ---------- */
   function sentTask(t, done, go, last) {
     var g = G, s = t.s, tries = 0, finished = false;
-    app.appendChild(h('p', 'gm-hint', 'Үгсийг дарж англи өгүүлбэр угсраарай. ' + (g.i === 0 && g.kind === 'sent' ? 'Үгсийн дунд монгол хүн ихэвчлэн алддаг илүү үг холилдсон байна.' : 'Нэг үг илүү байна.')));
+    app.appendChild(h('p', 'gm-hint', 'Үгсийг дарж англи өгүүлбэр угсраарай. ' + (g.i === 0 && g.kind === 'sent' ? 'Үгсийн дунд монгол хүн ихэвчлэн алддаг илүү үг холилдсон байна.' : (t.tiles && t.tiles.length - s.t.length >= 2 ? 'Хоёр үг илүү байна.' : 'Нэг үг илүү байна.'))));
     var q = h('h1', 'gm-mnp', s.mn); app.appendChild(q);
     var ans = h('div', 'gm-ans'); ans.setAttribute('role', 'group'); ans.setAttribute('aria-label', 'Таны өгүүлбэр'); ans.dataset.empty = 'Үгээ доороос дараарай.';
     app.appendChild(ans);
@@ -1137,7 +1137,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (finished || !placed.length) return;
       var words = placed.map(function (b) { return b._w; });
       if (words.length !== s.t.length) {
-        msg.textContent = words.length > s.t.length ? 'Нэг үг илүү байна. Хэрэггүй үгийг дарж буцаагаарай.' : 'Хэрэгтэй бүх үгийг байрлуулаарай.';
+        msg.textContent = words.length > s.t.length ? 'Илүү үг байрлуулсан байна. Хэрэггүй үгийг дарж буцаагаарай.' : 'Хэрэгтэй бүх үгийг байрлуулаарай.';
         say(msg.textContent); shake(ans); return;
       }
       tries++;
