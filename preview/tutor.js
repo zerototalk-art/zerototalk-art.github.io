@@ -428,7 +428,7 @@
     var nm = me && me.name ? me.name : '';
     var h = '<h1 class="tu-h">AI Tutor — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">Сайн уу! Би <b>Криста</b>, таны AI англи хэлний багш. 💙<br><br>Надтай хүссэн сэдвээрээ ярилцаж, шинэ үг сурч, бодит нөхцөлд англиар ярих дадлага хийгээрэй. Би таны түвшинд тохируулан ярилцаж, хэрэгтэй үед алдааг тань засаж тусална.<br><br>За, ярилцаж эхлэх үү? 😊</p></div>'   /* эзэн 12-30 07:55 */;
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
-    if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
+    if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.<br>Бүртгэлгүй хүн нэг л удаа ярилцаж үзэх эрхтэй.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
     if (me && me.trial && !me.left) return put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + (me.payOpen ? '<a class="tu-btn tu-pri" href="app.html#buy">Эрх авах</a>' : '') + '</div>');
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;
