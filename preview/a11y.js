@@ -15,7 +15,7 @@
     ['mo', 'Хөдөлгөөн зогсоох', 'Хөдөлгөөнт, анивчдаг зүйлсийг зогсооно'],
     ['lk', 'Том товч, тод холбоос', 'Товчийг томруулж, холбоосыг тодруулна'],
     ['cur', 'Том заагч', 'Компьютерийн хулганы заагчийг томруулна'],
-    ['tts', 'Англи бичгийг сонсох', 'Англи үг, өгүүлбэр дээр дарахад уншина'],
+    ['tts', 'Англи бичгийг сонсох', 'Хичээл, дүрэм, унших, Криста хэсэгт англи үг, өгүүлбэр дээр дарахад уншина'],
     ['deaf', 'Сонсголгүй горим', 'Ярих дасгалыг бичлэггүй хийж, сонсох яриаг бичвэрээр нь уншина']
   ];
   var PROF = [
@@ -98,7 +98,7 @@
         var wasDeaf = !!old.deaf; save(); apply(); if (wasDeaf !== !!S.deaf) deafChanged(); if (S.tts) say('Tap any English text to hear it.'); return;
       }
       var o = t.closest('.a11y-opt');
-      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'deaf') deafChanged(); if (k === 'tts' && S.tts) say('Tap any English text to hear it.'); return; }
+      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'deaf') deafChanged(); if (k === 'tts' && S.tts) { say('Tap any English text to hear it.'); noEnHint(); } return; }
       if (t.closest('.a11y-reset')) { S = {}; save(); apply(); }
     });
     apply(); place();
@@ -150,14 +150,45 @@
   doc.addEventListener('mousemove', function (e) { mv(e.clientY); }, { passive: true });
   doc.addEventListener('click', function (e) { if (e.clientY) mv(e.clientY); }, { passive: true });
   /* Англи бичгийг сонсох: lang="en" элемент дээр дарахад уншина (товч, холбоосны үйлдлийг саатуулахгүй) */
+  /* Англи бичгийг сонсох. iPhone дээр cancel()-ын дараа шууд speak хийвэл унтардаг тул бага зэрэг хүлээнэ; англи дуу хоолой байвал түүнийг сонгоно. */
+  var enVoice = null;
+  function pickVoice() { try { var vs = g.speechSynthesis.getVoices() || []; for (var i = 0; i < vs.length; i++) if (/^en(-|_)?(US|GB)?/i.test(vs[i].lang)) { enVoice = vs[i]; if (/US/i.test(vs[i].lang)) break; } } catch (e) {} }
+  try { if (g.speechSynthesis) { pickVoice(); g.speechSynthesis.onvoiceschanged = pickVoice; } } catch (e) {}
   function say(t) {
-    try { if (!g.speechSynthesis || !t) return; g.speechSynthesis.cancel(); var u = new g.SpeechSynthesisUtterance(String(t).slice(0, 400)); u.lang = 'en-US'; u.rate = 0.9; g.speechSynthesis.speak(u); } catch (e) {}
+    try {
+      if (!g.speechSynthesis || !t) return;
+      var ss = g.speechSynthesis; if (ss.speaking || ss.pending) ss.cancel();
+      var u = new g.SpeechSynthesisUtterance(String(t).slice(0, 400)); u.lang = 'en-US'; u.rate = 0.9; if (enVoice) u.voice = enVoice;
+      setTimeout(function () { ss.speak(u); }, 60);
+    } catch (e) {}
+  }
+  /* Ямар бичгийг уншихыг олох: lang="en" тэмдэгтэй, эсвэл кирилл үсэггүй, латин үгтэй жижиг бичиг (хичээл, дүрэм, унших, Кристагийн хариулт) */
+  function enOf(t) {
+    var el = t.closest('[lang^="en"]');
+    if (el) return el.textContent.trim();
+    if (t.closest('header,nav,footer,.hv-hd,.zt-menu')) return '';
+    var n = t, tx = '';
+    for (var i = 0; i < 3 && n && n !== doc.body; i++, n = n.parentElement) {
+      tx = (n.textContent || '').replace(/\s+/g, ' ').trim();
+      if (tx.length > 400) return '';
+      if (/[Ѐ-ӿ]/.test(tx)) return '';
+      if (/[A-Za-z]{2,}/.test(tx) && !/@|https?:|www\.|\/[^\s]+\//.test(tx) && !/^Zero to Talk$/i.test(tx)) return tx;
+    }
+    return '';
+  }
+  var hintShown = false;
+  function noEnHint() {
+    if (hintShown || !S.tts) return;
+    var m = doc.querySelector('main') || doc.body, txt = (m.textContent || '');
+    if (doc.querySelector('[lang^="en"]') || /[A-Za-z]{3,}[^Ѐ-ӿ]{0,40}[A-Za-z]{3,}/.test(txt.replace(/Zero to Talk|AI Tutor|Google|Facebook|Messenger|Chrome|Safari|VOA/g, ''))) return;
+    hintShown = true;
+    var n = doc.querySelector('.a11y-sub'); if (n && p && !p.hidden) n.textContent = 'Энэ хуудсанд англи бичиг алга. Хичээл, дүрэм, унших, сонсох хэсэгт англи үг, өгүүлбэр дээр дарахад уншина.';
   }
   doc.addEventListener('click', function (e) {
     if (!S.tts || !e.target.closest) return;
     if (e.target.closest('#a11y-panel,#a11y-btn')) return;
-    var el = e.target.closest('[lang^="en"]');
-    if (el && !el.closest('button,a,input,textarea,select,[role="button"]')) say(el.textContent.trim());
+    if (e.target.closest('button,a,input,textarea,select,label,summary,[role="button"]')) return;
+    var tx = enOf(e.target); if (tx) say(tx);
   }, true);
   /* WCAG 2.5.3: дэлгэц уншигчийн нэр харагдаж буй бичгийг агуулна (лого «0» тэмдгийг нуух, хичээлийн товчны нэрийг харагдах бичгээр) */
   function norm(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
