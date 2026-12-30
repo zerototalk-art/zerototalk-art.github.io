@@ -160,18 +160,19 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     return ' ' + t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   }
   // need: [["i am"], ["fine","not bad"]] → { ok, hit: [bool...] }
+  function needArr(n) { return Array.isArray(n) ? n : []; }   // 12-30: need заримдаа тоо (2) байдаг
   function needCheck(heard, need) {
     var h = needNorm(heard);
-    var hit = (need || []).map(function (g) { return g.some(function (p) { return h.indexOf(' ' + needNorm(p).trim() + ' ') >= 0; }); });
+    var hit = needArr(need).map(function (g) { return g.some(function (p) { return h.indexOf(' ' + needNorm(p).trim() + ' ') >= 0; }); });
     return { ok: hit.length > 0 && hit.every(Boolean), hit: hit };
   }
-  function needText(need) { return (need || []).map(function (g) { return g.join(' / '); }); }
+  function needText(need) { return needArr(need).map(function (g) { return g.join(' / '); }); }
   /* Суралцагчид харуулах хэлбэр (e2 Ч7): «i am» → «I'm…», «my name is» → «My name's…», эхний үсэг том */
   var NEED_SHOW = { 'i am': "I'm…", 'my name is': "My name's…", 'yes i am': "Yes, I am.", 'no i am not': "No, I'm not.", 'and you': 'And you?', 'this is': 'This is…',
     'he is': "He's…", 'she is': "She's…", 'from': "I'm from…", 'nice to meet you': 'Nice to meet you!', 'hello': 'Hello', 'hi': 'Hi' };
   function needShow(need, show) {
-    if (Array.isArray(show) && show.length === (need || []).length) return show.map(String);
-    return (need || []).map(function (g) {
+    if (Array.isArray(show) && show.length === needArr(need).length) return show.map(String);
+    return needArr(need).map(function (g) {
       var seen = {};
       return g.map(function (p) {
         var t = NEED_SHOW[String(p).toLowerCase()];
@@ -2130,7 +2131,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
             : '<p class="l2-fb l2-good">✓ ' + T.selfDone + '</p>') : '') +
           '<div class="l2-grade' + (R.L && R.L.kind === 'try' && (s.tag === 'try_first' || s.noScore) ? ' l2-noscore' : '') + '" id="l2g-' + esc(s.id) + '-' + n + '">' + (g && getRec() && getRec().renderGrade ? getRec().renderGrade(g) : '') + '</div></div>';
       });
-      if (s.need && !(s.hideModel && !lastTranscript(st))) h += needList(s.need, lastTranscript(st), s.needShow);   // site_fix M1: hideModel → жагсаалтыг бичлэгийн дараа
+      if (Array.isArray(s.need) && !(s.hideModel && !lastTranscript(st))) h += needList(s.need, lastTranscript(st), s.needShow);   // site_fix M1: hideModel → жагсаалтыг бичлэгийн дараа
       if (s.fallback) h += '<p class="l2-mute">' + fmt(s.fallback) + '</p>';
       if (s.compare && Object.keys(st.res).length) h += '<div class="l2-card l2-cmp" id="l2cmp-' + esc(s.id) + '"><p>' + fmt(s.compare.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
       return h;
@@ -2219,7 +2220,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         h += '<p class="l2-fb l2-good">Сайн байна! Яриа дууслаа.</p><div class="l2-row">' + (R.exam ? '' : '<button type="button" data-a="rp-start">Яриаг дахин эхлүүлэх</button>') +
           (st.pass < passes.length - 1 ? '<button type="button" class="l2-primary" data-a="rp-pass" data-n="' + (st.pass + 1) + '">' + (st.pass + 2) + '-р удаа: ' + (passes[st.pass + 1].showText !== false ? 'бичвэртэй' : 'бичвэргүй') + '</button>' : '') + '</div>';
         // Бичлэгийн яриа танисан бичвэр байвал ✓ / ✗ (v2 personas I4)
-        if (s.need && !R.exam) h += needList(s.need, heardOf(st), s.needShow);
+        if (Array.isArray(s.need) && s.need.length && !R.exam) h += needList(s.need, heardOf(st), s.needShow);   // 12-30: need тоо (2) байхад алдаа өгдөг байсан
       }
       if (s.extra && (Object.keys(st.fin).some(function (k) { return st.fin[k]; }) || S(s.id + '.x').res)) {   // дүрд тоглолт дууссаны дараа (хурдан суралцагчид)
         var x = s.extra, xs = S(s.id + '.x');
@@ -2235,7 +2236,8 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function aiLine(s, i, st) { var l = s.lines[i]; return !!(l && l.you && l.grade === 'ai' && st.pass === passes(s).length - 1 && !skipTurn(s, st, i)); }
     // passes[n].only: [мөрийн дугаар]: энэ удаад зөвхөн эдгээр ээлжийг суралцагч хэлнэ. Бусад ээлжийг жишээ дуугаар тоглуулна (u2_elt S15)
     function skipTurn(s, st, i) { var p = passes(s)[st.pass] || {}; return !!(p.only && s.lines[i] && s.lines[i].you && p.only.indexOf(i) < 0); }
-    function lineNeed(s, l) { var t = plain(l.en); return (s.need || []).filter(function (g) { return U.needCheck(t, [g]).ok; }); }
+    function needArr2(n) { return Array.isArray(n) ? n : []; }
+    function lineNeed(s, l) { var t = plain(l.en); return needArr2(s.need).filter(function (g) { return U.needCheck(t, [g]).ok; }); }
     function heardOf(st) { return Object.keys(st.log || {}).map(function (n) { return (st.log[n] && st.log[n].transcript) || ''; }).join(' ').trim(); }
     function noText(s) { return !passes(s).some(function (p) { return p.showText !== false; }); }
     function rpRedraw(s, focusSel) { redrawBody(focusSel); }

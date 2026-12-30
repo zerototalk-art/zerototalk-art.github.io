@@ -28,6 +28,7 @@
     var top = null; try { top = g.ZTTMistakes ? g.ZTTMistakes.top(1)[0] : null; } catch (e) {}
     if (top && !/^s:/.test(top.id)) out.push({ id: 'mist', t: t('mp.x.mist', { w: top.en }), b: t('mp.x.mistB'), h: '#cb-b5' });
     var L = g.ZTTLibs && g.ZTTLibs.stats ? g.ZTTLibs : null;
+    out.push({ id: 'daily', t: 'Кристатай өнөөдрийн 5 минут: өмнөх алдаагаа дахин зөв хэлж, өдрийнхөө тухай ярина.', b: 'Кристатай ярих', h: 'tutor.html#daily' });   // v4.6 (эзэн 12-29): «Өнөөдрийн 5 минут» Миний буланд
     if (L) { var gs = L.stats('g'), ls = L.stats('l'); out.push(gs.n <= ls.n ? { id: 'gram', t: t('mp.x.gram'), b: t('mp.x.gramB'), h: 'grammar.html' } : { id: 'lis', t: t('mp.x.lis'), b: t('mp.x.lisB'), h: 'listening.html' }); }
     return out;
   }
@@ -42,8 +43,27 @@
       var box = doc.createElement('div'); box.className = 'mp-xw'; box.innerHTML = h; sec.appendChild(box);
     }
   }
+  /* Кристатай ярианы ахиц Миний буланд (эзэн 12-30 00:53 «миний буланд Кристатай ярьж байгаа ярианы үр дүн байх уу»): tutor op 'history'-ийн товчоо */
+  function crysta() {
+    var prog = doc.getElementById('mp-prog'); if (!prog || doc.getElementById('mp-cr') || !get('ztt:token', null)) return;
+    var sec = doc.createElement('section'); sec.id = 'mp-cr'; sec.className = 'mp-cr'; sec.setAttribute('aria-label', 'Кристатай ярианы ахиц');
+    sec.innerHTML = '<h3 class="mp-crh">Кристатай ярианы ахиц</h3><p class="l2-mute">Ачаалж байна…</p>'; prog.parentNode.insertBefore(sec, prog.nextSibling);
+    if (!doc.getElementById('mp-cr-css')) { var st = doc.createElement('style'); st.id = 'mp-cr-css'; st.textContent = '.mp-cr{margin:18px 0;padding:18px;border-radius:18px;background:#0E1630;color:#E2E8F0}.mp-crh{margin:0 0 12px;color:#fff;font-size:19px}.mp-crg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.mp-crg p{margin:0;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}.mp-crg b{display:block;font-size:22px;color:#fff}.mp-crg span{font-size:13px;color:#94A3B8}.mp-cr ul{margin:0 0 12px;padding-left:18px}.mp-cr li{margin:4px 0}.mp-cr .mp-crok{color:#86EFAC}.mp-cr a.mb-btn{display:inline-block;margin:4px 8px 0 0}'; doc.head.appendChild(st); }
+    api('tutor', { op: 'history' }, 20000).then(function (r) {
+      var S = (r && r.stats) || {}, h = '<h3 class="mp-crh">Кристатай ярианы ахиц</h3>';
+      if (!r || !r.ok || !S.sessions) { sec.innerHTML = h + '<p>Кристатай ярилцаж эхлэхэд энд таны ярилцлага, засуулсан алдаа, сурсан хэллэг харагдана.</p><a class="mb-btn" href="tutor.html">Кристатай ярих</a>'; return; }
+      h += '<div class="mp-crg"><p><b>' + (S.sessions || 0) + '</b><span>ярилцлага</span></p><p><b>' + (S.turns || 0) + '</b><span>хариулт</span></p><p><b>' + (S.fixes || 0) + '</b><span>засуулсан алдаа</span></p></div>';
+      h += '<p>Энэ 7 хоногт: <b>' + (S.week || 0) + ' / ' + (S.goal || 5) + '</b> удаа ярилцсан' + ((S.week || 0) >= (S.goal || 5) ? ' <span class="mp-crok">— зорилгоо биелүүллээ ✓</span>' : '') + '</p>';
+      var nb = (r.notebook || []).slice(0, 3);
+      if (nb.length) h += '<p style="margin:10px 0 4px">Сүүлд засуулсан өгүүлбэрийн зөв хэлбэр:</p><ul>' + nb.map(function (f) { return '<li lang="en"><b>' + esc(f.right) + '</b>' + (f.stage >= 6 ? ' <span class="mp-crok">сурсан ✓</span>' : '') + '</li>'; }).join('') + '</ul>';
+      var ls = (r.sessions || [])[0]; if (ls && ls.next) h += '<p>Дараагийн удаа: ' + esc(String(ls.next).replace(/\*\*/g, '')) + '</p>';
+      h += '<a class="mb-btn" href="tutor.html#prog">Дэлгэрэнгүй</a><a class="mb-btn" href="tutor.html">Кристатай ярих</a>';
+      sec.innerHTML = h;
+    });
+  }
   function boot() {
     var el = doc.getElementById('mp-prog'); if (!el || !g.ZTTL2) return;
+    try { crysta(); } catch (e) {}
     var me = get('ztt:me', null), E = null;
     E = g.ZTTL2.create({
       base: 'lessons2/', api: api, rec: g.ZTTRec, hashSync: false, payLive: C.L2_PAY_LIVE === true,

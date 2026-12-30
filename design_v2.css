@@ -109,7 +109,7 @@ html body.zt-v2 .l2-list>.l2-unith.dv2-on .dv2-n::after{transform:rotate(-135deg
 html body.zt-v2 .l2-list>.l2-unith.dv2-on{background:#EFF4FF;border-color:#BFD3FB}
 
 /* ---- v2.3 «ZERO TO TALK — UI DESIGN SPECIFICATION» (эзэн 17:33): нэг typography, spacing систем бүх 9 хэсэгт ---- */
-:root{--v-ink:#172554;--v-mute:#64748B;--v-bg:#F4F8FE;--v-oyu:#1677E8;--v-oyu-ink:#1265C8;--v-oyu-50:#EAF4FF;--v-oyu-100:#D6E9FF;--v-r-card:14px;--v-r-btn:12px;
+:root{--v-ink:#172554;--v-mute:#5B6B82;--v-bg:#F4F8FE;--v-oyu:#1268D9;--v-oyu-ink:#1265C8;--v-oyu-50:#EAF4FF;--v-oyu-100:#D6E9FF;--v-r-card:14px;--v-r-btn:12px;
   --v-h1:24px;--v-h2:20px;--v-h3:16px;--v-lead:15px}
 html body.zt-v2{background:#F4F8FE!important;color:#172554;font-family:Inter,"Noto Sans",system-ui,sans-serif!important;font-size:14px}
 html body.zt-v2 :is(h1,h2,h3,h4,p,li,button,a,label,summary,small,span,input,textarea,select,td,th){font-family:Inter,"Noto Sans",system-ui,sans-serif!important}
@@ -118,16 +118,16 @@ html body.zt-v2 main h1,html body.zt-v2 .l2-h,html body.zt-v2 .ol-h1{font-size:2
 html body.zt-v2 main h2{font-size:19px!important;line-height:1.3!important;font-weight:700!important;color:#172554!important}
 html body.zt-v2 main h3{font-size:16px!important;line-height:1.35!important;font-weight:700!important}
 html body.zt-v2 main p,html body.zt-v2 main li{font-size:14px;line-height:1.55}
-html body.zt-v2 .ol-about,html body.zt-v2 main small,html body.zt-v2 .l2-mute{color:#64748B!important}
-html body.zt-v2 .ol-about{font-size:14px!important;line-height:1.55!important;border-left-color:#1677E8!important}
+html body.zt-v2 .ol-about,html body.zt-v2 main small,html body.zt-v2 .l2-mute{color:#5B6B82!important}
+html body.zt-v2 .ol-about{font-size:14px!important;line-height:1.55!important;border-left-color:#1268D9!important}
 html body.zt-v2 .l2-card{padding:16px!important;border-radius:14px!important;margin-bottom:16px!important}
 html body.zt-v2 .l2-card>*+*{margin-top:12px}
 html body.zt-v2 main :is(button,a.mb-btn,.lp-btn,a.l2-primary){min-height:44px;border-radius:12px!important;font-size:14.5px!important}
 html body.zt-v2 main :is(input[type="text"],input[type="search"],input[type="email"],textarea,select){min-height:44px;border-radius:12px!important;font-size:14px!important}
 html body.zt-v2 .ds-bar .zt-login,html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#fff}
-html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#1677E8!important;box-shadow:inset 0 -3px 0 #1677E8!important}
-html body.zt-v2 .ds-bar .zt-login{background:#1677E8}
-html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#1677E8!important;border-color:#1677E8!important}
+html body.zt-v2 .ds-bar .ds-nav>a[aria-current="page"]{color:#1268D9!important;box-shadow:inset 0 -3px 0 #1268D9!important}
+html body.zt-v2 .ds-bar .zt-login{background:#1268D9}
+html body.zt-v2 .l2 a.zt-cta,html body.zt-v2 .l2 a.zt-cta.l2-primary,html body.zt-v2 .l2 button[data-zb="lessons.top.outbtn"],html body.zt-v2 #cb-b1 a.mb-btn[href="place.html"]{background:#1268D9!important;border-color:#1268D9!important}
 /* гар утас: padding 16, карт 12; уншихад 15px (эзний насанд хүрсэн суралцагчид утсаар ихэвчлэн уншина) */
 @media (max-width:759px){
   html body.zt-v2 main{padding-left:16px!important;padding-right:16px!important}
@@ -176,7 +176,7 @@ html body.zt-v2 .tk-list>.tk-card h3{font-size:17px!important;margin:0!important
 html body.zt-v2 .tk-list>.tk-card p{margin:0!important;font-size:15px}
 html body.zt-v2 .tk-list>.tk-card>:last-child{margin-top:auto!important}
 html body.zt-v2 .tk-list>.dv2t-more{grid-column:1/-1;list-style:none;display:flex;justify-content:center}
-html body.zt-v2 .tk-list>.dv2t-more>button{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid #1677E8;background:#fff;color:#1677E8;font-weight:700;font-size:15px;cursor:pointer}
+html body.zt-v2 .tk-list>.dv2t-more>button{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid #1268D9;background:#fff;color:#1268D9;font-weight:700;font-size:15px;cursor:pointer}
 /* v2.6b: Сангууд (дүрэм, сонсох, уншлага) — утсан дээр 2 багана, авсаархан карт; дуудлагын хүснэгт 2 багана */
 @media (max-width:640px){
   html body.zt-v2 .zl-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -194,7 +194,7 @@ html body.zt-v2 .sgv-how>li{font-size:15px!important;line-height:1.5!important;m
 html body.zt-v2 .ol-lvlist{max-width:1120px!important;margin:18px auto 30px!important;padding:16px 18px!important;border-radius:14px!important}
 html body.zt-v2 .ol-lvlist ul,html body.zt-v2 .ol-lvlist ol{list-style:none!important;padding:0!important;margin:8px 0 0!important;display:flex!important;flex-wrap:wrap;gap:10px}
 html body.zt-v2 .ol-lvlist li{border:0!important;padding:0!important;margin:0!important}
-html body.zt-v2 .ol-lvlist li a,html body.zt-v2 .ol-lvlist li>span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #CFE0F7;background:#fff;color:#1677E8!important;font-weight:700;text-decoration:none!important}
+html body.zt-v2 .ol-lvlist li a,html body.zt-v2 .ol-lvlist li>span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #CFE0F7;background:#fff;color:#1268D9!important;font-weight:700;text-decoration:none!important}
 html body.zt-v2 .ol-lvlist li a:hover{background:#EAF4FF}
 /* v2.8 (эзэн 21:35 «бүх хэсэг Хичээлүүдтэй ижил дизайн»): нэг бүтэц — компьютер дээр зүүн талд гарчиг+тайлбар, баруун талд жагсаалт */
 html body.zt-v2 .vc-grid>.zs-legend{grid-column:1/-1;flex-wrap:wrap}

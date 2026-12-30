@@ -132,3 +132,112 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 /* v4.4 (12-25 18:18): горим бүрт «Юу хийх вэ» тайлбар */
 .tu-what{background:#fff;border:1px solid #DCE3F2;border-radius:14px;padding:12px 14px;margin:0 0 14px}
 .tu-what:empty{display:none}
+
+/* v4.7 (12-29): Кристагийн зураг (3 кадр) */
+.cr-face{position:relative;aspect-ratio:1/1;height:46vh;max-height:46vh;max-width:100%;border-radius:28px;overflow:hidden;background:#D6E4FB;box-shadow:0 0 0 0 rgba(37,99,235,0);transition:box-shadow .3s}
+.cr-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cr-face img.mia-m.on{display:block}
+.cr-face .cr-blink{display:block;opacity:0;animation:crB 5s infinite}
+@keyframes crB{0%,92%,97%,100%{opacity:0}93.5%,95.5%{opacity:1}}
+.tu-call.talking .cr-face .cr-blink{animation:none;opacity:0}
+.tu-call.talking .cr-face{box-shadow:0 0 0 6px rgba(96,165,250,.55)}
+.tu-call .tu-face .cr-face{height:24vh;max-height:24vh}
+.tu-hero .cr-face{width:120px;height:120px;flex:0 0 auto;border-radius:20px}
+@media (min-width:900px){.tu-face .cr-face{height:52vh;max-height:52vh}.tu-call .tu-face .cr-face{height:24vh}}
+@media (max-width:520px){.tu-hero .cr-face{width:110px;height:110px}}
+@media (prefers-reduced-motion:reduce){.cr-face .cr-blink{animation:none}}
+
+/* v4.8: толгойн бага хөдөлгөөн (бүх кадр нэг дор хөдөлнө) */
+.cr-in{position:absolute;inset:0;transform-origin:50% 80%;animation:crBr 4.5s ease-in-out infinite}
+.tu-call.talking .cr-in{animation:crTk 3.2s ease-in-out infinite}
+@keyframes crBr{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-1px)}}
+@keyframes crTk{0%,100%{transform:rotate(0) translate(0,0) scale(1.01)}25%{transform:rotate(.7deg) translate(1px,-2px) scale(1.012)}50%{transform:rotate(-.4deg) translate(-1px,0) scale(1.01)}75%{transform:rotate(.4deg) translate(0,-1px) scale(1.014)}}
+@media (prefers-reduced-motion:reduce){.cr-in,.tu-call.talking .cr-in{animation:none}}
+
+/* v4.9: Simli бодит нүүр */
+.cr-vid{display:none;height:24vh;max-height:24vh;aspect-ratio:1/1;border-radius:28px;object-fit:cover;background:#D6E4FB}
+.tu-face.av-on .cr-vid{display:block}
+.tu-face.av-on .cr-face{display:none}
+.tu-call.talking .cr-vid{box-shadow:0 0 0 6px rgba(96,165,250,.55)}
+
+/* v4.10: кадр солих үед огцом биш, зөөлөн шилжинэ (зардалгүй бодит харагдац) */
+.cr-face img.mia-m{display:block;opacity:0;transition:opacity .09s linear}
+.cr-face img.mia-m.on{opacity:1}
+.tu-call.talking .cr-in{animation:crTk 2.6s ease-in-out infinite}
+/* v4.11 (12-29 17:00): нүд/хөмсөгний давхарга, толгой дохих/хазайх */
+.cr-hd{position:absolute;inset:0;transform-origin:50% 85%;transition:transform .38s cubic-bezier(.3,.7,.4,1)}
+.cr-hd.nod{transform:translateY(1.4%) rotate(0deg)}
+.cr-hd.tilt{transform:rotate(-2.6deg) translateX(-.6%)}
+.cr-hd.tl{transform:rotate(-1.1deg)}
+.cr-hd.tr{transform:rotate(1.1deg)}
+.cr-face img.cr-eye{display:block;inset:auto;left:25%;top:20.3125%;width:50%;height:26.5625%;opacity:0;transition:opacity .16s ease}
+.cr-face img.cr-eye.on{opacity:1}
+.cr-face img.cr-eye[data-e="shut"]{transition:opacity .05s linear}
+.cr-face img.mia-m{transition:opacity .07s ease-in-out}
+.tu-call.talking .cr-in{animation:crTalk 5.8s ease-in-out infinite}
+@keyframes crTalk{
+  0%,100%{transform:translateY(0) scale(1)}
+  28%{transform:translateY(-1px) scale(1.006)}
+  62%{transform:translateY(0) scale(1.003)}
+}
+@media (prefers-reduced-motion:reduce){.cr-hd{transition:none}}
+/* v4.13 (12-29 17:22): ам хөдөлгөхгүй — ярих үед дууны долгион */
+.cr-wave{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;height:28px;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.82);opacity:0;transition:opacity .25s}
+.cr-wave i{display:block;width:5px;height:6px;border-radius:3px;background:#2563EB}
+.tu-call.talking .cr-wave{opacity:1}
+.tu-call.talking .cr-wave i{animation:crW .9s ease-in-out infinite}
+.tu-call.talking .cr-wave i:nth-child(2){animation-delay:.15s}.tu-call.talking .cr-wave i:nth-child(3){animation-delay:.3s}.tu-call.talking .cr-wave i:nth-child(4){animation-delay:.45s}.tu-call.talking .cr-wave i:nth-child(5){animation-delay:.6s}
+@keyframes crW{0%,100%{height:6px}50%{height:18px}}
+.tu-hero .cr-wave{display:none}
+/* v4.14 (12-29 17:24): WebGL ам — нэг зургийг тасралтгүй хөдөлгөнө */
+.cr-face canvas.cr-gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .12s ease}
+.cr-face.gl canvas.cr-gl{opacity:1}
+.cr-face.gl.fr canvas.cr-gl{opacity:0}
+.cr-face.gl .cr-wave{display:none}
+/* v4.17 (12-29 18:13): хүүхэлдэйн дүр — нүдний давхаргын байрлал, кадр хурдан солигдоно */
+.cr-face img.cr-eye{left:28.125%;top:23.4375%;width:46.09375%;height:31.25%}
+.cr-face img.mia-m{transition:opacity .08s ease-in-out}
+
+/* v4.20: reduced motion support for natural speaking movement */
+@media (prefers-reduced-motion:reduce){
+  .tu-call.talking .cr-in{animation:none}
+}
+/* v4.23 (12-29 18:54): нүүрэн дээрх хадмал — Криста (цагаан), хүүхэд (ягаан, ✓/✗) */
+.cr-cap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);max-width:90%;width:max-content;padding:5px 11px;border-radius:10px;background:#fff;color:#1E1B4B;font:700 14px/1.3 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;transition:opacity .15s;pointer-events:none;z-index:4}
+.cr-cap.on{opacity:1}
+.cr-cap.me{background:#6D28D9;color:#fff}
+.cr-mk{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;font-style:normal;font-size:13px;line-height:22px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cr-mk.ok{background:#16A34A}.cr-mk.no{background:#DC2626}
+.tu-hero .cr-cap{display:none}
+.cr-face img.mia-m{transition:opacity .1s ease-in-out}
+/* v4.24 (эзэн 12-29 19:05, Praktika шиг): ярилцах дэлгэц — Криста том, бичиг нүүрэн дээр, товч доор */
+.tu-call .tu-face{flex:1 1 auto;min-height:0;padding:6px 12px 4px;position:relative;justify-content:center}
+.tu-call .tu-face .cr-face{flex:0 0 auto;width:min(100%,56vh);height:auto;max-height:none;aspect-ratio:1/1;border-radius:26px}
+@media (min-width:900px){.tu-call .tu-face .cr-face{height:auto;width:min(100%,60vh)}}
+.tu-call .tu-pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;font-size:13px;padding:5px 12px;white-space:nowrap}
+.tu-call .tu-cards{flex:0 1 auto;max-height:26vh;overflow:auto}
+.tu-call .tu-ka{display:none}
+.tu-call .cr-cap{font-size:16px;bottom:6%}
+.tu-call.talking .cr-face{box-shadow:0 0 0 4px rgba(96,165,250,.55)}
+/* v4.25 (12-29 19:10): доорх давхар бичиггүй; зөв хувилбар нүүрэн дээр ногооноор */
+.tu-call .tu-kq{display:none}
+.cr-fix{position:absolute;left:50%;bottom:calc(7% + 46px);transform:translateX(-50%);max-width:90%;width:max-content;padding:5px 11px;border-radius:10px;background:#16A34A;color:#fff;font:700 15px/1.3 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;transition:opacity .15s;pointer-events:none;z-index:4}
+.cr-fix.on{opacity:1}
+.cr-fix i{font-style:normal}
+.tu-hero .cr-fix{display:none}
+/* v4.26 (12-29 19:12): алдаатай үг улаанаар */
+.cr-cap b.bad{background:#FEE2E2;color:#B91C1C;border-radius:5px;padding:0 4px;font-weight:800}
+/* v4.27 (12-29 19:15): бичиг нүүрний доор, нэг дор */
+.tu-subs{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 14px 2px;min-height:40px}
+.tu-subs .cr-cap,.tu-subs .cr-fix{position:static;transform:none;left:auto;bottom:auto;max-width:100%;width:auto;display:none;opacity:1}
+.tu-subs .cr-cap.on,.tu-subs .cr-fix.on{display:block}
+.tu-subs .cr-cap{font-size:17px;padding:7px 13px}
+.tu-subs .cr-fix{font-size:16px;padding:6px 12px}
+.tu-subs .cr-cap .cr-mk{position:static;transform:none;display:inline-block;width:20px;height:20px;line-height:20px;margin-right:6px;vertical-align:-3px;font-size:12px}
+/* v4.28 (12-29 19:21): нүүр байгаа зайд (JS fitFace), давхардахгүй; хүүхдийн мөр тусдаа */
+.tu-call .tu-face{flex:1 1 0;min-height:0;overflow:hidden;justify-content:center;align-items:center}
+.tu-call .tu-face .cr-face{flex:none;width:auto;height:auto;aspect-ratio:1/1;max-width:none;max-height:none}
+.tu-subs .cr-me{display:none;max-width:100%;padding:7px 13px;border-radius:10px;background:#6D28D9;color:#fff;font:700 17px/1.3 system-ui,-apple-system,sans-serif;text-align:center}
+.tu-subs .cr-me.on{display:block}
+.tu-subs .cr-me .cr-mk{position:static;transform:none;display:inline-block;width:20px;height:20px;line-height:20px;margin-right:6px;vertical-align:-3px;font-size:12px}
+.tu-subs .cr-me b.bad{background:#FEE2E2;color:#B91C1C;border-radius:5px;padding:0 4px;font-weight:800}

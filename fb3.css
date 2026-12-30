@@ -36,7 +36,7 @@
 .fb4-tags button[aria-pressed="true"]{background:#C2410C;border-color:#C2410C;color:#fff}
 .fb4-lab{display:block;color:#475569;margin:0 0 6px}
 .fb4-lab textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
-.fb4-auto{color:#64748B;font-size:13px;margin:0 0 10px}
+.fb4-auto{color:#5B6B82;font-size:13px;margin:0 0 10px}
 .fb4-row{display:flex;gap:8px;flex-wrap:wrap}
 .fb4-send{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#C2410C;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .fb4-send:disabled{opacity:.6}
