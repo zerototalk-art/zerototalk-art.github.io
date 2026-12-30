@@ -11,7 +11,7 @@
     ['fs', 'Үсэг томруулах', 'Дарах бүрд томорно: 125%, 150%, 200%'],
     ['hc', 'Өндөр ялгаралт', 'Хар дэвсгэр дээр тод цагаан, шар бичиг'],
     ['rd', 'Уншихад хялбар бичиг', 'Мөр, үг, үсгийн зай өргөн, энгийн үсэг'],
-    ['rul', 'Унших шугам', 'Уншиж буй мөрийг тодруулж харуулна'],
+    ['rul', 'Унших шугам', 'Хулгана эсвэл товшсон мөрийг тодруулна'],
     ['mo', 'Хөдөлгөөн зогсоох', 'Хөдөлгөөнт, анивчдаг зүйлсийг зогсооно'],
     ['lk', 'Том товч, тод холбоос', 'Товчийг томруулж, холбоосыг тодруулна'],
     ['cur', 'Том заагч', 'Компьютерийн хулганы заагчийг томруулна'],
@@ -91,15 +91,27 @@
   }
   /* Товчийг хуудасны доод талын тогтмол самбар (ярианы мөр, цэс)-ын дээр байрлуулна */
   var pt = 0;
+  /* Хурдан: зөвхөн зүүн доод булангийн цэг дээрх элементүүдийг шалгана (бүх элемент гүйлгэхгүй) */
   function place() {
     if (!btn) return;
-    var vh = g.innerHeight, off = 0, all = doc.body.getElementsByTagName('*');
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i]; if (el === btn || el === p || el === rul || p.contains(el)) continue;
-      var cs = g.getComputedStyle(el); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
-      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      var r = el.getBoundingClientRect();
-      if (r.height > 0 && r.height < vh * 0.5 && r.bottom >= vh - 4 && r.left < 190 && r.right > 0) off = Math.max(off, vh - r.top);
+    var vh = g.innerHeight, off = 0, seen = [];
+    var pts = [[24, vh - 3], [120, vh - 3], [24, vh - 40]];
+    for (var q = 0; q < pts.length; q++) {
+      var list = doc.elementsFromPoint ? doc.elementsFromPoint(pts[q][0], pts[q][1]) : [];
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        while (el && el !== doc.body && el !== doc.documentElement) {
+          if (seen.indexOf(el) >= 0) break; seen.push(el);
+          if (el === btn || el === p || el === rul || (p && p.contains(el)) || btn.contains(el)) break;
+          var pos = g.getComputedStyle(el).position;
+          if (pos === 'fixed' || pos === 'sticky') {
+            var r = el.getBoundingClientRect();
+            if (r.height > 0 && r.height < vh * 0.5 && r.bottom >= vh - 4) off = Math.max(off, vh - r.top);
+            break;
+          }
+          el = el.parentElement;
+        }
+      }
     }
     btn.style.bottom = (off + 16) + 'px';
     p.style.bottom = (off + 76) + 'px';
@@ -110,10 +122,11 @@
   g.addEventListener('scroll', soon, { passive: true });
   doc.addEventListener('click', function (e) { if (btn && e.target.closest && !e.target.closest('#a11y-panel,#a11y-btn')) soon(); }, true);
   /* Унших шугам: заагч эсвэл хуруу байгаа мөрийг тодруулна */
-  function mv(y) { if (!S.rul || !rul) return; rul.style.display = 'block'; rul.style.top = Math.max(0, y - 22) + 'px'; }
+  /* Унших шугам: хулганыг дагана; утсанд мөр дээр товшиход тэнд гарна (гүйлгэхэд саад болохгүй) */
+  var ry = -1, rq = 0;
+  function mv(y) { if (!S.rul || !rul) return; ry = y; if (rq) return; rq = g.requestAnimationFrame(function () { rq = 0; rul.style.display = 'block'; rul.style.transform = 'translateY(' + Math.max(0, ry - 22) + 'px)'; }); }
   doc.addEventListener('mousemove', function (e) { mv(e.clientY); }, { passive: true });
-  doc.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
-  doc.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
+  doc.addEventListener('click', function (e) { if (e.clientY) mv(e.clientY); }, { passive: true });
   /* Англи бичгийг сонсох: lang="en" элемент дээр дарахад уншина (товч, холбоосны үйлдлийг саатуулахгүй) */
   function say(t) {
     try { if (!g.speechSynthesis || !t) return; g.speechSynthesis.cancel(); var u = new g.SpeechSynthesisUtterance(String(t).slice(0, 400)); u.lang = 'en-US'; u.rate = 0.9; g.speechSynthesis.speak(u); } catch (e) {}
@@ -127,10 +140,11 @@
   /* WCAG 2.5.3: дэлгэц уншигчийн нэр харагдаж буй бичгийг агуулна (лого «0» тэмдгийг нуух, хичээлийн товчны нэрийг харагдах бичгээр) */
   function norm(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function fixLabels() {
-    var els = doc.querySelectorAll('a[aria-label],button[aria-label],[role="button"][aria-label]');
+    var els = doc.querySelectorAll('.l2-li[aria-label],.s7-try[aria-label],a[aria-label*="Zero to Talk"],a[aria-label="Нүүр хуудас"]');
     for (var i = 0; i < els.length; i++) {
       var e = els[i]; if (e.closest('#a11y-panel,#a11y-btn')) continue;
-      var lab = e.getAttribute('aria-label'), vis = norm(e.innerText);
+      var lab = e.getAttribute('aria-label'); if (e.getAttribute('data-a11yl') === lab) continue;
+      var vis = norm(e.textContent);
       if (!vis || vis.length < 3 || norm(lab).indexOf(vis) >= 0) continue;
       var m = /^0\s+(zero to talk.*)$/.exec(vis);
       if (m) {
@@ -141,11 +155,11 @@
       }
       if (!e.matches('.l2-li,.s7-try')) continue;
       var txt = e.innerText.replace(/\s+/g, ' ').trim();
-      e.setAttribute('aria-label', (/^Хичээл\s/.test(lab) && /^[0-9ДD]/.test(txt) ? 'Хичээл ' : '') + txt);
+      var nl = (/^Хичээл\s/.test(lab) && /^[0-9ДD]/.test(txt) ? 'Хичээл ' : '') + txt; e.setAttribute('aria-label', nl); e.setAttribute('data-a11yl', nl);
     }
   }
   var ft = 0;
-  function soonLabels() { clearTimeout(ft); ft = setTimeout(fixLabels, 300); }
+  function soonLabels() { clearTimeout(ft); ft = setTimeout(fixLabels, 1000); }
   function watch() { fixLabels(); try { new g.MutationObserver(soonLabels).observe(doc.body, { childList: true, subtree: true }); } catch (e) {} }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watch); else watch();
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', build); else build();

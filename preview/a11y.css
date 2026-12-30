@@ -54,7 +54,7 @@ body.a11y-rd .a11y-z p,body.a11y-zb p{margin-bottom:2em!important;max-width:70ch
 body.a11y-rd .a11y-z :is(h1,h2,h3){letter-spacing:.06em!important}
 
 /* 4. Унших шугам */
-.a11y-rul{position:fixed;left:0;right:0;height:44px;z-index:9989;pointer-events:none;background:rgba(255,214,10,.22);border-top:3px solid #1265E8;border-bottom:3px solid #1265E8;box-shadow:0 0 0 100vmax rgba(0,0,0,.28)}
+.a11y-rul{position:fixed;left:0;right:0;top:0;height:44px;z-index:9989;pointer-events:none;background:rgba(255,214,10,.28);border-top:3px solid #1265E8;border-bottom:3px solid #1265E8;will-change:transform}
 
 /* 5. Хөдөлгөөн зогсоох — WCAG 2.3.3; утас/компьютерт «хөдөлгөөн багасгах» асаалттай бол автоматаар */
 body.a11y-mo *,body.a11y-mo *::before,body.a11y-mo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
