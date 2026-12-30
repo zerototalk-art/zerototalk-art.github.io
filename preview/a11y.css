@@ -1,52 +1,75 @@
-/* a11y.css — «Хүртээмж» самбар ба тохиргоо (a11y.js). */
-.a11y-btn{position:fixed;left:14px;bottom:18px;z-index:9990;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border:2px solid #fff;border-radius:999px;background:#102859;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 22px rgba(16,40,89,.35);cursor:pointer}
+/* a11y.css — «Хүртээмж» самбар ба тохиргоо (a11y.js). .a11y-z = хуудасны үндсэн агуулга (main); main-гүй хуудсанд body.a11y-zb. */
+.a11y-btn{position:fixed;left:14px;bottom:16px;z-index:9990;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border:2px solid #fff;border-radius:999px;background:#102859;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 22px rgba(16,40,89,.35);cursor:pointer}
 .a11y-btn:hover{background:#1265E8}
+.a11y-btn.a11y-on{background:#1265E8}
 .a11y-btn:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}
-@media (max-width:899px){.a11y-btn{bottom:92px;padding:0 12px 0 10px}}
-.a11y-panel{position:fixed;left:14px;bottom:78px;z-index:9991;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 120px);overflow:auto;padding:16px;background:#fff;color:#0F1F4B;border:1px solid #D9E5FB;border-radius:20px;box-shadow:0 18px 40px rgba(16,40,89,.28);font-family:Inter,system-ui,sans-serif}
-@media (max-width:899px){.a11y-panel{bottom:150px}}
+@media print{.a11y-btn,.a11y-panel,.a11y-rul{display:none!important}}
+.a11y-panel{position:fixed;left:14px;bottom:76px;z-index:9991;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;padding:16px;background:#fff;color:#0F1F4B;border:1px solid #D9E5FB;border-radius:20px;box-shadow:0 18px 40px rgba(16,40,89,.28);font:400 15px/1.4 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;word-spacing:normal}
 .a11y-panel[hidden]{display:none}
 .a11y-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.a11y-top h2{margin:0;font:800 20px/1.2 Montserrat,system-ui,sans-serif;color:#102859}
+.a11y-top h2{margin:0;font:800 20px/1.2 Montserrat,Inter,system-ui,sans-serif;color:#102859}
 .a11y-x{width:44px;height:44px;border:0;border-radius:12px;background:#EAF2FF;color:#102859;font-size:18px;cursor:pointer}
-.a11y-sub{margin:6px 0 12px;font-size:14px;color:#42526E}
-.a11y-opt{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 10px;width:100%;margin:0 0 8px;padding:12px 14px;text-align:left;background:#fff;border:1.5px solid #D9E5FB;border-radius:14px;color:#0F1F4B;cursor:pointer;font-family:inherit}
-.a11y-opt b{font-size:15.5px}
+.a11y-sub{margin:6px 0 4px;font-size:14px;color:#42526E}
+.a11y-h3{margin:14px 0 8px;font:700 15px/1.3 Inter,system-ui,sans-serif;color:#102859}
+.a11y-pfs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-pf{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border:1.5px solid #D9E5FB;border-radius:14px;background:#F5F9FF;color:#0F1F4B;font:700 14px/1.25 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.a11y-em{font-size:22px;line-height:1;flex:none}
+.a11y-pf[aria-pressed="true"]{border-color:#1265E8;background:#1265E8;color:#fff}
+.a11y-opt{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 10px;width:100%;min-height:44px;margin:0 0 8px;padding:10px 14px;text-align:left;background:#fff;border:1.5px solid #D9E5FB;border-radius:14px;color:#0F1F4B;cursor:pointer;font-family:inherit}
+.a11y-opt b{font-size:15px}
 .a11y-opt small{grid-column:1;font-size:13px;color:#42526E}
 .a11y-st{grid-column:2;grid-row:1/3;align-self:center;padding:4px 10px;border-radius:999px;background:#EEF2F8;color:#42526E;font-size:12.5px;font-weight:700;white-space:nowrap}
 .a11y-opt[aria-pressed="true"]{border-color:#1265E8;background:#EAF2FF}
 .a11y-opt[aria-pressed="true"] .a11y-st{background:#1265E8;color:#fff}
-.a11y-opt:focus-visible,.a11y-reset:focus-visible,.a11y-x:focus-visible{outline:3px solid #1265E8;outline-offset:2px}
-.a11y-reset{width:100%;min-height:44px;margin-top:4px;border:1.5px solid #1265E8;border-radius:999px;background:#fff;color:#1265E8;font:700 14.5px/1 inherit;cursor:pointer}
+.a11y-note{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#F5F9FF;font-size:13px;color:#42526E}
+.a11y-note b{color:#102859}
+.a11y-pf:focus-visible,.a11y-opt:focus-visible,.a11y-reset:focus-visible,.a11y-x:focus-visible{outline:3px solid #1265E8;outline-offset:2px}
+.a11y-reset{width:100%;min-height:44px;border:1.5px solid #1265E8;border-radius:999px;background:#fff;color:#1265E8;font:700 14.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
 
-/* 1. Үсэг томруулах */
-body.a11y-fs1 main,body.a11y-fs1 #l2{zoom:1.15}
-body.a11y-fs2 main,body.a11y-fs2 #l2{zoom:1.3}
-body.a11y-fs3 main,body.a11y-fs3 #l2{zoom:1.5}
+/* 1. Үсэг томруулах — WCAG 1.4.4 (200% хүртэл) */
+body.a11y-fs1 .a11y-z,body.a11y-fs1.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:1.25}
+body.a11y-fs2 .a11y-z,body.a11y-fs2.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:1.5}
+body.a11y-fs3 .a11y-z,body.a11y-fs3.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:2}
+body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *:not(svg *){max-width:100%!important;min-width:0!important;overflow-wrap:break-word;box-sizing:border-box}
+body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) :is(a,button,span,b,strong,h1,h2,h3,p,label,li){white-space:normal!important}
+body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) img,body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) video{height:auto}
+/* WCAG 1.4.10: томруулсан үед хажуу тийш гүйхгүй */
+html:has(body[class*="a11y-fs"]),body[class*="a11y-fs"]{overflow-x:hidden}
 
-/* 2. Өндөр ялгаралт */
-body.a11y-hc,body.a11y-hc main,body.a11y-hc main *:not(img):not(svg):not(svg *):not(canvas):not(video){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
-body.a11y-hc main a,body.a11y-hc main a *{color:#FFD60A!important;text-decoration:underline!important}
-body.a11y-hc main button,body.a11y-hc main [role="button"]{border:2px solid #FFD60A!important;color:#FFD60A!important}
-body.a11y-hc main button *{color:#FFD60A!important}
-body.a11y-hc main [aria-pressed="true"],body.a11y-hc main [aria-pressed="true"] *{background-color:#FFD60A!important;color:#000!important}
-body.a11y-hc main input,body.a11y-hc main textarea{border:2px solid #fff!important}
-body.a11y-hc main :focus-visible{outline:3px solid #FFD60A!important;outline-offset:2px}
-body.a11y-hc header,body.a11y-hc header *:not(svg):not(svg *){background-color:#000!important;color:#fff!important;border-color:#fff!important}
+/* 2. Өндөр ялгаралт — WCAG 1.4.6 (≥7:1): цагаан 21:1, шар #FFD60A 15:1 */
+body.a11y-hc{background:#000!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)),body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *:not(img):not(svg):not(svg *):not(canvas):not(video):not(.a11y-btn):not(.a11y-btn *){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav) a,body.a11y-hc :is(.a11y-z,header,footer,nav) a *{color:#FFD60A!important;text-decoration:underline!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav) :is(button,[role="button"],input,select,textarea){border:2px solid #FFD60A!important;color:#FFD60A!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav) button *{color:#FFD60A!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav) [aria-pressed="true"],body.a11y-hc :is(.a11y-z,header,footer,nav) [aria-pressed="true"] *,body.a11y-hc :is(.a11y-z,header,footer,nav) [aria-current],body.a11y-hc :is(.a11y-z,header,footer,nav) [aria-current] *{background-color:#FFD60A!important;color:#000!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav) ::placeholder{color:#ccc!important}
+body.a11y-hc :focus-visible{outline:3px solid #FFD60A!important;outline-offset:2px}
+body.a11y-hc svg{color:currentColor}
 
-/* 3. Уншихад хялбар бичиг */
-body.a11y-rd main,body.a11y-rd main *{font-family:Verdana,Tahoma,"Noto Sans",Arial,sans-serif!important;font-style:normal!important;letter-spacing:.04em!important;word-spacing:.14em!important}
-body.a11y-rd main p,body.a11y-rd main li,body.a11y-rd main small,body.a11y-rd main span,body.a11y-rd main b,body.a11y-rd main div{line-height:1.8!important}
-body.a11y-rd main p,body.a11y-rd main li{max-width:70ch}
+/* 3. Уншихад хялбар бичиг — WCAG 1.4.12: мөр 1.5×, догол 2×, үсэг 0.12em, үг 0.16em */
+body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)),body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *{font-family:Verdana,Tahoma,"Noto Sans",Arial,sans-serif!important;font-style:normal!important;letter-spacing:.12em!important;word-spacing:.16em!important;text-align:left}
+body.a11y-rd .a11y-z :is(p,li,dd,td,small,span,label,b,strong,div),body.a11y-zb :is(p,li,dd,td,small,span,label,b,strong,div){line-height:1.5!important}
+body.a11y-rd .a11y-z p,body.a11y-zb p{margin-bottom:2em!important;max-width:70ch}
+body.a11y-rd .a11y-z :is(h1,h2,h3){letter-spacing:.06em!important}
 
-/* 4. Хөдөлгөөн зогсоох */
+/* 4. Унших шугам */
+.a11y-rul{position:fixed;left:0;right:0;height:44px;z-index:9989;pointer-events:none;background:rgba(255,214,10,.22);border-top:3px solid #1265E8;border-bottom:3px solid #1265E8;box-shadow:0 0 0 100vmax rgba(0,0,0,.28)}
+
+/* 5. Хөдөлгөөн зогсоох — WCAG 2.3.3; утас/компьютерт «хөдөлгөөн багасгах» асаалттай бол автоматаар */
 body.a11y-mo *,body.a11y-mo *::before,body.a11y-mo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){.a11y-panel,.a11y-btn,.a11y-rul{transition:none!important;animation:none!important}}
 
-/* 5. Холбоос, товч тодруулах */
-body.a11y-lk main a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
-body.a11y-lk main a,body.a11y-lk main button,body.a11y-lk main [role="button"]{outline:2px solid #1265E8;outline-offset:2px;min-height:48px}
-body.a11y-lk main :focus-visible{outline:4px solid #FFB020!important;outline-offset:3px}
+/* 6. Том товч, тод холбоос — WCAG 2.5.5 (≥44px), 1.4.1 (холбоос зөвхөн өнгөөр ялгагдахгүй) */
+body.a11y-lk :is(.a11y-z,header,footer,nav) a:not([class*="btn"]):not([role="button"]){text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
+body.a11y-lk :is(.a11y-z,header,footer,nav) :is(a,button,[role="button"],select,input[type="checkbox"],input[type="radio"]){min-height:44px;min-width:44px}
+body.a11y-lk :is(.a11y-z,header,footer,nav) :is(button,[role="button"]){outline:2px solid #1265E8;outline-offset:2px}
+body.a11y-lk :focus-visible{outline:4px solid #FFB020!important;outline-offset:3px}
 
-/* 6. Англи бичгийг сонсох */
-body.a11y-tts main [lang^="en"]{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:4px}
-body.a11y-tts main [lang^="en"]:hover{background:rgba(18,101,232,.08)}
+/* 7. Том заагч */
+body.a11y-cur,body.a11y-cur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M4 3l0 34 9-8 6 13 6-3-6-13 12 0z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto!important}
+body.a11y-cur :is(a,button,[role="button"],label,select,summary),body.a11y-cur :is(a,button,[role="button"],label,select,summary) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M4 3l0 34 9-8 6 13 6-3-6-13 12 0z' fill='%231265E8' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,pointer!important}
+
+/* 8. Англи бичгийг сонсох */
+body.a11y-tts [lang^="en"]{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:4px}
+body.a11y-tts [lang^="en"]:hover{background:rgba(18,101,232,.08)}

@@ -281,7 +281,7 @@ body.hv3{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,
 .hv-gt{display:flex;align-items:center;gap:10px;font:700 18px/1.3 Inter,system-ui,sans-serif;color:var(--blue);margin:0 0 14px}
 .hv-gt span{color:var(--blue)}.hv-gt svg{width:34px;height:34px}
 .hv5 .hv-fq .hv-faq summary{min-height:50px;font-size:16.5px;padding:10px 16px}
-.hv5 .hv-fq .hv-faq summary::after{content:"";width:9px;height:9px;border-radius:0;background:none;border-right:2px solid #64748B;border-bottom:2px solid #64748B;transform:rotate(45deg);margin-right:6px}
+.hv5 .hv-fq .hv-faq summary::after{content:"";width:9px;height:9px;border-radius:0;background:none;border-right:2px solid #5B6B82;border-bottom:2px solid #5B6B82;transform:rotate(45deg);margin-right:6px}
 .hv5 .hv-fq .hv-faq details[open]>summary::after{transform:rotate(-135deg)}
 .hv5 .hv-fq .hv-more>summary::after{display:none}
 .hv5 .hv-fq .hv-faq details{margin-bottom:8px;border-radius:12px}

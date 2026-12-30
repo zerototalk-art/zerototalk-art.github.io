@@ -1,56 +1,119 @@
-/* a11y.js — «Хүртээмж» самбар (2026-12-30, эзэн «zuvhun neg hicheel deer hiiged uz»): одоогоор зөвхөн lesson2.html.
-   Тохиргоо энэ төхөөрөмжид хадгалагдана (ztt:a11y). Сайтын бусад скрипт, өгөгдөлд хүрэхгүй. ES5. */
+/* a11y.js — «Хүртээмж» самбар (2026-12-30). Бүх хэрэглэгчийн хуудсанд нэг товч, нэг байрлал; тохиргоо ztt:a11y-д хадгалагдаж бүх хуудсанд үйлчилнэ.
+   Стандарт: WCAG 2.2 — 1.4.4 үсэг 200% хүртэл, 1.4.6 ялгаралт ≥7:1, 1.4.12 бичгийн зай, 2.3.3 хөдөлгөөн, 2.4.7 сонголтын хүрээ, 2.5.5 товч ≥44px.
+   Сайтын бусад скрипт, өгөгдөлд хүрэхгүй. ES5. */
 (function (g) {
   'use strict';
   var doc = g.document, KEY = 'ztt:a11y', S = {};
   try { S = JSON.parse(g.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
   function save() { try { g.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var SET = ['hc', 'rd', 'mo', 'lk', 'cur', 'rul', 'tts'];
   var OPTS = [
-    ['fs', 'Үсэг томруулах', 'Бичиг, товчийг томруулна (3 шат)'],
+    ['fs', 'Үсэг томруулах', 'Дарах бүрд томорно: 125%, 150%, 200%'],
     ['hc', 'Өндөр ялгаралт', 'Хар дэвсгэр дээр тод цагаан, шар бичиг'],
-    ['rd', 'Уншихад хялбар бичиг', 'Мөр, үсгийн зай өргөн, энгийн үсэг'],
-    ['mo', 'Хөдөлгөөн зогсоох', 'Хөдөлгөөнт зүйлсийг зогсооно'],
-    ['lk', 'Холбоос, товч тодруулах', 'Товч, холбоос том хүрээтэй'],
-    ['tts', 'Англи бичгийг сонсох', 'Англи бичиг дээр дарахад уншина']
+    ['rd', 'Уншихад хялбар бичиг', 'Мөр, үг, үсгийн зай өргөн, энгийн үсэг'],
+    ['rul', 'Унших шугам', 'Уншиж буй мөрийг тодруулж харуулна'],
+    ['mo', 'Хөдөлгөөн зогсоох', 'Хөдөлгөөнт, анивчдаг зүйлсийг зогсооно'],
+    ['lk', 'Том товч, тод холбоос', 'Товчийг томруулж, холбоосыг тодруулна'],
+    ['cur', 'Том заагч', 'Компьютерийн хулганы заагчийг томруулна'],
+    ['tts', 'Англи бичгийг сонсох', 'Англи үг, өгүүлбэр дээр дарахад уншина']
   ];
+  var PROF = [
+    ['kid', '🧒', 'Хүүхэд', { fs: 1, lk: 1, tts: 1 }],
+    ['old', '👵', 'Ахмад настан', { fs: 2, lk: 1, rd: 1, cur: 1 }],
+    ['eye', '👓', 'Хараа сул', { fs: 3, hc: 1, lk: 1, cur: 1 }],
+    ['dys', '📖', 'Уншихад бэрхшээлтэй', { rd: 1, rul: 1, tts: 1 }],
+    ['adhd', '🎯', 'Анхаарал төвлөрөхөд бэрх', { mo: 1, rul: 1 }],
+    ['mot', '✋', 'Гар хөдлөхөд бэрх', { lk: 1, cur: 1, mo: 1 }]
+  ];
+  var PCT = ['', '125%', '150%', '200%'];
+  function zoneEl() { return doc.querySelector('main') || doc.body; }
   function apply() {
     var b = doc.body; if (!b) return;
+    var z = zoneEl(); if (z && z !== b) z.classList.add('a11y-z'); else b.classList.add('a11y-zb');
     b.classList.remove('a11y-fs1', 'a11y-fs2', 'a11y-fs3');
     if (S.fs) b.classList.add('a11y-fs' + S.fs);
-    ['hc', 'rd', 'mo', 'lk', 'tts'].forEach(function (k) { b.classList.toggle('a11y-' + k, !!S[k]); });
+    SET.forEach(function (k) { b.classList.toggle('a11y-' + k, !!S[k]); });
     var bs = doc.querySelectorAll('.a11y-opt');
     for (var i = 0; i < bs.length; i++) {
-      var k = bs[i].getAttribute('data-k'), on = k === 'fs' ? !!S.fs : !!S[k];
+      var k = bs[i].getAttribute('data-k'), on = !!S[k];
       bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      var st = bs[i].querySelector('.a11y-st'); if (st) st.textContent = k === 'fs' ? (S.fs ? S.fs + '-р шат' : 'Унтраастай') : (on ? 'Асаалттай' : 'Унтраастай');
+      var st = bs[i].querySelector('.a11y-st');
+      if (st) st.textContent = k === 'fs' ? (S.fs ? PCT[S.fs] : 'Унтраастай') : (on ? 'Асаалттай' : 'Унтраастай');
     }
+    var ps = doc.querySelectorAll('.a11y-pf');
+    for (var j = 0; j < ps.length; j++) ps[j].setAttribute('aria-pressed', ps[j].getAttribute('data-p') === S.p ? 'true' : 'false');
+    var any = !!S.fs; SET.forEach(function (k) { if (S[k]) any = true; });
+    var btn = doc.getElementById('a11y-btn'); if (btn) btn.classList.toggle('a11y-on', any);
+    if (!S.rul && rul) rul.style.display = 'none';
   }
-  var IC = '<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14M12 14l-3 6.5M12 14l3 6.5"/></svg>';
+  var IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14M12 14l-3 6.5M12 14l3 6.5"/></svg>';
+  var btn, p, rul;
   function build() {
     if (doc.getElementById('a11y-btn')) return;
-    var btn = doc.createElement('button');
+    btn = doc.createElement('button');
     btn.type = 'button'; btn.id = 'a11y-btn'; btn.className = 'a11y-btn';
-    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-controls', 'a11y-panel'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'a11y-panel'); btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = IC + '<span>Хүртээмж</span>';
-    var p = doc.createElement('div');
+    p = doc.createElement('div');
     p.id = 'a11y-panel'; p.className = 'a11y-panel'; p.hidden = true;
-    p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'false'); p.setAttribute('aria-labelledby', 'a11y-h');
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'a11y-h');
     p.innerHTML = '<div class="a11y-top"><h2 id="a11y-h">Хүртээмж</h2><button type="button" class="a11y-x" aria-label="Хаах">✕</button></div>' +
-      '<p class="a11y-sub">Өөрт тохирохыг сонгоорой. Тохиргоо энэ төхөөрөмжид хадгалагдана.</p>' +
+      '<p class="a11y-sub">Тохиргоо энэ төхөөрөмжид хадгалагдаж, бүх хуудсанд үйлчилнэ.</p>' +
+      '<h3 class="a11y-h3">Хэнд тохируулах вэ?</h3><div class="a11y-pfs">' +
+      PROF.map(function (o) { return '<button type="button" class="a11y-pf" data-p="' + o[0] + '" aria-pressed="false"><span class="a11y-em" aria-hidden="true">' + o[1] + '</span>' + o[2] + '</button>'; }).join('') +
+      '</div><h3 class="a11y-h3">Нэг нэгээр нь тохируулах</h3>' +
       OPTS.map(function (o) { return '<button type="button" class="a11y-opt" data-k="' + o[0] + '" aria-pressed="false"><b>' + o[1] + '</b><small>' + o[2] + '</small><span class="a11y-st"></span></button>'; }).join('') +
+      '<p class="a11y-note"><b>Сонсголын бэрхшээлтэй бол:</b> бичлэгүүд хадмал бичигтэй, Криста хэлсэн бүхнээ бичгээр давхар харуулна.</p>' +
       '<button type="button" class="a11y-reset">Бүгдийг анхны байдалд нь</button>';
-    doc.body.appendChild(btn); doc.body.appendChild(p);
-    function open(v) { p.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { var f = p.querySelector('.a11y-opt'); if (f) f.focus(); } else btn.focus(); }
+    rul = doc.createElement('div'); rul.className = 'a11y-rul'; rul.setAttribute('aria-hidden', 'true'); rul.style.display = 'none';
+    doc.body.appendChild(btn); doc.body.appendChild(p); doc.body.appendChild(rul);
+    function open(v) { p.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); place(); if (v) { var f = p.querySelector('.a11y-pf'); if (f) f.focus(); } else btn.focus(); }
     btn.addEventListener('click', function () { open(p.hidden); });
+    g.ZTTa11y = { open: function () { open(true); } };
+    doc.addEventListener('click', function (e) { var o = e.target.closest && e.target.closest('[data-a11y-open]'); if (o) { e.preventDefault(); open(true); } });
     p.querySelector('.a11y-x').addEventListener('click', function () { open(false); });
-    p.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) open(false); });
     p.addEventListener('click', function (e) {
-      var o = e.target.closest && e.target.closest('.a11y-opt');
-      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = !S[k]; save(); apply(); if (k === 'tts' && S.tts) say('Tap any English text to hear it.'); return; }
-      if (e.target.closest && e.target.closest('.a11y-reset')) { S = {}; save(); apply(); }
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      var pf = t.closest('.a11y-pf');
+      if (pf) {
+        var key = pf.getAttribute('data-p');
+        if (S.p === key) { S = {}; }
+        else { for (var i = 0; i < PROF.length; i++) if (PROF[i][0] === key) { S = JSON.parse(JSON.stringify(PROF[i][3])); S.p = key; } }
+        save(); apply(); if (S.tts) say('Tap any English text to hear it.'); return;
+      }
+      var o = t.closest('.a11y-opt');
+      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'tts' && S.tts) say('Tap any English text to hear it.'); return; }
+      if (t.closest('.a11y-reset')) { S = {}; save(); apply(); }
     });
-    apply();
+    apply(); place();
+    setTimeout(place, 900); setTimeout(place, 2600);
   }
+  /* Товчийг хуудасны доод талын тогтмол самбар (ярианы мөр, цэс)-ын дээр байрлуулна */
+  var pt = 0;
+  function place() {
+    if (!btn) return;
+    var vh = g.innerHeight, off = 0, all = doc.body.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i]; if (el === btn || el === p || el === rul || p.contains(el)) continue;
+      var cs = g.getComputedStyle(el); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.height < vh * 0.5 && r.bottom >= vh - 4 && r.left < 190 && r.right > 0) off = Math.max(off, vh - r.top);
+    }
+    btn.style.bottom = (off + 16) + 'px';
+    p.style.bottom = (off + 76) + 'px';
+    p.style.maxHeight = Math.max(220, vh - off - 76 - 12) + 'px';
+  }
+  function soon() { clearTimeout(pt); pt = setTimeout(place, 200); }
+  g.addEventListener('resize', soon);
+  g.addEventListener('scroll', soon, { passive: true });
+  doc.addEventListener('click', function (e) { if (btn && e.target.closest && !e.target.closest('#a11y-panel,#a11y-btn')) soon(); }, true);
+  /* Унших шугам: заагч эсвэл хуруу байгаа мөрийг тодруулна */
+  function mv(y) { if (!S.rul || !rul) return; rul.style.display = 'block'; rul.style.top = Math.max(0, y - 22) + 'px'; }
+  doc.addEventListener('mousemove', function (e) { mv(e.clientY); }, { passive: true });
+  doc.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
+  doc.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
   /* Англи бичгийг сонсох: lang="en" элемент дээр дарахад уншина (товч, холбоосны үйлдлийг саатуулахгүй) */
   function say(t) {
     try { if (!g.speechSynthesis || !t) return; g.speechSynthesis.cancel(); var u = new g.SpeechSynthesisUtterance(String(t).slice(0, 400)); u.lang = 'en-US'; u.rate = 0.9; g.speechSynthesis.speak(u); } catch (e) {}
@@ -59,7 +122,31 @@
     if (!S.tts || !e.target.closest) return;
     if (e.target.closest('#a11y-panel,#a11y-btn')) return;
     var el = e.target.closest('[lang^="en"]');
-    if (el && !el.closest('button,a,input,textarea,select')) say(el.textContent.trim());
+    if (el && !el.closest('button,a,input,textarea,select,[role="button"]')) say(el.textContent.trim());
   }, true);
+  /* WCAG 2.5.3: дэлгэц уншигчийн нэр харагдаж буй бичгийг агуулна (лого «0» тэмдгийг нуух, хичээлийн товчны нэрийг харагдах бичгээр) */
+  function norm(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function fixLabels() {
+    var els = doc.querySelectorAll('a[aria-label],button[aria-label],[role="button"][aria-label]');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i]; if (e.closest('#a11y-panel,#a11y-btn')) continue;
+      var lab = e.getAttribute('aria-label'), vis = norm(e.innerText);
+      if (!vis || vis.length < 3 || norm(lab).indexOf(vis) >= 0) continue;
+      var m = /^0\s+(zero to talk.*)$/.exec(vis);
+      if (m) {
+        var kids = e.querySelectorAll('*');
+        for (var k = 0; k < kids.length; k++) if (!kids[k].children.length && norm(kids[k].textContent) === '0') kids[k].setAttribute('aria-hidden', 'true');
+        if (norm(lab).indexOf(m[1]) < 0) e.setAttribute('aria-label', e.innerText.replace(/^\s*0\s+/, '').replace(/\s+/g, ' ').trim() + ', нүүр хуудас');
+        continue;
+      }
+      if (!e.matches('.l2-li,.s7-try')) continue;
+      var txt = e.innerText.replace(/\s+/g, ' ').trim();
+      e.setAttribute('aria-label', (/^Хичээл\s/.test(lab) && /^[0-9ДD]/.test(txt) ? 'Хичээл ' : '') + txt);
+    }
+  }
+  var ft = 0;
+  function soonLabels() { clearTimeout(ft); ft = setTimeout(fixLabels, 300); }
+  function watch() { fixLabels(); try { new g.MutationObserver(soonLabels).observe(doc.body, { childList: true, subtree: true }); } catch (e) {} }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watch); else watch();
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', build); else build();
 })(window);

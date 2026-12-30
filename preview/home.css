@@ -204,3 +204,13 @@ html body .hv-nav>a[href="tutor.html"]::before,html body .hv-mp>a:not(.hv-login)
 html body .hv-nav>a[href="learn.html"]::before,html body .hv-mp>a:not(.hv-login)[href="learn.html"]::before,html body .ds-nav>a[href="learn.html"]::before,html body .zt-menu li>a[href="learn.html"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231265E8%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%223.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%223.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%222%22/%3E%3Crect%20x%3D%223.5%22%20y%3D%2213.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%2213.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%222%22/%3E%3C/svg%3E")}
 html body .hv-nav>a[href="member.html"]::before,html body .hv-mp>a:not(.hv-login)[href="member.html"]::before,html body .ds-nav>a[href="member.html"]::before,html body .zt-menu li>a[href="member.html"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231265E8%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M4%2021a8%208%200%200116%200%22/%3E%3C/svg%3E")}
 @media (max-width:900px){html body .hv-mp>a:not(.hv-login),html body .zt-menu li>a{display:flex!important;gap:12px}html body .hv-mp>a:not(.hv-login)::before,html body .zt-menu li>a::before{width:24px;height:24px;background-size:24px}}
+
+/* 2026-12-30 хүртээмж: 6 давуу тал, хүртээмжийн тэмдэг */
+.pg-home .hm-why6 li:last-child{grid-column:auto}
+@media (min-width:960px){.pg-home .hm-why5.hm-why6{grid-template-columns:repeat(6,1fr)}}
+.pg-home .hm-a11y,.pg-home .hm-a11y-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.pg-home .hm-a11y{margin-top:14px;white-space:nowrap;border:2px solid #fff;background:transparent;color:#fff}
+.pg-home .hm-a11y:hover{background:rgba(255,255,255,.12)}
+.pg-home .hm-a11y-open{border:1.5px solid var(--hm-blue,#1265E8);background:#fff;color:var(--hm-blue,#1265E8)}
+.pg-home .hm-a11y svg,.pg-home .hm-a11y-open svg{width:22px;height:22px;flex:none}
+.pg-home .hm-a11y:focus-visible,.pg-home .hm-a11y-open:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}
