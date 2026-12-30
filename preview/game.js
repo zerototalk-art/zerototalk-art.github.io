@@ -467,7 +467,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     review: ['Мартахаасаа өмнө давтъя', function (n) { return 'Давтах хугацаа нь болсон ' + n + ' үг, өгүүлбэр · одоо давтвал удаан хугацаанд мартахгүй'; }]
   };
   function ctaVal(k, n) { return CTA[k] ? CTA[k][1](n) : ''; }
-  var CH_NOUN = { race: 'үгсээр', match: 'үгсээр', spell: 'үгсээр', listen: 'үгсээр', sent: 'өгүүлбэрүүдээр', quiz: 'асуултуудаар' };
+  var CH_NOUN = { race: 'үгсээр', match: 'үгсээр', spell: 'үгсээр', listen: 'үгсээр', sent: 'өгүүлбэрүүдээр', quiz: 'асуултуудаар', fix: 'өгүүлбэрүүдээр', reply: 'асуултуудаар' };
   // Шат ахих тусам нээгдэх хувилбар (design S7)
   var UNLOCK = { match: [3, 'Нэмэлт тойрог: зэрэг 3 болоход нээгдэнэ — сүүлийн тойрогт англи үгийг сонсож хослуулна.'], listen: [5, 'Хүнд хувилбар: зэрэг 5 болоход нээгдэнэ — зөвхөн дуудлага төстэй үгсээс сонгоно.'] };   // site7: тоглоом бүхэлдээ биш, нэмэлт хэсэг л түгжээтэй
   function lv() { return C.level(num(sget('xp', 0))).lv; }
@@ -804,9 +804,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       G.idx = C.encIdx(idxOf(QZ, qs));
       qs.forEach(function (q) { tasks.push({ t: 'quiz', q: q }); });
     } else if (kind === 'fix' || kind === 'reply') {   // game_modes v1
-      var GL = (kind === 'fix' ? DATA.fix : DATA.reply) || [], gk = function (x) { return kind.charAt(0) + ':' + x.id; };
+      var GA = (kind === 'fix' ? DATA.fix : DATA.reply) || [], GL = GA, gk = function (x) { return kind.charAt(0) + ':' + x.id; };
       if (kind === 'reply' && !SOUND) GL = GL.filter(function (x) { return x.ctx || x.say; });
-      pickIdx(GL, gk, Math.min(C.ROUNDS, GL.length), rnd).forEach(function (x) { tasks.push({ t: kind, x: x, key: gk(x) }); });
+      // 12-30: найзын урилгаар яг ижил асуултууд (индекс нь бүтэн жагсаалтаар, дуугүй үед тохирохгүйг хасна)
+      var gi = ch ? fromIdx(GA, ch.i) : null;
+      if (gi) gi = gi.filter(function (x) { return x && GL.indexOf(x) >= 0; });
+      if (!gi || !gi.length) gi = ch ? C.shuffle(GL, rnd).slice(0, Math.min(C.ROUNDS, GL.length)) : pickIdx(GL, gk, Math.min(C.ROUNDS, GL.length), rnd);
+      G.idx = C.encIdx(idxOf(GA, gi));
+      gi.forEach(function (x) { tasks.push({ t: kind, x: x, key: gk(x) }); });
     } else if (kind === 'review') {
       var m = ltMap(), d = today(), due = [];
       W.forEach(function (w) { if (C.ltIsDue(m[wKey(w)], d)) due.push({ k: wKey(w), w: w, e: m[wKey(w)] }); });
@@ -1575,6 +1580,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       upd(); homeTimer = setInterval(upd, 1000);
     }
     if (canCh) { shareBlock(g); nx.appendChild(shareBox); }
+    else if (k !== 'daily' && !pre()) {   // 12-30 эзэн: бүх тоглоомд найзаа урих холбоос (оноогоор уралддаггүй «Хэлээд үз», «Давтах» г.м.)
+      nx.appendChild(btn('gm-btn coral', 'Найзаа тоглоомд урих', function () { inviteGame(k); }));
+      val('Найздаа холбоос илгээж, хамтдаа англиар тоглоцгоо.');
+    }
     var LL = h('a', 'gm-btn sec', ctaLabel(cta)); LL.href = cta.href; LL.onclick = function () { stat('game_cta', { form: k, to: 'lesson' }); };
     nx.appendChild(LL); val(ctaText(cta));
     var r5 = d5Rec(today());
@@ -1625,6 +1634,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       try { navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.'); }); return; } catch (e) {}
     }
     copy(text, 'Дүнг хууллаа. Фэйсбүүк эсвэл Мессенжер дотор буулгаарай.');
+  }
+  function inviteGame(k) {
+    var url = GAME_URL + (LVG && LVG !== 'a1' ? '?lv=' + LVG : '');
+    var text = 'Би Zero to Talk сайтын «' + (TITLE[k] || 'англи хэлний') + '» тоглоомыг тоглолоо. Хамтдаа англиар тоглоцгооё!';
+    stat('game_share', { form: k, how: 'invite' });
+    if (window.ZTTShare) { window.ZTTShare.open({ text: text, url: url, src: 'game' }); return; }
+    if (navigator.share) { try { navigator.share({ title: 'Zero to Talk', text: text, url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text + ' ' + url, 'Холбоосыг хууллаа. Мессенжер ашиглан найздаа илгээгээрэй.'); }); } catch (e) { copy(text + ' ' + url, 'Холбоосыг хууллаа.'); } return; }
+    copy(text + ' ' + url, 'Холбоосыг хууллаа. Мессенжер ашиглан найздаа илгээгээрэй.');
   }
   function chLink(g) { return C.chUrl(GAME_URL, g.kind, g.seed, g.score, sget('nick', ''), g.idx) + (g.lv === 'a2' || g.lv === 'b1' || g.lv === 'b2' ? '&lv=' + g.lv : ''); }   // game_a2 v1
   function card(g) {

@@ -54,7 +54,7 @@
     if (!S.rul && rul) rul.style.display = 'none';
   }
   var IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14M12 14l-3 6.5M12 14l3 6.5"/></svg>';
-  var btn, p, rul, kbDone = false;
+  var btn, p, rul, kbDone = false, SUB0 = 'Тохиргоо энэ төхөөрөмжид хадгалагдаж, бүх хуудсанд үйлчилнэ.';
   /* Сонсголгүй горим: Кристатай ярихад бичих мөрийг нээж өгнө (нэг удаа) */
   function kbOpen() {
     if (kbDone || !S.deaf) return;
@@ -71,7 +71,7 @@
     p.id = 'a11y-panel'; p.className = 'a11y-panel'; p.hidden = true;
     p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'a11y-h');
     p.innerHTML = '<div class="a11y-top"><h2 id="a11y-h">Хүртээмж</h2><button type="button" class="a11y-x" aria-label="Хаах">✕</button></div>' +
-      '<p class="a11y-sub">Тохиргоо энэ төхөөрөмжид хадгалагдаж, бүх хуудсанд үйлчилнэ.</p>' +
+      '<p class="a11y-sub">' + SUB0 + '</p>' +
       '<h3 class="a11y-h3">Хэнд тохируулах вэ?</h3><div class="a11y-pfs">' +
       PROF.map(function (o) { return '<button type="button" class="a11y-pf" data-p="' + o[0] + '" aria-pressed="false"><span class="a11y-em" aria-hidden="true">' + o[1] + '</span>' + o[2] + '</button>'; }).join('') +
       '</div><h3 class="a11y-h3">Нэг нэгээр нь тохируулах</h3>' +
@@ -99,7 +99,14 @@
       }
       var o = t.closest('.a11y-opt');
       if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'deaf') deafChanged(); if (k === 'tts' && S.tts) { say('Tap any English text to hear it.'); noEnHint(); } return; }
-      if (t.closest('.a11y-reset')) { S = {}; save(); apply(); }
+      if (t.closest('.a11y-reset')) {   // 12-30: бүрэн буцаах — сонсголгүй горимын хичээлийн тохиргоо, тайлбар бичиг, шугам, дуу
+        var wasD = !!S.deaf; S = {}; save(); apply();
+        try { g.sessionStorage.removeItem('ztt:l2:nomic'); } catch (e) {}
+        try { if (g.speechSynthesis) g.speechSynthesis.cancel(); } catch (e) {}
+        if (rul) rul.style.display = 'none';
+        var sb = p.querySelector('.a11y-sub'); if (sb) sb.textContent = SUB0; hintShown = false;
+        if (wasD) deafChanged();
+      }
     });
     apply(); place();
     setTimeout(place, 900); setTimeout(place, 2600);
