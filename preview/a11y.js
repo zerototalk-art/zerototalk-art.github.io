@@ -153,7 +153,7 @@
   /* Унших шугам: заагч эсвэл хуруу байгаа мөрийг тодруулна */
   /* Унших шугам: хулганыг дагана; утсанд мөр дээр товшиход тэнд гарна (гүйлгэхэд саад болохгүй) */
   var ry = -1, rq = 0;
-  function mv(y) { if (!S.rul || !rul) return; ry = y; if (rq) return; rq = g.requestAnimationFrame(function () { rq = 0; rul.style.display = 'block'; rul.style.transform = 'translateY(' + Math.max(0, ry - 22) + 'px)'; }); }
+  function mv(y) { if (!S.rul || !rul) return; ry = y; if (rq) return; rq = g.requestAnimationFrame(function () { rq = 0; if (!S.rul) { rul.style.display = 'none'; return; } rul.style.display = 'block'; rul.style.transform = 'translateY(' + Math.max(0, ry - 22) + 'px)'; }); }
   doc.addEventListener('mousemove', function (e) { mv(e.clientY); }, { passive: true });
   doc.addEventListener('click', function (e) { if (e.clientY) mv(e.clientY); }, { passive: true });
   /* Англи бичгийг сонсох: lang="en" элемент дээр дарахад уншина (товч, холбоосны үйлдлийг саатуулахгүй) */
