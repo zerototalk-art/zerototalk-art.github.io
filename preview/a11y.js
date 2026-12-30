@@ -48,7 +48,7 @@
     var ps = doc.querySelectorAll('.a11y-pf');
     for (var j = 0; j < ps.length; j++) ps[j].setAttribute('aria-pressed', ps[j].getAttribute('data-p') === S.p ? 'true' : 'false');
     var bn = doc.querySelector('.a11y-blindn'); if (bn) bn.hidden = S.p !== 'blind';
-    if (S.deaf) { try { g.sessionStorage.setItem('ztt:l2:nomic', '1'); } catch (e) {} kbOpen(); }
+    if (S.deaf) { try { g.sessionStorage.setItem('ztt:l2:nomic', '1'); } catch (e) {} kbOpen(); deafFix(); }
     var any = !!S.fs; SET.forEach(function (k) { if (S[k]) any = true; });
     var btn = doc.getElementById('a11y-btn'); if (btn) btn.classList.toggle('a11y-on', any);
     if (!S.rul && rul) rul.style.display = 'none';
@@ -159,8 +159,27 @@
       if (!g.speechSynthesis || !t) return;
       var ss = g.speechSynthesis; if (ss.speaking || ss.pending) ss.cancel();
       var u = new g.SpeechSynthesisUtterance(String(t).slice(0, 400)); u.lang = 'en-US'; u.rate = 0.9; if (enVoice) u.voice = enVoice;
-      setTimeout(function () { ss.speak(u); }, 60);
+      var started = false; u.onstart = function () { started = true; };
+      ss.speak(u);   // iPhone: товшилтын үйлдэл дотор шууд дуудна (хойшлуулбал дуугардаггүй)
+      if (ss.paused) ss.resume();
+      setTimeout(function () { if (!started && !ss.speaking) toast('Дуу гарахгүй байвал утасныхаа дууг нэмж, дуугүй (silent) горимыг унтраагаарай.'); }, 1500);
     } catch (e) {}
+  }
+  var tt = 0;
+  function toast(m) {
+    var n = doc.getElementById('a11y-toast');
+    if (!n) { n = doc.createElement('div'); n.id = 'a11y-toast'; n.className = 'a11y-toast'; n.setAttribute('role', 'status'); doc.body.appendChild(n); }
+    n.textContent = m; n.hidden = false; clearTimeout(tt); tt = setTimeout(function () { n.hidden = true; }, 5000);
+  }
+  /* Сонсголгүй горим: хичээлийн «🗣 Одоо та хэлээрэй»-г уншаад үргэлжлүүлэх заавраар солино */
+  function deafFix() {
+    if (!S.deaf) return;
+    var cs = doc.querySelectorAll('.l2-cue:not([data-a11yd])');
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i]; c.setAttribute('data-a11yd', '1');
+      for (var j = 0; j < c.childNodes.length; j++) { var n = c.childNodes[j]; if (n.nodeType === 3 && /Одоо та хэлээрэй/.test(n.nodeValue)) n.nodeValue = ' Уншаад дараагийнх руу шилжээрэй '; }
+      var em = c.querySelector('span[aria-hidden="true"]'); if (em && /🗣/.test(em.textContent)) em.textContent = '👀';
+    }
   }
   /* Ямар бичгийг уншихыг олох: lang="en" тэмдэгтэй, эсвэл кирилл үсэггүй, латин үгтэй жижиг бичиг (хичээл, дүрэм, унших, Кристагийн хариулт) */
   function enOf(t) {
@@ -188,7 +207,13 @@
     if (!S.tts || !e.target.closest) return;
     if (e.target.closest('#a11y-panel,#a11y-btn')) return;
     if (e.target.closest('button,a,input,textarea,select,label,summary,[role="button"]')) return;
-    var tx = enOf(e.target); if (tx) say(tx);
+    var tx = enOf(e.target); if (!tx) return;
+    /* Хичээлд тухайн үгийн жинхэнэ дуу бичлэгтэй «Сонсох» товч байвал түүнийг тоглуулна (утасны дуугүй горимд ч дуугардаг) */
+    var row = e.target.closest('.l2-item,.l2-ph,.l2-line,li,tr');
+    var pb = row && row.querySelector('button[aria-label^="Сонсох"],button[data-a="play"],button[data-a="say"]');
+    if (pb && pb.offsetParent) { pb.click(); return; }
+    if (!g.speechSynthesis) { toast('Энэ хөтөч дуугаар уншиж чаддаггүй. Сайтыг Safari эсвэл Chrome-оор нээгээрэй.'); return; }
+    say(tx);
   }, true);
   /* WCAG 2.5.3: дэлгэц уншигчийн нэр харагдаж буй бичгийг агуулна (лого «0» тэмдгийг нуух, хичээлийн товчны нэрийг харагдах бичгээр) */
   function norm(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -212,7 +237,7 @@
     }
   }
   var ft = 0;
-  function soonLabels() { clearTimeout(ft); ft = setTimeout(function () { fixLabels(); kbOpen(); }, 1000); }
+  function soonLabels() { clearTimeout(ft); ft = setTimeout(function () { fixLabels(); kbOpen(); }, 1000); deafFix(); }
   function watch() { fixLabels(); try { new g.MutationObserver(soonLabels).observe(doc.body, { childList: true, subtree: true }); } catch (e) {} }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watch); else watch();
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', build); else build();
