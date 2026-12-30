@@ -81,22 +81,13 @@
     if (!tester() || doc.getElementById('fb4-float') || /shalgagch\.html$/.test(location.pathname)) return;
     // 12-24 (эзний бичлэг): хичээлийн хуудсанд хөвөгч товч «Дараах»-ыг халхалдаг байв → алхам бүрт «⚑ Алдаа, санал хэлэх» бий тул
     // энд хөвөгч товч гаргахгүй, зөвхөн хичээлийн дээр урсгал доторх жижиг «☰ Даалгавар руу буцах» холбоос нэмнэ
-    var l2 = doc.getElementById('l2');
-    if (l2) {
-      if (doc.getElementById('fb4-top')) return;
-      var tp = doc.createElement('a'); tp.id = 'fb4-top'; tp.href = 'shalgagch.html'; tp.textContent = '☰ Шалгагчийн даалгавар руу буцах';
-      tp.style.cssText = 'display:block;margin:6px auto 0;max-width:720px;padding:6px 14px;font-size:14px;font-weight:600;color:#1d4ed8;text-decoration:none';
-      l2.parentNode.insertBefore(tp, l2); return;
-    }
-    var f = doc.createElement('div'); f.id = 'fb4-float';
-    var b = doc.createElement('button'); b.type = 'button'; b.className = 'fb4-fab'; b.textContent = '⚑ Алдаа хэлэх';
-    var back = doc.createElement('a'); back.className = 'fb4-fab fb4-back'; back.href = 'shalgagch.html'; back.textContent = '☰ Даалгавар';
-    b.addEventListener('click', function () {
-      if (f.querySelector('.fb4')) return;
-      var p = panel(function (sent) { p.remove(); if (sent) thanks(f); });
-      f.insertBefore(p, f.firstChild);
-    });
-    f.appendChild(back); f.appendChild(b); doc.body.appendChild(f);
+    // 12-30 (эзэн: «Алдаа хэлэхийг арилга»): хөвөгч «⚑ Алдаа хэлэх» товчгүй болгосон (Хүртээмж товчтой давхцдаг).
+    // Хичээлийн алхам бүрт «⚑ Алдаа, санал хэлэх» хэвээр. Бүх хуудсанд зөвхөн дээд талд жижиг «☰ Шалгагчийн даалгавар руу буцах» холбоос.
+    var host = doc.getElementById('l2') || doc.querySelector('main');
+    if (!host || doc.getElementById('fb4-top')) return;
+    var tp = doc.createElement('a'); tp.id = 'fb4-top'; tp.href = 'shalgagch.html'; tp.textContent = '☰ Шалгагчийн даалгавар руу буцах';
+    tp.style.cssText = 'display:block;margin:6px auto 0;max-width:720px;padding:6px 14px;font-size:14px;font-weight:600;color:#1d4ed8;text-decoration:none';
+    if (host.id === 'l2') host.parentNode.insertBefore(tp, host); else host.insertBefore(tp, host.firstChild);
   }
   function tick() { try { lessonBtn(); floatBtn(); } catch (e) {} }
   g.ZTTFb4 = { tester: tester, device: device, where: where, post: post };

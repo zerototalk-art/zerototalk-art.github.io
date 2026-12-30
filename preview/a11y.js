@@ -6,7 +6,7 @@
   var doc = g.document, KEY = 'ztt:a11y', S = {};
   try { S = JSON.parse(g.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
   function save() { try { g.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  var SET = ['hc', 'rd', 'mo', 'lk', 'cur', 'rul', 'tts'];
+  var SET = ['hc', 'rd', 'mo', 'lk', 'cur', 'rul', 'tts', 'deaf'];
   var OPTS = [
     ['fs', 'Үсэг томруулах', 'Дарах бүрд томорно: 125%, 150%, 200%'],
     ['hc', 'Өндөр ялгаралт', 'Хар дэвсгэр дээр тод цагаан, шар бичиг'],
@@ -15,7 +15,8 @@
     ['mo', 'Хөдөлгөөн зогсоох', 'Хөдөлгөөнт, анивчдаг зүйлсийг зогсооно'],
     ['lk', 'Том товч, тод холбоос', 'Товчийг томруулж, холбоосыг тодруулна'],
     ['cur', 'Том заагч', 'Компьютерийн хулганы заагчийг томруулна'],
-    ['tts', 'Англи бичгийг сонсох', 'Англи үг, өгүүлбэр дээр дарахад уншина']
+    ['tts', 'Англи бичгийг сонсох', 'Англи үг, өгүүлбэр дээр дарахад уншина'],
+    ['deaf', 'Сонсголгүй горим', 'Ярих дасгалыг бичлэггүй хийж, сонсох яриаг бичвэрээр нь уншина']
   ];
   var PROF = [
     ['kid', '🧒', 'Хүүхэд', { fs: 1, lk: 1, tts: 1 }],
@@ -23,9 +24,13 @@
     ['eye', '👓', 'Хараа сул', { fs: 3, hc: 1, lk: 1, cur: 1 }],
     ['dys', '📖', 'Уншихад бэрхшээлтэй', { rd: 1, rul: 1, tts: 1 }],
     ['adhd', '🎯', 'Анхаарал төвлөрөхөд бэрх', { mo: 1, rul: 1 }],
-    ['mot', '✋', 'Гар хөдлөхөд бэрх', { lk: 1, cur: 1, mo: 1 }]
+    ['mot', '✋', 'Гар хөдлөхөд бэрх', { lk: 1, cur: 1, mo: 1 }],
+    ['deafp', '🧏', 'Сонсголын бэрхшээлтэй', { deaf: 1 }],
+    ['blind', '🦯', 'Хараагүй', {}]
   ];
   var PCT = ['', '125%', '150%', '200%'];
+  /* Дохионы хэлний танилцуулга: хүн орчуулагчаар бичүүлсэн бичлэг бэлэн болмогц хаягийг энд бичнэ (хоосон бол харагдахгүй) */
+  var SIGN_VIDEO = '';
   function zoneEl() { return doc.querySelector('main') || doc.body; }
   function apply() {
     var b = doc.body; if (!b) return;
@@ -42,12 +47,20 @@
     }
     var ps = doc.querySelectorAll('.a11y-pf');
     for (var j = 0; j < ps.length; j++) ps[j].setAttribute('aria-pressed', ps[j].getAttribute('data-p') === S.p ? 'true' : 'false');
+    var bn = doc.querySelector('.a11y-blindn'); if (bn) bn.hidden = S.p !== 'blind';
+    if (S.deaf) { try { g.sessionStorage.setItem('ztt:l2:nomic', '1'); } catch (e) {} kbOpen(); }
     var any = !!S.fs; SET.forEach(function (k) { if (S[k]) any = true; });
     var btn = doc.getElementById('a11y-btn'); if (btn) btn.classList.toggle('a11y-on', any);
     if (!S.rul && rul) rul.style.display = 'none';
   }
   var IC = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14M12 14l-3 6.5M12 14l3 6.5"/></svg>';
-  var btn, p, rul;
+  var btn, p, rul, kbDone = false;
+  /* Сонсголгүй горим: Кристатай ярихад бичих мөрийг нээж өгнө (нэг удаа) */
+  function kbOpen() {
+    if (kbDone || !S.deaf) return;
+    var kb = doc.getElementById('tu-kb'), b = doc.getElementById('tu-kbb');
+    if (kb && b && b.offsetParent && !kb.offsetParent) { kbDone = true; b.click(); }
+  }
   function build() {
     if (doc.getElementById('a11y-btn')) return;
     btn = doc.createElement('button');
@@ -63,9 +76,11 @@
       PROF.map(function (o) { return '<button type="button" class="a11y-pf" data-p="' + o[0] + '" aria-pressed="false"><span class="a11y-em" aria-hidden="true">' + o[1] + '</span>' + o[2] + '</button>'; }).join('') +
       '</div><h3 class="a11y-h3">Нэг нэгээр нь тохируулах</h3>' +
       OPTS.map(function (o) { return '<button type="button" class="a11y-opt" data-k="' + o[0] + '" aria-pressed="false"><b>' + o[1] + '</b><small>' + o[2] + '</small><span class="a11y-st"></span></button>'; }).join('') +
-      '<p class="a11y-note"><b>Сонсголын бэрхшээлтэй бол:</b> бичлэгүүд хадмал бичигтэй, Криста хэлсэн бүхнээ бичгээр давхар харуулна.</p>' +
+      '<p class="a11y-note a11y-blindn" hidden><b>Хараагүй бол:</b> утасныхаа дэлгэц уншигчийг асаагаарай — iPhone: Тохиргоо → Хүртээмж → VoiceOver; Android: Тохиргоо → Хүртээмж → TalkBack. Сайтын товч бүр нэртэй, хичээлийн алхам, «Таны ээлж» зэргийг дуугаар уншина. Кристатай дуугаар ярилцаж болно.</p>' +
+      '<p class="a11y-note"><b>Сонсголын бэрхшээлтэй бол:</b> «Сонсголгүй горим»-ыг асаагаарай. Ярих дасгалыг бичлэг хийлгүй «өөрөө шалгах» товчоор, сонсох яриаг бичвэрээр нь хийнэ. Кристатай бичгээр ярилцана, Криста хариултаа бичгээр харуулна.</p>' +
+      (SIGN_VIDEO ? '<p class="a11y-note"><b>Дохионы хэлээр:</b> <a href="' + SIGN_VIDEO + '" target="_blank" rel="noopener">сайтын танилцуулгыг үзэх</a></p>' : '') +
       '<button type="button" class="a11y-reset">Бүгдийг анхны байдалд нь</button>';
-    rul = doc.createElement('div'); rul.className = 'a11y-rul'; rul.setAttribute('aria-hidden', 'true'); rul.style.display = 'none';
+    rul = doc.createElement('div'); rul.className = 'a11y-ruler'; rul.setAttribute('aria-hidden', 'true'); rul.style.display = 'none';
     doc.body.appendChild(btn); doc.body.appendChild(p); doc.body.appendChild(rul);
     function open(v) { p.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); place(); if (v) { var f = p.querySelector('.a11y-pf'); if (f) f.focus(); } else btn.focus(); }
     btn.addEventListener('click', function () { open(p.hidden); });
@@ -77,13 +92,13 @@
       var t = e.target.closest ? e.target : null; if (!t) return;
       var pf = t.closest('.a11y-pf');
       if (pf) {
-        var key = pf.getAttribute('data-p');
+        var key = pf.getAttribute('data-p'), old = S;
         if (S.p === key) { S = {}; }
         else { for (var i = 0; i < PROF.length; i++) if (PROF[i][0] === key) { S = JSON.parse(JSON.stringify(PROF[i][3])); S.p = key; } }
-        save(); apply(); if (S.tts) say('Tap any English text to hear it.'); return;
+        var wasDeaf = !!old.deaf; save(); apply(); if (wasDeaf !== !!S.deaf) deafChanged(); if (S.tts) say('Tap any English text to hear it.'); return;
       }
       var o = t.closest('.a11y-opt');
-      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'tts' && S.tts) say('Tap any English text to hear it.'); return; }
+      if (o) { var k = o.getAttribute('data-k'); if (k === 'fs') S.fs = ((S.fs || 0) + 1) % 4; else S[k] = S[k] ? 0 : 1; delete S.p; save(); apply(); if (k === 'deaf') deafChanged(); if (k === 'tts' && S.tts) say('Tap any English text to hear it.'); return; }
       if (t.closest('.a11y-reset')) { S = {}; save(); apply(); }
     });
     apply(); place();
@@ -116,6 +131,13 @@
     btn.style.bottom = (off + 16) + 'px';
     p.style.bottom = (off + 76) + 'px';
     p.style.maxHeight = Math.max(220, vh - off - 76 - 12) + 'px';
+  }
+  function deafChanged() {
+    if (!S.deaf) { try { g.sessionStorage.removeItem('ztt:l2:nomic'); } catch (e) {} }
+    if (/lesson2\.html/.test(g.location.pathname) && doc.querySelector('.l2-h')) {
+      var n = doc.querySelector('.a11y-sub'); if (n) n.textContent = 'Хичээлд үйлчлүүлэхийн тулд хуудас шинэчлэгдэж байна…';
+      setTimeout(function () { g.location.reload(); }, 900);
+    }
   }
   function soon() { clearTimeout(pt); pt = setTimeout(place, 200); }
   g.addEventListener('resize', soon);
@@ -159,7 +181,7 @@
     }
   }
   var ft = 0;
-  function soonLabels() { clearTimeout(ft); ft = setTimeout(fixLabels, 1000); }
+  function soonLabels() { clearTimeout(ft); ft = setTimeout(function () { fixLabels(); kbOpen(); }, 1000); }
   function watch() { fixLabels(); try { new g.MutationObserver(soonLabels).observe(doc.body, { childList: true, subtree: true }); } catch (e) {} }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watch); else watch();
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', build); else build();

@@ -3,7 +3,7 @@
 .a11y-btn:hover{background:#1265E8}
 .a11y-btn.a11y-on{background:#1265E8}
 .a11y-btn:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}
-@media print{.a11y-btn,.a11y-panel,.a11y-rul{display:none!important}}
+@media print{.a11y-btn,.a11y-panel,.a11y-ruler{display:none!important}}
 .a11y-panel{position:fixed;left:14px;bottom:76px;z-index:9991;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;padding:16px;background:#fff;color:#0F1F4B;border:1px solid #D9E5FB;border-radius:20px;box-shadow:0 18px 40px rgba(16,40,89,.28);font:400 15px/1.4 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;word-spacing:normal}
 .a11y-panel[hidden]{display:none}
 .a11y-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -27,10 +27,10 @@
 .a11y-reset{width:100%;min-height:44px;border:1.5px solid #1265E8;border-radius:999px;background:#fff;color:#1265E8;font:700 14.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
 
 /* 1. Үсэг томруулах — WCAG 1.4.4 (200% хүртэл) */
-body.a11y-fs1 .a11y-z,body.a11y-fs1.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:1.25}
-body.a11y-fs2 .a11y-z,body.a11y-fs2.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:1.5}
-body.a11y-fs3 .a11y-z,body.a11y-fs3.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul){zoom:2}
-body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *:not(svg *){max-width:100%!important;min-width:0!important;overflow-wrap:break-word;box-sizing:border-box}
+body.a11y-fs1 .a11y-z,body.a11y-fs1.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler){zoom:1.25}
+body.a11y-fs2 .a11y-z,body.a11y-fs2.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler){zoom:1.5}
+body.a11y-fs3 .a11y-z,body.a11y-fs3.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler){zoom:2}
+body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler)) *:not(svg *){max-width:100%!important;min-width:0!important;overflow-wrap:break-word;box-sizing:border-box}
 body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) :is(a,button,span,b,strong,h1,h2,h3,p,label,li){white-space:normal!important}
 body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) img,body[class*="a11y-fs"] :is(.a11y-z,.a11y-zb) video{height:auto}
 /* WCAG 1.4.10: томруулсан үед хажуу тийш гүйхгүй */
@@ -38,7 +38,7 @@ html:has(body[class*="a11y-fs"]),body[class*="a11y-fs"]{overflow-x:hidden}
 
 /* 2. Өндөр ялгаралт — WCAG 1.4.6 (≥7:1): цагаан 21:1, шар #FFD60A 15:1 */
 body.a11y-hc{background:#000!important}
-body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)),body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *:not(img):not(svg):not(svg *):not(canvas):not(video):not(.a11y-btn):not(.a11y-btn *){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
+body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler)),body.a11y-hc :is(.a11y-z,header,footer,nav,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler)) *:not(img):not(svg):not(svg *):not(canvas):not(video):not(.a11y-btn):not(.a11y-btn *){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
 body.a11y-hc :is(.a11y-z,header,footer,nav) a,body.a11y-hc :is(.a11y-z,header,footer,nav) a *{color:#FFD60A!important;text-decoration:underline!important}
 body.a11y-hc :is(.a11y-z,header,footer,nav) :is(button,[role="button"],input,select,textarea){border:2px solid #FFD60A!important;color:#FFD60A!important}
 body.a11y-hc :is(.a11y-z,header,footer,nav) button *{color:#FFD60A!important}
@@ -48,17 +48,17 @@ body.a11y-hc :focus-visible{outline:3px solid #FFD60A!important;outline-offset:2
 body.a11y-hc svg{color:currentColor}
 
 /* 3. Уншихад хялбар бичиг — WCAG 1.4.12: мөр 1.5×, догол 2×, үсэг 0.12em, үг 0.16em */
-body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)),body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-rul)) *{font-family:Verdana,Tahoma,"Noto Sans",Arial,sans-serif!important;font-style:normal!important;letter-spacing:.12em!important;word-spacing:.16em!important;text-align:left}
+body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler)),body.a11y-rd :is(.a11y-z,.a11y-zb>*:not(.a11y-btn):not(.a11y-panel):not(.a11y-ruler)) *{font-family:Verdana,Tahoma,"Noto Sans",Arial,sans-serif!important;font-style:normal!important;letter-spacing:.12em!important;word-spacing:.16em!important;text-align:left}
 body.a11y-rd .a11y-z :is(p,li,dd,td,small,span,label,b,strong,div),body.a11y-zb :is(p,li,dd,td,small,span,label,b,strong,div){line-height:1.5!important}
 body.a11y-rd .a11y-z p,body.a11y-zb p{margin-bottom:2em!important;max-width:70ch}
 body.a11y-rd .a11y-z :is(h1,h2,h3){letter-spacing:.06em!important}
 
 /* 4. Унших шугам */
-.a11y-rul{position:fixed;left:0;right:0;top:0;height:44px;z-index:9989;pointer-events:none;background:rgba(255,214,10,.28);border-top:3px solid #1265E8;border-bottom:3px solid #1265E8;will-change:transform}
+.a11y-ruler{position:fixed;left:0;right:0;top:0;height:44px;z-index:9989;pointer-events:none;background:rgba(255,214,10,.28);border-top:3px solid #1265E8;border-bottom:3px solid #1265E8;will-change:transform}
 
 /* 5. Хөдөлгөөн зогсоох — WCAG 2.3.3; утас/компьютерт «хөдөлгөөн багасгах» асаалттай бол автоматаар */
 body.a11y-mo *,body.a11y-mo *::before,body.a11y-mo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-@media (prefers-reduced-motion:reduce){.a11y-panel,.a11y-btn,.a11y-rul{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.a11y-panel,.a11y-btn,.a11y-ruler{transition:none!important;animation:none!important}}
 
 /* 6. Том товч, тод холбоос — WCAG 2.5.5 (≥44px), 1.4.1 (холбоос зөвхөн өнгөөр ялгагдахгүй) */
 body.a11y-lk :is(.a11y-z,header,footer,nav) a:not([class*="btn"]):not([role="button"]){text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
@@ -73,3 +73,7 @@ body.a11y-cur :is(a,button,[role="button"],label,select,summary),body.a11y-cur :
 /* 8. Англи бичгийг сонсох */
 body.a11y-tts [lang^="en"]{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:4px}
 body.a11y-tts [lang^="en"]:hover{background:rgba(18,101,232,.08)}
+
+/* 9. Сонсголгүй горим: сонсох дасгалын бичвэрийг шууд харах боломж */
+body.a11y-deaf [data-a="gist-text"][hidden]{display:flex!important}
+.a11y-note[hidden]{display:none}
