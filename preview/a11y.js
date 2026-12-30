@@ -85,7 +85,7 @@
     function open(v) { p.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); place(); if (v) { var f = p.querySelector('.a11y-pf'); if (f) f.focus(); } else btn.focus(); }
     btn.addEventListener('click', function () { open(p.hidden); });
     g.ZTTa11y = { open: function () { open(true); } };
-    doc.addEventListener('click', function (e) { var o = e.target.closest && e.target.closest('[data-a11y-open]'); if (o) { e.preventDefault(); open(true); } });
+    doc.addEventListener('click', function (e) { var o = e.target.closest && e.target.closest('[data-a11y-open]'); if (o) { e.preventDefault(); open(true); var pk = o.getAttribute('data-a11y-p'); if (pk) { var pb = p.querySelector('.a11y-pf[data-p="' + pk + '"]'); if (pb && S.p !== pk) pb.click(); if (pb) pb.focus(); } } });
     p.querySelector('.a11y-x').addEventListener('click', function () { open(false); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) open(false); });
     p.addEventListener('click', function (e) {
