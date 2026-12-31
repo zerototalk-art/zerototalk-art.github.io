@@ -251,16 +251,22 @@
         var a = doc.createElement('audio'); a.autoplay = true;
         box.insertBefore(v, box.firstChild); box.appendChild(a);
         AV.client = new M.SimliClient(r.token, v, a, null, M.LogLevel ? M.LogLevel.ERROR : undefined); AV.video = v; AV.audio = a;
-        try { if (AV.client.on) { AV.client.on('speaking', function () { var c = $('tu-call'); if (c) c.className = 'tu-call talking'; if (AV.pend && !AV.st) { AV.st = Date.now(); AV.min = (AV.st - AV.t0) + AV.ms + 200; } }); AV.client.on('silent', function () { avDone(); }); } } catch (e) {}   // v4.10: нүүр ярьж дууссаныг Simli өөрөө мэдэгдэнэ
+        try { if (AV.client.on) { AV.client.on('speaking', function () { var c = $('tu-call'); if (c) c.className = 'tu-call talking'; if (AV.pend && !AV.st) { AV.st = Date.now(); AV.min = (AV.st - AV.t0) + AV.ms + 200; avCap(); } }); AV.client.on('silent', function () { avDone(); }); } } catch (e) {}   // v4.10: нүүр ярьж дууссаныг Simli өөрөө мэдэгдэнэ
         return AV.client.start().then(function () { AV.on = true; box.className += ' av-on'; return true; });
       });
     }).then(null, function () { avStop(); return false; });
     return Promise.race([go, tm]);
   }
+  function avCap() {   // v4.11 (эзэн 12-31 «дуу гараагүй байхад хадмал явж байна»): хадмалыг дуу эхэлсэн мөчөөс, үгийн уртаар тааруулж явуулна
+    var cd = $('tu-cards'); if (cd) cd.style.visibility = '';
+    var txt = String(AV.text || ''), ch = capChunks(txt), tot = Math.max(1, txt.length), dur = AV.ms || 2000, t0 = Date.now(), ci = -1;
+    g.clearInterval(AV.cap); if (!ch.length) return;
+    AV.cap = g.setInterval(function () { var e = Date.now() - t0, pos = e / dur * tot, cj = 0; for (var i = 0; i < ch.length; i++) if (ch[i].i <= pos) cj = i; if (cj !== ci) { ci = cj; capSet(ch[cj].t, ''); } if (e > dur + 600) { g.clearInterval(AV.cap); capSet(''); } }, 80);
+  }
   function avDone(force) {   // v4.10: нүүр ярьж дууссан
     if (!AV.pend && !force) { var c0 = $('tu-call'); if (c0) c0.className = 'tu-call'; return; }
     if (!force && Date.now() - (AV.t0 || 0) < (AV.min || 0)) { g.clearTimeout(AV.tmo2); AV.tmo2 = g.setTimeout(function () { avDone(); }, AV.min - (Date.now() - AV.t0) + 50); return; }   // дуу эхлэхээс өмнөх чимээгүйг дуусгавар гэж андуурахгүй
-    g.clearTimeout(AV.tmo); g.clearTimeout(AV.tmo2);
+    g.clearTimeout(AV.tmo); g.clearTimeout(AV.tmo2); var cd0 = $('tu-cards'); if (cd0) cd0.style.visibility = '';
     var f = AV.pend; AV.pend = null; var c2 = $('tu-call'); if (c2) c2.className = 'tu-call';
     if (f) g.setTimeout(f, 250);
   }
@@ -283,7 +289,7 @@
     } catch (e) { return false; }
   }
   function say(text, then) {
-    if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; if (avSay(pc, st.pcmRate, then)) return; }
+    if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; AV.text = text; var cd = $('tu-cards'); if (cd) cd.style.visibility = 'hidden'; if (avSay(pc, st.pcmRate, then)) return; if (cd) cd.style.visibility = ''; }   // v4.11: хадмал/карт дуу эхэлтэл нуугдана
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
       g.speechSynthesis.cancel(); EMO = emoOf(text);
