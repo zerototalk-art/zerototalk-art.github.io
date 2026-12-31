@@ -216,15 +216,13 @@
     if (!on) { var had = !!lip; lip = null; g.setTimeout(function () { if (!lip) capSet(''); }, 900); g.setTimeout(function () { if (!lip) AI_MOOD = ''; }, 1700);
       if (had && END_FACE) { END_FACE = false; mouth('laugh'); eyes('happy'); head('nod', 500); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes('soft'); } }, 1400); return; } if (!had) { eyes(''); return mouth('rest'); } mouth(EMO); eyes(EMO === 'care' ? 'care' : EMO === 'surprise' ? 'wide' : ''); if (EMO === 'think') head('tilt', 1800); g.setTimeout(function () { if (!lip) { mouth('smile'); eyes(EMO === 'smile' || EMO === 'laugh' ? 'soft' : ''); } }, 1600); return; }   // ярьж дуусаад сэтгэл хөдлөлөө харуулна
     if (text != null) glInit();
-    if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0, ch: capChunks(String(text)), ci: -1 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
+    if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0, ch: capChunks(String(text)), ci: -1 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes('soft'); }
     flap = g.setInterval(function () {
       if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null, lv = -1;
       if (ENV && AUD && !AUD.paused) { var ct = AUD.currentTime || 0; e = ct * 1000 * ENV.r; lv = ENV.a[Math.floor(ct * 50)]; if (lv == null) lv = 0; }   // дууны жинхэнэ цагаар (зөрөхгүй)
       while (lip.ei < P.ev.length && P.ev[lip.ei].t <= e) {   // нүд, толгойн үйл явдал
         var x = P.ev[lip.ei++];
-        if (x.k === 'brow') eyeFlash(eyeNow === 'happy' ? 'happy' : 'brow', 450);
-        else if (x.k === 'nod') head('nod', 420);
-        else if (x.k === 'sent') { eyes(EMO_EYE[x.e] || 'soft'); head('nod', 520); }
+        if (x.k === 'sent') eyes('soft');   // v4.17 (эзэн 13:29 «урвайж дарвайж ийш тийш»): ярих зуур толгой дохих, хөмсөг өргөх, нүдний хэлбэр солихгүй — тайван
       }
       if (lip.ch) { var cj = 0; for (var c2 = 0; c2 < lip.ch.length; c2++) if ((P.pos[lip.ch[c2].i] || 0) <= e) cj = c2; if (cj !== lip.ci) { lip.ci = cj; capSet(lip.ch[cj].t, ''); } }   // хадмал
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
@@ -235,8 +233,9 @@
         else if (/^(mbp|fv)$/.test(sv) && lv < 0.5) nv = sv;
         else if (lv < 0.3) nv = sv === 'oo' ? 'oo' : 'cdg';
         else if (lv < 0.55) nv = /^(oh|oo)$/.test(sv) ? 'oh' : sv === 'ee' ? 'ee' : 'l';
+        else if (lv < 0.75) nv = /^(oh|oo)$/.test(sv) ? 'oh' : sv === 'ee' ? 'ee' : 'l';
         else nv = /^(oh|oo)$/.test(sv) ? 'oh' : 'ah';
-        var nw = Date.now(); if (nv !== lip.lv && (!lip.lt || nw - lip.lt >= 75)) { lip.lv = nv; lip.lt = nw; mouth(nv); }   // 75 мс-ээс хурдан солихгүй (анивчихгүй)
+        var nw = Date.now(); if (nv !== lip.lv && (!lip.lt || nw - lip.lt >= 110)) { lip.lv = nv; lip.lt = nw; mouth(nv); }   // 75 мс-ээс хурдан солихгүй (анивчихгүй)
         return;
       }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана

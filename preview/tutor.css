@@ -244,3 +244,6 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 
 /* v12-31 11:51 (эзэн: нүүр цайраад, нүдний хэсэг дөрвөлжин тод харагдсан) — ам солигдох зуур дэвсгэр гэрэлтэхгүй: үндсэн зураг үргэлж доор нь бүтэн */
 .cr-face img.mia-m{z-index:1}.cr-face img.mia-m[data-v="rest"]{display:block;opacity:1!important;z-index:0}.cr-face img.cr-eye{z-index:2}
+
+/* v12-31 13:29 (эзэн «урвайж дарвайж ийш тийш»): толгойн хөдөлгөөн бага, удаан */
+.cr-hd{transition:transform .7s ease-in-out}.cr-hd.nod{transform:translateY(.5%)}.cr-hd.tilt{transform:rotate(-.8deg)}.cr-hd.tl{transform:rotate(-.4deg)}.cr-hd.tr{transform:rotate(.4deg)}
