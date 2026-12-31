@@ -240,6 +240,7 @@
   var AV = { on: false, client: null, video: null, audio: null };
   function avStop() { try { if (AV.client) AV.client.stop(); } catch (e) {} AV.on = false; AV.client = null; }
   function avStart() {
+    if (!/\/preview\//.test(g.location.pathname)) return Promise.resolve(false);   // 12-31 эзэн «хоолой AI шиг» → жинхэнэ сайтад Simli унтраатай (утасны хоолой), зөвхөн туршилтын хуудсанд
     if (!me || !me.avatar || AV.client) return Promise.resolve(AV.on);
     var imp = null; try { imp = new Function('u', 'return import(u)'); } catch (e) { return Promise.resolve(false); }   // хуучин хөтчид алдаа өгөхгүй
     var tm = new Promise(function (res) { g.setTimeout(function () { res(false); }, 12000); });
