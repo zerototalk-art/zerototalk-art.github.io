@@ -241,3 +241,6 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .tu-subs .cr-me.on{display:block}
 .tu-subs .cr-me .cr-mk{position:static;transform:none;display:inline-block;width:20px;height:20px;line-height:20px;margin-right:6px;vertical-align:-3px;font-size:12px}
 .tu-subs .cr-me b.bad{background:#FEE2E2;color:#B91C1C;border-radius:5px;padding:0 4px;font-weight:800}
+
+/* v12-31 11:51 (эзэн: нүүр цайраад, нүдний хэсэг дөрвөлжин тод харагдсан) — ам солигдох зуур дэвсгэр гэрэлтэхгүй: үндсэн зураг үргэлж доор нь бүтэн */
+.cr-face img.mia-m{z-index:1}.cr-face img.mia-m[data-v="rest"]{display:block;opacity:1!important;z-index:0}.cr-face img.cr-eye{z-index:2}
