@@ -306,6 +306,7 @@
       AUD.src = wavUrl(String.fromCharCode.apply(null, new Array(1600).fill(0)), 16000); var pr = AUD.play(); AUDOK = true; if (pr && pr.catch) pr.catch(function () { AUDOK = false; }); } catch (e) {}
   }
   if (TTSV) { try { doc.addEventListener('pointerdown', audUnlock, true); doc.addEventListener('touchend', audUnlock, true); doc.addEventListener('click', audUnlock, true); } catch (e) {} }
+  function vdiag(t) { try { var x = $('tu-vd'); if (!x) { x = doc.createElement('div'); x.id = 'tu-vd'; x.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:12px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:8px;pointer-events:none'; doc.body.appendChild(x); } x.textContent = 'Хоолой: ' + t; } catch (e) {} }   // туршилтын шалгалт
   function pcmPlay(b64, rate, text, then) {
     try {
       if (!AUD) audUnlock(); if (!AUD) return false;
@@ -314,16 +315,16 @@
       var url = wavUrl(bin, sr), done = false, started = false;
       function fin() { if (done) return; done = true; try { g.URL.revokeObjectURL(url); } catch (e) {} talking(false); if (then) then(); }
       AUD.onended = fin; AUD.onerror = function () { if (!started) { done = true; fallback(); } else fin(); };
-      AUD.onplaying = function () { if (started) return; started = true; EMO = emoOf(text); talking(true, text, r); g.setTimeout(fin, dur + 2500); };
+      AUD.onplaying = function () { if (started) return; started = true; vdiag('Leda'); EMO = emoOf(text); talking(true, text, r); g.setTimeout(fin, dur + 2500); };
       function fallback() { try { g.URL.revokeObjectURL(url); } catch (e) {} sayPhone(text, then); }
       try { g.speechSynthesis.cancel(); } catch (e) {}
-      AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function () { if (!started && !done) { done = true; fallback(); } });
+      AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function (er) { vdiag('утас: ' + ((er && er.name) || 'алдаа')); if (!started && !done) { done = true; fallback(); } });
       return true;
     } catch (e) { return false; }
   }
   function say(text, then) {
     if (!AV.on && TTSV) { var pc0 = (st.pcm && st.pcmFor === text) ? st.pcm : PCM[text]; if (st.pcmFor === text && st.pcm) { PCM[text] = st.pcm; PCMK.push(text); if (PCMK.length > 12) delete PCM[PCMK.shift()]; st.pcm = null; }   // ▶ дахин сонсоход ч Leda
-      if (pc0 && pcmPlay(pc0, st.pcmRate, text, then)) return; }
+      if (pc0 && pcmPlay(pc0, st.pcmRate, text, then)) return; vdiag(pc0 ? 'утас: тоглуулж чадсангүй' : 'утас: серверээс дуу ирээгүй'); }
     sayPhone(text, then);
   }
   function sayPhone(text, then) {
