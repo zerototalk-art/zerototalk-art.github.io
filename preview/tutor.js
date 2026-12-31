@@ -251,10 +251,18 @@
         var a = doc.createElement('audio'); a.autoplay = true;
         box.insertBefore(v, box.firstChild); box.appendChild(a);
         AV.client = new M.SimliClient(r.token, v, a, null, M.LogLevel ? M.LogLevel.ERROR : undefined); AV.video = v; AV.audio = a;
+        try { if (AV.client.on) { AV.client.on('speaking', function () { var c = $('tu-call'); if (c) c.className = 'tu-call talking'; if (AV.pend && !AV.st) { AV.st = Date.now(); AV.min = (AV.st - AV.t0) + AV.ms + 200; } }); AV.client.on('silent', function () { avDone(); }); } } catch (e) {}   // v4.10: нүүр ярьж дууссаныг Simli өөрөө мэдэгдэнэ
         return AV.client.start().then(function () { AV.on = true; box.className += ' av-on'; return true; });
       });
     }).then(null, function () { avStop(); return false; });
     return Promise.race([go, tm]);
+  }
+  function avDone(force) {   // v4.10: нүүр ярьж дууссан
+    if (!AV.pend && !force) { var c0 = $('tu-call'); if (c0) c0.className = 'tu-call'; return; }
+    if (!force && Date.now() - (AV.t0 || 0) < (AV.min || 0)) { g.clearTimeout(AV.tmo2); AV.tmo2 = g.setTimeout(function () { avDone(); }, AV.min - (Date.now() - AV.t0) + 50); return; }   // дуу эхлэхээс өмнөх чимээгүйг дуусгавар гэж андуурахгүй
+    g.clearTimeout(AV.tmo); g.clearTimeout(AV.tmo2);
+    var f = AV.pend; AV.pend = null; var c2 = $('tu-call'); if (c2) c2.className = 'tu-call';
+    if (f) g.setTimeout(f, 250);
   }
   function avSay(b64, rate, then) {   // base64 PCM16 (rate) → 16 кГц PCM16 → Simli
     try {
@@ -263,9 +271,14 @@
       var r = (rate || 24000) / 16000, m = Math.floor(n / r), out = new Int16Array(m);
       for (var j = 0; j < m; j++) { var x = j * r, k = Math.floor(x), f = x - k, a0 = src[k] || 0, a1 = src[k + 1] || a0; out[j] = Math.round(a0 + (a1 - a0) * f); }
       var bytes = new Uint8Array(out.buffer);
-      for (var p = 0; p < bytes.length; p += 6000) AV.client.sendAudioData(bytes.subarray(p, Math.min(bytes.length, p + 6000)));
+      /* v4.10 (эзэн 12-31 «яриа тасалдаж байна»): дуусах хугацааг таамаглахгүй, Simli-гийн «silent» мэдэгдлийг хүлээнэ.
+         Өмнө нь дуу тоглож дуусахаас өмнө микрофон асаад (утсан дээр дууны горим солигдож) яриа тасалддаг байсан. Дуу бүрийн эхэнд 0.12 с чимээгүй нэмнэ. */
+      var pre = new Uint8Array(3840), all = new Uint8Array(pre.length + bytes.length); all.set(pre, 0); all.set(bytes, pre.length);
+      for (var p = 0; p < all.length; p += 6000) AV.client.sendAudioData(all.subarray(p, Math.min(all.length, p + 6000)));
       var c = $('tu-call'); if (c) c.className = 'tu-call talking';
-      g.setTimeout(function () { var c2 = $('tu-call'); if (c2) c2.className = 'tu-call'; if (then) then(); }, Math.round(m / 16) + 700);
+      var ms = Math.round(m / 16);
+      AV.pend = then || null; AV.t0 = Date.now(); AV.ms = ms; AV.st = 0; AV.min = ms + 1200;
+      g.clearTimeout(AV.tmo); AV.tmo = g.setTimeout(function () { avDone(true); }, ms + 6000);   // мэдэгдэл ирэхгүй бол
       return true;
     } catch (e) { return false; }
   }
