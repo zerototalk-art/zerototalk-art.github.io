@@ -57,7 +57,7 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { o1: 'icons/crysta_o1.webp?v=2', o2: 'icons/crysta_o2.webp?v=2', o3: 'icons/crysta_o3.webp?v=2', o4: 'icons/crysta_o4.webp?v=2', o5: 'icons/crysta_o5.webp?v=2', rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
+  var FR_HAVE = { o1: 'icons/crysta_o1.webp?v=3', o2: 'icons/crysta_o2.webp?v=3', o3: 'icons/crysta_o3.webp?v=3', o4: 'icons/crysta_o4.webp?v=3', o5: 'icons/crysta_o5.webp?v=3', rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
   var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ee', oh: 'oh', oo: 'oo', mbp: 'mbp', fv: 'mbp', l: 'l', cdg: 'ee', sh: 'ee', smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'smile', care: 'care', brow: 'smile' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { if (GLX.ok) { var fr = /^(smile|laugh|surprise|think)$/.test(v || ''); glTarget(fr ? 'rest' : (v || 'rest')); var fc = root ? doc.querySelectorAll('.cr-face') : []; for (var j = 0; j < fc.length; j++) fc[j].classList[fr ? 'add' : 'remove']('fr'); if (!fr) v = 'rest'; } v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
@@ -238,7 +238,7 @@
       if (lv >= 0 && !GLX.ok) {   // v4.16 (эзэн 12:56 бичлэг: ярьж байхад ам ихэнхдээ хаалттай): дууны чангаар ам нээгдэнэ, хэлбэр нь үгээс
         // v4.18 (эзэн 16:50 «уруул шүд үнчих гээд дарвайгаад»): нэг л амны зураг, зөвхөн босоо нээгдэнэ (o1..o5), алхам алхмаар зөөлөн
         var tk = lv < 0.08 ? 0 : Math.min(5, Math.ceil((lv - 0.08) / 0.13)), ck = lip.ok || 0, nw = Date.now();
-        if (tk !== ck && (!lip.lt || nw - lip.lt >= 45)) { ck += tk > ck ? 1 : -1; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
+        if (tk !== ck && (!lip.lt || nw - lip.lt >= 40)) { var st2 = Math.abs(tk - ck) >= 3 ? 2 : 1; ck += tk > ck ? st2 : -st2; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
         return;
       }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
@@ -325,6 +325,7 @@
   }
   if (TTSV) { try { doc.addEventListener('pointerdown', audUnlock, true); doc.addEventListener('touchend', audUnlock, true); doc.addEventListener('click', audUnlock, true); } catch (e) {} }
   function vdiag(t) { try { var x = $('tu-vd'); if (!x) { x = doc.createElement('div'); x.id = 'tu-vd'; x.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:12px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:8px;pointer-events:none'; doc.body.appendChild(x); } x.textContent = 'Хоолой: ' + t; } catch (e) {} }   // туршилтын шалгалт
+  function sess(t) { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} }   // v4.21 (эзэн 01:56 «дуу байхгүй»): iPhone-д микрофоны дараа ч, дуугүй горимд ч Кристагийн дуу чанга яригчаар гарна
   function pcmPlay(b64, rate, text, then) {
     try {
       if (!AUD) audUnlock(); if (!AUD) return false;
@@ -337,7 +338,7 @@
       AUD.onplaying = function () { if (started) return; started = true; vdiag('Leda'); EMO = emoOf(text); ENV = env ? { a: env, r: r } : null; talking(true, text, r); g.setTimeout(fin, dur + 2500); };
       function fallback() { try { g.URL.revokeObjectURL(url); } catch (e) {} sayPhone(text, then); }
       try { g.speechSynthesis.cancel(); } catch (e) {}
-      AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function (er) { vdiag('утас: ' + ((er && er.name) || 'алдаа')); if (!started && !done) { done = true; fallback(); } });
+      sess('playback'); AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function (er) { vdiag('утас: ' + ((er && er.name) || 'алдаа')); if (!started && !done) { done = true; fallback(); } });
       return true;
     } catch (e) { return false; }
   }
@@ -376,6 +377,7 @@
   function status(t) { var s = $('tu-st'); if (s) s.textContent = t || ''; }
   function micOpen() {
     if (mic.stream) return Promise.resolve(mic.stream);
+    sess('play-and-record');
     return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
       mic.stream = s;
       try { if (AC) { mic.ctx = mic.ctx || new AC(); var src = mic.ctx.createMediaStreamSource(s); mic.src = src; mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 1024; src.connect(mic.an); } } catch (e) { mic.an = null; }
