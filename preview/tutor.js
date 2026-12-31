@@ -324,8 +324,18 @@
   }
   function say(text, then) {
     if (!AV.on && TTSV) { var pc0 = (st.pcm && st.pcmFor === text) ? st.pcm : PCM[text]; if (st.pcmFor === text && st.pcm) { PCM[text] = st.pcm; PCMK.push(text); if (PCMK.length > 12) delete PCM[PCMK.shift()]; st.pcm = null; }   // ▶ дахин сонсоход ч Leda
-      if (pc0 && pcmPlay(pc0, st.pcmRate, text, then)) return; vdiag(pc0 ? 'утас: тоглуулж чадсангүй' : 'утас: серверээс дуу ирээгүй'); }
+      if (pc0 && pcmPlay(pc0, st.pcmRate, text, then)) return;
+      if (!pc0) { sayFetch(text, then); return; }   // v4.14 (12-31 11:24): мэндчилгээ, «▶ Сонсох» г.м. өгүүлбэрийг серверээс Leda-гаар авна
+      vdiag('утас: тоглуулж чадсангүй'); }
     sayPhone(text, then);
+  }
+  function sayFetch(text, then) {
+    var over = false, tm = g.setTimeout(function () { over = true; vdiag('утас: сервер удаан'); sayPhone(text, then); }, 7000);
+    api('say', { text: text }).then(function (r) {
+      if (over) return; g.clearTimeout(tm);
+      if (r && r.pcm) { PCM[text] = r.pcm; PCMK.push(text); if (PCMK.length > 12) delete PCM[PCMK.shift()]; if (pcmPlay(r.pcm, r.rate || 24000, text, then)) return; }
+      vdiag('утас: ' + ((r && r.error) || 'серверээс дуу ирээгүй')); sayPhone(text, then);
+    });
   }
   function sayPhone(text, then) {
     if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; AV.text = text; var cd = $('tu-cards'); if (cd) cd.style.visibility = 'hidden'; if (avSay(pc, st.pcmRate, then)) return; if (cd) cd.style.visibility = ''; }   // v4.11: хадмал/карт дуу эхэлтэл нуугдана
@@ -622,7 +632,7 @@
     st.lastReq = null;
     (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
-  function base(o) { if (AV.on || TTSV) o.voice = 'simli'; o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
+  function base(o) { if (AV.on) o.voice = 'simli'; else if (TTSV) o.voice = 'leda'; o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
   function card(cls, label, inner) { return '<section class="tu-k ' + cls + '"><p class="tu-kl">' + label + '</p>' + inner + '</section>'; }
   function netFail(r, op, data, cb) {
     st.lastReq = [op, data, cb]; setState('net');
