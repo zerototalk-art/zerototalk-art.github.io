@@ -218,7 +218,8 @@
     if (text != null) glInit();
     if (text != null) { lip = { P: lipPlan(text, rate), t0: Date.now(), k: 0, ei: 0, ch: capChunks(String(text)), ci: -1 }; var e0 = emoOf(String(text).split(/[.!?]/)[0] + (/^[^.!]*\?/.test(text) ? '?' : '')); if (USER_MOOD === 'care') e0 = 'care'; USER_MOOD = ''; eyes(EMO_EYE[e0] || ''); if (e0 === 'think') head('tilt', 2200); }
     flap = g.setInterval(function () {
-      if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null;
+      if (!lip) return; var e = Date.now() - lip.t0, P = lip.P, sg = null, lv = -1;
+      if (ENV && AUD && !AUD.paused) { var ct = AUD.currentTime || 0; e = ct * 1000 * ENV.r; lv = ENV.a[Math.floor(ct * 50)]; if (lv == null) lv = 0; }   // дууны жинхэнэ цагаар (зөрөхгүй)
       while (lip.ei < P.ev.length && P.ev[lip.ei].t <= e) {   // нүд, толгойн үйл явдал
         var x = P.ev[lip.ei++];
         if (x.k === 'brow') eyeFlash(eyeNow === 'happy' ? 'happy' : 'brow', 450);
@@ -227,7 +228,9 @@
       }
       if (lip.ch) { var cj = 0; for (var c2 = 0; c2 < lip.ch.length; c2++) if ((P.pos[lip.ch[c2].i] || 0) <= e) cj = c2; if (cj !== lip.ci) { lip.ci = cj; capSet(lip.ch[cj].t, ''); } }   // хадмал
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
-      if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
+      if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }
+      if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
+      if (lv >= 0 && sg && sg.v !== 'emo') sg = { v: sg.v, s: sg.s, e: sg.e, m: sg.m, a: (sg.a || 1) * (0.45 + 0.75 * lv) };   // чанга үед их, сул үед бага нээгдэнэ   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg && GLX.ok && sg.v !== 'emo') { mouth(sg.v); var t0 = VT[sg.v] || VT.rest, mb = sg.m === 'smile' || sg.m === 'laugh' ? 0.45 : sg.m === 'care' ? -0.25 : 0.1; GLX.t = [t0[0] * (sg.a || 1), t0[1], Math.max(-0.4, Math.min(1.3, t0[2] + mb))]; return; }   // v4.16: үг бүр өөр хэмжээгээр, баярласан бол инээмсэглэж ярина
       if (sg && sg.v !== 'emo' && (sg.a || 1) < 0.75) { mouth({ ah: 'l', oh: 'oo' }[sg.v] || sg.v); return; }   // жижиг үгэнд ам бага ангайна
       if (sg) mouth(sg.v === 'emo' ? (sg.emo === 'laugh' || sg.emo === 'surprise' ? sg.emo : sg.emo === 'smile' ? 'smile' : 'rest') : sg.v);
@@ -291,6 +294,8 @@
   }
   /* v4.12 (эзэн 12-31 09:00 «2» = Leda; 09:39 «сайт дээрх хоолой болохгүй»): Simli-гүй, серверийн Leda хоолойг утсан дээр шууд тоглуулна
      (WebRTC байхгүй тул тасрахгүй). Ам, хадмал нь дууны урттай тааруулж явна. Туршилтын хуудсанд л (TTSV). Алдаа бол утасны хоолой. */
+  var ENV = null;   // v4.15 (эзэн 12-31 11:37 «нүүрний хөдөлгөөн, ам?»): Leda-гийн дууны чанга/намыг 20 мс тутамд уншиж амыг тааруулна
+  function envOf(bin) { var n = bin.length >> 1, W = 480, out = [], mx = []; for (var i = 0; i < n; i += W) { var sm = 0, c = 0; for (var j = i; j < Math.min(n, i + W); j += 4) { var v = (bin.charCodeAt(2 * j) & 255) | ((bin.charCodeAt(2 * j + 1) & 255) << 8); if (v > 32767) v -= 65536; sm += v * v; c++; } var r0 = Math.sqrt(sm / Math.max(1, c)); out.push(r0); mx.push(r0); } mx.sort(function (a, b) { return a - b; }); var top = mx[Math.floor(mx.length * 0.92)] || 1; for (var k = 0; k < out.length; k++) out[k] = Math.min(1, out[k] / top); for (var k2 = 1; k2 < out.length - 1; k2++) out[k2] = (out[k2 - 1] + 2 * out[k2] + out[k2 + 1]) / 4; return out; }
   var TTSV = /\/preview\//.test(g.location.pathname), AUD = null, AUDOK = false, PCM = {}, PCMK = [];
   /* v4.13 (эзэн 12-31 10:21 «компьютер дээр хоолой зүгээр, утсан дээр AI тэнэг хоолой»): iPhone-д WebAudio найдваргүй тул
      нэг <audio> элементийг анхны хүрэлтээр «нээж», дараа нь Leda-гийн WAV-ийг түүгээр тоглуулна (дуугүй горимд ч сонсогдоно). */
@@ -313,9 +318,10 @@
       var bin = g.atob(b64), n = bin.length >> 1; if (n < 200) return false;
       var sr = rate || 24000, dur = n / sr * 1000, e1 = lipPlan(text, 1).end || dur, r = Math.max(0.5, Math.min(1.8, e1 / dur));
       var url = wavUrl(bin, sr), done = false, started = false;
-      function fin() { if (done) return; done = true; try { g.URL.revokeObjectURL(url); } catch (e) {} talking(false); if (then) then(); }
+      var env = null; try { env = envOf(bin); } catch (e) {}
+      function fin() { if (done) return; done = true; ENV = null; try { g.URL.revokeObjectURL(url); } catch (e) {} talking(false); if (then) then(); }
       AUD.onended = fin; AUD.onerror = function () { if (!started) { done = true; fallback(); } else fin(); };
-      AUD.onplaying = function () { if (started) return; started = true; vdiag('Leda'); EMO = emoOf(text); talking(true, text, r); g.setTimeout(fin, dur + 2500); };
+      AUD.onplaying = function () { if (started) return; started = true; vdiag('Leda'); EMO = emoOf(text); ENV = env ? { a: env, r: r } : null; talking(true, text, r); g.setTimeout(fin, dur + 2500); };
       function fallback() { try { g.URL.revokeObjectURL(url); } catch (e) {} sayPhone(text, then); }
       try { g.speechSynthesis.cancel(); } catch (e) {}
       AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function (er) { vdiag('утас: ' + ((er && er.name) || 'алдаа')); if (!started && !done) { done = true; fallback(); } });
