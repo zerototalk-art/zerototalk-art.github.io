@@ -51,7 +51,7 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { o1: 'icons/crysta_o1.webp?v=1', o2: 'icons/crysta_o2.webp?v=1', o3: 'icons/crysta_o3.webp?v=1', o4: 'icons/crysta_o4.webp?v=1', o5: 'icons/crysta_o5.webp?v=1', rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
+  var FR_HAVE = { o1: 'icons/crysta_o1.webp?v=2', o2: 'icons/crysta_o2.webp?v=2', o3: 'icons/crysta_o3.webp?v=2', o4: 'icons/crysta_o4.webp?v=2', o5: 'icons/crysta_o5.webp?v=2', rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
   var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ee', oh: 'oh', oo: 'oo', mbp: 'mbp', fv: 'mbp', l: 'l', cdg: 'ee', sh: 'ee', smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'smile', care: 'care', brow: 'smile' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { if (GLX.ok) { var fr = /^(smile|laugh|surprise|think)$/.test(v || ''); glTarget(fr ? 'rest' : (v || 'rest')); var fc = root ? doc.querySelectorAll('.cr-face') : []; for (var j = 0; j < fc.length; j++) fc[j].classList[fr ? 'add' : 'remove']('fr'); if (!fr) v = 'rest'; } v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
@@ -231,8 +231,8 @@
       if (lv < 0 && !GLX.ok) lv = sg && sg.v !== 'emo' ? ({ ah: 0.9, oh: 0.75, ee: 0.6, l: 0.5, oo: 0.45, cdg: 0.4, fv: 0.25, mbp: 0.12 }[sg.v] || 0.45) : 0;   // v4.18: утасны хоолойд ч нэг амаар
       if (lv >= 0 && !GLX.ok) {   // v4.16 (эзэн 12:56 бичлэг: ярьж байхад ам ихэнхдээ хаалттай): дууны чангаар ам нээгдэнэ, хэлбэр нь үгээс
         // v4.18 (эзэн 16:50 «уруул шүд үнчих гээд дарвайгаад»): нэг л амны зураг, зөвхөн босоо нээгдэнэ (o1..o5), алхам алхмаар зөөлөн
-        var tk = lv < 0.1 ? 0 : Math.min(5, Math.ceil((lv - 0.1) / 0.17)), ck = lip.ok || 0, nw = Date.now();
-        if (tk !== ck && (!lip.lt || nw - lip.lt >= 55)) { ck += tk > ck ? 1 : -1; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
+        var tk = lv < 0.08 ? 0 : Math.min(5, Math.ceil((lv - 0.08) / 0.13)), ck = lip.ok || 0, nw = Date.now();
+        if (tk !== ck && (!lip.lt || nw - lip.lt >= 45)) { ck += tk > ck ? 1 : -1; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
         return;
       }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
