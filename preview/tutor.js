@@ -289,7 +289,28 @@
       return true;
     } catch (e) { return false; }
   }
+  /* v4.12 (эзэн 12-31 09:00 «2» = Leda; 09:39 «сайт дээрх хоолой болохгүй»): Simli-гүй, серверийн Leda хоолойг утсан дээр шууд тоглуулна
+     (WebRTC байхгүй тул тасрахгүй). Ам, хадмал нь дууны урттай тааруулж явна. Туршилтын хуудсанд л (TTSV). Алдаа бол утасны хоолой. */
+  var TTSV = /\/preview\//.test(g.location.pathname), ZAC = null;
+  function zac() { try { if (!ZAC) { var C = g.AudioContext || g.webkitAudioContext; if (C) ZAC = new C(); } if (ZAC && ZAC.state === 'suspended') ZAC.resume(); } catch (e) {} return ZAC; }
+  if (TTSV) { try { doc.addEventListener('pointerdown', zac, true); doc.addEventListener('touchend', zac, true); } catch (e) {} }
+  function pcmPlay(b64, rate, text, then) {
+    try {
+      var ac = zac(); if (!ac) return false;
+      var bin = g.atob(b64), n = bin.length >> 1; if (n < 200) return false;
+      var sr = rate || 24000, buf = ac.createBuffer(1, n, sr), ch = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) { var v0 = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); ch[i] = (v0 > 32767 ? v0 - 65536 : v0) / 32768; }
+      var dur = n / sr * 1000, e1 = lipPlan(text, 1).end || dur, r = Math.max(0.5, Math.min(1.8, e1 / dur));
+      var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination);
+      var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
+      src.onended = fin; g.setTimeout(fin, dur + 3000);
+      try { g.speechSynthesis.cancel(); } catch (e) {}
+      EMO = emoOf(text); src.start(); talking(true, text, r);
+      return true;
+    } catch (e) { return false; }
+  }
   function say(text, then) {
+    if (!AV.on && TTSV && st.pcm && st.pcmFor === text) { var pc0 = st.pcm; st.pcm = null; if (pcmPlay(pc0, st.pcmRate, text, then)) return; }
     if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; AV.text = text; var cd = $('tu-cards'); if (cd) cd.style.visibility = 'hidden'; if (avSay(pc, st.pcmRate, then)) return; if (cd) cd.style.visibility = ''; }   // v4.11: хадмал/карт дуу эхэлтэл нуугдана
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
@@ -584,7 +605,7 @@
     st.lastReq = null;
     (st.study ? Promise.resolve() : studyLoad()).then(go, go);
   }
-  function base(o) { if (AV.on) o.voice = 'simli'; o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
+  function base(o) { if (AV.on || TTSV) o.voice = 'simli'; o.level = st.lv; o.topic = st.tp; o.mode = st.mode; o.scene = st.mode === 'scene' ? st.scene : ''; o.step = (/[#&]step=([a-z0-9]{1,10})/.exec(location.hash || '') || [])[1] || ''; o.lesson = st.lesson || (st.mode === 'lesson' && st.study && st.study.lessons[0] && st.study.lessons[0].id) || ''; o.study = st.study; return o; }
   function card(cls, label, inner) { return '<section class="tu-k ' + cls + '"><p class="tu-kl">' + label + '</p>' + inner + '</section>'; }
   function netFail(r, op, data, cb) {
     st.lastReq = [op, data, cb]; setState('net');
