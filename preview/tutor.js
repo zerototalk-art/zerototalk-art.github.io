@@ -31,7 +31,13 @@
   /* ---------- төлөв (spec 6) ---------- */
   var STATE = { ready: 'Бэлэн', speak: 'Криста ярьж байна…', listen: 'Сонсож байна…', work: 'Боловсруулж байна…', retry: 'Дахин хэлээд үзээрэй', net: 'Холболт сэргээж байна…', end: 'Яриа дууслаа' };
   function micLabel(on) { var m = $('tu-mic'); if (m) { m.innerHTML = on ? '✔️<span>Илгээх</span>' : '🎤<span>Хэлэх</span>'; m.setAttribute('aria-label', on ? 'Хэлж дууслаа, илгээх' : 'Хэлэх'); } }
-  function setState(k) { var p = $('tu-pill'); if (p) { p.textContent = STATE[k] || ''; p.setAttribute('data-s', k); } var m = $('tu-mic'); if (m) m.disabled = (k === 'speak' || k === 'work' || k === 'end'); }
+  var WAITT = 0;
+  function waitNod(on) {   // v4.20 (эзэн 18:25): хариулт хүлээх зуур Криста сонсож бодож байгаа мэт зөөлөн толгой дохино, инээмсэглэнэ
+    g.clearInterval(WAITT); WAITT = 0; if (!on) return;
+    var n = 0; mouth('smile'); eyes('soft'); head('nodw', 650);
+    WAITT = g.setInterval(function () { n++; if (n % 3 === 2) head(n % 2 ? 'tl' : 'tr', 900); else head('nodw', 650); }, 1300);
+  }
+  function setState(k) { waitNod(k === 'work'); var p = $('tu-pill'); if (p) { p.textContent = STATE[k] || ''; p.setAttribute('data-s', k); } var m = $('tu-mic'); if (m) m.disabled = (k === 'speak' || k === 'work' || k === 'end'); }
   /* ---------- хоолой ---------- */
   var VOICE = null;
   function pickVoice() {

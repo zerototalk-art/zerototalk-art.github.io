@@ -254,3 +254,7 @@ button.tu-daily.on{box-shadow:0 0 0 3px rgba(47,91,234,.25)}
 .tu-call .tu-lite button.tu-tr{text-decoration:none;border:1px solid rgba(147,164,207,.45)!important;border-radius:999px;padding:7px 16px;color:#DCE4F7;font-size:14px;margin:0}
 .tu-call .tu-mn{text-align:center;color:#C9D4EE;font-size:15px;line-height:1.45;margin:6px 12px}
 .tu-call .tu-st{text-align:center;font-size:13px;opacity:.8}
+
+/* v4.20 (эзэн 18:25): хариулт хүлээх зуур толгой дохих */
+.cr-hd.nodw{transform:translateY(1.3%) rotate(-.3deg)}
+@media (prefers-reduced-motion:reduce){.cr-hd.nodw{transform:none}}
