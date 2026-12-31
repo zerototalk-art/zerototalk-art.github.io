@@ -238,7 +238,7 @@
       if (lv >= 0 && !GLX.ok) {   // v4.16 (эзэн 12:56 бичлэг: ярьж байхад ам ихэнхдээ хаалттай): дууны чангаар ам нээгдэнэ, хэлбэр нь үгээс
         // v4.18 (эзэн 16:50 «уруул шүд үнчих гээд дарвайгаад»): нэг л амны зураг, зөвхөн босоо нээгдэнэ (o1..o5), алхам алхмаар зөөлөн
         var tk = lv < 0.08 ? 0 : Math.min(5, Math.ceil((lv - 0.08) / 0.13)), ck = lip.ok || 0, nw = Date.now();
-        if (tk !== ck && (!lip.lt || nw - lip.lt >= 40)) { var st2 = Math.abs(tk - ck) >= 3 ? 2 : 1; ck += tk > ck ? st2 : -st2; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
+        if (tk !== ck && (!lip.lt || nw - lip.lt >= 75)) { var st2 = Math.abs(tk - ck) >= 4 ? 2 : 1; ck += tk > ck ? st2 : -st2;   /* v4.22 (эзэн 02:41 «арай хурдан, бага зэрэг удаан»): 40→75 мс */ lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
         return;
       }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
