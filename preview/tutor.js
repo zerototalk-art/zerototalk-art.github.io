@@ -229,6 +229,16 @@
       if (lip.ch) { var cj = 0; for (var c2 = 0; c2 < lip.ch.length; c2++) if ((P.pos[lip.ch[c2].i] || 0) <= e) cj = c2; if (cj !== lip.ci) { lip.ci = cj; capSet(lip.ch[cj].t, ''); } }   // хадмал
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }
+      if (lv >= 0 && !GLX.ok) {   // v4.16 (эзэн 12:56 бичлэг: ярьж байхад ам ихэнхдээ хаалттай): дууны чангаар ам нээгдэнэ, хэлбэр нь үгээс
+        var sv = sg && sg.v !== 'emo' ? sg.v : '', nv;
+        if (lv < 0.12) nv = 'rest';
+        else if (/^(mbp|fv)$/.test(sv) && lv < 0.5) nv = sv;
+        else if (lv < 0.3) nv = sv === 'oo' ? 'oo' : 'cdg';
+        else if (lv < 0.55) nv = /^(oh|oo)$/.test(sv) ? 'oh' : sv === 'ee' ? 'ee' : 'l';
+        else nv = /^(oh|oo)$/.test(sv) ? 'oh' : 'ah';
+        var nw = Date.now(); if (nv !== lip.lv && (!lip.lt || nw - lip.lt >= 75)) { lip.lv = nv; lip.lt = nw; mouth(nv); }   // 75 мс-ээс хурдан солихгүй (анивчихгүй)
+        return;
+      }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
       if (lv >= 0 && sg && sg.v !== 'emo') sg = { v: sg.v, s: sg.s, e: sg.e, m: sg.m, a: (sg.a || 1) * (0.45 + 0.75 * lv) };   // чанга үед их, сул үед бага нээгдэнэ   // v4.13 (эзэн 17:22): ам хөдөлгөхгүй — нүд, толгой, дууны долгион л
       if (sg && GLX.ok && sg.v !== 'emo') { mouth(sg.v); var t0 = VT[sg.v] || VT.rest, mb = sg.m === 'smile' || sg.m === 'laugh' ? 0.45 : sg.m === 'care' ? -0.25 : 0.1; GLX.t = [t0[0] * (sg.a || 1), t0[1], Math.max(-0.4, Math.min(1.3, t0[2] + mb))]; return; }   // v4.16: үг бүр өөр хэмжээгээр, баярласан бол инээмсэглэж ярина
