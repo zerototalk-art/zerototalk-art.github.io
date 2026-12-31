@@ -516,7 +516,7 @@
     if (c.pending && !c.active) return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Таны захиалгын код: <b>' + esc(c.pending) + '</b>. Төлбөрөө шилжүүлмэгц эрх тань нээгдэнэ.</p>' + btn('Төлбөрийн мэдээлэл харах') + '<div id="tu-crypay"></div></div>';
     if (c.active) return '<p class="tu-note tu-cry">🎙 <b>Кристатай ярья</b> эрх: ' + esc(c.until) + ' хүртэл (' + c.days + ' хоног үлдсэн).' + (c.renew ? '<br>' + btn('6 сараар сунгах — ' + pr) + '<span id="tu-crypay"></span>' : '') + '</p>';
     if (me.kind !== 'life' || !me.payOpen) return '';
-    return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь таны эрхэнд багтсан.<br>Хичээлээс гадуур хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
+    return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь <b>хичээл худалдан авсан эрхэд багтсан</b>.<br><b>Хичээлээс гадуур</b> хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
       '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина. Эхлээд 3 минут үнэгүй туршаад үзээрэй.</p>' + btn('Эрх авах — ' + pr) + '<div id="tu-crypay"></div></div>';
   }
   function cryBuy(b) {
