@@ -426,7 +426,7 @@
       var mime = pickMime(), mr; try { mr = mime ? new MR(stream, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MR(stream); } catch (e) { try { mr = new MR(stream); } catch (e2) { kb(true); status('Бичлэг эхэлсэнгүй. Англиар бичээрэй.'); return; } }
       var R = { mr: mr, chunks: [], send: true, t0: Date.now(), heard: false, last: Date.now(), timer: null, max: 0, dead: false };
       st.rec = R; $('tu-call').className = 'tu-call listening'; mouth('smile'); eyes('soft'); head('nod', 420);   // сонсож эхлэхдээ инээмсэглэж дохино
-      setState('listen'); micLabel(true); status('Ярьж дуусаад «Илгээх» товч дарна уу. Түр чимээгүй болоход ч өөрөө илгээнэ.');
+      setState('listen'); micLabel(true); status('Ярьж дуусаад ✔ дарна уу.');
       mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
       mr.onstop = function () {
         micStop();   // iPhone: микрофон нээлттэй байхад дуу чихний жижиг чанга яригч руу шилжиж намсдаг (эзэн 15:32) — бичлэг бүрийн дараа хаана
@@ -659,7 +659,7 @@
     $('tu-cards').onclick = function (e) {
       var b = e.target.closest && e.target.closest('button'); if (!b) return;
       if (b.getAttribute('data-say')) { stopRec(false); say(b.getAttribute('data-say'), function () { if (st.auto && !st.busy) listen(); }); }
-      else if (b.id === 'tu-trb') { var m = $('tu-mn'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'Орчуулга' : 'Орчуулга нуух'; }
+      else if (b.id === 'tu-trb') { var m = $('tu-mn'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'Монголоор' : 'Нуух'; }
       else if (b.id === 'tu-hint') { var d = $('tu-ideas'); if (d) d.hidden = false; b.parentNode.removeChild(b); }
       else if (b.id === 'tu-skip') { stopRec(false); st.expect = ''; st.tries = 0; b.parentNode.removeChild(b); send('Let\'s continue, please.'); }
       else if (b.id === 'tu-again') { var q = st.lastReq; if (q) { st.busy = true; setState('work'); api(q[0], q[1]).then(q[2]); } }
@@ -705,6 +705,12 @@
     h += card('tu-kq', 'Криста', '<p class="tu-en" lang="en">' + esc(r.reply) + ' <button type="button" class="tu-ib" data-say="' + esc(r.reply) + '" aria-label="Дахин сонсох">▶</button></p>' + (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p><button type="button" class="tu-tr" id="tu-trb">Орчуулга</button>' : ''));
     if (rt) h += '<p class="tu-skipw"><button type="button" class="tu-tr" id="tu-skip">Алгасаад үргэлжлүүлэх</button></p>';
     else if (r.ideas && r.ideas.length && !r.end) h += '<p class="tu-skipw"><button type="button" class="tu-hintb" id="tu-hint">💡 Санаа авах</button></p><div id="tu-ideas" hidden><p class="tu-say">Ингэж хариулж болно:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
+    if (talkFree || (!rt && st.mode !== 'lesson')) {   // v4.19 (эзэн 18:15 «цэвэрхэн, ойлгомжтой, user friendly»): ярианы зуур зөвхөн Кристагийн өгүүлбэр (нүүрний доор), «Монголоор», «Санаа»; засвар тайланд
+      if (r.fix || r.hint) (st.cleanFix = st.cleanFix || []).push({ fix: r.fix || '', hint: r.hint || '', said: heard || '' });
+      h = '<p class="tu-lite">' + (r.mn ? '<button type="button" class="tu-tr" id="tu-trb">Монголоор</button>' : '') + (r.ideas && r.ideas.length && !r.end ? '<button type="button" class="tu-tr" id="tu-hint">💡 Санаа</button>' : '') + '</p>' +
+        (r.mn ? '<p class="tu-mn" id="tu-mn" hidden>' + esc(r.mn) + '</p>' : '') +
+        (r.ideas && r.ideas.length && !r.end ? '<div id="tu-ideas" hidden><p class="tu-say">Ингэж хариулж болно:</p>' + r.ideas.map(function (t) { return '<button type="button" class="tu-idea" lang="en" data-say="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '');
+    }
     cards.innerHTML = h; cards.scrollTop = 0; $('tu-st').textContent = (st.iosHint && !st.stats.turns) ? st.iosHint : '';
     st.pcm = r.pcm || null; st.pcmFor = r.reply; st.pcmRate = r.rate || 24000;
     setState('speak');
