@@ -51,7 +51,7 @@
   /* v4.8 (эзэн 12-29 16:04 «үгээ хэлээд ам нь зөв хөдөлдөг»): авианд тааруулсан ам (viseme), толгойн бага хөдөлгөөн.
      Кадр нэмэгдэхэд FR_HAVE-д нэмэхэд л болно; байхгүй кадрыг VIS_FB-ээр орлуулна. */
   // кадр: 10 амны хэлбэр + 4 сэтгэл хөдлөл (эзэн 12-29 16:18). Файл нэмэгдэх бүрт энд нэмнэ; байхгүйг VIS_FB орлуулна.
-  var FR_HAVE = { rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
+  var FR_HAVE = { o1: 'icons/crysta_o1.webp?v=1', o2: 'icons/crysta_o2.webp?v=1', o3: 'icons/crysta_o3.webp?v=1', o4: 'icons/crysta_o4.webp?v=1', o5: 'icons/crysta_o5.webp?v=1', rest: 'icons/crysta_idle.webp', ah: 'icons/crysta_ah.webp', oh: 'icons/crysta_oh.webp', oo: 'icons/crysta_oo.webp', ee: 'icons/crysta_ee.webp', mbp: 'icons/crysta_mbp.webp', l: 'icons/crysta_l.webp', smile: 'icons/crysta_smile.webp', laugh: 'icons/crysta_laugh.webp', surprise: 'icons/crysta_surprise.webp', care: 'icons/crysta_care.webp' };   // v4.22 (эзэн 12-29 18:50): зураастай 4 зургийг (f/v, s/t, дээш харах, хөмсөг өргөх) хассан — 12 зураг л
   var VIS_FB = { rest: 'rest', ah: 'ah', ee: 'ee', oh: 'oh', oo: 'oo', mbp: 'mbp', fv: 'mbp', l: 'l', cdg: 'ee', sh: 'ee', smile: 'smile', laugh: 'laugh', surprise: 'surprise', think: 'smile', care: 'care', brow: 'smile' };
   function vis(v) { return FR_HAVE[v] ? v : (FR_HAVE[VIS_FB[v]] ? VIS_FB[v] : 'rest'); }
   function mouth(v) { if (GLX.ok) { var fr = /^(smile|laugh|surprise|think)$/.test(v || ''); glTarget(fr ? 'rest' : (v || 'rest')); var fc = root ? doc.querySelectorAll('.cr-face') : []; for (var j = 0; j < fc.length; j++) fc[j].classList[fr ? 'add' : 'remove']('fr'); if (!fr) v = 'rest'; } v = vis(v || 'rest'); var ms = root ? doc.querySelectorAll('.mia-m') : []; for (var i = 0; i < ms.length; i++) ms[i].setAttribute('class', 'mia-m' + (ms[i].getAttribute('data-v') === v ? ' on' : '')); }
@@ -228,15 +228,11 @@
       if (lip.ch) { var cj = 0; for (var c2 = 0; c2 < lip.ch.length; c2++) if ((P.pos[lip.ch[c2].i] || 0) <= e) cj = c2; if (cj !== lip.ci) { lip.ci = cj; capSet(lip.ch[cj].t, ''); } }   // хадмал
       for (var q = 0; q < P.segs.length; q++) if (e >= P.segs[q].s && e < P.segs[q].e) { sg = P.segs[q]; break; }
       if (LIPS_OFF && !GLX.ok) { mouth('rest'); return; }
+      if (lv < 0 && !GLX.ok) lv = sg && sg.v !== 'emo' ? ({ ah: 0.9, oh: 0.75, ee: 0.6, l: 0.5, oo: 0.45, cdg: 0.4, fv: 0.25, mbp: 0.12 }[sg.v] || 0.45) : 0;   // v4.18: утасны хоолойд ч нэг амаар
       if (lv >= 0 && !GLX.ok) {   // v4.16 (эзэн 12:56 бичлэг: ярьж байхад ам ихэнхдээ хаалттай): дууны чангаар ам нээгдэнэ, хэлбэр нь үгээс
-        var sv = sg && sg.v !== 'emo' ? sg.v : '', nv;
-        if (lv < 0.12) nv = 'rest';
-        else if (/^(mbp|fv)$/.test(sv) && lv < 0.5) nv = sv;
-        else if (lv < 0.3) nv = sv === 'oo' ? 'oo' : 'cdg';
-        else if (lv < 0.55) nv = /^(oh|oo)$/.test(sv) ? 'oh' : sv === 'ee' ? 'ee' : 'l';
-        else if (lv < 0.75) nv = /^(oh|oo)$/.test(sv) ? 'oh' : sv === 'ee' ? 'ee' : 'l';
-        else nv = /^(oh|oo)$/.test(sv) ? 'oh' : 'ah';
-        var nw = Date.now(); if (nv !== lip.lv && (!lip.lt || nw - lip.lt >= 110)) { lip.lv = nv; lip.lt = nw; mouth(nv); }   // 75 мс-ээс хурдан солихгүй (анивчихгүй)
+        // v4.18 (эзэн 16:50 «уруул шүд үнчих гээд дарвайгаад»): нэг л амны зураг, зөвхөн босоо нээгдэнэ (o1..o5), алхам алхмаар зөөлөн
+        var tk = lv < 0.1 ? 0 : Math.min(5, Math.ceil((lv - 0.1) / 0.17)), ck = lip.ok || 0, nw = Date.now();
+        if (tk !== ck && (!lip.lt || nw - lip.lt >= 55)) { ck += tk > ck ? 1 : -1; lip.ok = ck; lip.lt = nw; mouth(ck ? 'o' + ck : 'rest'); }
         return;
       }
       if (lv >= 0 && lv < 0.1) { mouth('rest'); if (GLX.ok) GLX.t = [0, (VT.rest || [0, 0, 0])[1], (VT.rest || [0, 0, 0])[2]]; return; }   // дуу намдвал ам хаагдана
@@ -306,7 +302,8 @@
      (WebRTC байхгүй тул тасрахгүй). Ам, хадмал нь дууны урттай тааруулж явна. Туршилтын хуудсанд л (TTSV). Алдаа бол утасны хоолой. */
   var ENV = null;   // v4.15 (эзэн 12-31 11:37 «нүүрний хөдөлгөөн, ам?»): Leda-гийн дууны чанга/намыг 20 мс тутамд уншиж амыг тааруулна
   function envOf(bin) { var n = bin.length >> 1, W = 480, out = [], mx = []; for (var i = 0; i < n; i += W) { var sm = 0, c = 0; for (var j = i; j < Math.min(n, i + W); j += 4) { var v = (bin.charCodeAt(2 * j) & 255) | ((bin.charCodeAt(2 * j + 1) & 255) << 8); if (v > 32767) v -= 65536; sm += v * v; c++; } var r0 = Math.sqrt(sm / Math.max(1, c)); out.push(r0); mx.push(r0); } mx.sort(function (a, b) { return a - b; }); var top = mx[Math.floor(mx.length * 0.92)] || 1; for (var k = 0; k < out.length; k++) out[k] = Math.min(1, out[k] / top); for (var k2 = 1; k2 < out.length - 1; k2++) out[k2] = (out[k2 - 1] + 2 * out[k2] + out[k2 + 1]) / 4; return out; }
-  var TTSV = /\/preview\//.test(g.location.pathname), AUD = null, AUDOK = false, PCM = {}, PCMK = [];
+  var TTSV = true,   // v4.18 (эзэн 16:50 «утсан дээр Leda биш»): жинхэнэ сайтад ч Leda
+      AUD = null, AUDOK = false, PCM = {}, PCMK = [];
   /* v4.13 (эзэн 12-31 10:21 «компьютер дээр хоолой зүгээр, утсан дээр AI тэнэг хоолой»): iPhone-д WebAudio найдваргүй тул
      нэг <audio> элементийг анхны хүрэлтээр «нээж», дараа нь Leda-гийн WAV-ийг түүгээр тоглуулна (дуугүй горимд ч сонсогдоно). */
   function wavUrl(bin, sr) {
