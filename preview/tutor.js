@@ -291,26 +291,42 @@
   }
   /* v4.12 (эзэн 12-31 09:00 «2» = Leda; 09:39 «сайт дээрх хоолой болохгүй»): Simli-гүй, серверийн Leda хоолойг утсан дээр шууд тоглуулна
      (WebRTC байхгүй тул тасрахгүй). Ам, хадмал нь дууны урттай тааруулж явна. Туршилтын хуудсанд л (TTSV). Алдаа бол утасны хоолой. */
-  var TTSV = /\/preview\//.test(g.location.pathname), ZAC = null;
-  function zac() { try { if (!ZAC) { var C = g.AudioContext || g.webkitAudioContext; if (C) ZAC = new C(); } if (ZAC && ZAC.state === 'suspended') ZAC.resume(); } catch (e) {} return ZAC; }
-  if (TTSV) { try { doc.addEventListener('pointerdown', zac, true); doc.addEventListener('touchend', zac, true); } catch (e) {} }
+  var TTSV = /\/preview\//.test(g.location.pathname), AUD = null, AUDOK = false, PCM = {}, PCMK = [];
+  /* v4.13 (эзэн 12-31 10:21 «компьютер дээр хоолой зүгээр, утсан дээр AI тэнэг хоолой»): iPhone-д WebAudio найдваргүй тул
+     нэг <audio> элементийг анхны хүрэлтээр «нээж», дараа нь Leda-гийн WAV-ийг түүгээр тоглуулна (дуугүй горимд ч сонсогдоно). */
+  function wavUrl(bin, sr) {
+    var n = bin.length, buf = new ArrayBuffer(44 + n), v = new DataView(buf), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n, true);
+    var u8 = new Uint8Array(buf, 44); for (var j = 0; j < n; j++) u8[j] = bin.charCodeAt(j) & 255;
+    return g.URL.createObjectURL(new g.Blob([buf], { type: 'audio/wav' }));
+  }
+  function audUnlock() {
+    try { if (AUDOK) return; if (!AUD) { AUD = new g.Audio(); AUD.setAttribute('playsinline', ''); AUD.preload = 'auto'; }
+      AUD.src = wavUrl(String.fromCharCode.apply(null, new Array(1600).fill(0)), 16000); var pr = AUD.play(); AUDOK = true; if (pr && pr.catch) pr.catch(function () { AUDOK = false; }); } catch (e) {}
+  }
+  if (TTSV) { try { doc.addEventListener('pointerdown', audUnlock, true); doc.addEventListener('touchend', audUnlock, true); doc.addEventListener('click', audUnlock, true); } catch (e) {} }
   function pcmPlay(b64, rate, text, then) {
     try {
-      var ac = zac(); if (!ac) return false;
+      if (!AUD) audUnlock(); if (!AUD) return false;
       var bin = g.atob(b64), n = bin.length >> 1; if (n < 200) return false;
-      var sr = rate || 24000, buf = ac.createBuffer(1, n, sr), ch = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) { var v0 = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); ch[i] = (v0 > 32767 ? v0 - 65536 : v0) / 32768; }
-      var dur = n / sr * 1000, e1 = lipPlan(text, 1).end || dur, r = Math.max(0.5, Math.min(1.8, e1 / dur));
-      var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination);
-      var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
-      src.onended = fin; g.setTimeout(fin, dur + 3000);
+      var sr = rate || 24000, dur = n / sr * 1000, e1 = lipPlan(text, 1).end || dur, r = Math.max(0.5, Math.min(1.8, e1 / dur));
+      var url = wavUrl(bin, sr), done = false, started = false;
+      function fin() { if (done) return; done = true; try { g.URL.revokeObjectURL(url); } catch (e) {} talking(false); if (then) then(); }
+      AUD.onended = fin; AUD.onerror = function () { if (!started) { done = true; fallback(); } else fin(); };
+      AUD.onplaying = function () { if (started) return; started = true; EMO = emoOf(text); talking(true, text, r); g.setTimeout(fin, dur + 2500); };
+      function fallback() { try { g.URL.revokeObjectURL(url); } catch (e) {} sayPhone(text, then); }
       try { g.speechSynthesis.cancel(); } catch (e) {}
-      EMO = emoOf(text); src.start(); talking(true, text, r);
+      AUD.src = url; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function () { if (!started && !done) { done = true; fallback(); } });
       return true;
     } catch (e) { return false; }
   }
   function say(text, then) {
-    if (!AV.on && TTSV && st.pcm && st.pcmFor === text) { var pc0 = st.pcm; st.pcm = null; if (pcmPlay(pc0, st.pcmRate, text, then)) return; }
+    if (!AV.on && TTSV) { var pc0 = (st.pcm && st.pcmFor === text) ? st.pcm : PCM[text]; if (st.pcmFor === text && st.pcm) { PCM[text] = st.pcm; PCMK.push(text); if (PCMK.length > 12) delete PCM[PCMK.shift()]; st.pcm = null; }   // ▶ дахин сонсоход ч Leda
+      if (pc0 && pcmPlay(pc0, st.pcmRate, text, then)) return; }
+    sayPhone(text, then);
+  }
+  function sayPhone(text, then) {
     if (AV.on && st.pcm && st.pcmFor === text) { var pc = st.pcm; st.pcm = null; AV.text = text; var cd = $('tu-cards'); if (cd) cd.style.visibility = 'hidden'; if (avSay(pc, st.pcmRate, then)) return; if (cd) cd.style.visibility = ''; }   // v4.11: хадмал/карт дуу эхэлтэл нуугдана
     var done = false; function fin() { if (done) return; done = true; talking(false); if (then) then(); }
     try {
