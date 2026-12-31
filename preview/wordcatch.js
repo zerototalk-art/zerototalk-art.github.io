@@ -11,7 +11,22 @@
   function play(aid) { try { if (!A) { A = new Audio(); A.setAttribute('playsinline', ''); } A.src = base + 'lessons2/audio/' + aid + '.mp3'; var p = A.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var S = null, raf = 0;
+  var S = null, raf = 0, FREE = 3;   // v5 (эзэн 19:32): нэвтрээгүй хүн өдөрт 3 удаа, нэвтэрсэн бол хязгааргүй; төгсгөлд бүртгүүлэх, найзаа сорих
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(g.localStorage.getItem(k) || 'null'); g.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function day() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function loggedIn() { var t = ls('ztt:token'); return typeof t === 'string' && t.length >= 30; }
+  function plays() { var p = ls('ztt:wc:plays'); return p && p.d === day() ? p.n : 0; }
+  function left() { return loggedIn() ? 99 : Math.max(0, FREE - plays()); }
+  function limitScreen() {
+    box.innerHTML = '<div class="wc-end"><p class="wc-k">Өнөөдрийн 3 үнэгүй тоглолт дууслаа</p><h2 class="wc-h">Бүртгүүлээд хязгааргүй тогло!</h2>' +
+      '<p class="wc-note top">Бүртгүүлэх нь үнэгүй. Google эсвэл имэйлээрээ нэвтэрнэ.</p><div class="wc-btns"><a class="wc-go" href="member.html#login">Үнэгүй бүртгүүлэх</a><button type="button" class="wc-again" id="wc-share">Найзаа сорих</button></div></div>';
+    doc.getElementById('wc-share').onclick = function () { share(0); };
+  }
+  function share(n) {
+    var url = 'https://zerototalk.mn/#game', txt = n ? 'Би Zero to Talk-ийн «Үг барих» тоглоомд 60 секундэд ' + n + ' англи үг барилаа! Чи хэдийг барих вэ?' : 'Zero to Talk-ийн «Үг барих» тоглоом: 60 секундэд хэдэн англи үг барьж чадах вэ?';
+    try { if (navigator.share) { navigator.share({ title: 'Үг барих', text: txt, url: url }).catch(function () {}); return; } } catch (e) {}
+    try { navigator.clipboard.writeText(txt + ' ' + url); var b = doc.getElementById('wc-share'); if (b) b.textContent = 'Холбоос хуулагдлаа ✓'; } catch (e) {}
+  }
   function startScreen() {   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
     var demo = shuf(W.slice()).slice(0, 4), q = demo[0];
     box.innerHTML = '<div class="wc-prev" aria-hidden="true"><div class="wc-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="wc-ring-f" cx="22" cy="22" r="19"/></svg><b>60</b></div>' +
@@ -22,6 +37,8 @@
   }
   var cta = doc.getElementById('wc-cta'); if (cta) cta.onclick = function () { start(); try { if (g.innerWidth < 860) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
   function start() {
+    if (!left()) return limitScreen();
+    if (!loggedIn()) ls('ztt:wc:plays', { d: day(), n: plays() + 1 });
     var pool = shuf(W.slice());
     S = { pool: pool, pi: 0, score: 0, combo: 0, hearts: 3, t0: Date.now(), dur: 60000, got: [], speed: 1, balls: [], last: 0, over: false };
     box.innerHTML = '<div class="wc-play"><div class="wc-top"><span class="wc-hearts" id="wc-hearts">❤️❤️❤️</span><span class="wc-time">⏱ <b id="wc-time">60</b></span><span class="wc-score">⭐ <b id="wc-score">0</b></span></div>' +
@@ -69,12 +86,15 @@
   }
   function end() {
     S.over = true; g.cancelAnimationFrame(raf);
-    var n = S.got.length;
-    box.innerHTML = '<div class="wc-end"><img class="wc-av sm" src="' + FACE.ok + '" alt="" width="64" height="64"><p class="wc-k">Оноо: ' + S.score + '</p><h2 class="wc-h">' + (n ? n + ' үг барилаа!' : 'Дахиад оролдоод үзээрэй!') + '</h2>' +
-      (n ? '<ul class="wc-list">' + S.got.slice(-4).map(function (w) { return '<li><button type="button" class="wc-say" data-a="' + esc(w[2]) + '" lang="en">🔊 ' + esc(w[0]) + '</button><span>' + esc(w[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
-      
-      '<div class="wc-btns"><a class="wc-go" href="lesson2.html#u0_0">Үнэгүй хичээл эхлэх</a><button type="button" class="wc-again" id="wc-again">Дахин тоглох</button></div></div>';
-    doc.getElementById('wc-again').onclick = start;
+    var n = S.got.length, best = Math.max(ls('ztt:wc:best') || 0, n), L = left(), me = loggedIn(); ls('ztt:wc:best', best);
+    box.innerHTML = '<div class="wc-end"><p class="wc-k">Оноо: ' + S.score + ' · Шилдэг: ' + best + ' үг</p><h2 class="wc-h">' + (n ? n + ' үг барилаа!' : 'Дахиад оролдоод үзээрэй!') + '</h2>' +
+      (n ? '<ul class="wc-list">' + S.got.slice(-3).map(function (w) { return '<li><button type="button" class="wc-say" data-a="' + esc(w[2]) + '" lang="en">🔊 ' + esc(w[0]) + '</button><span>' + esc(w[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<div class="wc-btns">' + (me ? '<a class="wc-go" href="lesson2.html#u0_0">Хичээл үзэх</a>' : '<a class="wc-go" href="member.html#login">Үнэгүй бүртгүүлэх</a>') +
+      '<button type="button" class="wc-again" id="wc-share">Найзаа сорих</button>' +
+      '<button type="button" class="wc-again" id="wc-again">' + (L ? 'Дахин тоглох' + (me ? '' : ' (' + L + ' үлдсэн)') : 'Өнөөдөр дууслаа') + '</button></div>' +
+      (me ? '' : '<p class="wc-note">Бүртгүүлбэл хязгааргүй тоглож, хичээлээ үргэлжлүүлнэ.</p>') + '</div>';
+    doc.getElementById('wc-share').onclick = function () { share(n); };
+    doc.getElementById('wc-again').onclick = L ? start : limitScreen;
     box.querySelectorAll('.wc-say').forEach(function (b) { b.onclick = function () { play(b.getAttribute('data-a')); }; });
   }
   startScreen();

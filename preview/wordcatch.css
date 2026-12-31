@@ -58,3 +58,7 @@
   .wc-b{max-width:23%;font-size:13px;padding:4px 8px;white-space:normal;text-align:center;line-height:1.1}
 }
 @media (prefers-reduced-motion:reduce){.wc-wrap{transition:none;opacity:1;transform:none}.wc-b.fl,.wc-play.shake{animation:none}}
+.wc-note{margin:8px 0 0;font-size:13px;color:#4A5878}
+.wc-end .wc-btns{gap:6px}
+.wc-end .wc-go,.wc-end .wc-again{font-size:14px;padding:0 12px}
+.wc-note.top{margin:2px 0 14px}
