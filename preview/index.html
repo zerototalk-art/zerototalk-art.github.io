@@ -94,23 +94,31 @@
 <ul class="hl-pts"><li><span>🎙</span>Англиар ярьж дадлагажина</li><li><span>✅</span>Алдаагаа тэр дороо засуулна</li><li><span>🇲🇳</span>Тайлбарыг монголоор сонсоно</li></ul>
 <a class="hl-cta" href="tutor.html" data-cta="tutor">Кристатай ярьж туршиж үзээрэй <span aria-hidden="true">→</span></a>
 </div></section>
-<script>(function(){var p=document.getElementById('hl-pic');if(!p)return;var bs=p.querySelectorAll('.hl-b'),T=[],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,A=null,talking=false;
+<script>(function(){var p=document.getElementById('hl-pic');if(!p)return;var bs=p.querySelectorAll('.hl-b'),T=[],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clr(){T.forEach(clearTimeout);T=[];}
 function run(){clr();for(var i=0;i<bs.length;i++)bs[i].classList.add('wait');for(var k=0;k<bs.length;k++)(function(k){T.push(setTimeout(function(){bs[k].classList.remove('wait');bs[k].classList.add('typing');},300+k*1900));T.push(setTimeout(function(){bs[k].classList.remove('typing');},1200+k*1900));})(k);T.push(setTimeout(run,1200+bs.length*1900+3500));}
-/* эзэн 13:33: 🔊 тэмдэггүй, өөрөө дуутай. Хөтөч хүн хуудсанд хүрэхээс өмнө дуу тоглуулахыг хоригловол хамгийн анхны хүрэлт (дарах, товчлуур) дээр шууд дуутай эхэлнэ */
-var played=false,vis=false,wantTap=false;
-function talk(){if(talking)return;talking=true;clr();p.classList.add('hl-talk');for(var i=0;i<bs.length;i++){bs[i].classList.add('wait');bs[i].classList.remove('typing');}
- var ic=document.getElementById('hl-snd');
- if(!A){A=new Audio();A.setAttribute('playsinline','');A.preload='auto';}
- var k=0;function done(){talking=false;p.classList.remove('hl-talk');var ic2=document.getElementById('hl-snd');if(ic2)ic2.textContent='🔇';T.push(setTimeout(run,3000));}
- function nx(){if(k>=bs.length)return done();var b=bs[k];A.onended=function(){k++;T.push(setTimeout(nx,350));};A.onerror=A.onended;A.src='crysta_v/crv'+(k+1)+'.mp3?v=1';var pr=A.play();
-  if(pr&&pr.then)pr.then(function(){b.classList.remove('wait');played=true;if(ic)ic.textContent='🔊';},function(e){if(k===0&&e&&e.name==='NotAllowedError'){talking=false;p.classList.remove('hl-talk');wantTap=true;if(!RM)run();}else{b.classList.remove('wait');A.onended();}});else b.classList.remove('wait');}
- nx();}
-function first(){if(wantTap&&vis&&!played){wantTap=false;talk();}}
+/* 2027-01-01 20:05 v2: 3 дууг урьдчилж ачаална (клип бүр өөрийн Audio); дарах бүрт эхнээс нь (тоглож байвал зогсооно) — «гацах» алдаа засав.
+   Хөтөч хүн дарахаас өмнө дуу хориглодог тул эхний дарах (хаана ч) дээр дуутай эхэлнэ. */
+var C=[1,2,3].map(function(i){var a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.src='crysta_v/crv'+i+'.mp3?v=1';return a;});
+var run_id=0,talking=false,played=false,vis=false,wantTap=false;
+function ic(t){var x=document.getElementById('hl-snd');if(x)x.textContent=t;}
+function stop(){run_id++;talking=false;C.forEach(function(a){try{a.pause();a.currentTime=0;}catch(e){}});p.classList.remove('hl-talk');ic('🔇');}
+function talk(){stop();var id=run_id;talking=true;clr();p.classList.add('hl-talk');for(var i=0;i<bs.length;i++){bs[i].classList.add('wait');bs[i].classList.remove('typing');}
+ function fin(){if(id!==run_id)return;talking=false;p.classList.remove('hl-talk');ic('🔇');T.push(setTimeout(run,3000));}
+ function nx(k){if(id!==run_id)return;if(k>=C.length||k>=bs.length)return fin();var a=C[k],b=bs[k],go=false;
+  var next=function(){if(go||id!==run_id)return;go=true;T.push(setTimeout(function(){nx(k+1);},350));};
+  a.onended=next;a.onerror=next;T.push(setTimeout(function(){if(!go&&id===run_id&&a.paused)next();},9000));
+  try{a.currentTime=0;}catch(e){}var pr=a.play();
+  if(pr&&pr.then)pr.then(function(){if(id!==run_id)return;b.classList.remove('wait');played=true;ic('🔊');},function(e){if(id!==run_id)return;if(e&&e.name==='NotAllowedError'){run_id++;talking=false;p.classList.remove('hl-talk');ic('🔇');wantTap=true;if(!RM)run();}else{b.classList.remove('wait');next();}});
+  else{b.classList.remove('wait');ic('🔊');}}
+ nx(0);}
+function first(e){if(e&&e.target&&p.contains(e.target))return;if(wantTap&&vis&&!played){wantTap=false;talk();}}
 ['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,first,{passive:true});});
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.5;if(vis&&!played&&!talking)talk();});},{threshold:[0,.5,1]}).observe(p);}
-p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label','Кристатай хийх ярианы жишээ — дарвал дахин сонсоно');
-p.addEventListener('click',function(){played=true;talk();});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();talk();}});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting&&e.intersectionRatio>=.5;if(vis&&!played&&!talking&&!wantTap)talk();});},{threshold:[0,.5,1]}).observe(p);}
+p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label','Кристатай хийх ярианы жишээ — дарвал сонсоно, дахин дарвал зогсоно');
+function tog(){wantTap=false;played=true;if(talking)stop();else talk();}
+p.addEventListener('click',function(e){e.stopPropagation();tog();});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&talking)stop();});
 if(!RM)run();})();</script>
 <section class="wc-sec" id="game" aria-labelledby="wc-h"><div class="wc-wrap">
 <div class="wc-txt">
