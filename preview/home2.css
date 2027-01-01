@@ -69,19 +69,6 @@
 .hp-ic svg{width:20px;height:20px}
 .hp-note{margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#EAF2FF;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#33415C}
 
-/* v298 тоглоом + түвшин нэг мөрөнд; үнэ гарчигтай, баруун баганад 9 зүйл; доод хэсгүүд илүү амьд */
-@media (min-width:1100px){
-  .hm-row2{max-width:1240px;margin:0 auto;padding:40px 20px 8px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-  .hm-row2>.wc-sec{padding:0}
-  .hm-row2 .wc-wrap{grid-template-columns:1fr;gap:16px;padding:26px;min-height:0;height:100%}
-  .hm-row2 .wc-sec .wc-title{font-size:30px}
-  .hm-row2 .wc-sec .wc-desc{margin-bottom:6px;font-size:16px}
-  .hm-row2 .wc-feat{display:none}
-  .hm-row2>.hm-lvsec{padding:0;margin:0}
-  .hm-row2>.hm-lvsec>.hv-in{max-width:none;padding:26px;height:100%;background:#fff;border:1px solid #DCE6F8;border-radius:24px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
-  .hm-row2 .hm-lvs{grid-template-columns:1fr 1fr!important}
-  .hv-pf .hv-pbox{align-items:start}
-}
 .hm-prh{margin:0 0 14px}
 .hp-box9{margin:0 0 18px}
 .hp-box9 .hp-lbl{margin-top:0}
@@ -109,3 +96,35 @@
 /* «Хэрхэн ашиглах вэ?» зөөлөн цэнхэр дэвсгэр дээр */
 .hm-how5>.hv-in{background:linear-gradient(135deg,#F2F7FF,#EAF2FF);border:1px solid #DCE6F8;border-radius:24px;padding:24px 22px}
 .hm-how5 .hv-num{box-shadow:0 0 0 4px #fff}
+
+/* v300 эзэн 11:39 бүтэц: 1) гарчиг урт нэг мөр 2) Криста + тоглоом 3) Юу байдаг 4) Түвшин 5) Яагаад 6) Хэрхэн 7) Үнэ + Асуулт. Бүх мөрийн 2 талын зай ижил (1200 / 20px) */
+.pg-home .hv-in{max-width:1200px}
+.pg-home.hv5 .hv-hero.hv-long>.hv-in:first-child{display:block;padding-top:32px;padding-bottom:28px}
+.hv-long .hv-htr .hv-lead{margin-top:0}
+@media (min-width:960px){
+  .hv-long .hv-ht{display:grid;grid-template-columns:1fr 1.1fr;gap:16px 48px;align-items:center}
+  .hv-long .hv-ht h1{margin:0}
+}
+.hm-row2{max-width:1200px;margin:0 auto;padding:28px 20px 8px;display:grid;grid-template-columns:1fr;gap:24px}
+.hm-row2>.wc-sec{padding:0}
+.hm-row2 .wc-wrap{max-width:none;margin:0}
+.hm-crs2 .hl-art{background:#fff;border:1px solid #DCE6F8;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.08);height:100%;box-sizing:border-box}
+.hm-crs2 .hl-pic img{display:block;width:100%;height:auto}
+@media (min-width:1100px){
+  .hm-row2{grid-template-columns:1fr 1fr;align-items:stretch}
+  .hm-row2 .wc-wrap{grid-template-columns:1fr;gap:16px;padding:26px;min-height:0;height:100%;box-sizing:border-box}
+  .hm-row2 .wc-sec .wc-title{font-size:30px}
+  .hm-row2 .wc-sec .wc-desc{margin-bottom:6px;font-size:16px}
+  .hm-row2 .wc-feat{display:none}
+  .pg-home .hv-pf.hm-pf2{grid-template-columns:1fr 1fr!important;align-items:stretch}
+  .hm-pf2 .hv-pbox{grid-template-columns:1fr!important;align-content:start}
+  .hm-pf2 .hv-pbox[hidden]+.hv-fq{grid-column:1/-1}
+  .hm-pf2 .hv-fq{grid-template-columns:1fr!important}
+  .hm-pf2 .hm-fart{display:none}
+}
+.hm-pf2 .hv-pr{border-left:0!important;padding-left:0!important}
+.pg-home.hv5 .hv-hero.hv-long>.hv-in:first-child{max-width:1200px!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+.pg-home .hm-how5>.hv-in,.pg-home .hm-acc2>.hv-in,.pg-home .hm-acc2>*{max-width:1160px;box-sizing:border-box}
+.pg-home .hm-how5>.hv-in,.pg-home .hm-acc2>*{max-width:none;margin-left:max(20px,calc((100% - 1160px)/2));margin-right:max(20px,calc((100% - 1160px)/2))}
+.hm-row2>*{min-width:0}
+.pg-home .hm-acc2{padding-left:0;padding-right:0}
