@@ -111,7 +111,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     try { if (TTS) { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
     fxCtx();
   }
+  var LASTSND = 0;   // 2027-01-02 эзэн: загварын дуу чанга яригчаас микрофонд орж «зөв» гэж танигдахаас сэргийлнэ
+  function sndBusy() { try { return (A && !A.paused && !A.ended) || (TTS && speechSynthesis.speaking); } catch (e) { return false; } }
   function stop() {
+    if (sndBusy()) LASTSND = Date.now();
     tok++;
     if (A) { A.onerror = null; A.onended = null; try { A.pause(); } catch (e) {} }
     try { if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
@@ -144,9 +147,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function plays(item, withSlow) {
     var box = h('div', 'gm-plays');
     if (!SOUND) return box;
-    var p = btn('gm-play', '', function () { play(item.aid, item.say || item.en); }); p.innerHTML = SVG.spk; p.setAttribute('aria-label', 'Сонсох');
+    var p = btn('gm-play', '', function () { try { if (rec && rec.sr) { rec.sr.abort(); rec = null; } } catch (e) {} play(item.aid, item.say || item.en); }); p.innerHTML = SVG.spk; p.setAttribute('aria-label', 'Сонсох');
     box.appendChild(p);
-    if (withSlow) { var s = btn('gm-play slow', '🐢', function () { play(item.aid, item.say || item.en, true); }); s.setAttribute('aria-label', 'Удаан сонсох'); box.appendChild(s); }
+    if (withSlow) { var s = btn('gm-play slow', '🐢', function () { try { if (rec && rec.sr) { rec.sr.abort(); rec = null; } } catch (e) {} play(item.aid, item.say || item.en, true); }); s.setAttribute('aria-label', 'Удаан сонсох'); box.appendChild(s); }
     return box;
   }
 
@@ -1210,13 +1213,15 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var got = false; rec = { sr: sr };
       sr.onresult = function (e) {
         got = true; var alts = [];
+        if (sndBusy() || Date.now() - LASTSND < 300) { rec = null; mic.classList.remove('on'); mic.textContent = '🎤 Дахин хэлэх'; out.textContent = ''; out.appendChild(h('p', 'gm-risk', 'Загварын дуу микрофонд орчихлоо. Дуу дууссаны дараа хэлэх товчийг дараад өөрөө хэлээрэй.')); return; }
         try { var r0 = e.results[0]; for (var i = 0; i < r0.length; i++) alts.push(r0[i].transcript); } catch (x) {}
         rec = null; mic.classList.remove('on');
         if (G === g && !g.over && !finished) show(C.spCompare(s.en, alts));
       };
       sr.onerror = function (e) { rec = null; if (G === g && !g.over && !finished) micErr(e && e.error); };
       sr.onend = function () { if (rec && rec.sr === sr) rec = null; mic.classList.remove('on'); if (!got && G === g && !g.over && !finished && mic.textContent.indexOf('Сонсож') >= 0) micErr('no-speech'); };
-      try { sr.start(); mic.textContent = 'Сонсож байна… (дарвал зогсоно)'; mic.classList.add('on'); say('Одоо хэлээрэй.'); } catch (e) { rec = null; micErr('x'); }
+      var gap = Math.max(0, 700 - (Date.now() - LASTSND)); mic.textContent = 'Сонсож байна… (дарвал зогсоно)'; mic.classList.add('on');
+      setTimeout(function () { if (!rec || rec.sr !== sr) return; try { sr.start(); say('Одоо хэлээрэй.'); } catch (e) { rec = null; micErr('x'); } }, gap);
     }
     function show(r) {
       takes++; out.textContent = '';
