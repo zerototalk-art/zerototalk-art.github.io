@@ -145,3 +145,22 @@
   .hm-crs2 .hl-pic{grid-row:1/5}
 }
 @media (max-width:959px){.hm-crs2 .hl-cta{width:100%;box-sizing:border-box;justify-content:center;white-space:nowrap;font-size:15px;padding:13px 16px}}
+
+/* v303 санал: «Яагаад» → «Нэг хичээл ийм явагдана» (бодит дэлгэц, 3 алхам); Кристагийн товч хоёрдогч (цагаан) */
+.hm-ls3s{margin:-4px 0 16px;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hm-ls3l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:720px){.hm-ls3l{grid-template-columns:repeat(3,1fr)}}
+.hm-ls3l li{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #DCE6F8;border-radius:22px;padding:16px 16px 18px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+.hm-ls3l figure{margin:0 0 12px;border-radius:16px;overflow:hidden;background:#F2F7FF;border:1px solid #E3ECFA;aspect-ratio:480/420}
+.hm-ls3l img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.hm-ls3n{position:absolute;top:8px;left:8px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1769E8;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;box-shadow:0 0 0 4px #fff}
+.hm-ls3l b{font:800 18px/1.3 Inter,system-ui,sans-serif;color:#0E2154}
+.hm-ls3l li>span:last-child{font:500 15px/1.45 Inter,system-ui,sans-serif;color:#33415C}
+.hm-ls3c{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:20px auto 0;padding:13px 26px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.28)}
+.hm-ls3c:hover{background:#0F57C9}
+.hm-ls3c:focus-visible,.hl-cta:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hm-crs2 .hl-cta{background:#fff;color:#1769E8!important;border:2px solid #1769E8;box-shadow:none}
+.hm-crs2 .hl-cta:hover{background:#EAF2FF}
+.hm-ls3l b{display:flex;align-items:center;gap:10px}
+.hm-ls3n{position:static;width:30px;height:30px;font-size:15px;box-shadow:none;flex:0 0 auto}
+.hm-ls3l li>span:last-child{padding-left:40px}
