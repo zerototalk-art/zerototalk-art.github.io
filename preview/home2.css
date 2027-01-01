@@ -21,3 +21,27 @@
 .cr-chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .cr-chips li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 12px;font:600 14px Inter,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.cr-m{transition:none}}
+
+/* v295 нүүр зураг + Кристагийн хэсэг нэгтгэв; зурган дээр хөдөлгөөнт яриа */
+.pg-home.hv5 .hv-art.hl-art{display:block;align-self:center;margin:0}
+.hl-hd{text-align:center;margin:0 0 12px}
+.hl-hd h2{margin:0;font:800 clamp(24px,3vw,32px)/1.2 Inter,system-ui,sans-serif;color:#0E2154}
+.hl-hd p{margin:6px auto 0;max-width:34em;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hl-pic{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(14,33,84,.14)}
+.pg-home.hv5 .hv-art.hl-art .hl-pic img{display:block;width:100%;height:auto;min-height:0;object-fit:fill;-webkit-mask-image:none;mask-image:none}
+.hl-b{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;background:#fff;color:#0E2154;border-radius:999px;font:800 max(12px,3.3cqw)/1.15 Inter,system-ui,sans-serif;box-shadow:0 .6cqw 1.8cqw rgba(14,33,84,.22);padding:max(6px,1.5cqw) max(10px,2.6cqw);min-width:6em;min-height:2.4em;transition:opacity .3s,transform .3s}
+.hl-b small{display:block;margin-top:.5cqw;font:600 max(10px,2.5cqw)/1.1 Inter,system-ui,sans-serif;color:#33415C}
+.hl-1{left:61%;top:5%;transform:translateX(-50%)}
+.hl-2{left:35%;top:64%;transform:translateX(-50%)}
+.hl-3{right:3%;top:49%;color:#16A34A;border-radius:max(12px,2.6cqw)}
+.hl-b.wait{opacity:0;translate:0 1.2cqw;scale:.94}
+.hl-b{transition:opacity .3s,translate .3s,scale .3s}
+.hl-b.typing>*{visibility:hidden}
+.hl-b.typing{color:transparent}
+.hl-b.typing::after{content:"• • •";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A9AB8;font:800 3.6cqw/1 Inter,system-ui,sans-serif;letter-spacing:.4cqw;animation:hlDot 1s ease-in-out infinite}
+@keyframes hlDot{50%{opacity:.35}}
+.hl-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:14px auto 0;padding:12px 22px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.3)}
+.hl-cta:hover{background:#0F57C9}
+.hl-cta:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.pg-home.hv5 .hv-hero .hv-acts{flex-wrap:wrap}
+@media (min-width:960px){.pg-home.hv5 .hv-art.hl-art{padding-left:8px}}
