@@ -164,3 +164,15 @@
 .hm-ls3l b{display:flex;align-items:center;gap:10px}
 .hm-ls3n{position:static;width:30px;height:30px;font-size:15px;box-shadow:none;flex:0 0 auto}
 .hm-ls3l li>span:last-child{padding-left:40px}
+
+/* v304 «Хичээлийн тухай»: бодит богино бичлэг + алхмууд хажууд (утсанд доор) */
+.hm-vd{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;background:#fff;border:1px solid #DCE6F8;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+@media (min-width:860px){.hm-vd{grid-template-columns:minmax(260px,340px) 1fr;gap:44px;padding:28px 36px}}
+.hm-vdv{max-width:340px;width:100%;margin:0 auto}
+.hm-vdv video{display:block;width:100%;height:auto;border-radius:22px;background:#EAF2FF;box-shadow:0 12px 30px rgba(14,33,84,.18)}
+.hm-vdt .hm-ls3s{margin:0 0 14px}
+.hm-vds{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hm-vds li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#F2F7FF;border:1px solid #DCE6F8;font:700 16px/1.35 Inter,system-ui,sans-serif;color:#0E2154}
+.hm-vds .hm-ls3n{position:static;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1769E8;color:#fff;font:800 15px/1 Inter,system-ui,sans-serif;box-shadow:none;flex:0 0 auto}
+.hm-vdt .hm-ls3c{margin:20px 0 0}
+@media (max-width:859px){.hm-vdt .hm-ls3c{margin:20px auto 0}}
