@@ -428,7 +428,7 @@
   function listen() {
     if (st.busy || st.over || st.rec) return;
     if (SR && !st.noSR) { try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); return listenSR(); }
-    if (!recOk()) { kb(true); status('Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
+    if (!recOk()) { kb(true); status((g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) ? 'Facebook-ийн хөтчид микрофон ажиллахгүй. Дуугаар ярих бол буланд байгаа ⋯ товч → «Safari-аар нээх» (Open in browser) дарна уу. Одоохондоо англиар бичээрэй.' : 'Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
     try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
     micOpen().then(function (stream) {
       if (st.over || st.busy || st.rec) return;
@@ -571,7 +571,15 @@
     });
   }
   function lesBtn() { return me && me.payOpen ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une">Хичээлийн эрх авах</a>' : ''; }
-  function payAuto() {   // ?buy=1 → хичээлийн төлбөр, ?cry=1 эсвэл хүлээгдэж буй захиалга → Кристагийн төлбөр шууд харагдана
+  function iabCard() {   // 2027-01-01 эзэн (бичлэг): Facebook/Instagram дотроос микрофон ажиллахгүй — дуугаар ярих бол Safari/Chrome-д нээх алхмыг хуудсын эхэнд тод харуулна
+    try {
+      if (!g.ZTTIab || !g.ZTTIab.inApp || !g.ZTTIab.inApp() || $('tu-iab')) return;
+      var bx = doc.createElement('div'); bx.id = 'tu-iab';
+      if (g.ZTTIab.step(bx, 'Кристатай дуугаар ярихын тулд')) { var h = root.querySelector('.tu-hero') || root.firstChild; root.insertBefore(bx, h ? h.nextSibling : root.firstChild); }
+    } catch (e) {}
+  }
+  function payAuto() {
+    iabCard();   // ?buy=1 → хичээлийн төлбөр, ?cry=1 эсвэл хүлээгдэж буй захиалга → Кристагийн төлбөр шууд харагдана
     try {
       var q = g.location.search;
       if (/[?&]buy=1/.test(q) && $('tu-lespay') && !st.lesAuto) { st.lesAuto = 1; lesBuy($('tu-lesbuy')); }
