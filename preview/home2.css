@@ -68,3 +68,44 @@
 .hp-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#EAF2FF;color:#1769E8}
 .hp-ic svg{width:20px;height:20px}
 .hp-note{margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#EAF2FF;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#33415C}
+
+/* v298 тоглоом + түвшин нэг мөрөнд; үнэ гарчигтай, баруун баганад 9 зүйл; доод хэсгүүд илүү амьд */
+@media (min-width:1100px){
+  .hm-row2{max-width:1240px;margin:0 auto;padding:40px 20px 8px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .hm-row2>.wc-sec{padding:0}
+  .hm-row2 .wc-wrap{grid-template-columns:1fr;gap:16px;padding:26px;min-height:0;height:100%}
+  .hm-row2 .wc-sec .wc-title{font-size:30px}
+  .hm-row2 .wc-sec .wc-desc{margin-bottom:6px;font-size:16px}
+  .hm-row2 .wc-feat{display:none}
+  .hm-row2>.hm-lvsec{padding:0;margin:0}
+  .hm-row2>.hm-lvsec>.hv-in{max-width:none;padding:26px;height:100%;background:#fff;border:1px solid #DCE6F8;border-radius:24px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+  .hm-row2 .hm-lvs{grid-template-columns:1fr 1fr!important}
+  .hv-pf .hv-pbox{align-items:start}
+}
+.hm-prh{margin:0 0 14px}
+.hp-box9{margin:0 0 18px}
+.hp-box9 .hp-lbl{margin-top:0}
+/* «Сайтад юу байдаг вэ?» — дүрс бүр өөр өнгөтэй */
+.hm-do9 .hv-g3>a:nth-child(9n+1) .hv-bi{background:#E8F0FF;color:#1769E8}
+.hm-do9 .hv-g3>a:nth-child(9n+2) .hv-bi{background:#E6F7EE;color:#16A34A}
+.hm-do9 .hv-g3>a:nth-child(9n+3) .hv-bi{background:#F1E9FF;color:#7C3AED}
+.hm-do9 .hv-g3>a:nth-child(9n+4) .hv-bi{background:#FFF4DC;color:#D97706}
+.hm-do9 .hv-g3>a:nth-child(9n+5) .hv-bi{background:#E3F6FB;color:#0891B2}
+.hm-do9 .hv-g3>a:nth-child(9n+6) .hv-bi{background:#FDE8F1;color:#DB2777}
+.hm-do9 .hv-g3>a:nth-child(9n+7) .hv-bi{background:#E8F0FF;color:#2563EB}
+.hm-do9 .hv-g3>a:nth-child(9n+8) .hv-bi{background:#E6F7EE;color:#059669}
+.hm-do9 .hv-g3>a:nth-child(9n+9) .hv-bi{background:#FFEDE3;color:#EA580C}
+.hp-inc9 li:nth-child(9n+1) .hp-ic{background:#E8F0FF;color:#1769E8}
+.hp-inc9 li:nth-child(9n+2) .hp-ic{background:#E6F7EE;color:#16A34A}
+.hp-inc9 li:nth-child(9n+3) .hp-ic{background:#F1E9FF;color:#7C3AED}
+.hp-inc9 li:nth-child(9n+4) .hp-ic{background:#FFF4DC;color:#D97706}
+.hp-inc9 li:nth-child(9n+5) .hp-ic{background:#E3F6FB;color:#0891B2}
+.hp-inc9 li:nth-child(9n+6) .hp-ic{background:#FDE8F1;color:#DB2777}
+.hp-inc9 li:nth-child(9n+7) .hp-ic{background:#E8F0FF;color:#2563EB}
+.hp-inc9 li:nth-child(9n+8) .hp-ic{background:#E6F7EE;color:#059669}
+.hp-inc9 li:nth-child(9n+9) .hp-ic{background:#FFEDE3;color:#EA580C}
+.hm-do9 .hv-do{transition:transform .15s,box-shadow .15s}
+.hm-do9 .hv-do:hover{transform:translateY(-2px)}
+/* «Хэрхэн ашиглах вэ?» зөөлөн цэнхэр дэвсгэр дээр */
+.hm-how5>.hv-in{background:linear-gradient(135deg,#F2F7FF,#EAF2FF);border:1px solid #DCE6F8;border-radius:24px;padding:24px 22px}
+.hm-how5 .hv-num{box-shadow:0 0 0 4px #fff}
