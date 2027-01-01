@@ -45,3 +45,13 @@
 .hl-cta:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
 .pg-home.hv5 .hv-hero .hv-acts{flex-wrap:wrap}
 @media (min-width:960px){.pg-home.hv5 .hv-art.hl-art{padding-left:8px}}
+
+/* v296 «Сайтад юу байдаг вэ?» — 9 жижиг хавтан (дүрс + нэр), «Хэрхэн ашиглах вэ?» буцаж гарсан */
+.hm-do9 .hv-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:720px){.hm-do9 .hv-g3{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1100px){.hm-do9 .hv-g3{grid-template-columns:repeat(9,1fr)}}
+.hm-do9 .hv-do{flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 8px;text-align:center;border-radius:14px}
+.hm-do9 .hv-do .hv-bi{width:40px;height:40px;border-radius:12px}
+.hm-do9 .hv-do .hv-bi svg{width:22px;height:22px}
+.hm-do9 .hv-dt b{display:block;font-size:14px;line-height:1.25}
+.hm-do9 .hv-dt>span,.hm-do9 .hv-ch{display:none}
