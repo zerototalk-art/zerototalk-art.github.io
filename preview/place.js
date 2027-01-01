@@ -217,11 +217,16 @@
     if (!between && lsP !== null && sk.ls[1] >= 5 && other - lsP >= 30 - 1e-9 && ORDER.indexOf(band) >= 1 && ORDER.indexOf(band) > ORDER.indexOf(FLOOR[st.route])) {
       band = ORDER[ORDER.indexOf(band) - 1]; lowered = true;
     }
+    var skLs = ids.filter(function (id) { var it = byId(id); return st.skip[id] && it && GROUP[it.skill] === 'ls'; }).length, noLs = false;
+    if (skLs >= 3 && !lowered) {   // 2027-01-01: сонсох 3+ асуулт алгассан бол сонсох чадвар тодорхойгүй → нэг түвшин доош (between бол доод тал нь аль хэдийн)
+      if (between) { noLs = true; }
+      else if (ORDER.indexOf(band) >= 1) { band = ORDER[ORDER.indexOf(band) - 1]; noLs = true; }
+    }
     var weak = ['ls', 'rd', 'gv'].filter(function (g) { return pct[g] !== null && pct[g] < 80; })
       .sort(function (a, b) { return pct[a] - pct[b]; });
     try { global.localStorage.setItem('ztt:level', JSON.stringify(band === 'B2' ? 'B2' : band === 'B1' ? 'B1' : 'A1')); } catch (e) {}   // core4: Анхан шат = A1   // offer_v2: шат → «Дасгал», «Миний булан»
     try { var tk0 = JSON.parse(global.localStorage.getItem('ztt:token') || 'null'); if (API && tk0) fetch(API, { method: 'POST', body: JSON.stringify({ action: 'offer', op: 'level', token: tk0, band: between || band }) }).catch(function () {}); } catch (e) {}
-    st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, nols: sk.ls[1] === 0, t1: Date.now(), quick: !!quick };
+    st.res = { band: band, between: between, total: total, route: st.route, pct: pct, weak: weak, lowered: lowered, noLs: noLs, skLs: skLs, nols: sk.ls[1] === 0, t1: Date.now(), quick: !!quick };
     if (st.forms.indexOf(st.form) < 0) st.forms.push(st.form);
     st.last = { band: band, t: Date.now(), form: st.form };
     st.stage = 3; save();
@@ -324,10 +329,12 @@
       });
       card.appendChild(el('div', { class: 'l2-row' }, [btn, el('span', { class: 'l2-mute', text: 'Хоёр удаа сонсож болно.' })]));
       card.appendChild(noSound);
-      card.appendChild(el('button', { type: 'button', class: 'l2-link', text: 'Дуу гарахгүй байна, алгасах', on: { click: function () {
+      // 2027-01-01: «алгасах» зөвхөн дуу гараагүй үед (эсвэл дуугүй горимд) харагдана — санаатай алгасаад өндөр түвшин авахаас сэргийлнэ
+      var skipBtn = el('button', { type: 'button', class: 'l2-link', text: 'Дуу гарахгүй байна, алгасах', on: { click: function () {
         if (Date.now() < lockUntil) return;
         st.skip[it.id] = 1; stat('pt_nosound'); answer(it, null, true);
-      } } }));
+      } } });
+      if (!(st.noaudio || !say.ok)) noSound.appendChild(skipBtn); else card.appendChild(skipBtn);
     }
     if (it.text) card.appendChild(el('div', { class: 'pl-text', lang: 'en', html: md(it.text) }));
     card.appendChild(el('p', { class: 'pl-q', id: 'pl-q', lang: 'en', html: md(it.q) }));
@@ -517,6 +524,7 @@
     var info = el('div', { class: 'l2-card' }, [
       el('p', { text: CAN[r.band] }),
       r.between ? el('p', { text: 'Таны дүн хоёр түвшний заагт байна. Тиймээс доод түвшнээс нь (' + BAND_MN[r.band] + ') эхлэхийг зөвлөж байна.' }) : null,
+      r.noLs ? el('p', { class: 'l2-note', text: 'Та сонсох ' + r.skLs + ' асуултыг алгассан тул сонсох чадварыг тань шалгаж чадсангүй. Тиймээс нэг түвшин доороос эхлэхийг зөвлөж байна. Дуутай орчинд сорилоо дахин өгвөл дүн тань илүү үнэн зөв гарна.' }) : null,
       r.lowered ? el('p', { text: 'Таны сонсох чадвар унших, дүрмийн чадвараас тань нэлээд доогуур байна. Тиймээс нэг түвшин доороос эхлэхийг зөвлөж байна.' }) : null,
       r.nols ? el('p', { text: 'Дуу тоглогдоогүй тул сонсох чадварыг тань шалгаж чадсангүй. Дүнг унших, дүрэм ба үгийн сангийн асуултаар тооцлоо.' }) : null,
       r.band === 'pre' ? null
