@@ -232,7 +232,7 @@ run();})();</script>
     var st = d.getElementById('hv-stick');
     if (paid) {
       var how = d.getElementById('hv-how'), hs = how && how.closest ? how.closest('section') : null; if (hs) hs.hidden = true;
-      var pb = d.getElementById('lp-life'); if (pb) pb.hidden = true;
+      var pb = d.getElementById('lp-life'); if (pb) pb.hidden = true; var ph = d.getElementById('hm-prh'); if (ph) ph.hidden = true;
       if (st) st.style.display = 'none';
     } else if (st) {
       var sa = st.querySelector('a'); if (sa) { sa.textContent = 'Эрх авах — 39 900₮'; sa.setAttribute('href', C.L2_PAY_LIVE === true ? 'app.html#buy' : '#une'); sa.setAttribute('data-cta', 'buy'); }
