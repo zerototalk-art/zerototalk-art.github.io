@@ -181,3 +181,4 @@
 .hm-vdsnd:hover{background:#0F57C9}
 .hm-vdsnd:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
 .hm-vdsnd[hidden]{display:none}
+.hm-vdv video{cursor:pointer}
