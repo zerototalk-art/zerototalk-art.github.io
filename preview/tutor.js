@@ -520,11 +520,64 @@
   function cryBox() {
     var c = me && me.crysta; if (!c || !me || me.kind === 'staff') return '';
     var pr = tg(c.price), btn = function (t) { return '<button type="button" class="tu-btn tu-pri" id="tu-crybuy" style="margin-top:10px">' + t + '</button>'; };
-    if (c.pending && !c.active) return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Таны захиалгын код: <b>' + esc(c.pending) + '</b>. Төлбөрөө шилжүүлмэгц эрх тань нээгдэнэ.</p>' + btn('Төлбөрийн мэдээлэл харах') + '<div id="tu-crypay"></div></div>';
+    if (c.pending && !c.active) return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Таны захиалгын код: <b>' + esc(c.pending) + '</b>. Төлбөрөө шилжүүлмэгц эрх тань нээгдэнэ.</p>' + '<div id="tu-crypay"></div></div>';
     if (c.active) return '<p class="tu-note tu-cry">🎙 <b>Кристатай ярья</b> эрх: ' + esc(c.until) + ' хүртэл (' + c.days + ' хоног үлдсэн).' + (c.renew ? '<br>' + btn('6 сараар сунгах — ' + pr) + '<span id="tu-crypay"></span>' : '') + '</p>';
     if (!me.payOpen) return '';   /* 2027-01-01 эзэн: хичээлийн эрхгүй хүн ч «Кристатай ярья»-г авна (сервер cryOrder_ зөвшөөрдөг) */
     return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь <b>хичээл худалдан авсан эрхэд багтсан</b>.<br><b>Хичээлээс гадуур</b> хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
-      '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина. Эхлээд 3 минут үнэгүй туршаад үзээрэй.</p>' + btn('Эрх авах — ' + pr) + '<div id="tu-crypay"></div></div>';
+      '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина.' + (me.trial && !me.left ? '' : ' Эхлээд 3 минут үнэгүй туршаад үзээрэй.') + '</p>' + btn('Кристатай ярих эрх авах') + '<div id="tu-crypay"></div></div>';
+  }
+  doc.addEventListener('click', function (e) {   // 2027-01-01: «Хуулах» (төлбөрийн мэдээлэл)
+    var b = e.target.closest && e.target.closest('#tu-crypay button[data-copy], #tu-lespay button[data-copy]'); if (!b) return;
+    var v = b.getAttribute('data-copy'), t0 = b.textContent, ok = function () { b.textContent = 'Хуулагдлаа ✓'; setTimeout(function () { b.textContent = t0; }, 1500); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(ok, function () { fb(); }); return; } } catch (x) {}
+    fb(); function fb() { try { var ta = doc.createElement('textarea'); ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0'; doc.body.appendChild(ta); ta.select(); doc.execCommand('copy'); ta.remove(); ok(); } catch (x) {} }
+  });
+  /* 2027-01-01 эзэн «бүх газар адил»: төлбөрийн хэсэг нэг загвар — хичээлийн эрх, «Кристатай ярья» хоёуланд (app.html#buy-тэй ижил) */
+  function payHtml(y, code, lead, paidBtn) {
+    var R = 'display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#F1F5FB;border-radius:12px;flex-wrap:wrap;margin:0 0 8px',
+      CB = function (v) { return '<button type="button" class="tu-btn" data-copy="' + esc(String(v)) + '" style="min-height:36px;padding:4px 14px">Хуулах</button>'; },
+      row = function (k, v, c) { return '<div style="' + R + '"><span class="tu-mute">' + k + '</span><b style="font-size:17px">' + v + '</b>' + (c ? CB(c) : '') + '</div>'; },
+      all = 'Банк: ' + y.bank + '\nДанс: ' + y.account + '\nХүлээн авагч: ' + y.accountName + '\nДүн: ' + y.amount + '\nГүйлгээний утга: ' + code;
+    return '<div class="tu-pay" style="margin-top:12px;line-height:1.6"><h3 style="margin:0 0 8px">Шилжүүлэх данс</h3>' +
+      '<p class="tu-p" style="margin:0 0 10px;border-left:4px solid #DC2626;padding:8px 10px;background:#FEF2F2;border-radius:6px"><b>Анхаар:</b> Zero to Talk дансны дугаараа Facebook-ийн чат, мессеж, утсаар хэзээ ч явуулдаггүй. Зөвхөн энэ хуудсанд харагдах «' + esc(y.accountName) + '» нэртэй дансанд төлнө үү. Шилжүүлэхийн өмнө банкныхаа апп дээр хүлээн авагчийн нэр таарч байгааг шалгаарай.</p>' +
+      row('Банк', esc(y.bank)) + row('Данс', esc(y.account), y.account) + row('Хүлээн авагч', esc(y.accountName), y.accountName) + row('Дүн', tg(y.amount), y.amount) +
+      '<button type="button" class="tu-btn" data-copy="' + esc(all) + '" style="width:100%;margin:2px 0 12px">Бүх мэдээллийг нэг дор хуулах</button>' +
+      '<h3 style="margin:4px 0 6px">Гүйлгээний утга</h3><p class="tu-p" style="margin:0 0 6px">Гүйлгээний утгад <b>зөвхөн энэ код, утсаа</b> бичээрэй:</p>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px"><span style="font-size:26px;font-weight:800;color:#B42318;letter-spacing:.5px">' + esc(code) + '</span>' + CB(code) + '</div>' +
+      '<p class="tu-mute">' + lead + ' Орой 22:00-аас хойш шилжүүлсэн бол маргааш өглөө нээгдэнэ. Нээгдмэгц цахим шуудангаар мэдэгдэнэ.' + (y.phone ? ' Асуух зүйл байвал: <b>' + esc(y.phone) + '</b>' : '') + '</p>' +
+      (paidBtn ? '<button type="button" class="tu-btn tu-pri" id="tu-lespaid" style="margin-top:6px">Шилжүүлсэн</button><p class="tu-mute" id="tu-lespmsg" role="status"></p>' : '') + '</div>';
+  }
+  function mainApi(action, data) {   // үндсэн сервер (app.js-тэй ижил action)
+    if (!C.API_URL) return Promise.resolve({ ok: false, message: 'Тохиргоо дутуу байна.' });
+    var body = { action: action, token: token() }; Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, message: 'Интернэт холболт тасарлаа. Дахин оролдоорой.' }; });
+  }
+  function lesBuy(b) {   // «Хичээлийн эрх авах» — өөр хуудас руу явахгүй, төлбөрийн мэдээлэл энд шууд гарна
+    var box = $('tu-lespay'); if (!box) return; if (b) b.disabled = true; box.innerHTML = '<p class="tu-mute">Түр хүлээнэ үү…</p>';
+    var ref = null; try { ref = g.localStorage.getItem('ztt:ref'); } catch (e) {}
+    mainApi('order', ref ? { ref: ref } : {}).then(function (r) {
+      if (b) b.disabled = false; box = $('tu-lespay'); if (!box) return;
+      if (!r || !r.ok || !r.pay) { box.innerHTML = '<p class="tu-note">' + esc((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.') + '</p>'; return; }
+      box.innerHTML = (Number(r.off) ? '<p class="tu-note">Найзын урилгаар ' + tg(r.off) + ' хямдарсан.</p>' : '') + payHtml(r.pay, r.code, 'Мөнгөө шилжүүлсний дараа «Шилжүүлсэн» товчийг дарна уу. Бид төлбөрийг шалгаад хичээлийн насан туршийн эрхийг тань ихэвчлэн 1 цагийн дотор нээнэ.', true);
+      try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    });
+  }
+  function lesPaid(b) {
+    b.disabled = true; b.textContent = 'Илгээж байна…'; var m = $('tu-lespmsg');
+    mainApi('orderPaid').then(function (r) {
+      b.textContent = 'Шилжүүлсэн';
+      if (r && r.ok) { b.style.display = 'none'; if (m) m.textContent = 'Баярлалаа. Бид төлбөрийг шалгаад ихэвчлэн 1 цагийн дотор нээнэ. Орой 22:00-аас хойш бол маргааш өглөө нээгдэнэ. Нээгдмэгц имэйлээр мэдэгдэнэ.'; }
+      else { b.disabled = false; if (m) m.textContent = (r && r.message) || 'Илгээж чадсангүй. Дахин дарна уу.'; }
+    });
+  }
+  function lesBtn() { return me && me.payOpen ? '<button type="button" class="tu-btn tu-pri" id="tu-lesbuy">Хичээлийн эрх авах</button><div id="tu-lespay"></div>' : ''; }
+  function payAuto() {   // ?buy=1 → хичээлийн төлбөр, ?cry=1 эсвэл хүлээгдэж буй захиалга → Кристагийн төлбөр шууд харагдана
+    try {
+      var q = g.location.search;
+      if (/[?&]buy=1/.test(q) && $('tu-lespay') && !st.lesAuto) { st.lesAuto = 1; lesBuy($('tu-lesbuy')); }
+      var c = me && me.crysta;
+      if ($('tu-crypay') && !st.cryAuto && ((/[?&]cry=1/.test(q) && $('tu-crybuy')) || (c && c.pending && !c.active))) { st.cryAuto = 1; cryBuy($('tu-crybuy')); if (/[?&]cry=1/.test(q)) $('tu-crypay').scrollIntoView({ block: 'center' }); }
+    } catch (e) {}
   }
   function cryBuy(b) {
     var box = $('tu-crypay'); if (b) b.disabled = true; if (box) box.innerHTML = '<p class="tu-mute">Түр хүлээнэ үү…</p>';
@@ -532,9 +585,7 @@
       if (b) b.disabled = false; box = $('tu-crypay'); if (!box) return;
       if (!r || !r.ok || !r.pay) { box.innerHTML = '<p class="tu-note">' + esc((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.') + '</p>'; return; }
       var y = r.pay; if (me && me.crysta) me.crysta.pending = r.code;
-      box.innerHTML = '<div class="tu-pay" style="margin-top:12px;line-height:1.7"><p class="tu-p"><b>Төлбөр шилжүүлэх</b></p>' +
-        '<p class="tu-p">Банк: ' + esc(y.bank) + '<br>Данс: <b>' + esc(y.account) + '</b><br>Хүлээн авагч: ' + esc(y.accountName) + '<br>Дүн: <b>' + tg(y.amount) + '</b><br>Гүйлгээний утга: <b>' + esc(r.code) + '</b></p>' +
-        '<p class="tu-mute">Гүйлгээний утгад заавал <b>' + esc(r.code) + '</b> гэж бичээрэй. Төлбөр баталгаажмагц эрх 6 сар нээгдэж, имэйлээр мэдэгдэнэ.' + (y.phone ? ' Асуух зүйл байвал: ' + esc(y.phone) : '') + '</p></div>';
+      box.innerHTML = payHtml(y, r.code, 'Мөнгөө шилжүүлсний дараа бид төлбөрийг шалгаад таны «Кристатай ярья» эрхийг 6 сараар ихэвчлэн 1 цагийн дотор нээнэ.', false);
     });
   }
   function home(msg) {
@@ -543,7 +594,7 @@
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
     if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.<br>Бүртгэлгүй хүн нэг л удаа ярилцаж үзэх эрхтэй.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
-    if (me && me.trial && !me.left) { put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + (me.payOpen ? '<a class="tu-btn tu-pri" href="app.html#buy">Хичээлийн эрх авах</a>' : '') + '</div>' + cryBox()); root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (b && b.id === 'tu-crybuy') cryBuy(b); }; try { if (/[?&]cry=1/.test(g.location.search) && $('tu-crybuy')) { $('tu-crybuy').scrollIntoView({ block: 'center' }); $('tu-crybuy').focus(); } } catch (e) {} return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
+    if (me && me.trial && !me.left) { put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + lesBtn() + '</div>' + cryBox()); root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'tu-crybuy') cryBuy(b); else if (b.id === 'tu-lesbuy') lesBuy(b); else if (b.id === 'tu-lespaid') lesPaid(b); }; payAuto(); return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;
     if (sg && sg.type) h += '<div class="tu-sug" role="note"><p><b>Криста:</b> ' + whenMn(sg.when) + ' та «' + esc(sg.type) + '» дээр ' + sg.n + ' удаа алдаа гаргасан. Өнөөдөр хамтдаа давтах уу?</p><button type="button" class="tu-btn tu-pri" id="tu-sugo">Тийм, давтъя</button></div>';
     h += cryBox();
@@ -565,12 +616,14 @@
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Кристатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Криста ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
-    try { if (/[?&]cry=1/.test(g.location.search) && $('tu-crybuy') && !st.cryAuto) { st.cryAuto = 1; $('tu-crybuy').scrollIntoView({ block: 'center' }); $('tu-crybuy').focus(); } } catch (e) {}
+    payAuto();
     $('tu-lv').onchange = function () { st.lv = this.value; lset('ztt:tutor:lv', st.lv); };
     root.onchange = function (e) { if (e.target && e.target.id === 'tu-les') { st.lesson = e.target.value; var sel = (st.recent || []).filter(function (x) { return x.id === st.lesson; })[0]; if (sel && st.study) st.study.lessons = [sel].concat((st.recent || []).filter(function (x) { return x !== sel; })).slice(0, 2); } };
     root.onclick = function (e) {
       var b = e.target.closest && e.target.closest('button'); if (!b) return;
       if (b.id === 'tu-crybuy') return cryBuy(b);
+      if (b.id === 'tu-lesbuy') return lesBuy(b);
+      if (b.id === 'tu-lespaid') return lesPaid(b);
       if (b.getAttribute('data-tp')) { st.tp = b.getAttribute('data-tp'); var tb = root.querySelectorAll('[data-tp]'); for (var q = 0; q < tb.length; q++) tb[q].setAttribute('aria-pressed', String(tb[q] === b)); goSync(); return; }
       if (b.getAttribute('data-mode')) { st.mode = b.getAttribute('data-mode'); if (st.mode !== 'free') st.tp = 'free'; var bs = root.querySelectorAll('.tu-mode'); for (var i = 0; i < bs.length; i++) bs[i].className = 'tu-mode' + (bs[i] === b ? ' on' : ''); var wb = $('tu-what'); if (wb) wb.innerHTML = whatHtml(lessonTitle()); goSync(); if (st.mode === 'scene') scenes(); else $('tu-scn').innerHTML = ''; }
       else if (b.getAttribute('data-sc')) { st.scene = b.getAttribute('data-sc'); var ss = root.querySelectorAll('[data-sc]'); for (var j = 0; j < ss.length; j++) ss[j].setAttribute('aria-pressed', String(ss[j] === b)); goSync(); }
@@ -630,7 +683,7 @@
   function trialClose(msg, pay, cry) {   // v4.6: үнэгүй 3 минут дуусахад Криста өөрөө урьж, яриаг үргэлжлүүлэхгүй
     if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
     var cards = $('tu-cards'); if (!cards) return;
-    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 3 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 3 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="tutor.html?cry=1" style="margin-top:8px;display:inline-block">«Кристатай ярья» эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="tutor.html?cry=1" style="margin:8px 0 0 8px;display:inline-block">«Кристатай ярья» — 6 сар</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
+    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 3 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 3 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="tutor.html?cry=1" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="tutor.html?buy=1" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="tutor.html?cry=1" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
     setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE, function () { setState('end'); });
   }
   /* ---------- дуудлага ---------- */
@@ -693,7 +746,7 @@
       if (r && r.net) return netFail(r, st.hist.length ? 'turn' : 'start', null, null);
       setState('ready'); $('tu-st').textContent = (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.';
       if (r && r.error === 'trial') return trialClose(r.message, r.payOpen, r.crysta);
-      if (r && (r.error === 'day' || r.error === 'no' || r.error === 'trial' || r.error === 'tryday')) { st.over = true; setState('end'); if (r.error === 'trial' && r.payOpen) cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй туршилт дууслаа', '<p>' + esc(r.message) + '</p><a class="tu-btn tu-pri" href="app.html#buy" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="tutor.html?cry=1" style="margin:8px 0 0 8px;display:inline-block">«Кристатай ярья» — 6 сар</a>')); }
+      if (r && (r.error === 'day' || r.error === 'no' || r.error === 'trial' || r.error === 'tryday')) { st.over = true; setState('end'); if (r.error === 'trial' && r.payOpen) cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй туршилт дууслаа', '<p>' + esc(r.message) + '</p><a class="tu-btn tu-pri" href="tutor.html?buy=1" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="tutor.html?cry=1" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>')); }
       if (r && r.error === 'end') hang();
       return;
     }
