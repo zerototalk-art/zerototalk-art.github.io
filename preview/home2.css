@@ -55,3 +55,16 @@
 .hm-do9 .hv-do .hv-bi svg{width:22px;height:22px}
 .hm-do9 .hv-dt b{display:block;font-size:14px;line-height:1.25}
 .hm-do9 .hv-dt>span,.hm-do9 .hv-ch{display:none}
+
+/* v297 Хичээлүүд хэсгийн товч, үнийн хэсэгт эрхэд багтсан 9 зүйл */
+.hm-lvsub{margin:-4px 0 14px;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hm-allbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:18px auto 0;padding:13px 26px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.28)}
+.hm-allbtn:hover{background:#0F57C9}
+.hm-allbtn:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hp-lbl{margin:14px 0 8px;font:700 15px/1.3 Inter,system-ui,sans-serif;color:#0E2154}
+.hp-inc9{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hp-inc9 a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid #DCE6F8;border-radius:12px;background:#fff;text-align:center;text-decoration:none;color:#0E2154;font:700 13px/1.25 Inter,system-ui,sans-serif}
+.hp-inc9 a:hover{border-color:#BFD3FB}
+.hp-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#EAF2FF;color:#1769E8}
+.hp-ic svg{width:20px;height:20px}
+.hp-note{margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#EAF2FF;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#33415C}
