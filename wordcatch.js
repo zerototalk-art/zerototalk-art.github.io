@@ -27,6 +27,37 @@
     try { if (navigator.share) { navigator.share({ title: 'Үг барих', text: txt, url: url }).catch(function () {}); return; } } catch (e) {}
     try { navigator.clipboard.writeText(txt + ' ' + url); var b = doc.getElementById('wc-share'); if (b) b.textContent = 'Холбоос хуулагдлаа ✓'; } catch (e) {}
   }
+  /* v8 (эзэн 13:14): дуу — зөв бол хонх + үгийн дуудлага, буруу бол намуухан «дүн», төгсгөлд баярын аялгуу (WebAudio, файлгүй) */
+  var FXC = null;
+  function fx(k) {
+    try {
+      if (!FXC) { var AC = g.AudioContext || g.webkitAudioContext; if (!AC) return; FXC = new AC(); }
+      if (FXC.state === 'suspended' && FXC.resume) FXC.resume();
+      var c = FXC, t = c.currentTime + 0.01;
+      var tone = function (f, t0, d, ty, v) { var o = c.createOscillator(), gn = c.createGain(); o.type = ty || 'sine'; o.frequency.setValueAtTime(f, t0); gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(v || 0.14, t0 + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(gn); gn.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.03); };
+      if (k === 'ok') { tone(880, t, 0.12); tone(1318, t + 0.08, 0.22); }
+      else if (k === 'bad') { tone(220, t, 0.18, 'triangle', 0.12); tone(165, t + 0.12, 0.26, 'triangle', 0.1); }
+      else if (k === 'tap') tone(1200, t, 0.05, 'sine', 0.05);
+      else if (k === 'win') [523, 659, 784, 1047].forEach(function (f, i) { tone(f, t + i * 0.12, 0.26, 'triangle', 0.12); });
+    } catch (e) {}
+  }
+  /* v9 (эзэн 13:25): тоглох үед араар нь хөнгөн зөөлөн аялгуу (C–Am–F–G, маш намуухан), тоглоом дуусахад зогсоно */
+  var BGM = null;
+  function bgmStart() {
+    try {
+      fx('tap'); var c = FXC; if (!c || BGM) return;
+      var master = c.createGain(); master.gain.setValueAtTime(0.0001, c.currentTime); master.gain.exponentialRampToValueAtTime(0.05, c.currentTime + 1.2); master.connect(c.destination);
+      var ch = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]], hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); }, step = 0.32, i = 0, next = c.currentTime + 0.1;
+      var note = function (f, t0, d, v) { var o = c.createOscillator(), gn = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t0); gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(v, t0 + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(gn); gn.connect(master); o.start(t0); o.stop(t0 + d + 0.05); };
+      BGM = { m: master, id: g.setInterval(function () {
+        while (next < c.currentTime + 0.6) { var cd = ch[Math.floor(i / 8) % 4], k = i % 8; note(hz(cd[[0, 2, 1, 3, 2, 1, 3, 2][k]]), next, 0.45, 0.5); if (k === 0) note(hz(cd[0] - 12), next, 1.6, 0.6); i++; next += step; }
+      }, 200) };
+    } catch (e) {}
+  }
+  function bgmStop() {
+    try { if (!BGM) return; var c = FXC, b = BGM; BGM = null; g.clearInterval(b.id); b.m.gain.setValueAtTime(b.m.gain.value || 0.05, c.currentTime); b.m.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.6); g.setTimeout(function () { try { b.m.disconnect(); } catch (e) {} }, 900); } catch (e) {}
+  }
+  doc.addEventListener('visibilitychange', function () { if (doc.hidden) bgmStop(); });
   var DEMO = 0;
   function startScreen() {   // v6 (эзэн 08:57 «хүний анхаарал татахуйц»): урьдчилсан харагдацад өөрөө тоглож харуулна — зөв үг ногоон болж +10
     g.clearTimeout(DEMO);   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
@@ -47,6 +78,7 @@
   function start() {
     g.clearTimeout(DEMO);
     if (!left()) return limitScreen();
+    bgmStart();
     if (!loggedIn()) ls('ztt:wc:plays', { d: day(), n: plays() + 1 });
     var pool = shuf(W.slice());
     S = { pool: pool, pi: 0, score: 0, combo: 0, hearts: 3, t0: Date.now(), dur: 60000, got: [], speed: 1, balls: [], last: 0, over: false };
@@ -73,10 +105,10 @@
     if (S.over || ball.done) return;
     if (ball.w === S.cur) {
       ball.done = true; S.combo++; var pts = 10 * Math.min(S.combo, 5); S.score += pts; S.got.push(S.cur); S.speed = Math.min(2.2, S.speed + 0.06);
-      ball.el.className += ' ok'; ball.el.textContent = '+' + pts; play(S.cur[2]); face('ok'); g.setTimeout(function () { face('idle'); }, 700);
+      ball.el.className += ' ok'; ball.el.textContent = '+' + pts; fx('ok'); var said = S.cur[2]; g.setTimeout(function () { play(said); }, 260); face('ok'); g.setTimeout(function () { face('idle'); }, 700);
       doc.getElementById('wc-score').textContent = S.score;
       g.setTimeout(function () { if (!S.over) next(); }, 420);
-    } else { ball.el.className += ' no'; ball.done = true; face('no'); g.setTimeout(function () { face('idle'); }, 700); hurt(); }
+    } else { ball.el.className += ' no'; ball.done = true; fx('bad'); face('no'); g.setTimeout(function () { face('idle'); }, 700); hurt(); }
   }
   function hurt() {
     S.combo = 0; S.hearts--; var h = doc.getElementById('wc-hearts'); if (h) h.textContent = '❤️❤️❤️'.slice(0, S.hearts * 2) + '🤍🤍🤍'.slice(0, (3 - S.hearts) * 2);
@@ -90,11 +122,11 @@
     if (!left) return end();
     var escaped = false;
     S.balls.forEach(function (b) { if (b.done) return; b.y -= b.v * dt / 16; b.el.style.top = b.y + '%'; if (b.y < -14) { b.done = true; if (b.w === S.cur) escaped = true; } });
-    if (escaped) { hurt(); if (!S.over) next(); }
+    if (escaped) { fx('bad'); hurt(); if (!S.over) next(); }
     raf = g.requestAnimationFrame(loop);
   }
   function end() {
-    S.over = true; g.cancelAnimationFrame(raf);
+    S.over = true; g.cancelAnimationFrame(raf); bgmStop(); fx(S.got.length ? 'win' : 'bad');
     var n = S.got.length, best = Math.max(ls('ztt:wc:best') || 0, n), L = left(), me = loggedIn(); ls('ztt:wc:best', best);
     box.innerHTML = '<div class="wc-end"><p class="wc-k">Оноо: ' + S.score + ' · Шилдэг: ' + best + ' үг</p><h2 class="wc-h">' + (n ? n + ' үг барилаа!' : 'Дахиад оролдоод үзээрэй!') + '</h2>' +
       (n ? '<ul class="wc-list">' + S.got.slice(-3).map(function (w) { return '<li><button type="button" class="wc-say" data-a="' + esc(w[2]) + '" lang="en">🔊 ' + esc(w[0]) + '</button><span>' + esc(w[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
