@@ -1,0 +1,194 @@
+/* home2.css (2027-01-01, эзэн «нүүр хуудас замбараагүй, илүүц»): хүртээмжийн жижиг мөр, хөвөгч товчнууд давхцахгүй */
+.hm-acc2{padding:8px 16px 40px}
+.hm-acc2 .hv-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#EAF2FF;border:1px solid #D3E0F5;border-radius:18px;padding:16px 20px}
+.hm-acc2 p{margin:0;font-size:15px;line-height:1.45;color:#102B66;flex:1 1 260px}
+.hm-acc2-b{min-height:44px;border:1px solid #1769E8;background:#fff;color:#1769E8;border-radius:12px;padding:0 16px;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+@media (max-width:959px){body.hv3 .a11y-btn{bottom:84px!important}}
+
+/* Кристагийн хэсэг v2 (эзэн 09:52 «сонирхол татаж, ярьж сурах юм байна гэж сэтгэл төрүүлэх»): хөдөлгөөнт ярианы жишээ */
+.hm-crs{margin:12px 0 0;font:500 17px/1.55 Inter,system-ui,sans-serif;color:#DCE8FF}
+.cr-chat{background:rgba(255,255,255,.96);border-radius:20px;padding:14px 14px 10px;box-shadow:0 14px 30px rgba(5,20,60,.3);min-height:268px;margin-bottom:14px}
+.cr-top{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #E3EBF7;margin-bottom:10px}
+.cr-top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.cr-top b{color:#102B66;font:700 16px Inter,system-ui,sans-serif}
+.cr-top i{font-style:normal;font-size:13px;color:#16A34A;font-weight:600}
+.cr-m{margin:8px 0;max-width:86%;padding:10px 14px;border-radius:16px;font:600 15px/1.4 Inter,system-ui,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.cr-m.on{opacity:1;transform:none}
+.cr-m.ai{background:#EAF2FF;color:#102B66;border-top-left-radius:6px}
+.cr-m.me{margin-left:auto;background:#1769E8;color:#fff;border-top-right-radius:6px}
+.cr-m.me.ok{background:#16A34A}
+.cr-m b{color:#1769E8}
+.cr-chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cr-chips li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 12px;font:600 14px Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.cr-m{transition:none}}
+
+/* v295 нүүр зураг + Кристагийн хэсэг нэгтгэв; зурган дээр хөдөлгөөнт яриа */
+.pg-home.hv5 .hv-art.hl-art{display:block;align-self:center;margin:0}
+.hl-hd{text-align:center;margin:0 0 12px}
+.hl-hd h2{margin:0;font:800 clamp(24px,3vw,32px)/1.2 Inter,system-ui,sans-serif;color:#0E2154}
+.hl-hd p{margin:6px auto 0;max-width:34em;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hl-pic{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(14,33,84,.14)}
+.pg-home.hv5 .hv-art.hl-art .hl-pic img{display:block;width:100%;height:auto;min-height:0;object-fit:fill;-webkit-mask-image:none;mask-image:none}
+.hl-b{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;background:#fff;color:#0E2154;border-radius:999px;font:800 max(12px,3.3cqw)/1.15 Inter,system-ui,sans-serif;box-shadow:0 .6cqw 1.8cqw rgba(14,33,84,.22);padding:max(6px,1.5cqw) max(10px,2.6cqw);min-width:6em;min-height:2.4em;transition:opacity .3s,transform .3s}
+.hl-b small{display:block;margin-top:.5cqw;font:600 max(10px,2.5cqw)/1.1 Inter,system-ui,sans-serif;color:#33415C}
+.hl-1{left:61%;top:5%;transform:translateX(-50%)}
+.hl-2{left:35%;top:64%;transform:translateX(-50%)}
+.hl-3{right:3%;top:49%;color:#16A34A;border-radius:max(12px,2.6cqw)}
+.hl-b.wait{opacity:0;translate:0 1.2cqw;scale:.94}
+.hl-b{transition:opacity .3s,translate .3s,scale .3s}
+.hl-b.typing>*{visibility:hidden}
+.hl-b.typing{color:transparent}
+.hl-b.typing::after{content:"• • •";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A9AB8;font:800 3.6cqw/1 Inter,system-ui,sans-serif;letter-spacing:.4cqw;animation:hlDot 1s ease-in-out infinite}
+@keyframes hlDot{50%{opacity:.35}}
+.hl-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:14px auto 0;padding:12px 22px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.3)}
+.hl-cta:hover{background:#0F57C9}
+.hl-cta:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.pg-home.hv5 .hv-hero .hv-acts{flex-wrap:wrap}
+@media (min-width:960px){.pg-home.hv5 .hv-art.hl-art{padding-left:8px}}
+
+/* v296 «Сайтад юу байдаг вэ?» — 9 жижиг хавтан (дүрс + нэр), «Хэрхэн ашиглах вэ?» буцаж гарсан */
+.hm-do9 .hv-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:720px){.hm-do9 .hv-g3{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1100px){.hm-do9 .hv-g3{grid-template-columns:repeat(9,1fr)}}
+.hm-do9 .hv-do{flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 8px;text-align:center;border-radius:14px}
+.hm-do9 .hv-do .hv-bi{width:40px;height:40px;border-radius:12px}
+.hm-do9 .hv-do .hv-bi svg{width:22px;height:22px}
+.hm-do9 .hv-dt b{display:block;font-size:14px;line-height:1.25}
+.hm-do9 .hv-dt>span,.hm-do9 .hv-ch{display:none}
+
+/* v297 Хичээлүүд хэсгийн товч, үнийн хэсэгт эрхэд багтсан 9 зүйл */
+.hm-lvsub{margin:-4px 0 14px;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hm-allbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:18px auto 0;padding:13px 26px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.28)}
+.hm-allbtn:hover{background:#0F57C9}
+.hm-allbtn:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hp-lbl{margin:14px 0 8px;font:700 15px/1.3 Inter,system-ui,sans-serif;color:#0E2154}
+.hp-inc9{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hp-inc9 a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid #DCE6F8;border-radius:12px;background:#fff;text-align:center;text-decoration:none;color:#0E2154;font:700 13px/1.25 Inter,system-ui,sans-serif}
+.hp-inc9 a:hover{border-color:#BFD3FB}
+.hp-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#EAF2FF;color:#1769E8}
+.hp-ic svg{width:20px;height:20px}
+.hp-note{margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:#EAF2FF;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#33415C}
+
+.hm-prh{margin:0 0 14px}
+.hp-box9{margin:0 0 18px}
+.hp-box9 .hp-lbl{margin-top:0}
+/* «Сайтад юу байдаг вэ?» — дүрс бүр өөр өнгөтэй */
+.hm-do9 .hv-g3>a:nth-child(9n+1) .hv-bi{background:#E8F0FF;color:#1769E8}
+.hm-do9 .hv-g3>a:nth-child(9n+2) .hv-bi{background:#E6F7EE;color:#16A34A}
+.hm-do9 .hv-g3>a:nth-child(9n+3) .hv-bi{background:#F1E9FF;color:#7C3AED}
+.hm-do9 .hv-g3>a:nth-child(9n+4) .hv-bi{background:#FFF4DC;color:#D97706}
+.hm-do9 .hv-g3>a:nth-child(9n+5) .hv-bi{background:#E3F6FB;color:#0891B2}
+.hm-do9 .hv-g3>a:nth-child(9n+6) .hv-bi{background:#FDE8F1;color:#DB2777}
+.hm-do9 .hv-g3>a:nth-child(9n+7) .hv-bi{background:#E8F0FF;color:#2563EB}
+.hm-do9 .hv-g3>a:nth-child(9n+8) .hv-bi{background:#E6F7EE;color:#059669}
+.hm-do9 .hv-g3>a:nth-child(9n+9) .hv-bi{background:#FFEDE3;color:#EA580C}
+.hp-inc9 li:nth-child(9n+1) .hp-ic{background:#E8F0FF;color:#1769E8}
+.hp-inc9 li:nth-child(9n+2) .hp-ic{background:#E6F7EE;color:#16A34A}
+.hp-inc9 li:nth-child(9n+3) .hp-ic{background:#F1E9FF;color:#7C3AED}
+.hp-inc9 li:nth-child(9n+4) .hp-ic{background:#FFF4DC;color:#D97706}
+.hp-inc9 li:nth-child(9n+5) .hp-ic{background:#E3F6FB;color:#0891B2}
+.hp-inc9 li:nth-child(9n+6) .hp-ic{background:#FDE8F1;color:#DB2777}
+.hp-inc9 li:nth-child(9n+7) .hp-ic{background:#E8F0FF;color:#2563EB}
+.hp-inc9 li:nth-child(9n+8) .hp-ic{background:#E6F7EE;color:#059669}
+.hp-inc9 li:nth-child(9n+9) .hp-ic{background:#FFEDE3;color:#EA580C}
+.hm-do9 .hv-do{transition:transform .15s,box-shadow .15s}
+.hm-do9 .hv-do:hover{transform:translateY(-2px)}
+/* «Хэрхэн ашиглах вэ?» зөөлөн цэнхэр дэвсгэр дээр */
+.hm-how5>.hv-in{background:linear-gradient(135deg,#F2F7FF,#EAF2FF);border:1px solid #DCE6F8;border-radius:24px;padding:24px 22px}
+.hm-how5 .hv-num{box-shadow:0 0 0 4px #fff}
+
+/* v300 эзэн 11:39 бүтэц: 1) гарчиг урт нэг мөр 2) Криста + тоглоом 3) Юу байдаг 4) Түвшин 5) Яагаад 6) Хэрхэн 7) Үнэ + Асуулт. Бүх мөрийн 2 талын зай ижил (1200 / 20px) */
+.pg-home .hv-in{max-width:1200px}
+.pg-home.hv5 .hv-hero.hv-long>.hv-in:first-child{display:block;padding-top:32px;padding-bottom:28px}
+.hv-long .hv-htr .hv-lead{margin-top:0}
+@media (min-width:960px){
+  .hv-long .hv-ht{display:grid;grid-template-columns:1fr 1.1fr;gap:16px 48px;align-items:center}
+  .hv-long .hv-ht h1{margin:0}
+}
+.hm-row2{max-width:1200px;margin:0 auto;padding:28px 20px 8px;display:grid;grid-template-columns:1fr;gap:24px}
+.hm-row2>.wc-sec{padding:0}
+.hm-row2 .wc-wrap{max-width:none;margin:0}
+.hm-crs2 .hl-art{background:#fff;border:1px solid #DCE6F8;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.08);height:100%;box-sizing:border-box}
+.hm-crs2 .hl-pic img{display:block;width:100%;height:auto}
+@media (min-width:1100px){
+  .pg-home .hv-pf.hm-pf2{grid-template-columns:1fr 1fr!important;align-items:stretch}
+  .hm-pf2 .hv-pbox{grid-template-columns:1fr!important;align-content:start}
+  .hm-pf2 .hv-pbox[hidden]+.hv-fq{grid-column:1/-1}
+  .hm-pf2 .hv-fq{grid-template-columns:1fr!important}
+  .hm-pf2 .hm-fart{display:none}
+}
+.hm-pf2 .hv-pr{border-left:0!important;padding-left:0!important}
+.pg-home.hv5 .hv-hero.hv-long>.hv-in:first-child{max-width:1200px!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+.pg-home .hm-how5>.hv-in,.pg-home .hm-acc2>.hv-in,.pg-home .hm-acc2>*{max-width:1160px;box-sizing:border-box}
+.pg-home .hm-how5>.hv-in,.pg-home .hm-acc2>*{max-width:none;margin-left:max(20px,calc((100% - 1160px)/2));margin-right:max(20px,calc((100% - 1160px)/2))}
+.hm-row2>*{min-width:0}
+.pg-home .hm-acc2{padding-left:0;padding-right:0}
+
+/* v301 эзэн 11:54: Криста, тоглоом тус бүр өөрийн мөрөнд (бүтэн өргөн) */
+@media (min-width:960px){
+  .hm-crs2 .hl-art{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:center;padding:28px 32px}
+  .hm-crs2 .hl-hd{grid-column:1;grid-row:1;text-align:left;margin:0}
+  .hm-crs2 .hl-hd h2{font-size:34px}
+  .hm-crs2 .hl-hd p{margin:10px 0 0;font-size:18px}
+  .hm-crs2 .hl-cta{grid-column:1;grid-row:2;margin:20px 0 0;align-self:start}
+  .hm-crs2 .hl-pic{grid-column:2;grid-row:1/4}
+}
+/* v302 Кристагийн бичигтэй хэсэг дүүрэн: 3 давуу тал */
+.hl-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl-pts li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#F2F7FF;border:1px solid #DCE6F8;font:700 16px/1.3 Inter,system-ui,sans-serif;color:#0E2154}
+.hl-pts li span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#fff;font-size:18px;flex:0 0 auto}
+@media (max-width:959px){.hl-pts{margin:14px 0 4px}}
+@media (min-width:960px){
+  .hm-crs2 .hl-art{grid-template-rows:auto auto auto 1fr;align-content:center}
+  .hm-crs2 .hl-pts{grid-column:1;grid-row:2}
+  .hm-crs2 .hl-cta{grid-row:3}
+  .hm-crs2 .hl-pic{grid-row:1/5}
+}
+@media (max-width:959px){.hm-crs2 .hl-cta{width:100%;box-sizing:border-box;justify-content:center;white-space:nowrap;font-size:15px;padding:13px 16px}}
+
+/* v303 санал: «Яагаад» → «Нэг хичээл ийм явагдана» (бодит дэлгэц, 3 алхам); Кристагийн товч хоёрдогч (цагаан) */
+.hm-ls3s{margin:-4px 0 16px;font:500 16px/1.5 Inter,system-ui,sans-serif;color:#33415C}
+.hm-ls3l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:720px){.hm-ls3l{grid-template-columns:repeat(3,1fr)}}
+.hm-ls3l li{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #DCE6F8;border-radius:22px;padding:16px 16px 18px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+.hm-ls3l figure{margin:0 0 12px;border-radius:16px;overflow:hidden;background:#F2F7FF;border:1px solid #E3ECFA;aspect-ratio:480/420}
+.hm-ls3l img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.hm-ls3n{position:absolute;top:8px;left:8px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1769E8;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;box-shadow:0 0 0 4px #fff}
+.hm-ls3l b{font:800 18px/1.3 Inter,system-ui,sans-serif;color:#0E2154}
+.hm-ls3l li>span:last-child{font:500 15px/1.45 Inter,system-ui,sans-serif;color:#33415C}
+.hm-ls3c{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:20px auto 0;padding:13px 26px;border-radius:999px;background:#1769E8;color:#fff!important;font:700 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(23,105,232,.28)}
+.hm-ls3c:hover{background:#0F57C9}
+.hm-ls3c:focus-visible,.hl-cta:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hm-crs2 .hl-cta{background:#fff;color:#1769E8!important;border:2px solid #1769E8;box-shadow:none}
+.hm-crs2 .hl-cta:hover{background:#EAF2FF}
+.hm-ls3l b{display:flex;align-items:center;gap:10px}
+.hm-ls3n{position:static;width:30px;height:30px;font-size:15px;box-shadow:none;flex:0 0 auto}
+.hm-ls3l li>span:last-child{padding-left:40px}
+
+/* v304 «Хичээлийн тухай»: бодит богино бичлэг + алхмууд хажууд (утсанд доор) */
+.hm-vd{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;background:#fff;border:1px solid #DCE6F8;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(37,99,235,.08)}
+@media (min-width:860px){.hm-vd{grid-template-columns:minmax(260px,340px) 1fr;gap:44px;padding:28px 36px}}
+.hm-vdv{max-width:340px;width:100%;margin:0 auto}
+.hm-vdv video{display:block;width:100%;height:auto;border-radius:22px;background:#EAF2FF;box-shadow:0 12px 30px rgba(14,33,84,.18)}
+.hm-vdt .hm-ls3s{margin:0 0 14px}
+.hm-vds{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hm-vds li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#F2F7FF;border:1px solid #DCE6F8;font:700 16px/1.35 Inter,system-ui,sans-serif;color:#0E2154}
+.hm-vds .hm-ls3n{position:static;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1769E8;color:#fff;font:800 15px/1 Inter,system-ui,sans-serif;box-shadow:none;flex:0 0 auto}
+.hm-vdt .hm-ls3c{margin:20px 0 0}
+@media (max-width:859px){.hm-vdt .hm-ls3c{margin:20px auto 0}}
+.hm-vdv{position:relative}
+.hm-vdsnd{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);border:0;border-radius:999px;background:#1769E8;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;padding:13px 20px;min-height:46px;box-shadow:0 8px 20px rgba(23,105,232,.4);cursor:pointer;white-space:nowrap}
+.hm-vdsnd:hover{background:#0F57C9}
+.hm-vdsnd:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hm-vdsnd[hidden]{display:none}
+.hm-vdv video{cursor:pointer}
+/* v308 бичлэг ↔ алхам холбоотой: тоглож буй алхам тодорно, алхам дарвал тэр хэсгээс тоглоно */
+.hm-vds li{padding:0;background:none;border:0}
+.hm-vdb{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border-radius:14px;background:#F2F7FF;border:1px solid #DCE6F8;font:700 16px/1.35 Inter,system-ui,sans-serif;color:#0E2154;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.hm-vdb:hover{border-color:#9DBDF5}
+.hm-vdb:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+.hm-vdb.on{background:#fff;border-color:#1769E8;box-shadow:0 6px 16px rgba(23,105,232,.18);transform:translateX(4px)}
+.hm-vdb.on .hm-ls3n{background:#16A34A}
+.hm-vdl{position:relative;z-index:1}
+.hm-vdp{position:absolute;left:0;bottom:0;height:4px;width:0;background:#1769E8;border-radius:0 4px 4px 0;transition:width .25s linear}
+@media (prefers-reduced-motion:reduce){.hm-vdb,.hm-vdp{transition:none}.hm-vdb.on{transform:none}}
