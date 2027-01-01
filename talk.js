@@ -175,7 +175,7 @@
   function rich(v) { return esc(v).replace(/\*\*([^*]{1,80})\*\*/g, '<b lang="en">$1</b>').replace(/\*\*/g, ''); }
   // Төлбөр хаалттай үед худалдан авах товч биш, мэдээлэл (review B-L12)
   function payOpen() { return C.L2_PAY_LIVE === true && !(me && me.payOpen === false); }
-  function buyLink() { return payOpen() ? '<a href="app.html#buy">' + esc(BUY) + '</a>' : '<span class="tk-mute">Төлбөрийн хэсэг удахгүй нээгдэнэ.</span>'; }
+  function buyLink() { return payOpen() ? '<a href="index.html?pay=les#une">' + esc(BUY) + '</a>' : '<span class="tk-mute">Төлбөрийн хэсэг удахгүй нээгдэнэ.</span>'; }
   function ls(k) { try { return JSON.parse(g.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function token() { var t = ls('ztt:token'); return typeof t === 'string' && t.length >= 30 ? t : null; }
   function done(lid) { var p = ls('ztt:l2:prog') || {}; return !!(p.done && p.done[lid]); }
@@ -322,7 +322,7 @@
         h += '</div>';
       } else h += '<p class="tk-note">' + esc((r && r.message) || 'Дүгнэлт гаргаж чадсангүй.') + '</p>';
       if (r && r.payOpen === false && me) me.payOpen = false;
-      h += '<div class="tk-card">' + (me && me.life ? '<button type="button" class="tk-btn tk-pri" data-s="' + esc(sid) + '">Дахин ярилцах</button>' : payOpen() ? '<a class="tk-btn tk-pri" href="app.html#buy">' + esc(BUY) + '</a>' : '<p class="tk-note">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа эрх авбал бүх сэдвээр өдөр бүр ярилцана.</p>') +
+      h += '<div class="tk-card">' + (me && me.life ? '<button type="button" class="tk-btn tk-pri" data-s="' + esc(sid) + '">Дахин ярилцах</button>' : payOpen() ? '<a class="tk-btn tk-pri" href="index.html?pay=les#une">' + esc(BUY) + '</a>' : '<p class="tk-note">Төлбөрийн хэсэг удахгүй нээгдэнэ. Нээгдсэний дараа эрх авбал бүх сэдвээр өдөр бүр ярилцана.</p>') +
         '<button type="button" class="tk-btn" data-list="1">Өөр сэдэв сонгох</button><a class="tk-btn" href="member.html">Миний булан</a></div>';
       put(h);
       api('me').then(function (m) { if (m && m.ok) me = m; });

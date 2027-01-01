@@ -200,7 +200,7 @@ v.addEventListener('timeupdate',function(){var c=v.currentTime;for(var i=0;i<bs.
 <p class="hv-pa"><span class="hv-cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><b>39&nbsp;900₮</b> · нэг удаа төлнө, насан туршдаа</p>
 <p class="hv-early" data-early><b>Нээлтийн үнэ эхний 100 хүнд.</b> Дараа нь 59&nbsp;900₮ болно. <span data-early-n></span></p>
 <ul class="hv-inc"><li>Анхан, Суурь, Дунд, Ахисан дөрвөн шат, 224 хичээл</li><li>Хичээл бүрийн төгсгөлд Кристатай ярих</li><li>Насан туршийн эрх — нэг удаа төлнө</li><li>Google-ээр нэвтэрч ахицаа хадгална</li></ul><p class="hp-note">Хичээлээс гадуур хүссэн сэдвээрээ Кристатай чөлөөтэй ярих «Кристатай ярья» эрх тусдаа: 6 сард 59&nbsp;900₮.</p>
-<a class="hv-btn hv-btn-navy" href="app.html#buy" data-cta="buy" id="lp-buy" data-ph="launch">Хичээлийн эрх авах</a><a class="hv-btn" href="tutor.html?cry=1" data-cta="crybuy" id="lp-crybuy" data-ph="launch" style="margin-top:10px;background:#fff;color:#0E2154;border:2px solid #0E2154">Кристатай ярих эрх авах</a>
+<a class="hv-btn hv-btn-navy" href="index.html?pay=les#une" data-cta="buy" id="lp-buy" data-ph="launch">Хичээлийн эрх авах</a><a class="hv-btn" href="index.html?pay=cry#une" data-cta="crybuy" id="lp-crybuy" data-ph="launch" style="margin-top:10px;background:#fff;color:#0E2154;border:2px solid #0E2154">Кристатай ярих эрх авах</a>
 <p class="hv-fine" data-ph="early">Төлбөр одоохондоо нээгдээгүй байна.</p>
 <p class="hv-fine" data-ref-on hidden>Найзын урилгаар орсон тул танд 3&nbsp;000₮ хямд.</p>
 </div>
@@ -282,7 +282,7 @@ v.addEventListener('timeupdate',function(){var c=v.currentTime;for(var i=0;i<bs.
       var pb = d.getElementById('lp-life'); if (pb) pb.hidden = true; var ph = d.getElementById('hm-prh'); if (ph) ph.hidden = true;
       if (st) st.style.display = 'none';
     } else if (st) {
-      var sa = st.querySelector('a'); if (sa) { sa.textContent = 'Эрх авах — 39 900₮'; sa.setAttribute('href', C.L2_PAY_LIVE === true ? 'app.html#buy' : '#une'); sa.setAttribute('data-cta', 'buy'); }
+      var sa = st.querySelector('a'); if (sa) { sa.textContent = 'Эрх авах — 39 900₮'; sa.setAttribute('href', C.L2_PAY_LIVE === true ? 'index.html?pay=les#une' : '#une'); sa.setAttribute('data-cta', 'buy'); }
     }
     function sent(h) { return !!(h && (h.sent || /^(sent|sending|queued|checked)$/.test(String(h.status || '')))); }
     function name(m) {
@@ -379,7 +379,7 @@ v.addEventListener('timeupdate',function(){var c=v.currentTime;for(var i=0;i<bs.
 })();
 </script>
 <script src="iab.js?v=3" defer></script>
-<script src="ref.js?v=1"></script>
+<script src="ref.js?v=4b8ff85b"></script>
 <script src="install.js?v=ef297f79"></script>
 <script src="share.js?v=8fff2a20" defer></script>
 <script>(function(){try{var u=(window.ZTT_CONFIG||{}).API_URL;if(!u||!window.fetch)return;fetch(u+(u.indexOf('?')<0?'?':'&')+'early=1').then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||typeof d.left!=='number')return;var els=document.querySelectorAll('[data-early]');for(var i=0;i<els.length;i++){var n=els[i].querySelector('[data-early-n]');if(d.left<=0){els[i].innerHTML='Нээлтийн үнийн байр дууссан.';}/* эзэн 20:56: үлдсэн байрны тоог харуулахгүй */}})['catch'](function(){});}catch(e){}})();</script>
@@ -397,5 +397,6 @@ v.addEventListener('timeupdate',function(){var c=v.currentTime;for(var i=0;i<bs.
 <script src="edit.js?v=2" defer></script>
 <script src="a11y.js?v=409617da" defer></script>
 <script src="wordcatch.js?v=890964b6" defer></script>
+<script src="mlogin.js?v=1"></script><script src="pay.js?v=30e75541"></script>
 </body>
 </html>

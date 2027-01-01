@@ -192,7 +192,7 @@
           el('p', { text: 'Хуучин бэлгийн бүх бүтэн сорилоо та эхлүүлсэн байна. Насан туршийн эрх авбал өөрийн шатны бүтэн сорилуудыг дарааллаар нь өгч, нээсэн сорилоо хязгааргүй дахин өгнө.' }),
           el('p', { class: 'l2-mute', text: 'Үнэгүй бүтэн сорилуудаа хугацаагүй дахин өгч, «Бие даан хийх» хэсэгт давтаж болно.' })]);
         if (L.openAttempt) cont(gd);
-        gd.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'app.html#buy', !L.openAttempt));
+        gd.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'index.html?pay=les#une', !L.openAttempt));
         gd.appendChild(link('Өмнөх дүнгүүд', '#history?lvl=' + lvl));
         gd.appendChild(link('Бие даан хийх', '#practice?lvl=' + lvl));
         kids.push(gd);
@@ -200,7 +200,7 @@
         var ex = card([el('h2', { text: 'Бүтэн сорил насан туршийн эрхэнд багтана' }),
           el('p', { text: 'Нэг эрх авбал бүх хичээл, тоглоом, толь бичиг насан туршдаа нээгдэж, өөрийн шатны бүтэн сорилууд дарааллаар нээгдэнэ. Нэг удаа 39 900₮ төлнө.' })]);
         if (L.openAttempt) cont(ex);
-        ex.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'app.html#buy', !L.openAttempt));
+        ex.appendChild(link(L.pendingOrder ? 'Төлбөрийн мэдээллээ харах' : 'Эрх авах — 39 900₮', L.pendingOrder ? '#buy?lvl=' + lvl : 'index.html?pay=les#une', !L.openAttempt));
         ex.appendChild(L.had ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl) : link('Дүрмийн сорилыг үнэгүй өгөх', '#?lvl=A1'));
         kids.push(ex);
       }
@@ -219,7 +219,7 @@
       if (!r.ok) {
         if (r.error === 'auth') return buy();
         if (r.error === 'included') return shell([card([el('h1', { class: 'l2-h', text: 'Бүтэн сорил насан туршийн эрхэнд багтана' }), el('p', { text: r.message || '' }),
-          link('Эрх авах — 39 900₮', 'app.html#buy', true), link('Буцах', '#full?lvl=' + lvl)])]);
+          link('Эрх авах — 39 900₮', 'index.html?pay=les#une', true), link('Буцах', '#full?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'closed' ? 'Төлбөрийн хэсэг удахгүй нээгдэнэ' : 'Захиалга үүсгэж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
           link('Дүрмийн сорилыг үнэгүй өгөх', '#?lvl=A1', true), link('Буцах', '#full?lvl=' + lvl)])]);
       }
@@ -346,7 +346,7 @@
         if (r.error === 'gate' && r.v) return shell([card([el('h1', { class: 'l2-h', text: 'Өмнөх бүтэн сорилоо дахин өгөөрэй' }), el('p', { text: r.message || '' }), btn('Дахин өгөх', function () { start(lvl, { retake: r.v }); }, 'l2-primary l2-wide'), link('Буцах', '#full?lvl=' + lvl)])]);
         return shell([card([el('h1', { class: 'l2-h', text: r.error === 'none' ? 'Шинэ бүтэн сорил үлдээгүй' : r.error === 'giftdone' ? 'Үнэгүй бүтэн сорил дууссан' : 'Бүтэн сорил эхлүүлж чадсангүй' }), el('p', { text: r.message || 'Дахин оролдоорой.' }),
           r.error === 'none' ? link('Өмнөх дүнгүүд', '#history?lvl=' + lvl, true) : acc ? null : btn('Дахин оролдох', function () { start(lvl, o); }, 'l2-primary l2-wide'),
-          acc ? link('Эрх авах — 39 900₮', 'app.html#buy', true) : null, link('Буцах', '#full?lvl=' + lvl)])]);
+          acc ? link('Эрх авах — 39 900₮', 'index.html?pay=les#une', true) : null, link('Буцах', '#full?lvl=' + lvl)])]);
       }
       A = r; A.lvl = lvl; A.off = r.now - Date.now();
       var loc = get('soril:' + r.attId, null) || {};
@@ -787,7 +787,7 @@
   }
   function gvSoon(r) { return !r || r.error === 'unknown' || r.error === 'soon' || r.error === 'noapi' || r.error === 'bad'; }
   function gvPay() { return C.L2_PAY_LIVE === true && !(G && G.payOpen === false); }
-  function gvBuy(primary) { return gvPay() ? link(gt('sgv.buy'), 'app.html#buy', primary) : zb('p', 'sgv.paysoon', null, 'l2-note'); }
+  function gvBuy(primary) { return gvPay() ? link(gt('sgv.buy'), 'index.html?pay=les#une', primary) : zb('p', 'sgv.paysoon', null, 'l2-note'); }
   function gvCache(r) { try { set(GL === 'A1' ? 'sgv:me' : 'sgv:me:' + GL, { t: Date.now(), pass: r.pass, stages: (r.stages || []).map(function (s) { return { id: s.id, name: s.name, range: s.range, best: s.best, attempts: s.attempts, passed: s.passed, open: s.open }; }) }); } catch (e) {} }
   function gvBadge(s, why) {
     if (global.ZTTStatus && ZTTStatus.badge) return el('span', { html: String(ZTTStatus.badge(s, why)).replace('Анхаарах', 'Давтах') }).firstChild;   // site6b

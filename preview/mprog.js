@@ -69,7 +69,7 @@
       base: 'lessons2/', api: api, rec: g.ZTTRec, hashSync: false, payLive: C.L2_PAY_LIVE === true,
       user: function () { return { token: get('ztt:token', null), paid: !!(me && me.status === 'active') }; },
       onSignIn: function (box) { if (g.ZTTMember && g.ZTTMember.signIn) g.ZTTMember.signIn(box, function () { g.location.reload(); }); },
-      onPay: function () { g.location.href = 'app.html#buy'; },
+      onPay: function () { g.location.href = 'index.html?pay=les#une'; },
       onNav: function (route) { if (route === 'progress') { E.progress(el); return; } g.location.href = 'lesson2.html' + (route ? '#' + route : ''); }
     });
     // хичээлийн товч: Миний буланд хичээл нээхгүй, «Хичээлүүд» хуудас руу (түгжээ, нэвтрэлтийг тэр хуудас өөрөө шийднэ)

@@ -116,7 +116,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var closed = card.filter(function (t) { return /^\{PAY_CLOSED\}/.test(t); })[0] || '';
       closed = closed.replace(/^\{PAY_CLOSED\}/, '').split('. ')[0].replace(/\.?$/, '.');
       pay.innerHTML = (first ? '<p>' + rich(first) + '</p>' : '') + (once ? '<p>' + rich(once) + ' Сар бүр төлбөр татахгүй.</p>' : '') +
-        (!PAY_LIVE && closed ? '<p class="l2-mute">' + esc(closed) + '</p>' : '') + (PAY_LIVE ? '<a class="l2-btna wp-go" href="app.html#buy">Эрх авах — 39 900₮</a>' : '');
+        (!PAY_LIVE && closed ? '<p class="l2-mute">' + esc(closed) + '</p>' : '') + (PAY_LIVE ? '<a class="l2-btna wp-go" href="index.html?pay=les#une">Эрх авах — 39 900₮</a>' : '');
       pay.hidden = !(first || once);
     }
   }

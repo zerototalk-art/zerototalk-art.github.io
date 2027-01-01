@@ -80,7 +80,7 @@
   function idxIn(items, it) { return items.filter(function (x) { return lvOf(x) === lvOf(it); }).indexOf(it); }
   function lockBox() {
     return el('p', { 'class': 'zl-lock' }, [el('span', { 'aria-hidden': 'true', text: '🔒 ' }), el('span', { 'data-zb': 'lib.lock', text: t('lib.lock') }), ' · ',
-      el('a', { href: 'app.html#buy', 'data-zb': 'lib.lockGo', text: t('lib.lockGo') })]);
+      el('a', { href: 'index.html?pay=les#une', 'data-zb': 'lib.lockGo', text: t('lib.lockGo') })]);
   }
   function soon(msg) {
     return el('div', { 'class': 'l2-card zl-soon' }, [el('span', { 'class': 'ol-soonb', 'data-zb': 'lib.soon', text: t('lib.soon') }),
@@ -217,7 +217,7 @@
   function freeNote() {   // site6b нэг удаа: үнэгүй дүрэм + [Эрх авах — 39 900₮]
     if (!gated()) return null;
     var p = el('p', { 'class': 'zl-free' }, [el('span', { 'data-zb': 'lib.freeN', text: t('lib.freeN') })]);
-    if ((g.ZTT_CONFIG || {}).L2_PAY_LIVE === true) { p.appendChild(doc.createTextNode(' ')); p.appendChild(el('a', { href: 'app.html#buy', text: 'Эрх авах — 39 900₮' })); }
+    if ((g.ZTT_CONFIG || {}).L2_PAY_LIVE === true) { p.appendChild(doc.createTextNode(' ')); p.appendChild(el('a', { href: 'index.html?pay=les#une', text: 'Эрх авах — 39 900₮' })); }
     return p;
   }
 

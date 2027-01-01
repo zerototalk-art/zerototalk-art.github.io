@@ -481,7 +481,7 @@
         var c = chromeTo(r.noTest ? 'place.html?lvl=1&src=try' : 'place.html?r=' + encodeURIComponent(b) + '&src=try');
         box.appendChild(c || el('p', { text: 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.' }));
       } else if (live) {
-        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'app.html#buy', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
+        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'index.html?pay=les#une', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
       } else {
         box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));
         // C-D13: тайлангийн маягт (gate) энэ хуудсанд байгаа бол хаягийг нэг л удаа асууна
@@ -552,7 +552,7 @@
       c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Шатандаа 80% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө.' }));
       c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#?lvl=A1', text: '1-р сорилыг үнэгүй өгөх', on: { click: function () { stat('pt_buy_click', { to: 'soril_gv' }); } } }));
       if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Нэвтэрч сорил өгөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
-      else if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'app.html#buy', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      else if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'index.html?pay=les#une', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
       kids.push(c);
     })(r.band);
     kids.push(st.report ? report() : gate());

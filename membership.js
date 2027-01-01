@@ -119,7 +119,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       mine() ? el('p', { class: 'mb-mine', text: mine() }) : null,
       el('p', { class: 'mb-pitch', text: COPY.pitch }),
       refCode() ? el('p', { class: 'mb-course', text: COPY.refOn }) : null,
-      el('a', { class: 'mb-btn mb-pri', href: 'app.html#buy', 'data-a': 'mb-join', text: COPY.join }),
+      el('a', { class: 'mb-btn mb-pri', href: 'index.html?pay=les#une', 'data-a': 'mb-join', text: COPY.join }),
       el('button', { type: 'button', class: 'mb-x2', 'aria-label': COPY.close, text: '×', on: { click: close } })
     ]);
   }
@@ -189,7 +189,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     })();
   }
   /* «Миний эрх / Найзаа урих» (эзэн 2026-12-06): насан туршийн эрх, урилгын холбоос, x/3, бэлгийн код, бэлгийн код ашиглах.
-     Сервер: action 'offer' (offer.gs) op 'me' | 'redeem'. Худалдан авалт өөрөө app.html#buy (Code.gs order_, урилгын код ztt:ref). */
+     Сервер: action 'offer' (offer.gs) op 'me' | 'redeem'. Худалдан авалт өөрөө index.html?pay=les#une (Code.gs order_, урилгын код ztt:ref). */
   function offerApi(op, data) {
     if (!C.API_URL) return Promise.resolve({ ok: false, error: 'noapi', message: 'Тохиргоо дутуу байна. Бидэнд мэдэгдээрэй.' });
     var body = { action: 'offer', op: op, token: token() };
@@ -216,7 +216,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function fail(r) { put([card([el('p', { text: (r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.' }), el('button', { type: 'button', class: 'mb-btn mb-pri', text: 'Дахин оролдох', on: { click: start } })])]); }
     function buyBtn() {
       var lab = refCode() && COPY.joinRef ? COPY.joinRef : COPY.join;   // урилгаар орсон найзад 36 900₮ (эцсийн шалгалт C-D3)
-      return ACTIVE ? el('a', { class: 'mb-btn mb-pri', href: 'app.html#buy', 'data-a': 'mb-order', text: lab })
+      return ACTIVE ? el('a', { class: 'mb-btn mb-pri', href: 'index.html?pay=les#une', 'data-a': 'mb-order', text: lab })
         : el('button', { type: 'button', class: 'mb-btn', 'data-a': 'mb-order', disabled: 'disabled', 'aria-disabled': 'true', text: lab + ' · ' + COPY.soonBtn });
     }
     // **англи хэллэг** → <b>: эхлээд бүгдийг escape хийнэ, дараа нь л тод (эцсийн шалгалт C-D2; talk.js rich()-тэй ижил)
@@ -344,7 +344,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           var sale = doc.getElementById('mb-sale'); if (sale) sale.hidden = true;
         } else {
           var kids = [el('h2', { text: COPY.noLifeH })];
-          if (r.pendingOrder) kids.push(el('p', {}, [el('a', { href: 'app.html#buy', text: 'Таны захиалга ' + r.pendingOrder + ' төлбөр хүлээж байна. Төлбөрийн мэдээллээ харах' })]));
+          if (r.pendingOrder) kids.push(el('p', {}, [el('a', { href: 'index.html?pay=les#une', text: 'Таны захиалга ' + r.pendingOrder + ' төлбөр хүлээж байна. Төлбөрийн мэдээллээ харах' })]));
           if (refCode()) kids.push(el('p', { class: 'mb-course', text: COPY.refOn }));
           if (!ACTIVE || r.payOpen === false) kids.push(el('p', { text: COPY.soonP }));
           kids.push(buyBtn());

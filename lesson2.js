@@ -2506,7 +2506,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
 
     /* ---------- Үнийн карт ---------- */
     // Төлбөр (насан туршийн эрх 39 900₮, content2/tools/pay_copy.py) нээгдэх хүртэл opts.payLive=false: «Төлбөр төлөх» нь «Төлбөрийн хэсэг удахгүй нээгдэнэ» гэж харуулна
-    // (engine_hooks.md §10, §22; L2_PAY_LIVE). Нээгдсэний дараа opts.onPay → app.html#buy.
+    // (engine_hooks.md §10, §22; L2_PAY_LIVE). Нээгдсэний дараа opts.onPay → index.html?pay=les#une.
     function priceCard(after, variant, lid, laterHome) {
       var card = t7PayF(after.card), more = t7PayF(after.more), btn = after.buttons || ['Төлбөр төлөх', 'Дараа шийдье'];   // try7a: {PAY_CLOSED}
       var seen = variant + '|' + (lid || (R && R.lid) || '');

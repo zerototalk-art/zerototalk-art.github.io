@@ -61,7 +61,7 @@
 </div>
 <script src="mistakes.js?v=1"></script>
 <script src="rec.js?v=f60dd629"></script>
-<script src="lesson2.js?v=335d1c76"></script>
+<script src="lesson2.js?v=9d58b06d"></script>
 <script>
 (function () {
   'use strict';
@@ -130,7 +130,7 @@
     base: 'lessons2/', api: api, rec: window.ZTTRec, hashSync: true, payLive: PAY_LIVE,
     user: function () { var me = get('me', null); return { token: get('token', null), paid: !!(me && me.status === 'active') }; },
     onSignIn: signIn,
-    onPay: function () { location.href = 'app.html#buy'; },   // нүүр хуудас шинэчлэгдсэн тул хуучин апп app.html-д (engine_hooks §22)
+    onPay: function () { location.href = 'index.html?pay=les#une'; },   // нүүр хуудас шинэчлэгдсэн тул хуучин апп app.html-д (engine_hooks §22)
     onNav: function (route) { if (location.hash.slice(1) === route) E.show(root, route); else location.hash = route; }
   });
   if (window.ZTTRec) window.ZTTRec.onEvent = function (n, d) { E.ev('rec_' + n, d); };
