@@ -65,6 +65,7 @@
     old.forEach(function (x) {
       if (x.getAttribute('data-fb4')) return;
       x.setAttribute('data-fb4', '1'); x.style.display = 'none';
+      if (!tester()) return;   // 2027-01-01 эзэн: нийтэд нээгдсэн тул «⚑ Алдаа, санал хэлэх» зөвхөн шалгагчид
       var wrap = doc.createElement('div'); wrap.className = 'fb4-wrap';
       var b = doc.createElement('button'); b.type = 'button'; b.className = 'fb4-open'; b.textContent = '⚑ Алдаа, санал хэлэх';
       b.addEventListener('click', function () {
