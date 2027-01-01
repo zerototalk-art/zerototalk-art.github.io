@@ -192,3 +192,10 @@
 .hm-vdl{position:relative;z-index:1}
 .hm-vdp{position:absolute;left:0;bottom:0;height:4px;width:0;background:#1769E8;border-radius:0 4px 4px 0;transition:width .25s linear}
 @media (prefers-reduced-motion:reduce){.hm-vdb,.hm-vdp{transition:none}.hm-vdb.on{transform:none}}
+/* v311 Кристагийн зураг дээр дарвал яриа дуутай */
+.hl-pic{cursor:pointer}
+.hl-pic:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hl-snd{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(14,33,84,.2);font-size:18px;animation:hlPulse 2.4s ease-in-out infinite}
+.hl-talk .hl-snd{animation:none;background:#1769E8}
+@keyframes hlPulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hl-snd{animation:none}}

@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="home.css?v=3d5e8ff9">
 <link rel="stylesheet" href="a11y.css?v=89e0364d">
 <link rel="stylesheet" href="wordcatch.css?v=ebe3e20a">
-<link rel="stylesheet" href="home2.css?v=3f455d16">
+<link rel="stylesheet" href="home2.css?v=6697288a">
 </head>
 <body class="hv3 hv5 pg-home">
 <a class="skip" href="#main">Агуулга руу шилжих</a>
@@ -87,16 +87,24 @@
 <div class="hm-row2">
 <section class="hm-crs2" aria-labelledby="cr-h"><div class="hl-art">
 <div class="hl-hd"><h2 id="cr-h">Англиар ярихад хэцүү юу?</h2><p>Алдаа гаргахаас бүү ай. Криста тантай ярилцаж, алдааг засаж, ярих дадлага хийнэ.</p></div>
-<div class="hl-pic" id="hl-pic" aria-label="Кристатай хийх ярианы жишээ"><img src="hero_live.webp?v=1" width="1220" height="688" alt="Чихэвчтэй сурагч зөөврийн компьютер дээр багш Кристатай англиар ярилцаж байна" fetchpriority="high">
+<div class="hl-pic" id="hl-pic"><span class="hl-snd" aria-hidden="true">🔊</span><img src="hero_live.webp?v=1" width="1220" height="688" alt="Чихэвчтэй сурагч зөөврийн компьютер дээр багш Кристатай англиар ярилцаж байна" fetchpriority="high">
 <p class="hl-b hl-1" lang="en">What did you do today?</p>
 <p class="hl-b hl-2" lang="en">I go to the park.</p>
 <p class="hl-b hl-3" lang="en"><span>✅ I went to the park.</span><small lang="mn">Криста засав: go → went</small></p></div>
 <ul class="hl-pts"><li><span>🎙</span>Англиар ярьж дадлагажина</li><li><span>✅</span>Алдаагаа тэр дороо засуулна</li><li><span>🇲🇳</span>Тайлбарыг монголоор сонсоно</li></ul>
 <a class="hl-cta" href="tutor.html" data-cta="tutor">Кристатай ярьж туршиж үзээрэй <span aria-hidden="true">→</span></a>
 </div></section>
-<script>(function(){var p=document.getElementById('hl-pic');if(!p)return;var bs=p.querySelectorAll('.hl-b');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-function run(){for(var i=0;i<bs.length;i++)bs[i].classList.add('wait');for(var k=0;k<bs.length;k++)(function(k){setTimeout(function(){bs[k].classList.remove('wait');bs[k].classList.add('typing');},300+k*1900);setTimeout(function(){bs[k].classList.remove('typing');},1200+k*1900);})(k);setTimeout(run,1200+bs.length*1900+3500);}
-run();})();</script>
+<script>(function(){var p=document.getElementById('hl-pic');if(!p)return;var bs=p.querySelectorAll('.hl-b'),T=[],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,A=null,talking=false;
+function clr(){T.forEach(clearTimeout);T=[];}
+function run(){clr();for(var i=0;i<bs.length;i++)bs[i].classList.add('wait');for(var k=0;k<bs.length;k++)(function(k){T.push(setTimeout(function(){bs[k].classList.remove('wait');bs[k].classList.add('typing');},300+k*1900));T.push(setTimeout(function(){bs[k].classList.remove('typing');},1200+k*1900));})(k);T.push(setTimeout(run,1200+bs.length*1900+3500));}
+/* эзэн 13:25: зураг дээр дарвал яриа дуутай (Криста = Leda, сурагч = Aoede) */
+function talk(){if(talking)return;talking=true;clr();p.classList.add('hl-talk');for(var i=0;i<bs.length;i++){bs[i].classList.add('wait');bs[i].classList.remove('typing');}
+ if(!A){A=new Audio();A.setAttribute('playsinline','');}
+ var k=0;function nx(){if(k>=bs.length){talking=false;p.classList.remove('hl-talk');T.push(setTimeout(run,3000));return;}var b=bs[k];b.classList.remove('wait');A.onended=function(){k++;T.push(setTimeout(nx,350));};A.onerror=A.onended;A.src='crysta_v/crv'+(k+1)+'.mp3?v=1';var pr=A.play();if(pr&&pr.catch)pr.catch(function(){A.onended();});}
+ nx();}
+p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label','Кристатай хийх ярианы жишээ — дарвал дуутай сонсоно');
+p.addEventListener('click',talk);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();talk();}});
+if(!RM)run();})();</script>
 <section class="wc-sec" id="game" aria-labelledby="wc-h"><div class="wc-wrap">
 <div class="wc-txt">
 <p class="wc-lbl">🎮 Өдөр бүрийн англи тоглоом</p>
@@ -372,6 +380,6 @@ v.addEventListener('timeupdate',function(){var c=v.currentTime;for(var i=0;i<bs.
 <link rel="stylesheet" href="fb3.css?v=863a0a18"><script src="fb3.js?v=d2265e68" defer></script><script src="fb4.js?v=a2465bca" defer></script>
 <script src="edit.js?v=2" defer></script>
 <script src="a11y.js?v=409617da" defer></script>
-<script src="wordcatch.js?v=003106b5" defer></script>
+<script src="wordcatch.js?v=890964b6" defer></script>
 </body>
 </html>

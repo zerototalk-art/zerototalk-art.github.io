@@ -41,6 +41,23 @@
       else if (k === 'win') [523, 659, 784, 1047].forEach(function (f, i) { tone(f, t + i * 0.12, 0.26, 'triangle', 0.12); });
     } catch (e) {}
   }
+  /* v9 (эзэн 13:25): тоглох үед араар нь хөнгөн зөөлөн аялгуу (C–Am–F–G, маш намуухан), тоглоом дуусахад зогсоно */
+  var BGM = null;
+  function bgmStart() {
+    try {
+      fx('tap'); var c = FXC; if (!c || BGM) return;
+      var master = c.createGain(); master.gain.setValueAtTime(0.0001, c.currentTime); master.gain.exponentialRampToValueAtTime(0.05, c.currentTime + 1.2); master.connect(c.destination);
+      var ch = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]], hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); }, step = 0.32, i = 0, next = c.currentTime + 0.1;
+      var note = function (f, t0, d, v) { var o = c.createOscillator(), gn = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t0); gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(v, t0 + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(gn); gn.connect(master); o.start(t0); o.stop(t0 + d + 0.05); };
+      BGM = { m: master, id: g.setInterval(function () {
+        while (next < c.currentTime + 0.6) { var cd = ch[Math.floor(i / 8) % 4], k = i % 8; note(hz(cd[[0, 2, 1, 3, 2, 1, 3, 2][k]]), next, 0.45, 0.5); if (k === 0) note(hz(cd[0] - 12), next, 1.6, 0.6); i++; next += step; }
+      }, 200) };
+    } catch (e) {}
+  }
+  function bgmStop() {
+    try { if (!BGM) return; var c = FXC, b = BGM; BGM = null; g.clearInterval(b.id); b.m.gain.setValueAtTime(b.m.gain.value || 0.05, c.currentTime); b.m.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.6); g.setTimeout(function () { try { b.m.disconnect(); } catch (e) {} }, 900); } catch (e) {}
+  }
+  doc.addEventListener('visibilitychange', function () { if (doc.hidden) bgmStop(); });
   var DEMO = 0;
   function startScreen() {   // v6 (эзэн 08:57 «хүний анхаарал татахуйц»): урьдчилсан харагдацад өөрөө тоглож харуулна — зөв үг ногоон болж +10
     g.clearTimeout(DEMO);   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
@@ -59,8 +76,9 @@
   }
   var cta = doc.getElementById('wc-cta'); if (cta) cta.onclick = function () { start(); try { if (g.innerWidth < 860) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
   function start() {
-    g.clearTimeout(DEMO); fx('tap');
+    g.clearTimeout(DEMO);
     if (!left()) return limitScreen();
+    bgmStart();
     if (!loggedIn()) ls('ztt:wc:plays', { d: day(), n: plays() + 1 });
     var pool = shuf(W.slice());
     S = { pool: pool, pi: 0, score: 0, combo: 0, hearts: 3, t0: Date.now(), dur: 60000, got: [], speed: 1, balls: [], last: 0, over: false };
@@ -108,7 +126,7 @@
     raf = g.requestAnimationFrame(loop);
   }
   function end() {
-    S.over = true; g.cancelAnimationFrame(raf); fx(S.got.length ? 'win' : 'bad');
+    S.over = true; g.cancelAnimationFrame(raf); bgmStop(); fx(S.got.length ? 'win' : 'bad');
     var n = S.got.length, best = Math.max(ls('ztt:wc:best') || 0, n), L = left(), me = loggedIn(); ls('ztt:wc:best', best);
     box.innerHTML = '<div class="wc-end"><p class="wc-k">Оноо: ' + S.score + ' · Шилдэг: ' + best + ' үг</p><h2 class="wc-h">' + (n ? n + ' үг барилаа!' : 'Дахиад оролдоод үзээрэй!') + '</h2>' +
       (n ? '<ul class="wc-list">' + S.got.slice(-3).map(function (w) { return '<li><button type="button" class="wc-say" data-a="' + esc(w[2]) + '" lang="en">🔊 ' + esc(w[0]) + '</button><span>' + esc(w[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
