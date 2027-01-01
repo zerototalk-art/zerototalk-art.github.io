@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="home.css?v=3d5e8ff9">
 <link rel="stylesheet" href="a11y.css?v=89e0364d">
 <link rel="stylesheet" href="wordcatch.css?v=ebe3e20a">
-<link rel="stylesheet" href="home2.css?v=7794d2f6">
+<link rel="stylesheet" href="home2.css?v=837a7641">
 </head>
 <body class="hv3 hv5 pg-home">
 <a class="skip" href="#main">Агуулга руу шилжих</a>
@@ -87,7 +87,7 @@
 <div class="hm-row2">
 <section class="hm-crs2" aria-labelledby="cr-h"><div class="hl-art">
 <div class="hl-hd"><h2 id="cr-h">Англиар ярихад хэцүү юу?</h2><p>Алдаа гаргахаас бүү ай. Криста тантай ярилцаж, алдааг засаж, ярих дадлага хийнэ.</p></div>
-<div class="hl-pic" id="hl-pic"><img src="hero_live.webp?v=1" width="1220" height="688" alt="Чихэвчтэй сурагч зөөврийн компьютер дээр багш Кристатай англиар ярилцаж байна" fetchpriority="high">
+<div class="hl-pic" id="hl-pic"><span class="zz-snd" id="hl-snd" aria-hidden="true">🔇</span><img src="hero_live.webp?v=1" width="1220" height="688" alt="Чихэвчтэй сурагч зөөврийн компьютер дээр багш Кристатай англиар ярилцаж байна" fetchpriority="high">
 <p class="hl-b hl-1" lang="en">What did you do today?</p>
 <p class="hl-b hl-2" lang="en">I go to the park.</p>
 <p class="hl-b hl-3" lang="en"><span>✅ I went to the park.</span><small lang="mn">Криста засав: go → went</small></p></div>
@@ -100,10 +100,11 @@ function run(){clr();for(var i=0;i<bs.length;i++)bs[i].classList.add('wait');for
 /* эзэн 13:33: 🔊 тэмдэггүй, өөрөө дуутай. Хөтөч хүн хуудсанд хүрэхээс өмнө дуу тоглуулахыг хоригловол хамгийн анхны хүрэлт (дарах, товчлуур) дээр шууд дуутай эхэлнэ */
 var played=false,vis=false,wantTap=false;
 function talk(){if(talking)return;talking=true;clr();p.classList.add('hl-talk');for(var i=0;i<bs.length;i++){bs[i].classList.add('wait');bs[i].classList.remove('typing');}
+ var ic=document.getElementById('hl-snd');
  if(!A){A=new Audio();A.setAttribute('playsinline','');A.preload='auto';}
- var k=0;function done(){talking=false;p.classList.remove('hl-talk');T.push(setTimeout(run,3000));}
+ var k=0;function done(){talking=false;p.classList.remove('hl-talk');var ic2=document.getElementById('hl-snd');if(ic2)ic2.textContent='🔇';T.push(setTimeout(run,3000));}
  function nx(){if(k>=bs.length)return done();var b=bs[k];A.onended=function(){k++;T.push(setTimeout(nx,350));};A.onerror=A.onended;A.src='crysta_v/crv'+(k+1)+'.mp3?v=1';var pr=A.play();
-  if(pr&&pr.then)pr.then(function(){b.classList.remove('wait');played=true;},function(e){if(k===0&&e&&e.name==='NotAllowedError'){talking=false;p.classList.remove('hl-talk');wantTap=true;if(!RM)run();}else{b.classList.remove('wait');A.onended();}});else b.classList.remove('wait');}
+  if(pr&&pr.then)pr.then(function(){b.classList.remove('wait');played=true;if(ic)ic.textContent='🔊';},function(e){if(k===0&&e&&e.name==='NotAllowedError'){talking=false;p.classList.remove('hl-talk');wantTap=true;if(!RM)run();}else{b.classList.remove('wait');A.onended();}});else b.classList.remove('wait');}
  nx();}
 function first(){if(wantTap&&vis&&!played){wantTap=false;talk();}}
 ['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,first,{passive:true});});
@@ -143,10 +144,11 @@ if(!RM)run();})();</script>
 <section class="hv-s5 hm-ls3" aria-labelledby="hm-ls3h"><div class="hv-in">
 <h2 class="hv-h5" id="hm-ls3h">Хичээлийн тухай</h2>
 <div class="hm-vd">
-<div class="hm-vdv"><video src="hicheel_video.mp4?v=dfd5c805" poster="hicheel_poster.jpg?v=3" width="720" height="1280" playsinline muted loop autoplay preload="metadata" tabindex="0" aria-label="Туршилтын хичээл «Зам асуух, заах» хэрхэн явагддагийг харуулсан 32 секундийн бичлэг"></video></div>
+<div class="hm-vdv"><video src="hicheel_video.mp4?v=dfd5c805" poster="hicheel_poster.jpg?v=3" width="720" height="1280" playsinline muted loop autoplay preload="metadata" tabindex="0" aria-label="Туршилтын хичээл «Зам асуух, заах» хэрхэн явагддагийг харуулсан 32 секундийн бичлэг"></video><span class="zz-snd" id="vd-snd" aria-hidden="true">🔇</span></div>
 <script>(function(){var w=document.querySelector('.hm-vdv'),v=w&&w.querySelector('video');if(!v)return;
 function on(){if(v.muted){v.muted=false;v.volume=1;try{v.currentTime=0;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});return;}if(v.paused){v.play();}else v.pause();}
 v.addEventListener('click',on);
+var vi=document.getElementById('vd-snd');if(vi){vi.addEventListener('click',on);v.addEventListener('volumechange',function(){vi.textContent=v.muted?'🔇':'🔊';});}
 var bs=[];function steps(){bs=document.querySelectorAll('.hm-vdb');
 for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var t=+this.getAttribute('data-t');v.muted=false;v.volume=1;try{v.currentTime=t;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});if(innerWidth<860)try{v.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',steps);else steps();
