@@ -176,3 +176,8 @@
 .hm-vds .hm-ls3n{position:static;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1769E8;color:#fff;font:800 15px/1 Inter,system-ui,sans-serif;box-shadow:none;flex:0 0 auto}
 .hm-vdt .hm-ls3c{margin:20px 0 0}
 @media (max-width:859px){.hm-vdt .hm-ls3c{margin:20px auto 0}}
+.hm-vdv{position:relative}
+.hm-vdsnd{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);border:0;border-radius:999px;background:#1769E8;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;padding:13px 20px;min-height:46px;box-shadow:0 8px 20px rgba(23,105,232,.4);cursor:pointer;white-space:nowrap}
+.hm-vdsnd:hover{background:#0F57C9}
+.hm-vdsnd:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.hm-vdsnd[hidden]{display:none}
