@@ -1,0 +1,6 @@
+/* home2.css (2027-01-01, эзэн «нүүр хуудас замбараагүй, илүүц»): хүртээмжийн жижиг мөр, хөвөгч товчнууд давхцахгүй */
+.hm-acc2{padding:8px 16px 40px}
+.hm-acc2 .hv-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#EAF2FF;border:1px solid #D3E0F5;border-radius:18px;padding:16px 20px}
+.hm-acc2 p{margin:0;font-size:15px;line-height:1.45;color:#102B66;flex:1 1 260px}
+.hm-acc2-b{min-height:44px;border:1px solid #1769E8;background:#fff;color:#1769E8;border-radius:12px;padding:0 16px;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+@media (max-width:959px){body.hv3 .a11y-btn{bottom:84px!important}}

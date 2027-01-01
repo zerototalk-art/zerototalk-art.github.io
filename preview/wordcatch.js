@@ -27,16 +27,25 @@
     try { if (navigator.share) { navigator.share({ title: 'Үг барих', text: txt, url: url }).catch(function () {}); return; } } catch (e) {}
     try { navigator.clipboard.writeText(txt + ' ' + url); var b = doc.getElementById('wc-share'); if (b) b.textContent = 'Холбоос хуулагдлаа ✓'; } catch (e) {}
   }
-  function startScreen() {   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
+  var DEMO = 0;
+  function startScreen() {   // v6 (эзэн 08:57 «хүний анхаарал татахуйц»): урьдчилсан харагдацад өөрөө тоглож харуулна — зөв үг ногоон болж +10
+    g.clearTimeout(DEMO);   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
     var demo = shuf(W.slice()).slice(0, 4), q = demo[0];
     box.innerHTML = '<div class="wc-prev" aria-hidden="true"><div class="wc-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="wc-ring-f" cx="22" cy="22" r="19"/></svg><b>60</b></div>' +
       '<div class="wc-ask"><img class="wc-face" src="' + FACE.idle + '" alt="" width="52" height="52"><p class="wc-q">' + esc(q[1]) + '</p></div>' +
       '<div class="wc-sky">' + shuf(demo).map(function (o, k) { return '<span class="wc-b c' + k + ' fl" style="left:' + (12.5 + k * 25) + '%;top:' + (30 + (k % 2) * 22) + '%">' + esc(o[0]) + '</span>'; }).join('') + '</div>' +
       '<button type="button" class="wc-go wc-pgo" id="wc-go">▶ Тоглох</button></div>';
     doc.getElementById('wc-go').onclick = start;
+    DEMO = g.setTimeout(function () {
+      var bs = box.querySelectorAll('.wc-prev .wc-b'), k;
+      for (k = 0; k < bs.length; k++) if (bs[k].textContent === q[0]) { bs[k].className += ' ok'; bs[k].textContent = '+10 ✓'; }
+      var sc = box.querySelector('.wc-prev .wc-ring b'); if (sc) sc.textContent = '✓';
+      DEMO = g.setTimeout(function () { if (!S) startScreen(); }, 1300);
+    }, 1700);
   }
   var cta = doc.getElementById('wc-cta'); if (cta) cta.onclick = function () { start(); try { if (g.innerWidth < 860) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
   function start() {
+    g.clearTimeout(DEMO);
     if (!left()) return limitScreen();
     if (!loggedIn()) ls('ztt:wc:plays', { d: day(), n: plays() + 1 });
     var pool = shuf(W.slice());
