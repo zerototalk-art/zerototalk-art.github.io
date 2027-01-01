@@ -4,12 +4,12 @@
   background:radial-gradient(520px 260px at 85% 20%,rgba(101,165,255,.35),transparent 70%),radial-gradient(420px 220px at 5% 100%,rgba(23,105,232,.45),transparent 70%),linear-gradient(135deg,#102B66 0%,#1769E8 100%);
   box-shadow:0 18px 40px rgba(16,43,102,.25);opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .wc-wrap.in{opacity:1;transform:none}
-.wc-sec .wc-lbl{margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#BFD8FF}
-.wc-sec .wc-title{margin:0 0 12px;font-size:36px;font-weight:800;line-height:1.15;color:#fff}
-.wc-sec .wc-desc{margin:0 0 18px;font-size:17px;line-height:1.5;color:#DCE8FF}
+.wc-sec .wc-lbl{display:inline-block;margin:0 0 14px;font-size:15px;font-weight:800;color:#102B66;background:#FFD23F;border-radius:999px;padding:6px 14px}
+.wc-sec .wc-title{margin:0 0 12px;font-size:42px;font-weight:900;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.wc-sec .wc-desc{margin:0 0 18px;font-size:18px;line-height:1.5;color:#E6EEFF;font-weight:500}
 .wc-feat{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.wc-feat li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:#fff}
-.wc-cta{height:54px;min-width:44px;padding:0 28px;border:0;border-radius:14px;background:#fff;color:#102B66;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.wc-feat li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;color:#fff}
+.wc-cta{height:58px;min-width:44px;padding:0 30px;border:0;border-radius:14px;background:#FFD23F;color:#102B66;font-size:19px!important;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
 .wc-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
 .wc-cta:focus-visible,.wc-go:focus-visible,.wc-b:focus-visible{outline:3px solid #65A5FF;outline-offset:3px}
 .wc-panel{position:relative}
@@ -52,7 +52,7 @@
 @media (max-width:860px){
   .wc-sec{padding:40px 16px}
   .wc-wrap{grid-template-columns:1fr;gap:24px;padding:28px 20px}
-  .wc-sec .wc-title{font-size:28px}
+  .wc-sec .wc-title{font-size:32px}
   .wc-cta{width:100%}
   #wc-game{height:320px}
   .wc-b{max-width:23%;font-size:13px;padding:4px 8px;white-space:normal;text-align:center;line-height:1.1}
@@ -63,3 +63,7 @@
 .wc-end .wc-go,.wc-end .wc-again{font-size:14px;padding:0 12px}
 .wc-note.top{margin:2px 0 14px}
 .wc-sec a.wc-go,.wc-sec a.wc-go:visited{color:#fff}
+
+.wc-cta{animation:wcPulse 2.4s ease-in-out infinite}
+@keyframes wcPulse{50%{box-shadow:0 0 0 8px rgba(255,210,63,.25),0 8px 20px rgba(0,0,0,.18)}}
+@media (prefers-reduced-motion:reduce){.wc-cta{animation:none}}

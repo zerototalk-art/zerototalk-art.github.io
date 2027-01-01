@@ -4,3 +4,20 @@
 .hm-acc2 p{margin:0;font-size:15px;line-height:1.45;color:#102B66;flex:1 1 260px}
 .hm-acc2-b{min-height:44px;border:1px solid #1769E8;background:#fff;color:#1769E8;border-radius:12px;padding:0 16px;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
 @media (max-width:959px){body.hv3 .a11y-btn{bottom:84px!important}}
+
+/* Кристагийн хэсэг v2 (эзэн 09:52 «сонирхол татаж, ярьж сурах юм байна гэж сэтгэл төрүүлэх»): хөдөлгөөнт ярианы жишээ */
+.hm-crs{margin:12px 0 0;font:500 17px/1.55 Inter,system-ui,sans-serif;color:#DCE8FF}
+.cr-chat{background:rgba(255,255,255,.96);border-radius:20px;padding:14px 14px 10px;box-shadow:0 14px 30px rgba(5,20,60,.3);min-height:268px;margin-bottom:14px}
+.cr-top{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #E3EBF7;margin-bottom:10px}
+.cr-top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.cr-top b{color:#102B66;font:700 16px Inter,system-ui,sans-serif}
+.cr-top i{font-style:normal;font-size:13px;color:#16A34A;font-weight:600}
+.cr-m{margin:8px 0;max-width:86%;padding:10px 14px;border-radius:16px;font:600 15px/1.4 Inter,system-ui,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.cr-m.on{opacity:1;transform:none}
+.cr-m.ai{background:#EAF2FF;color:#102B66;border-top-left-radius:6px}
+.cr-m.me{margin-left:auto;background:#1769E8;color:#fff;border-top-right-radius:6px}
+.cr-m.me.ok{background:#16A34A}
+.cr-m b{color:#1769E8}
+.cr-chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cr-chips li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 12px;font:600 14px Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.cr-m{transition:none}}
