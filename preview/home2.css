@@ -182,3 +182,13 @@
 .hm-vdsnd:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
 .hm-vdsnd[hidden]{display:none}
 .hm-vdv video{cursor:pointer}
+/* v308 бичлэг ↔ алхам холбоотой: тоглож буй алхам тодорно, алхам дарвал тэр хэсгээс тоглоно */
+.hm-vds li{padding:0;background:none;border:0}
+.hm-vdb{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border-radius:14px;background:#F2F7FF;border:1px solid #DCE6F8;font:700 16px/1.35 Inter,system-ui,sans-serif;color:#0E2154;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.hm-vdb:hover{border-color:#9DBDF5}
+.hm-vdb:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+.hm-vdb.on{background:#fff;border-color:#1769E8;box-shadow:0 6px 16px rgba(23,105,232,.18);transform:translateX(4px)}
+.hm-vdb.on .hm-ls3n{background:#16A34A}
+.hm-vdl{position:relative;z-index:1}
+.hm-vdp{position:absolute;left:0;bottom:0;height:4px;width:0;background:#1769E8;border-radius:0 4px 4px 0;transition:width .25s linear}
+@media (prefers-reduced-motion:reduce){.hm-vdb,.hm-vdp{transition:none}.hm-vdb.on{transform:none}}
