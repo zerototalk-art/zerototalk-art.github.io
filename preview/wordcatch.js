@@ -30,10 +30,10 @@
   var DEMO = 0;
   function startScreen() {   // v6 (эзэн 08:57 «хүний анхаарал татахуйц»): урьдчилсан харагдацад өөрөө тоглож харуулна — зөв үг ногоон болж +10
     g.clearTimeout(DEMO);   // v4 (эзэн 19:24 загварын даалгавар): баруун талд жинхэнэ тоглоомын урьдчилсан харагдац — хөвөх үгс, 60 секундын цаг
-    var demo = shuf(W.slice()).slice(0, 4), q = demo[0];
+    var demo = shuf(W.slice()).slice(0, 6), q = demo[0];
     box.innerHTML = '<div class="wc-prev" aria-hidden="true"><div class="wc-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="wc-ring-f" cx="22" cy="22" r="19"/></svg><b>60</b></div>' +
       '<div class="wc-ask"><img class="wc-face" src="' + FACE.idle + '" alt="" width="52" height="52"><p class="wc-q">' + esc(q[1]) + '</p></div>' +
-      '<div class="wc-sky">' + shuf(demo).map(function (o, k) { return '<span class="wc-b c' + k + ' fl" style="left:' + (12.5 + k * 25) + '%;top:' + (30 + (k % 2) * 22) + '%">' + esc(o[0]) + '</span>'; }).join('') + '</div>' +
+      '<div class="wc-sky">' + shuf(demo).map(function (o, k) { return '<span class="wc-b c' + k + ' fl" style="left:' + (18 + (k % 3) * 32 + (k > 2 ? 0 : (k % 2) * 4)) + '%;top:' + (k < 3 ? 8 + (k % 2) * 10 : 46 + (k % 2) * 10) + '%">' + esc(o[0]) + '</span>'; }).join('') + '</div>' +
       '<button type="button" class="wc-go wc-pgo" id="wc-go">▶ Тоглох</button></div>';
     doc.getElementById('wc-go').onclick = start;
     DEMO = g.setTimeout(function () {

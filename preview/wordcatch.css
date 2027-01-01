@@ -67,3 +67,9 @@
 .wc-cta{animation:wcPulse 2.4s ease-in-out infinite}
 @keyframes wcPulse{50%{box-shadow:0 0 0 8px rgba(255,210,63,.25),0 8px 20px rgba(0,0,0,.18)}}
 @media (prefers-reduced-motion:reduce){.wc-cta{animation:none}}
+
+/* v7 (эзэн 11:58 «хөдөлгөөнт хэсэг хоосон»): урьдчилсан харагдацад 6 үг 2 эгнээнд, өнгөт дэвсгэр */
+#wc-game{background:radial-gradient(circle at 12% 88%,rgba(101,165,255,.22) 0 60px,transparent 61px),radial-gradient(circle at 92% 20%,rgba(255,210,63,.25) 0 46px,transparent 47px),radial-gradient(circle at 70% 95%,rgba(22,163,74,.12) 0 38px,transparent 39px),linear-gradient(180deg,#EAF2FF 0%,#FFFFFF 100%)}
+.wc-b.c4{background:#FFF6D6}.wc-b.c5{background:#E3F6EC}
+.wc-b.fl.c4{animation-delay:-.4s}.wc-b.fl.c5{animation-delay:-2s}
+.wc-prev .wc-sky{bottom:64px}
