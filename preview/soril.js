@@ -625,7 +625,7 @@
     if (right.length) { var more = btn('Зөв хариулсан асуултыг харах (' + right.length + ')', function () { right.forEach(function (it) { rev.insertBefore(addRev(it), more); }); more.parentNode.removeChild(more); }); rev.appendChild(more); }
     kids.push(rev);
     var fpct = r.ov != null ? r.ov : null, fln = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' }[r.lvl] || '';   // B1-SOR: Бүтэн сорилын дүнг хуваалцах
-    if (fpct != null) shPrep('Бүтэн сорил · ' + fln, Math.round(fpct) + '%', 'Дүрэм, унших, сонсох, бичих');
+    if (fpct != null) { shPrep('Бүтэн сорил · ' + fln, Math.round(fpct) + '%', 'Дүрэм, унших, сонсох, бичих'); SHF = 'Англи хэлээ шалгалаа 📝\nZero to Talk-ийн Бүтэн сорилд' + (fln ? ' (' + fln + ')' : '') + ' ' + Math.round(fpct) + '% авлаа. Дүрэм, унших, сонсох, бичих 4 хэсэгтэй.\nТа хэдэн хувь авах вэ? 👇'; }
     kids.push(card([link('Нүүр хуудас руу буцах', '#full?lvl=' + r.lvl, true), link('Өмнөх дүнгүүд', '#history?lvl=' + r.lvl), link('Бие даан хийх', '#practice?lvl=' + r.lvl)].concat(fpct != null ? [shBtn('Би Zero to Talk-ийн Бүтэн сорилд (' + fln + ') ' + Math.round(fpct) + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + (r.lvl === 'B2' || r.lvl === 'B1' || r.lvl === 'A2' ? r.lvl : 'A1'))] : [])));
     shell(kids);
     if (r.ai === 'pending') {
@@ -800,11 +800,25 @@
     return card([
       lead ? el('h1', { 'class': 'l2-h', 'data-zb': gk('sgv.h1'), text: gt('sgv.h1') }) : null,
       lead ? zb('p', 'sgv.lead') : null,
-      el('h2', { 'data-zb': gk('sgv.how.h'), text: gt('sgv.how.h') }),
+      el('details', { 'class': 'l2-exmp sgv-howd' }, [el('summary', { 'data-zb': gk('sgv.how.h'), text: gt('sgv.how.h') }),   // 2027-01-02 18:01 эзэн: урт зааврыг эвхэгддэг болгов, гол тайлбар дээр нь
       el('ul', { 'class': 'sr-ul sgv-how' }, [li('sgv.how.what'), li('sgv.how.n', { n: (G && G.n) || 25, m: (G && G.minutes) || 20 }), li('sgv.how.new'), li('sgv.how.stages'),
-        li('sgv.how.gate', { p: pass }), li('sgv.how.res', { p: pass }), li('sgv.how.prac', { n: (G && G.practiceN) || 15 }), li('sgv.how.free'), li('sgv.how.mist'), li('sgv.how.full')]),
+        li('sgv.how.gate', { p: pass }), li('sgv.how.res', { p: pass }), li('sgv.how.prac', { n: (G && G.practiceN) || 15 }), li('sgv.how.free'), li('sgv.how.mist'), li('sgv.how.full')])]),
       zb('p', 'sgv.official', null, 'l2-mute')
     ], lead ? 'sgv-intro' : 'sgv-intro l2-soft');
+  }
+  /* 2027-01-02 18:01 эзэн: сорил нээмэгц эрхгүй / эрхтэй хүнд тус тусын товч тайлбар */
+  function gvNote(r) {
+    var pass = (r && r.pass) || 80, life = !!(r && r.life), used = !!(r && !life && r.free && !(r.free.left > 0)), c;
+    if (life) c = card([el('h2', { text: 'Таны эрхэнд бүх сорил багтсан' }), el('ul', { 'class': 'sr-ul' }, [
+      el('li', { text: '1-р сорилоос эхэлнэ. Нэг сорил 25 асуулттай, 20 минут орчим.' }),
+      el('li', { text: pass + '% ба түүнээс дээш авбал дараагийн сорил нээгдэнэ.' }),
+      el('li', { text: 'Сорил бүрийг хэдэн ч удаа дахин өгнө. Оролдлого бүрт шинэ асуулт гарна.' }),
+      el('li', { text: '«Бие даан хийх» хэсэгт дүрэм тус бүрээр дасгал хийнэ.' })])], 'l2-soft sgv-note');
+    else c = card([el('h2', { text: used ? 'Та үнэгүй сорилоо өгсөн байна' : 'Үнэгүй: 1-р сорилыг нэг удаа' }), el('ul', { 'class': 'sr-ul' }, [
+      el('li', { text: used ? 'Дахин өгөх, 2, 3-р сорил, Холимог сорил, «Бие даан хийх» хэсэг хичээлийн эрхэнд багтана.' : '1-р сорилыг (25 асуулт, 20 минут орчим) нэг удаа үнэгүй бүтэн өгч, дүнгээ харна.' }),
+      used ? null : el('li', { text: 'Дахин өгөх, 2, 3-р сорил, Холимог сорил, «Бие даан хийх» хэсэг хичээлийн эрхэнд багтана.' }),
+      r ? null : el('li', { text: 'Эхлэхийн тулд доор нэвтэрнэ үү.' })]), used ? gvBuy(true) : null], 'l2-soft sgv-note');
+    return c;
   }
   function gvFullCard() {
     return card([el('h2', { 'data-zb': gk('sgv.full.h'), text: gt('sgv.full.h') }), zb('p', 'sgv.full.p'), link(gt('sgv.full.btn'), '#full?lvl=' + GL)], 'l2-soft sgv-full');
@@ -850,7 +864,7 @@
   function gvHome() {
     if (!get('token', null)) {
       var box = card([el('h2', { 'data-zb': gk('sgv.login.h'), text: gt('sgv.login.h') }), zb('p', 'sgv.login.p')]);
-      shell([gvIntro(true), box, gvStages(null), gvFullCard()]);
+      shell([gvIntro(true), gvNote(null), box, gvStages(null), gvFullCard()]);
       signIn(box);
       return;
     }
@@ -864,7 +878,8 @@
       }
       G = r; gvCache(r);
       var used = (r.stages || []).some(function (s) { return s.attempts; }) || r.inProgress;
-      var kids = used ? [gvStages(r), gvPracticeCard(r), gvIntro(false), gvFullCard()] : [gvIntro(true), gvStages(r), gvPracticeCard(r), gvFullCard()];
+      var kids = used ? [gvStages(r), gvPracticeCard(r), gvIntro(false), gvFullCard()] : [gvIntro(true), gvNote(r), gvStages(r), gvPracticeCard(r), gvFullCard()];
+      if (used) kids.splice(1, 0, gvNote(r));   // 18:01: тайлбар шатуудын доор
       if (used) kids[0].insertBefore(el('h1', { 'class': 'l2-h', 'data-zb': gk('sgv.h1'), text: gt('sgv.h1') }), kids[0].firstChild);
       var lv = gvLvCard(r); if (lv) kids.splice(used ? 1 : 1, 0, lv);   // S-SOR A2
       shell(kids);
@@ -953,7 +968,10 @@
   }
   /* B2-SOR (2026-12-20): Ахисан шат (B2) — sgv.b2.*, шат сонгох картад B2 (нээлттэй үед), Бүтэн сорилын хэсгийн хугацаа серверийн parts-аас (B2 15/25/20/25). */
   /* B1-SOR «Дүнгээ хуваалцах»: зургийг урьдчилан бэлдэж (place.js-тэй ижил), ZTTShare (share.js) эсвэл утасны хуваалцах цонхоор. */
-  var SHB = null;
+  var SHB = null, SHF = '';
+  function soFb(lvn, pct) {   // 2027-01-02 18:02 эзэн: Фэйсбүүкт хуваалцах бичвэр (share.js хуулж өгнө)
+    return 'Англи хэлний дүрмээ шалгалаа 📝\nZero to Talk-ийн Дүрмийн сорилд' + (lvn ? ' (' + lvn + ')' : '') + (pct != null ? ' ' + pct + '% авлаа.' : '') + ' 25 асуулттай, 20 минут орчим. Алдаагаа монгол тайлбартай засна.\n1-р сорил үнэгүй. Та хэдэн хувь авах вэ? 👇';
+  }
   function shPrep(t1, big, t2) {
     SHB = null;
     try {
@@ -970,7 +988,7 @@
     return btn('Дүнгээ хуваалцах', function () {
       var url = location.href.split('?')[0].split('#')[0] + hash, file = null, N = navigator;
       try { if (SHB && window.File) file = new window.File([SHB], 'zero-to-talk.png', { type: 'image/png' }); } catch (e) {}
-      if (window.ZTTShare) { window.ZTTShare.open({ text: text, url: url, file: file, src: 'soril' }); return; }
+      if (window.ZTTShare) { window.ZTTShare.open({ text: text, url: url, file: file, fbText: SHF || '', src: 'soril' }); return; }
       var d = file && N.canShare && N.canShare({ files: [file] }) ? { files: [file], text: text + ' ' + url } : { text: text, url: url };
       if (N.share) N.share(d).catch(function () {}); else { try { N.clipboard.writeText(text + ' ' + url); } catch (e) { window.prompt('Хуулж аваарай:', text + ' ' + url); } }
     }, 'l2-wide sgv-share');
@@ -1012,10 +1030,10 @@
     if (r.life) act.appendChild(btn(gt('sgv.again'), function () { gvStart(r.stage, false); }, (r.passed && r.next && r.next.open ? '' : 'l2-primary ') + 'l2-wide'));
     else { act.appendChild(zb('p', 'sgv.free.used', null, 'l2-note')); act.appendChild(gvBuy(true)); }
     var lvn = { A1: 'Анхан шат', A2: 'Суурь шат', B1: 'Дунд шат', B2: 'Ахисан шат' }[GL] || '';   // B1-SOR: хуваалцах — тухайн шатны 1-р (үнэгүй) сорил руу
-    shPrep('Дүрмийн сорил · ' + lvn, r.pct + '%', r.name || '');
+    shPrep('Дүрмийн сорил · ' + lvn, r.pct + '%', r.name || ''); SHF = soFb(lvn, r.pct);
     act.appendChild(btn('Найзаа сорих', function () { var u = location.href.split('?')[0].split('#')[0] + '#?lvl=' + GL;   // challenge_v1
       var tx = 'Би Zero to Talk-ийн Дүрмийн сорилд (' + lvn + ') ' + r.pct + '% авлаа. Чи миний оноог давж чадах уу?';
-      if (window.ZTTShare) { window.ZTTShare.open({ text: tx, url: u, src: 'soril_ch' }); return; }
+      if (window.ZTTShare) { window.ZTTShare.open({ text: tx, url: u, fbText: soFb(lvn, r.pct), src: 'soril_ch' }); return; }
       try { navigator.clipboard.writeText(tx + ' ' + u); } catch (e) {} }, 'l2-wide'));
     act.appendChild(shBtn('Би Zero to Talk-ийн Дүрмийн сорилд (' + lvn + ') ' + r.pct + '% авлаа. Та ч оролдоод үзээрэй!', '#?lvl=' + GL));
     act.appendChild(link(gt('sgv.back'), '#?lvl=' + GL));
