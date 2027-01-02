@@ -4846,6 +4846,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       ov.querySelector('[data-cryx]').onclick = function () { ov.parentNode && ov.parentNode.removeChild(ov); doc.body.style.overflow = ''; };
       doc.body.appendChild(ov); doc.body.style.overflow = 'hidden';
     };
+    if (!global.__zttGpay) { global.__zttGpay = 1; global.addEventListener('message', function (e) {   // 2027-01-02 14:34: Криста (iframe) «Эрх авах» → цонхыг хааж төлбөрийн мэдээлэл шууд
+      if (e.origin !== global.location.origin || !e.data || e.data.ztt !== 'gpay') return;
+      var ov = doc.getElementById('l2-cry'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); doc.body.style.overflow = '';
+      t7Stat('tl_cta', { to: 'pay_cry' });
+      var cc = root && root.querySelector('.t7-cry'); if (cc) cc.innerHTML = '<h3>Туршилтын хичээл дууслаа. Баярлалаа!</h3><p>Хичээлээ үргэлжлүүлж үзмээр байвал худалдаж аваарай.</p><button type="button" class="l2-primary l2-wide" data-a="t7-buy">Худалдаж авах — 39 900₮</button>';
+      ACT['t7-buy'] = function () { if (global.ZTTPay && global.ZTTPay.open && global.ZTTPay.open('les')) return; global.location.href = 'index.html?pay=les#une'; };
+      if (global.ZTTPay && global.ZTTPay.open) global.ZTTPay.open('les'); else if (typeof opts !== 'undefined' && opts.payLive && opts.onPay) opts.onPay(); else global.location.href = 'index.html?pay=les#une';
+    }); }
     ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}, u = global.location.origin + global.location.pathname + '#' + (R.lid || ''); if (global.ZTTShare) return global.ZTTShare.open({ text: nx.share, url: u, src: 'lesson' }); try { global.navigator.share({ text: nx.share, url: u }); } catch (e) {} };   // ux_1213
     if (!ACT.trycta) ACT.trycta = function (b) {
       var href = b.getAttribute('href') || 'place.html';
