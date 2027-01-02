@@ -575,7 +575,8 @@
     try {
       if (!g.ZTTIab || !g.ZTTIab.inApp || !g.ZTTIab.inApp() || $('tu-iab')) return;
       var bx = doc.createElement('div'); bx.id = 'tu-iab';
-      if (g.ZTTIab.step(bx, 'Кристатай дуугаар ярихын тулд')) { var h = root.querySelector('.tu-hero') || root.firstChild; root.insertBefore(bx, h ? h.nextSibling : root.firstChild); }
+      if (g.ZTTIab.step(bx, 'Дуугаар ярих бол')) { var gb = $('tu-go'), nx = gb && gb.nextElementSibling, h = root.querySelector('.tu-hero') || root.firstChild;   // 2027-01-02: эхлэх товчны доор (энд бичиж ярьж болно)
+        if (gb && gb.parentNode) gb.parentNode.insertBefore(bx, nx ? nx.nextSibling : gb.nextSibling); else root.insertBefore(bx, h ? h.nextSibling : root.firstChild); }
     } catch (e) {}
   }
   function payAuto() {
@@ -598,7 +599,7 @@
   }
   function home(msg) {
     var nm = me && me.name ? me.name : '';
-    var h = '<h1 class="tu-h">Криста — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">Сайн уу! Би <b>Криста</b>, таны AI англи хэлний багш. 💙<br><br>Надтай хүссэн сэдвээрээ ярилцаж, шинэ үг сурч, бодит нөхцөлд англиар ярих дадлага хийгээрэй. Би таны түвшинд тохируулан ярилцаж, хэрэгтэй үед алдааг тань засаж тусална.<br><br>За, ярилцаж эхлэх үү? 😊</p></div>'   /* эзэн 12-30 07:55 */;
+    var h = '<h1 class="tu-h">Криста — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">Сайн уу! Би <b>Криста</b>, таны AI багш. 💙<br>Надтай англиар ярилцаарай, алдааг тань засаж тусална. 😊</p></div>'   /* эзэн 12-30 07:55 */;
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
     if (!token()) {   // 2027-01-02 эзэн «шууд дар, нэвтэр»: энд нь нэвтэрнэ (апп дотор имэйлээр, бусад газар Google эсвэл имэйлээр)
       var ia = !!(g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp());
@@ -610,6 +611,8 @@
     if (me && me.trial && !me.left) { put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + lesBtn() + '</div>' + cryBox()); root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'tu-crybuy') cryBuy(b); else if (b.id === 'tu-lesbuy') lesBuy(b); else if (b.id === 'tu-lespaid') lesPaid(b); }; payAuto(); return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;
     if (sg && sg.type) h += '<div class="tu-sug" role="note"><p><b>Криста:</b> ' + whenMn(sg.when) + ' та «' + esc(sg.type) + '» дээр ' + sg.n + ' удаа алдаа гаргасан. Өнөөдөр хамтдаа давтах уу?</p><button type="button" class="tu-btn tu-pri" id="tu-sugo">Тийм, давтъя</button></div>';
+    h += '<button type="button" class="tu-go" id="tu-go">' + goLabel(lt) + '</button>';   // 2027-01-02 эзэн «шууд дар»: эхлэх товч мэндчилгээний шууд доор, сонголтууд доор нь
+    h += '<p class="tu-mute" style="text-align:center;margin:6px 0 14px">Сэдэв, шатаа доороос сольж болно.</p>';
     h += cryBox();
     if (st.hashMode === 'daily') h += '<button type="button" class="tu-daily' + (st.mode === 'daily' ? ' on' : '') + '" id="tu-daily"><span class="tu-dt">⏱️</span><span><b>Өнөөдрийн 5 минут</b><small>' + ((me && me.due) ? 'Давтах ' + me.due + ' өгүүлбэр' + (lt ? ' + «' + esc(lt) + '» хичээл' : '') : lt ? '«' + esc(lt) + '» хичээл + чөлөөт асуулт' : 'Өдөр бүрийн богино ярианы дадлага') + '</small></span></button>';
     var cards = [
@@ -622,7 +625,6 @@
     h += '<div id="tu-what" class="tu-what" aria-live="polite">' + whatHtml(lt) + '</div>';
     h += '<div id="tu-scn"></div>';
     h += '<label class="tu-lvl">Таны шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
-    h += '<button type="button" class="tu-go" id="tu-go">' + goLabel(lt) + '</button>';
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
     if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 180 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '3 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
