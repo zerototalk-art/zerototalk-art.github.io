@@ -151,6 +151,7 @@
   // { msg, steps[] } — steps-ийг дугаартай жагсаалтаар харуулна
   function micErr(err, E) {
     var n = (err && (err.name || err.code)) || String(err || '');
+    if (E.inApp && (n === 'insecure' || n === 'nomr' || n === 'nogum')) return { msg: ({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] ? ({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] + ' дотор бичлэг хийх боломжгүй. ' + (E.android ? 'Chrome' : 'Safari') + '-аар нээнэ үү.' : 'Энд бичлэг хийх боломжгүй. ' + (E.android ? 'Chrome' : 'Safari') + '-аар нээнэ үү.', steps: [], iab: 1 };   // 2027-01-02: апп дотор «https» гэж төөрөгдүүлэхгүй
     if (n === 'insecure') return { msg: 'Энэ холбоосоор бичлэг хийх боломжгүй. Цахим хуудсыг «https://» гэж эхэлсэн хаягаар нээгээрэй.', steps: [] };
     if (n === 'nomr' || n === 'nogum') {
       if (E.inApp) return { msg: 'Энэ хөтөч дээр бичлэг хийх боломжгүй. Цахим хуудсыг ' + (E.android ? 'Chrome хөтчөөр' : E.ios ? 'Safari хөтчөөр' : 'Chrome эсвэл Safari хөтчөөр') + ' нээгээрэй.', steps: [] };
@@ -262,23 +263,23 @@
   }
 
   /* ---------------- Апп доторх хөтчийн анхааруулга ---------------- */
-  function inAppHtml(E, url) {
-    var base = url.split('#')[0];
-    var where = E.inAppName ? 'Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] || E.inAppName) + ' дотроос нээсэн байна.' : 'Та энэ хуудсыг өөр хэрэглүүр дотроос нээсэн байна.';
-    var title = E.ios ? 'Энэ хуудсыг Safari хөтчөөр нээгээрэй' : E.android ? 'Энэ хуудсыг Chrome хөтчөөр нээгээрэй' : 'Энэ хуудсыг Safari эсвэл Chrome хөтчөөр нээгээрэй';
+  function inAppHtml(E, url) {   // 2027-01-02 эзэн «илүү хялбар»: нэг мөр + нэг гол товч, заавар эвхэгдэнэ
+    var base = url.split('#')[0], br = E.android ? 'Chrome' : 'Safari';
+    var app = E.inAppName ? esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[E.inAppName] || E.inAppName) : 'Энэ хэрэглүүр';
     var direct = '';
-    if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
-      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome хөтчөөр шууд нээх</a>';
-    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" href="x-safari-' + esc(url) + '">Safari хөтчөөр шууд нээх</a>';
-    return '<h2 id="ztr-h">' + title + '</h2>' +
-      '<p class="ztr-ins">' + where + ' Энд микрофон болон нэвтрэх товч ажиллахгүй байж магадгүй.</p>' +
-      direct + (direct ? '<p class="ztr-ins">Товч ажиллахгүй бол:</p>' : '') +
-      (E.android ? '' : '<p class="ztr-ins"><b>iPhone дээр:</b></p><ol class="ztr-steps"><li>Дэлгэцийн баруун дээд эсвэл баруун доод буланд байгаа <b>⋯</b> товчийг дараарай.</li><li><b>«Open in external browser»</b> эсвэл <b>«Open in Safari»</b> гэснийг сонгоорой. Фэйсбүүк монгол хэлтэй бол «…хөтчид нээх» гэсэн мөрийг сонгоорой.</li></ol>') +
-      (E.ios ? '' : '<p class="ztr-ins"><b>Android утсан дээр:</b></p><ol class="ztr-steps"><li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дараарай.</li><li><b>«Open in Chrome»</b> эсвэл <b>«Open in external browser»</b> гэснийг сонгоорой.</li></ol>') +
-      '<button type="button" data-z="copy"' + (direct ? '' : ' class="ztr-pri" data-focus') + '>Холбоосыг хуулах</button>' +
-      '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
+    if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" data-focus href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome-оор нээх</a>';
+    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" data-focus href="x-safari-' + esc(url) + '">Safari-аар нээх</a>';
+    var how = E.android ? '<li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна.</li><li><b>«Chrome-оор нээх»</b> (Open in Chrome) гэснийг сонгоно.</li>'
+      : '<li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (Open in external browser) гэснийг сонгоно.</li>';
+    return '<h2 id="ztr-h">' + br + '-аар нээнэ үү</h2>' +
+      '<p class="ztr-ins">' + app + ' дотор микрофон ажиллахгүй.</p>' +
+      (direct || '<button type="button" class="ztr-pri" data-z="copy" data-focus>Холбоосыг хуулах</button>') +
       '<button type="button" data-z="self">Микрофонгүйгээр үргэлжлүүлэх</button>' +
-      '<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button>';
+      '<details class="ztr-how"><summary>Товч ажиллахгүй бол</summary><ol class="ztr-steps">' + how + '</ol>' +
+      (direct ? '<button type="button" data-z="copy">Холбоосыг хуулах</button>' : '') +
+      '<p class="ztr-ins" id="ztr-cp" aria-live="polite"></p>' +
+      '<button type="button" class="ztr-link" data-z="try">Энд оролдож үзэх</button></details>';
   }
   // Бие даасан хэрэглээ: хуудас нээгдэхэд дуудаж болно. onContinue() — «Энд үргэлжлүүлэх»
   var card = null;
@@ -442,6 +443,10 @@
     function viewError(err) {
       O.full(false);
       var m = micErr(err, E);
+      if (m.iab) {   // 2027-01-02: апп доторх хөтөч — Safari/Chrome руу нэг товч, бусад нь эвхэгдэнэ
+        var u0 = opts.url || global.location.href;
+        return show('error', head(true) + '<div class="ztr-warn ztr-calm" role="status">' + esc(m.msg) + '</div>' + inAppHtml(E, u0).replace(/^<h2[^>]*>[^<]*<\/h2><p class="ztr-ins">[^<]*<\/p>/, '') + closeBtn);
+      }
       var calm = /Санаа зоволтгүй/.test(m.msg);   // C-D17: зөвшөөрөлгүй бол тайван мэдэгдэл (улаан алдаа биш)
       show('error', head(true) + '<div class="ztr-warn' + (calm ? ' ztr-calm' : ' ztr-bad') + '" role="' + (calm ? 'status' : 'alert') + '">' + esc(m.msg) + '</div>' +
         '<button type="button" class="ztr-pri" data-z="self" data-focus>Микрофонгүйгээр үргэлжлүүлэх</button>' +   // lesson_fix2_patch: зам эхэнд, заавар эвхэгдэнэ

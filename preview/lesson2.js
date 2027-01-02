@@ -4809,11 +4809,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (nx.href) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
         '<a class="l2-primary l2-wide l2-btna t7-cta" href="' + esc(nx.href) + '" data-a="trycta">' + esc(nx.btn || 'Түвшингээ мэдэх') + '</a>' +
         (nx.alt && nx.altHref ? '<a class="l2-wide l2-btna" href="' + esc(nx.altHref) + '" data-a="trycta">' + esc(nx.alt) + '</a>' : '') + '</div>';
-      var rc = L.ruleCard;
-      if (rc) h += '<div class="l2-card"><h3>' + fmt(rc.title) + '</h3>' + tableHtml({ head: rc.head, rows: rc.rows }) + (rc.notes || []).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + '</div>';
-      var say = L.canSay || [], hear = L.canHear || [];
-      if (say.length) h += '<div class="l2-card"><h3>' + fmt(L.canSayTitle || '') + '</h3>' + say.map(function (c) { return t7Row(c, 'Nomin'); }).join('') + '</div>';
-      if (hear.length) h += '<div class="l2-card"><h3>' + fmt(L.canHearTitle || '') + '</h3>' + hear.map(function (c) { return t7Row(c, 'Seller'); }).join('') + '</div>';
+      var rc = L.ruleCard, say = L.canSay || [], hear = L.canHear || [], rv = '';   // 2027-01-02: давтах хэсгүүд нэг эвхэгддэг хэсэгт
+      if (rc) rv += '<h3>' + fmt(rc.title) + '</h3>' + tableHtml({ head: rc.head, rows: rc.rows }) + (rc.notes || []).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('');
+      if (say.length) rv += '<h3>' + fmt(L.canSayTitle || '') + '</h3>' + say.map(function (c) { return t7Row(c, 'Nomin'); }).join('');
+      if (hear.length) rv += '<h3>' + fmt(L.canHearTitle || '') + '</h3>' + hear.map(function (c) { return t7Row(c, 'Seller'); }).join('');
+      if (rv) h += '<div class="l2-card"><details class="l2-exmp"><summary>Хичээлийн хэллэгүүдийг давтах</summary>' + rv + '</details></div>';
       var cmp = L.compare;
       if (cmp) h += '<div class="l2-card l2-cmp" id="t7cmp"><p>' + fmt(cmp.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
       h += t7Price(L);
@@ -5987,6 +5987,16 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     function uxResult(L, id) {   /* ux1: зөв / алдаатай / хариулаагүй, чадвар тус бүр, AI үнэлгээ, зөвлөмж */
       var c = L.result; if (!c) return '';
       var r0 = P.res && P.res[id], r = r0 && r0.a > 1 && r0.last && r0.last.sk ? r0.last : r0;
+      if (L.kind === 'try') {   // 2027-01-02 эзэн «илүү хялбар»: туршилтын хичээлд богино дүн — хариулсан бол хувь, алдаа; хариулаагүй бол сурсан зүйл
+        var tk = 0, tn = 0, tp = 0;
+        if (r && r.sk) for (var ti = 0; ti < 4; ti++) { var tx = r.sk[ti] || [0, 0]; tk += tx[0]; tn += tx[1]; tp += (r.sp && r.sp[ti]) || 0; }
+        var th = '<div class="l2-card hf-res ux-res">';
+        if (tn && tn - tp > 0) { var tpc = Math.round(100 * tk / tn); th += '<h3>' + fmt(c.title || 'Таны дүн') + '</h3><div class="ux-ring" style="--p:' + tpc + '" role="img" aria-label="' + tpc + '%"><b>' + tpc + '%</b></div><p class="hf-score"><b>' + tn + ' асуултаас ' + tk + ' нь зөв.</b></p>' + uxMistakes(id); }
+        else th += '<h3>Энэ хичээлээр та</h3>';
+        var tpr = c.practised || [];
+        if (tpr.length && !(tn && tn - tp > 0)) th += '<ul class="hf-list">' + tpr.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul>';
+        return th + '</div>';
+      }
       var h = '<div class="l2-card hf-res ux-res"><h3>' + fmt(c.title || 'Таны дүн') + '</h3>';
       var NM = ['Сонсох', 'Шинэ үг', 'Дүрэм', 'Дуудлага (сонсож ялгах)'];
       if (!r || !r.sk) h += '<p>' + fmt(c.none || '') + '</p>';
