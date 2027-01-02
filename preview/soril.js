@@ -87,7 +87,7 @@
   /* ---------- Google нэвтрэлт (lesson2.html-тэй ижил) ---------- */
   var gsi = null;
   function signIn(box, done) {
-    if (global.ZTTIab && ZTTIab.step && ZTTIab.step(box, 'Google-ээр нэвтрэхийн тулд')) { if (global.ZTTMail) ZTTMail.form(box, function () { if (done) done(); else route(); }, { first: true }); return; }   // fix11
+    if (global.ZTTIab && ZTTIab.inApp && ZTTIab.inApp() && global.ZTTMail) { ZTTMail.form(box, function () { if (done) done(); else route(); }, { first: true }); return; }   // 2027-01-02 эзэн: апп дотор заавар биш, шууд имэйлээр нэвтрэх
     var env = global.ZTTRec && ZTTRec.env ? ZTTRec.env() : {};
     if (env.inApp) {
       box.appendChild(el('p', { text: 'Энэ хэрэглүүр доторх хөтөчид Google бүртгэлээрээ нэвтрэх боломжгүй. Хуудсыг ' + (env.ios ? 'Safari' : env.android ? 'Chrome' : 'Chrome эсвэл Safari') + ' хөтчөөр нээгээд нэвтэрээрэй.' }));

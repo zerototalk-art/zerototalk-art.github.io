@@ -91,7 +91,7 @@
     d.className = 'wp-step'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Хөтөч солих');
     var h = '<p class="wp-st-t"><b>' + esc(why || 'Нэвтрэхийн тулд') + ' хуудсыг ' + (android ? 'Chrome' : ios ? 'Safari' : 'Chrome эсвэл Safari') + ' хөтчөөр нээнэ.</b></p>';
     if (android) h += '<a class="wp-st-go" data-iab="go" href="intent://' + esc(bare) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(url)) + ';end">Chrome-оор нээх</a>';
-    else if (ios) h += '<a class="wp-st-go" data-iab="go" href="x-safari-' + esc(url) + '">Safari-аар нээх</a><details class="wp-st-more"><summary>Товч ажиллахгүй бол</summary><ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> гэснийг сонгоно.</li></ol></details>';   // 2027-01-02 эзэн: нэг товч
+    else if (ios) h += howHtml();   // 2027-01-02 эзэн: шууд заавар
     else h += '<ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Хөтчөөр нээх»</b> гэснийг сонгоно.</li></ol>';
     h += (ios ? '' : '<button type="button" class="wp-st-cp" data-iab="copy">Холбоосыг хуулах</button>') + '<p class="wp-iab-cp" role="status" aria-live="polite"></p>';
     d.innerHTML = h;
@@ -115,7 +115,37 @@
   function quiet() {
     try { if (!inApp()) return; ['ds-inapp', 'lp-fb'].forEach(function (id) { var x = doc.getElementById(id); if (x) x.hidden = true; }); } catch (e) {}
   }
+  /* 2027-01-02 эзэн «Safari-аар нээх дарагдахгүй байна»: Фэйсбүүк зэрэг апп x-safari- холбоосыг хааж болно.
+     Дарснаас хойш 1 секундэд хуудас хэвээр байвал тэр дор нь доор нэг мөр заавар + «Холбоос хуулах» гаргана. */
+  function sfFallback(href) {
+    var old = doc.getElementById('wp-sf'); if (old) old.parentNode.removeChild(old);
+    var url = String(href || '').replace(/^x-safari-/, ''), w = doc.createElement('div');
+    w.id = 'wp-sf'; w.setAttribute('role', 'status');
+    w.style.cssText = 'position:fixed;left:10px;right:10px;bottom:12px;z-index:10060;background:#102859;color:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 16px/1.45 Montserrat,system-ui,sans-serif;max-width:520px;margin:0 auto';
+    w.innerHTML = '<p style="margin:0 0 10px">Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дараад <b>«Гадны хөтчөөр нээх»</b> (Open in external browser) гэснийг сонгоорой.</p>' +
+      '<div style="display:flex;gap:8px"><button type="button" data-sf="cp" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#fff;color:#102859;font:inherit;font-weight:800">Холбоос хуулах</button>' +
+      '<button type="button" data-sf="x" aria-label="Хаах" style="min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:18px">✕</button></div>';
+    w.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-sf]') : null; if (!b) return;
+      if (b.getAttribute('data-sf') === 'x') { w.parentNode.removeChild(w); return; }
+      copy(url, function (ok) { b.textContent = ok ? 'Хуулагдлаа — Safari-д буулгаарай' : url; });
+    });
+    doc.body.appendChild(w);
+  }
+  doc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="x-safari-"]') : null; if (!a) return;
+    var href = a.getAttribute('href'), t0 = Date.now();
+    setTimeout(function () { if (doc.visibilityState !== 'hidden' && Date.now() - t0 < 4000) sfFallback(href); }, 1000);
+  }, true);
+  /* 2027-01-02 эзэн «дараад болохгүй бол шууд зааврыг нь гарга»: iPhone-ийн апп доторх хөтөчид холбоос биш шууд нэг мөр заавар + «Холбоос хуулах» */
+  var HOW = 'Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дараад <b>«Гадны хөтчөөр нээх»</b> (Open in external browser) гэснийг сонгоорой.';
+  function howHtml(cls) { return '<div class="wp-how ' + (cls || '') + '" style="margin:8px 0"><p style="margin:0 0 8px">' + HOW + '</p><button type="button" data-iab-copy style="min-height:44px;padding:0 16px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#1D4ED8;font:inherit;font-weight:700;cursor:pointer">Холбоос хуулах</button></div>'; }
+  doc.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-iab-copy]') : null; if (!b) return;
+    e.preventDefault(); var u = outUrl();
+    copy(u, function (ok) { b.textContent = ok ? 'Хуулагдлаа — Safari-д буулгаарай' : u; });
+  }, true);
   function run() { quiet(); }   // хуучин show() (дээд мөрийн анхааруулга) ачаалахад дуудагдахгүй
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', run); else run();
-  global.ZTTIab = { name: appName, url: outUrl, inApp: inApp, step: step, banner: show, version: '3' };
+  global.ZTTIab = { name: appName, url: outUrl, inApp: inApp, step: step, banner: show, how: howHtml, version: '4' };
 })(window);

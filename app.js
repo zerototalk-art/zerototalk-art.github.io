@@ -263,7 +263,7 @@ const S = {
     ${L.shadow.some(x => /\[/.test(x)) ? '<p class="mute">Доогуур зураастай үгийг өөрийнхөөрөө (нэр, хот, мэргэжил) сольж хэлээрэй.</p>' : ''}${sayRows(L.shadow, 's')}</div>
     ${talkCard(L)}
     ${rolePlay(L)}
-    ${inApp ? '<div class="note">Фэйсбүүкийн доторх хөтөч микрофон дэмжихгүй байж магадгүй. Chrome эсвэл Safari хөтчөөр нээгээрэй.</div>' : ''}`,
+    `,
   5: L => { const W = L.writing; return `<div class="card"><h1>Бичих</h1>
     ${W.dictation && W.dictation.length ? `<h2>А. Сонсоод үгийг бич</h2>${W.dictation.map((w, i) => `<div class="row" style="margin:8px 0"><button type="button" data-act="say" data-t="${esc(W.spell ? w.toUpperCase().replace(/[^A-Z]/g, '').split('').join('. ') + '.' : w)}">Сонсох ${i + 1}</button><input type="text" data-chk="${esc(w)}" data-k="d${i}" value="${esc(V.vals['d' + i])}" aria-label="Үг ${i + 1}" autocomplete="off" autocapitalize="off" style="flex:1"></div>`).join('')}` : ''}
     ${W.missing && W.missing.length ? `<h2>Б. Алгассан үсэг, үгийг нөх</h2>${W.missing.map(([t, a], i) => `<div class="row" style="margin:8px 0"><span style="font-weight:700;font-size:20px;flex:1">${esc(t)}</span><input type="text" data-chk="${esc(a)}" data-k="f${i}" value="${esc(V.vals['f' + i])}" style="width:${a.length > 2 ? 140 : 64}px" aria-label="Нөх ${i + 1}" autocomplete="off" autocapitalize="off"></div>`).join('')}` : ''}

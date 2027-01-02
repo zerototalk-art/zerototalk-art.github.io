@@ -476,9 +476,9 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function lv() { return C.level(num(sget('xp', 0))).lv; }
   function appMn() { var a = appName(); return ({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[a] || a; }   // дэлгэцэнд монголоор (stat-д латинаар)
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
-  function chromeLink() {
-    var c = h('a', 'gm-btn', 'Chrome хөтчөөр нээх'), url = 'https://' + location.host + location.pathname + location.search;
-    c.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  function chromeLink() {   // 2027-01-02: iPhone-д Safari (x-safari-; апп хаавал iab.js заавар гаргана)
+    var url = 'https://' + location.host + location.pathname + location.search, c = h('a', 'gm-btn', AND ? 'Chrome-оор нээх' : 'Safari-аар нээх');
+    c.href = AND ? 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : 'x-safari-' + url;
     c.onclick = function () { stat('game_inapp', { to: 'chrome', inapp: 1, tts: SOUND ? 1 : 0 }); };
     return c;
   }
@@ -487,15 +487,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     if (!INAPP && SOUND) return null;
     var box = h('div', 'gm-gate'); box.setAttribute('role', 'note');
     box.appendChild(h('p', '', INAPP
-      ? '🔇 ' + appMn() + ' дотор англи үгийн дуудлага сонсогдохгүй, микрофон ажиллахгүй байж магадгүй.'
+      ? '🔇 ' + appMn() + ' дотор дуу сонсогдохгүй байж магадгүй.'
       : '🔇 Энэ хөтөч англи үгийг дуудаж чадахгүй байна. Тоглоомыг Chrome эсвэл Safari хөтчөөр нээгээрэй.'));
-    if (AND && INAPP) box.appendChild(chromeLink());
+    if (INAPP && AND) box.appendChild(chromeLink()); else if (INAPP && window.ZTTIab && ZTTIab.how) { var hw = h('div'); hw.innerHTML = ZTTIab.how(); box.appendChild(hw); }
     var det = h('details', 'gm-det'), sum = h('summary', '', 'Дэлгэрэнгүй');
     det.appendChild(sum);
-    if (INAPP) {
-      det.appendChild(h('p', '', 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'));
-      det.appendChild(h('p', '', 'Хөтөч солиход таны тасралтгүй өдөр, туршлагын оноо шинээр эхэлнэ.'));
-    }
     if (!SOUND) det.appendChild(h('p', '', 'Англи үгийн дуудлага сонсогдохгүй үед «Сонсоод ол» тоглоомоос бусад бүх тоглоом ажиллана. Сонсох даалгаврын оронд асуултыг бичгээр гаргана.'));
     if (det.children.length > 1) box.appendChild(det);
     return box;
@@ -557,7 +553,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var k = m[0], b = btn('gm-card'), t = h('b'), ic = h('span', '', m[1] + ' '); ic.setAttribute('aria-hidden', 'true');
     t.appendChild(ic); t.appendChild(document.createTextNode(m[2])); b.appendChild(t);
     var off = '';
-    if (k === 'listen' && !SOUND) off = 'Энэ тоглоомыг тоглохын тулд хуудсаа Chrome эсвэл Safari хөтчөөр нээгээрэй.';
+    if (k === 'listen' && !SOUND) off = 'Энэ хөтөчид дуу гарахгүй байна.';
     if (off || !CTA[k]) b.appendChild(h('span', '', off || m[3]));
     else { b.appendChild(h('span', 'gm-val', ctaVal(k))); }   // site6b улбар шар уриагүй
     var best = sget(bestKey(k), null);   // game_a2 v1

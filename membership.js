@@ -169,7 +169,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
   function signIn(box, done) {
     if (inApp() && doc.readyState === 'loading' && !g.ZTTIab) { doc.addEventListener('DOMContentLoaded', function () { signIn(box, done); }); return; }   // nav_ux v1: iab.js (defer) ачаалагдтал
     if (inApp() && g.ZTTMail) { g.ZTTMail.form(box, function () { done(); }, { first: true }); return; }   // 2027-01-02 эзэн: заавар биш, шууд имэйлээр нэвтрэх   // fix11: имэйлээр нэвтрэх эхэнд
-    if (inApp()) { box.appendChild(el('p', { class: 'l2-note', text: 'Энэ хэрэглүүр доторх хөтөчид Google бүртгэлээрээ нэвтрэх боломжгүй. Хуудсыг Chrome эсвэл Safari хөтчөөр нээгээд нэвтэрээрэй.' })); return; }
+    if (inApp()) { if (g.ZTTMail) g.ZTTMail.form(box, function () { done(); }, { first: true }); return; }
     var slot = el('div', { class: 'mb-gsi' }); box.appendChild(slot);
     if (g.ZTTMail) g.ZTTMail.form(box, function () { done(); }, { title: 'Эсвэл имэйлээр нэвтрэх' });   // fix11
     if (!(g.google && g.google.accounts && g.google.accounts.id) && !gsi) { gsi = el('script', { src: 'https://accounts.google.com/gsi/client', async: 'async' }); doc.head.appendChild(gsi); }

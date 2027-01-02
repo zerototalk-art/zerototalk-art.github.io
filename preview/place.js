@@ -246,19 +246,19 @@
     ]);
   }
   function appName() { return /Instagram/i.test(UA) ? 'Instagram' : /Messenger|FB_IAB\/MESSENGER/i.test(UA) ? 'Messenger' : /Line\//i.test(UA) ? 'Line' : 'Facebook'; }
-  function chromeLink() {
-    if (!AND) return null;
-    var href = 'intent://' + global.location.host + global.location.pathname + global.location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(global.location.href) + ';end';
-    return el('a', { class: 'pl-btn l2-primary', href: href, text: 'Chrome хөтчөөр нээх', on: { click: function () { stat('pt_inapp', { to: 'chrome' }); } } });
+  function chromeLink() {   // 2027-01-02: iPhone-д Safari
+    if (!AND && !INAPP) return null;
+    var href = AND ? 'intent://' + global.location.host + global.location.pathname + global.location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(global.location.href) + ';end' : 'x-safari-' + global.location.href;
+    return el('a', { class: 'pl-btn l2-primary', href: href, text: AND ? 'Chrome-оор нээх' : 'Safari-аар нээх', on: { click: function () { stat('pt_inapp', { to: 'chrome' }); } } });
   }
   // Дуугүй хөтөч эсвэл дотоод хөтөч: «Эхлэх»-ээс ДЭЭР (pp_personas C2).
   function audioGate(onStart) {
     var nos = !say.ok;
     if (!INAPP && !nos) return null;
     var box = el('div', { class: 'l2-note pl-gate', role: 'note' });
-    box.appendChild(el('p', { html: INAPP ? '<b>Та энэ хуудсыг ' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[appName()] || appName()) + ' дотор нээсэн байна.</b> Сонсох асуулт дуугарахгүй байж магадгүй. Эхлэхээсээ өмнө баруун дээд буланд байгаа <b>⋯</b> товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.'
-      : '<b>Энэ хөтөч англи дуу тоглуулж чадахгүй байна.</b> Сорилоо Chrome эсвэл Safari хөтчөөр нээгээрэй.' }));
-    var c = chromeLink(); if (c) box.appendChild(c);
+    box.appendChild(el('p', { html: INAPP ? '<b>' + esc(({ Facebook: 'Фэйсбүүк', Messenger: 'Мессенжер', Instagram: 'Инстаграм' })[appName()] || appName()) + ' дотор сонсох асуулт дуугарахгүй байж магадгүй.</b>'
+       : '<b>Энэ хөтөч англи дуу тоглуулж чадахгүй байна.</b> Сорилоо Chrome эсвэл Safari хөтчөөр нээгээрэй.' }));
+    var c = AND ? chromeLink() : null; if (c) box.appendChild(c); else if (INAPP && global.ZTTIab && global.ZTTIab.how) { var hw = el('div'); hw.innerHTML = global.ZTTIab.how(); box.appendChild(hw); }
     if (nos) box.appendChild(el('button', { type: 'button', class: 'l2-link', text: 'Сонсох асуултгүйгээр үргэлжлүүлэх', on: { click: function () { onStart(true); } } }));
     return box;
   }
@@ -465,22 +465,14 @@
       if (fromTry()) box.appendChild(el('p', { text: 'Сургалтын хичээл бүр туршилтын хичээлтэй адил явагдана. Та дүрмийг ойлгож, дадлага хийгээд, англиар ярьж бичлэг хийнэ.' }));
       if (!({ A2: 1, B1: 1, B2: 1 })[b] || r.noTest) box.appendChild(el('p', { text: 'Анхан шат нь A1 түвшинд тохирно. Та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж сурна. Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.' }));
       box.appendChild(el('p', { class: 'pl-price', html: '<b style="white-space:nowrap">39 900₮</b> · нэг удаа төлнө · насан туршийн эрх' }));
-      // «Яаж төлөх вэ?» (эзэн 2026-12-05): нэг эх бичвэр content2/tools/pay_copy.py
-      var pd = el('details', { class: 'pl-pay', id: 'pl-pay' }, [el('summary', { text: "Яаж төлөх вэ?" })]);
-      if (!live) pd.appendChild(el('p', { class: 'l2-mute', text: "Төлбөр удахгүй нээгдэнэ. Төлөх алхам, дансны мэдээлэл төлбөр нээгдмэгц энд гарна." }));   // дансны мэдээлэл зөвхөн төлбөр нээлттэй үед
-      if (live) pd.appendChild(el('ol', {}, ["«Эрх авах» товчийг дараад Google бүртгэлээрээ нэвтэрнэ.", "Дэлгэцэнд таны захиалгын код, төлөх дүн гарна.", "Хаан банкны дансанд 39 900₮ шилжүүлнэ. Найзын урилгаар орсон бол 36 900₮. Дансны дугаар: MN610005005313179146. Хүлээн авагч: Цээням Оюунтунгалаг.", "Гүйлгээний утгад зөвхөн захиалгын код, утсаа бичнэ.", "Бид төлбөрийг ихэвчлэн 1 цагийн дотор шалгаж баталгаажуулна (орой 22:00-аас хойш шилжүүлсэн бол маргааш өглөө). Баталгаажмагц бүх хичээл, хэсэг танд насан туршдаа нээгдэж, цахим шуудангаар мэдэгдэнэ."].map(function (t) { return el('li', { text: t }); })));
-      box.appendChild(pd);
+      // 2027-01-02 эзэн «төлбөрийн мэдээлэл адилгүй, нуршуу»: «Яаж төлөх вэ?» урт алхмыг хасав — «Эрх авах» дарахад бүх хуудсанд нэг ижил төлбөрийн цонх (pay.js) гарна
       // хичээлийн тоо бичихгүй (site_fix H2): Анхан шатны хичээлийн тоо нэг газар — нүүр хуудас, path.html «56 хичээл»
       var u7 = el('p', { class: 'l2-mute' }); u7.hidden = true; box.appendChild(u7);
       idxInfo(function (n, has7) {
         if (!has7 && fromTry()) { u7.textContent = 'Туршилтын хичээл Анхан шатны 7-р бүлгийнх. 7-р бүлгийг удахгүй нийтэлнэ.'; u7.hidden = false; }
       });
       box.appendChild(el('p', { class: 'l2-mute', text: 'Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж шийдээрэй.' }));
-      if (live && INAPP) {
-        box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөр төлөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй.' + (r.noTest ? '' : ' Таны түвшин шинэ хөтөчид дамжина.') }));
-        var c = chromeTo(r.noTest ? 'place.html?lvl=1&src=try' : 'place.html?r=' + encodeURIComponent(b) + '&src=try');
-        box.appendChild(c || el('p', { text: 'Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» эсвэл «Хөтчөөр нээх» гэснийг сонгоорой.' }));
-      } else if (live) {
+      if (live) {
         box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'index.html?pay=les#une', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
       } else {
         box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));
@@ -551,8 +543,7 @@
       c.appendChild(el('p', { text: 'Дүрэм, үгийн хэрэглээний 25 асуулттай сорил: 1-р сорил (Хичээл 1–20), 2-р, 3-р сорил, дараа нь Холимог сорил. Оролдлого бүрт шинэ асуулт гарч, алдсан асуулт бүрт монгол зөвлөмж гарна.' }));
       c.appendChild(el('p', { html: '<b>Насан туршийн эрхэнд багтана.</b> Шатандаа 80% ба түүнээс дээш авбал дараагийн шат нээгдэнэ. 1-р сорилыг нэг удаа үнэгүй бүтэн өгнө.' }));
       c.appendChild(el('a', { class: 'pl-btn' + (inapp ? ' l2-primary' : ' pl-sec'), href: 'soril.html#?lvl=A1', text: '1-р сорилыг үнэгүй өгөх', on: { click: function () { stat('pt_buy_click', { to: 'soril_gv' }); } } }));
-      if (inapp) c.appendChild(el('p', { class: 'l2-note', text: 'Нэвтэрч сорил өгөхийн тулд энэ хуудсыг Chrome эсвэл Safari хөтчөөр нээгээрэй. Баруун дээд буланд байгаа ⋯ товчийг дараад «Хөтчөөр нээх» гэснийг сонгоорой.' }));
-      else if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'index.html?pay=les#une', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
+      if (open || (global.ZTT_CONFIG || {}).L2_PAY_LIVE === true) c.appendChild(el('a', { class: 'pl-btn', href: 'index.html?pay=les#une', text: 'Эрх авах — 39 900₮', on: { click: function () { stat('pt_buy_click', { to: 'soril' }); } } }));
       kids.push(c);
     })(r.band);
     kids.push(st.report ? report() : gate());

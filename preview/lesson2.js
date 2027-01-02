@@ -4794,7 +4794,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         '<ul class="ux-check">' + ['Бүх хичээл (A1–B2)', 'Сорил, шалгалт', 'Хиймэл оюуны ярианы үнэлгээ (өдөрт 30 хүртэл бичлэг)', 'Үгийн сан, дүрэм, тоглоом'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '<p>' + fmt(sub(p.short)) + '</p>' +
         (card.length ? '<details class="l2-exmp"><summary>Дэлгэрэнгүй</summary>' + card.map(sub).filter(String).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('') + '</details>' : '') +
-        (opts.payLive ? '<button type="button" class="l2-wide" data-a="pay">' + esc((p.buttons || [])[0] || 'Төлбөр төлөх') + '</button>' :
+        (opts.payLive ? '<button type="button" class="l2-primary l2-wide" data-a="pay">' + esc((p.buttons || [])[0] || 'Төлбөр төлөх') + '</button>' :
           (p.notify && L.next && L.next.altHref ? '<a class="l2-wide l2-btna" href="' + esc(L.next.altHref) + '" data-a="trycta">' + esc(p.notify) + '</a>' : '')) + '</div>';
     }
     function t7Row(c, who) { return '<div class="l2-cansay"><div><p class="en" lang="en">' + rich(c.en) + '</p><p class="mn">' + fmt(c.mn || '') + (c.note ? ' ' + fmt(c.note) : '') + '</p></div>' + playBtn(c, who, '') + '</div>'; }
@@ -4805,7 +4805,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }
       if (!R.t7direct) t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });   /* final_integration §2: no tl_done for a direct #…/end open */
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Хичээл дууслаа') + '</h2></div>' + hfResult(L, id);   /* honest_end_patch */
-      if (nx.href) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
+      if (nx.href && !(L.kind === 'try' && opts.payLive)) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
         '<a class="l2-primary l2-wide l2-btna t7-cta" href="' + esc(nx.href) + '" data-a="trycta">' + esc(nx.btn || 'Түвшингээ мэдэх') + '</a>' +
         (nx.alt && nx.altHref ? '<a class="l2-wide l2-btna" href="' + esc(nx.altHref) + '" data-a="trycta">' + esc(nx.alt) + '</a>' : '') + '</div>';
       var rc = L.ruleCard, say = L.canSay || [], hear = L.canHear || [], rv = '';   // 2027-01-02: давтах хэсгүүд нэг эвхэгддэг хэсэгт

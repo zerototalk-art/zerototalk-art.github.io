@@ -269,7 +269,7 @@
     var direct = '';
     if (E.android) direct = '<a class="ztr-btn ztr-pri" data-z="chrome" data-focus href="intent://' + esc(base.replace(/^https?:\/\//, '')) +
       '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome-оор нээх</a>';
-    else if (E.ios) direct = '<a class="ztr-btn ztr-pri" data-z="safari" data-focus href="x-safari-' + esc(url) + '">Safari-аар нээх</a>';
+
     var how = E.android ? '<li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна.</li><li><b>«Chrome-оор нээх»</b> (Open in Chrome) гэснийг сонгоно.</li>'
       : '<li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (Open in external browser) гэснийг сонгоно.</li>';
     return '<h2 id="ztr-h">' + br + '-аар нээнэ үү</h2>' +
@@ -461,7 +461,7 @@
         '<button type="button" class="ztr-pri" data-z="said" data-focus>Би чангаар хэлсэн</button>' +
         (E.inApp ? (function () { var u = opts.url || global.location.href, base = u.split('#')[0];
           return E.android ? '<a class="ztr-link" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Микрофоноор ярих бол Chrome-оор нээх</a>'
-            : E.ios ? '<a class="ztr-link" data-z="safari" href="x-safari-' + esc(u) + '">Микрофоноор ярих бол Safari-аар нээх</a>' : ''; })()
+            : (global.ZTTIab && global.ZTTIab.how ? '<p class="ztr-ins"><b>Микрофоноор ярих бол:</b></p>' + global.ZTTIab.how() : ''); })()
           : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
     }
     function viewInApp() { O.full(true); show('inapp', inAppHtml(E, opts.url || global.location.href) + closeBtn, 'Хөтөч солих'); }
