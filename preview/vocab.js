@@ -212,9 +212,9 @@
   /* 2027-01-02 22:09 эзэн «ойлгомжтой болго»: эхлээд горимоо сонгоно, тэр горимоор бүх үг дараалан явна (үг бүр дээр 4 таб биш).
      Гол 3 горим: 🎧 Сонсоод цээжлэх (өөрөө тоглоно), 👀 Харж цээжлэх (карт), ✍️ Бичиж цээжлэх. Хуучин «Сонсох», «Өгүүлбэр» нь «Өөрийгөө шалгах»-д. */
   var PM = [
-    { v: 'auto', ic: '🎧', h: 'Сонсоод цээжлэх', p: 'Үг, утга, жишээ өгүүлбэр өөрөө ээлжлэн тоглоно. Гараар юу ч дарахгүй.' },
-    { v: 0, ic: '👀', h: 'Харж цээжлэх', p: 'Англи үгийг хараад дарж утгыг нь харна.' },
-    { v: 2, ic: '✍️', h: 'Бичиж цээжлэх', p: 'Монгол утгыг хараад англиар бичнэ.' }
+    { v: 'auto', ic: '🎧', h: 'Сонсоод цээжлэх', p: 'Үг бүрийг хэд хэдэн удаа, хэллэг, өгүүлбэр дотор сонсоно. Гараар юу ч дарахгүй.' },
+    { v: 0, ic: '👀', h: 'Харж цээжлэх', p: 'Англи үгийг хараад, дарж утгыг нь харна.' },
+    { v: 2, ic: '✍️', h: 'Бичиж цээжлэх', p: 'Үгээ бичээд, дараа нь өгүүлбэрт оруулж бичнэ.' }
   ];
   var PMX = [{ v: 1, h: 'Сонсоод таних' }, { v: 3, h: 'Өгүүлбэр нөхөх' }];
   function prep() {
@@ -230,17 +230,18 @@
   function modeName(v) { var all = PM.concat(PMX); for (var i = 0; i < all.length; i++) if (all[i].v === v) return all[i].ic ? all[i].ic + ' ' + all[i].h : all[i].h; return ''; }
   function chooser() {
     if (!cur || !ov) return;
+    cur.wr = false;
     if (AU) { AU.run = false; AU.tok++; AU = null; keepAwake(false); }
     stopAudio(); srStop(); cur.fin = false; mbar(''); hint('');
     var wn = ov.querySelector('[data-vc="wnav"]'); if (wn) wn.hidden = true;
     body('<div class="vc-pm"><p class="vc-pmq">Яаж цээжлэх вэ?</p>' + PM.map(function (o) {
       return '<button type="button" class="vc-pmb" data-v="pick" data-m="' + o.v + '"><span class="vc-pmi" aria-hidden="true">' + o.ic + '</span><span><b>' + esc(o.h) + '</b><small>' + esc(o.p) + '</small></span></button>';
-    }).join('') + '<p class="vc-pmx">Өөрийгөө шалгах: ' + PMX.map(function (o) { return '<button type="button" data-v="pick" data-m="' + o.v + '">' + esc(o.h) + '</button>'; }).join(' · ') + '</p></div>');
+    }).join('') + '</div>');
     focusFirst('.vc-pmb');
   }
   function pickMode(v) {
     if (v === 'auto') return autoStart();
-    v = +v; cur.i = 0; mbar(modeName(v)); setMode(v);
+    v = +v; cur.i = 0; cur.wr = v === 2; mbar(modeName(v)); setMode(v);
   }
   function autoCss() {
     if (doc.getElementById('vc-auto-css')) return;
@@ -253,6 +254,8 @@
       '.vc-pm{display:flex;flex-direction:column;gap:12px;padding:6px 0}.vc-pmq{font-size:20px;font-weight:800;margin:4px 0}.vc-pmb{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:76px;padding:14px 16px;border:1.5px solid #CBD5E1;border-radius:18px;background:#fff;color:#1E2140;font:inherit;cursor:pointer}' +
       '.vc-pmb:hover,.vc-pmb:focus-visible{border-color:#2563EB;background:#EFF4FF}.vc-pmi{font-size:30px;flex:none}.vc-pmb b{display:block;font-size:18px}.vc-pmb small{display:block;font-size:14px;color:#55566E;margin-top:2px}' +
       '.vc-pmx{font-size:15px;color:#55566E;margin:6px 0 0}.vc-pmx button{border:0;background:none;color:#1D4ED8;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer}.vc-ov .vc-nextm{display:none!important}' +
+      '.vc-ap .vc-acol{display:block;font-size:20px;font-weight:700;margin:0 0 2px}.vc-ap [data-s]{border-radius:10px;padding:2px 6px;transition:background .2s}.vc-ap [data-s].on{background:#FEF3C7}' +
+      '.vc-ov .vc-hide{display:none!important}' +
       '.vc-actl{display:flex;gap:10px;justify-content:center}.vc-actl button{min-height:50px;min-width:64px;border-radius:14px;font-size:20px;border:1.5px solid #CBD5E1;background:#fff;color:#1E2140;cursor:pointer}.vc-actl button[disabled]{opacity:.4}.vc-actl .vc-apl{background:#2563EB;border-color:#2563EB;color:#fff;min-width:96px;font-weight:800}';
     doc.head.appendChild(s);
   }
@@ -272,8 +275,9 @@
     var w = cur.q[AU.i], n = cur.q.length;
     body('<div class="vc-ap" aria-live="polite"><span class="vc-apos">' + esc(fmt(C.ux_pos || 'Үг {i}/{n}', { i: AU.i + 1, n: n })) + '</span>' +
       '<div class="vc-abar"><span style="width:' + ((AU.i + 1) * 100 / n) + '%"></span></div>' +
-      '<span class="vc-aen" lang="en">' + esc(w.en) + '</span><span class="vc-amn">' + esc(w.mn) + '</span>' +
-      '<span class="vc-aex" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-aexmn">' + esc(w.exmn) + '</span>' +
+      '<span class="vc-aen" data-s="w" lang="en">' + esc(w.en) + '</span><span class="vc-amn">' + esc(w.mn) + '</span>' +
+      (w.col ? '<span class="vc-acol" data-s="c" lang="en">' + esc(w.col) + '</span><span class="vc-aexmn">' + esc(w.cmn) + '</span>' : '') +
+      '<span class="vc-aex" data-s="x" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-aexmn">' + esc(w.exmn) + '</span>' +
       '<div class="vc-actl"><button type="button" data-v="aprev" aria-label="Өмнөх үг"' + (AU.i ? '' : ' disabled') + '>⏮</button>' +
       '<button type="button" class="vc-apl" data-v="apause" aria-label="' + (AU.run ? 'Түр зогсоох' : 'Үргэлжлүүлэх') + '">' + (AU.run ? '⏸' : '▶') + '</button>' +
       '<button type="button" data-v="anext" aria-label="Дараагийн үг">⏭</button><button type="button" data-v="astop" aria-label="Дуусгах">■</button></div></div>');
@@ -288,11 +292,15 @@
     if (!AU.run) return;
     var ok = function () { return AU && AU.run && AU.tok === my && ov; };
     var wait = function (ms, f) { setTimeout(function () { if (ok()) f(); }, ms); };
-    play(w.aid, w.say || w.en, false, function () { wait(900, function () {
-      play(w.aid, w.say || w.en, true, function () { wait(1600, function () {
-        play(w.xaid, w.ex, false, function () { wait(1400, function () { AU.i++; autoWord(); }); });
-      }); });
-    }); });
+    /* 22:28 эзэн: үг бүрийг хэд хэдэн удаа, янз бүрийн хэлбэрээр: үг → удаан → хэллэг → үг → жишээ өгүүлбэр → үг → дараагийн үг */
+    var hi = function (n) { Array.prototype.forEach.call(ov.querySelectorAll('.vc-ap [data-s]'), function (x) { x.classList.toggle('on', x.getAttribute('data-s') === n); }); };
+    var steps = [['w', w.aid, w.say || w.en, false, 700], ['w', w.aid, w.say || w.en, true, 900]];
+    if (w.col) steps.push(['c', w.caid, w.col, false, 900]);
+    steps.push(['w', w.aid, w.say || w.en, false, 700]);
+    if (w.ex) steps.push(['x', w.xaid, w.ex, false, 900]);
+    steps.push(['w', w.aid, w.say || w.en, false, 1300]);
+    var run = function (j) { if (!ok()) return; if (j >= steps.length) { AU.i++; return autoWord(); } var s = steps[j]; hi(s[0]); play(s[1], s[2], s[3], function () { wait(s[4], function () { run(j + 1); }); }); };
+    run(0);
   }
   function autoEnd() {
     keepAwake(false);
@@ -327,7 +335,7 @@
   function setMode(m) {
     stopAudio(); srStop();
     if (cur.i >= cur.q.length) cur.i = cur.q.length - 1;
-    cur.fin = false; cur.mode = m; cur.tries = 0; cur.solved = false; cur.flip = false; cur.ownDone = false;
+    cur.fin = false; cur.gapStep = false; cur.mode = m; cur.tries = 0; cur.solved = false; cur.flip = false; cur.ownDone = false;
     tabs(); hint(C.mode_hint[m]); wnav();
     [cardShow, listenShow, typeShow, gapShow][m]();
   }
@@ -344,13 +352,17 @@
     var w = cur.q[cur.i];
     body('<div class="vc-card"><button type="button" class="vc-face" data-v="flip" aria-pressed="false" aria-describedby="vc-tap">' +
       '<span class="vc-en" lang="en">' + esc(w.en) + '</span><span class="vc-back" hidden><span class="vc-mn">' + esc(w.mn) + '</span>' +
-      '<span class="vc-col"><small>' + esc(C.col) + '</small> <b lang="en">' + esc(w.col) + '</b> — ' + esc(w.cmn) + '</span>' +
-      '<span class="vc-ex" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-exmn">' + esc(w.exmn) + '</span></span>' +
+      '<span class="vc-col vc-hide" data-rv="col"><small>' + esc(C.col) + '</small> <b lang="en">' + esc(w.col) + '</b> — ' + esc(w.cmn) + '</span>' +
+      '<span class="vc-ex vc-hide" data-rv="ex" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-exmn vc-hide" data-rv="ex">' + esc(w.exmn) + '</span></span>' +
       '<span class="vc-tap" id="vc-tap">' + esc(C.flip) + '</span></button>' +
       '<div class="vc-acts">' + listenBtns(w.aid, w.say || w.en) + '</div>' +
-      '<div class="vc-acts vc-acts2" hidden>' + oneBtn(w.caid, w.col, C.col) + oneBtn(w.xaid, w.ex, C.example) + '</div>' + nextRow(0) + '</div>');
+      '<div class="vc-acts vc-acts2" hidden>' + rvBtn(w.caid, w.col, C.col, 'col') + rvBtn(w.xaid, w.ex, C.example, 'ex') + '</div>' + nextRow(0) + '</div>');
     play(w.aid, w.say || w.en);
     focusFirst('.vc-face');
+  }
+  function rvBtn(aid, text, label, r) {   // 22:28 эзэн: хэллэг, жишээ нь товч дарахад л гарна (тэгээд тоглоно)
+    if (!text) return '';
+    return '<button type="button" data-v="reveal" data-r="' + r + '" data-aid="' + esc(aid || '') + '" data-t="' + esc(text) + '">' + IC.play + esc(label) + '</button>';
   }
   function oneBtn(aid, text, label) {
     if (!aid && NOAUD && NOAUD[text]) return '';   // owner_layout v1
@@ -365,7 +377,6 @@
     if (cur.flip) {
       var k = key(w.en); if (addWord(k, cur.set.id)) cur.newN++;
       touch(k); save(); markDone(0);
-      play(w.xaid, w.ex);
       announce(w.mn + '. ' + w.cmn + '. ' + w.exmn);
     }
   }
@@ -458,10 +469,10 @@
   }
   function typeShow() {
     var w = cur.q[cur.i], sr = srOk();
-    body('<div class="vc-q vc-tq"><p class="vc-qq">' + esc(C.q_mn) + '</p><p class="vc-prompt">' + esc(w.mn) + '</p><p class="vc-exmn">' + esc(C.col) + ': ' + esc(w.cmn) + '</p>' +
+    body('<div class="vc-q vc-tq"><p class="vc-qq">' + esc(cur.wr ? 'Англиар бичээрэй:' : C.q_mn) + '</p><p class="vc-prompt">' + esc(w.mn) + '</p>' + (cur.wr ? '' : '<p class="vc-exmn">' + esc(C.col) + ': ' + esc(w.cmn) + '</p>') +
       typeBox('vc-in', C.type_ph) +
-      (sr ? '<div class="vc-acts"><button type="button" class="vc-mic" data-v="say" data-t="w">' + IC.mic + esc(C.say_btn) + '</button></div>' : '') +
-      '<p class="vc-fb" aria-live="polite"></p>' + nextRow(2) + '</div>');
+      (sr && !cur.wr ? '<div class="vc-acts"><button type="button" class="vc-mic" data-v="say" data-t="w">' + IC.mic + esc(C.say_btn) + '</button></div>' : '') +
+      '<p class="vc-fb" aria-live="polite"></p>' + (cur.wr ? '<div class="vc-row vc-wr2" hidden><button type="button" class="vc-apl" data-v="wrgap">Одоо өгүүлбэрт бичих</button></div>' : '') + nextRow(2) + '</div>');
     focusFirst('#vc-in');
   }
   function typeResult(ok, shown) {
@@ -470,11 +481,12 @@
     if (good) addWord(k, cur.set.id); else { cur.miss[w.en] = w; miss(k, cur.set.id); }
     if (markDone(2)) { cur.st[2][1]++; if (good) cur.st[2][0]++; }
     touch(k); save();
-    if (shown) { fb.className = 'vc-fb bad'; fb.innerHTML = esc(fmt(C.type_show, { a: w.en })) + exLine(w); }
-    else fb.innerHTML += exLine(w);
+    if (shown) { fb.className = 'vc-fb bad'; fb.innerHTML = esc(fmt(C.type_show, { a: w.en })) + (cur.wr ? '' : exLine(w)); }
+    else if (!cur.wr) fb.innerHTML += exLine(w);
     var inp = ov.querySelector('#vc-in'); if (inp) inp.disabled = true;
     Array.prototype.forEach.call(ov.querySelectorAll('[data-v="tcheck"],[data-v="say"]'), function (b) { b.disabled = true; });
     play(w.aid, w.say || w.en);
+    if (cur.wr) { var w2 = ov.querySelector('.vc-wr2'); if (w2) { w2.hidden = false; var b2 = w2.querySelector('button'); if (b2) try { b2.focus(); } catch (e0) {} } return; }
     showNext(); var nb = ov.querySelector('.vc-nextm button'); if (nb) try { nb.focus(); } catch (e) {}
   }
   function typeCheck() {
@@ -545,8 +557,8 @@
     if (shown) { fb.className = 'vc-fb bad'; fb.textContent = fmt(C.type_show, { a: cur.gap.a }); }
     ov.querySelector('.vc-blank').textContent = cur.gap.a; ov.querySelector('.vc-blank').classList.add('on');
     ov.querySelector('#vc-in').disabled = true; ov.querySelector('[data-v="tcheck"]').disabled = true;
-    var gs = ov.querySelector('.vc-gshow'); if (gs) gs.hidden = true;
-    ov.querySelector('.vc-after').hidden = false;
+    var gs = ov.querySelector('.vc-gshow'); if (gs) { gs.hidden = true; gs.style.display = 'none'; }
+    if (!cur.wr) ov.querySelector('.vc-after').hidden = false;
     play(w.xaid, w.ex);
   }
   function gapCheck() {
@@ -593,7 +605,7 @@
     var ks = reviewKeys(); if (!ks.length) { home(); return; }   // owner_layout v1: алдсан үг эхэнд
     try { history.replaceState(null, '', location.pathname + location.search + '#vocab-review'); } catch (e) {}
     openBox(C.review_h, fmt(C.words_n, { n: ks.length }), false);
-    hint(C.box_help);
+    hint('');   // 22:28: «5 хайрцаг» тайлбар хэрэггүй
     ks.forEach(function (k) { addWord(k, WORD[k].sid); });
     cur = { review: 1, q: ks.map(function (k) { var b = st.w[k].b; return { w: WORD[k], k: k, dir: b >= 2 ? 1 : 0, typ: b >= 3, b: b }; }), i: 0, ok: 0, n: ks.length, up: 0, down: 0 };
     reviewShow();
@@ -601,7 +613,7 @@
   function reviewShow() {
     var item = cur.q[cur.i]; if (!item) return reviewDone();
     cur.solved = false; cur.tries = 0;
-    var head = '<p class="vc-boxn">' + esc(fmt(C.box, { b: item.b })) + '</p>', prog = '<p class="vc-prog">' + esc(fmt(C.card_n, { i: Math.min(cur.i + 1, cur.n), n: cur.n })) + '</p>';
+    var head = '', prog = '<p class="vc-prog">' + esc(fmt(C.card_n, { i: Math.min(cur.i + 1, cur.n), n: cur.n })) + '</p>';
     if (item.typ) {
       body(head + '<div class="vc-q vc-tq"><p class="vc-qq">' + esc(C.q_mn) + '</p><p class="vc-prompt">' + esc(item.w.mn) + '</p><p class="vc-exmn">' + esc(C.col) + ': ' + esc(item.w.cmn) + '</p>' +
         typeBox('vc-in', C.type_ph) + '<p class="vc-fb" aria-live="polite"></p><div class="vc-row" hidden><button type="button" class="vc-pri" data-v="qnext">' + esc(C.next) + '</button></div></div>' + prog);
@@ -655,6 +667,8 @@
     if (!cur) return;
     if (v === 'pick') { var pm = b.getAttribute('data-m'); return pickMode(pm === 'auto' ? 'auto' : +pm); }
     if (v === 'chooser') return chooser();
+    if (v === 'reveal') { Array.prototype.forEach.call(ov.querySelectorAll('[data-rv="' + b.getAttribute('data-r') + '"]'), function (x) { x.classList.remove('vc-hide'); }); return play(b.getAttribute('data-aid') || null, b.getAttribute('data-t')); }
+    if (v === 'wrgap') { stopAudio(); cur.solved = false; cur.tries = 0; cur.gapStep = true; return gapShow(); }
     if (v === 'apause' && AU) { AU.run = !AU.run; AU.tok++; stopAudio(); if (AU.run) autoWord(); else autoDraw(); return; }
     if ((v === 'anext' || v === 'aprev') && AU) { stopAudio(); AU.i = Math.max(0, AU.i + (v === 'anext' ? 1 : -1)); AU.tok++; return autoWord(); }
     if (v === 'again' && AU) { AU.i = 0; AU.run = true; AU.tok++; keepAwake(true); return autoWord(); }
@@ -663,7 +677,7 @@
     if (v === 'flip') return cardFlip();
     if (v === 'opt') return cur.review ? reviewAnswer(b) : listenAnswer(b);
     if (v === 'qnext') { cur.i++; return reviewShow(); }
-    if (v === 'tcheck') return cur.review ? reviewType() : cur.mode === 3 ? gapCheck() : typeCheck();
+    if (v === 'tcheck') return cur.review ? reviewType() : (cur.mode === 3 || cur.gapStep) ? gapCheck() : typeCheck();
     if (v === 'wnext' || v === 'wprev') return goWord(v === 'wnext' ? 1 : -1);   /* ux_1213: нэг үг → дараагийн үг, горим хэвээр */
     if (v === 'gshow') { srStop(); if (!cur.solved) { cur.tries = 2; gapResult(false, true); } return; }
     if (v === 'restart') { cur.i = 0; cur.done = []; cur.st = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }; cur.miss = {}; cur.own = 0; return setMode(cur.mode); }
