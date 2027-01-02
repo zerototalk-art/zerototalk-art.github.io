@@ -242,6 +242,7 @@
   function pickMode(v) {
     if (v === 'auto') return autoStart();
     v = +v; cur.i = 0; cur.wr = v === 2; mbar(modeName(v)); setMode(v);
+    if (cur.wr) hint('Монгол утгыг хараад англиар бичээд, дараа нь өгүүлбэрт бичнэ.');
   }
   function autoCss() {
     if (doc.getElementById('vc-auto-css')) return;
@@ -255,7 +256,7 @@
       '.vc-pmb:hover,.vc-pmb:focus-visible{border-color:#2563EB;background:#EFF4FF}.vc-pmi{font-size:30px;flex:none}.vc-pmb b{display:block;font-size:18px}.vc-pmb small{display:block;font-size:14px;color:#55566E;margin-top:2px}' +
       '.vc-pmx{font-size:15px;color:#55566E;margin:6px 0 0}.vc-pmx button{border:0;background:none;color:#1D4ED8;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer}.vc-ov .vc-nextm{display:none!important}' +
       '.vc-ap .vc-acol{display:block;font-size:20px;font-weight:700;margin:0 0 2px}.vc-ap [data-s]{border-radius:10px;padding:2px 6px;transition:background .2s}.vc-ap [data-s].on{background:#FEF3C7}' +
-      '.vc-ov .vc-hide{display:none!important}' +
+      '.vc-ov .vc-hide{display:none!important}.vc-ov .vc-type .vc-pri,html body .vc-type .vc-pri{width:auto!important;flex:none!important}.vc-ov .vc-type input{flex:1 1 auto!important;min-width:0;width:auto!important}' +
       '.vc-actl{display:flex;gap:10px;justify-content:center}.vc-actl button{min-height:50px;min-width:64px;border-radius:14px;font-size:20px;border:1.5px solid #CBD5E1;background:#fff;color:#1E2140;cursor:pointer}.vc-actl button[disabled]{opacity:.4}.vc-actl .vc-apl{background:#2563EB;border-color:#2563EB;color:#fff;min-width:96px;font-weight:800}';
     doc.head.appendChild(s);
   }
@@ -286,7 +287,7 @@
     if (!AU || !ov) return;
     if (AU.i >= cur.q.length) return autoEnd();
     var w = cur.q[AU.i], k = key(w.en), my = ++AU.tok;
-    if (addWord(k, cur.set.id)) cur.newN++; touch(k); save(); cur.i = AU.i;
+    if (addWord(k, cur.set.id)) cur.newN++; touch(k); save(); cur.i = AU.i; rvGrade(w, true);
     var d = cur.done[AU.i] || (cur.done[AU.i] = {}); d[0] = 1;
     autoDraw();
     if (!AU.run) return;
@@ -336,7 +337,7 @@
     stopAudio(); srStop();
     if (cur.i >= cur.q.length) cur.i = cur.q.length - 1;
     cur.fin = false; cur.gapStep = false; cur.mode = m; cur.tries = 0; cur.solved = false; cur.flip = false; cur.ownDone = false;
-    tabs(); hint(C.mode_hint[m]); wnav();
+    tabs(); hint(cur.wr ? 'Монгол утгыг хараад англиар бичээд, дараа нь өгүүлбэрт бичнэ.' : m === 0 ? 'Үгийг хараад, дээр нь дарж утгыг нь харна. Хэллэг, жишээ өгүүлбэрийг доорх товчоор сонсоно.' : C.mode_hint[m]); wnav();
     [cardShow, listenShow, typeShow, gapShow][m]();
   }
   function goWord(d) {
@@ -376,7 +377,7 @@
     ov.querySelector('.vc-acts2').hidden = false; showNext();
     if (cur.flip) {
       var k = key(w.en); if (addWord(k, cur.set.id)) cur.newN++;
-      touch(k); save(); markDone(0);
+      touch(k); save(); markDone(0); rvGrade(w, true);
       announce(w.mn + '. ' + w.cmn + '. ' + w.exmn);
     }
   }
@@ -479,6 +480,7 @@
     var w = cur.q[cur.i], k = key(w.en), fb = ov.querySelector('.vc-fb'), good = ok && cur.tries <= 1;
     cur.solved = true;
     if (good) addWord(k, cur.set.id); else { cur.miss[w.en] = w; miss(k, cur.set.id); }
+    if (!cur.wr) rvGrade(w, good); else if (cur.rv2 && !good) { rvGrade(w, false); }
     if (markDone(2)) { cur.st[2][1]++; if (good) cur.st[2][0]++; }
     touch(k); save();
     if (shown) { fb.className = 'vc-fb bad'; fb.innerHTML = esc(fmt(C.type_show, { a: w.en })) + (cur.wr ? '' : exLine(w)); }
@@ -552,6 +554,7 @@
     var w = cur.q[cur.i], k = key(w.en), fb = ov.querySelector('.vc-fb'), good = ok && cur.tries <= 1;
     cur.solved = true;
     if (!good) { cur.miss[w.en] = w; miss(k, cur.set.id); }
+    rvGrade(w, good && !(cur.graded && cur.graded[k] === 0));
     if (markDone(3)) { cur.st[3][1]++; if (good) cur.st[3][0]++; }
     addWord(k, cur.set.id); touch(k); save();
     if (shown) { fb.className = 'vc-fb bad'; fb.textContent = fmt(C.type_show, { a: cur.gap.a }); }
@@ -601,15 +604,17 @@
   }
 
   /* 5. Өнөөдөр давтах үгс (гишүүнчлэлээр хязгаарлахгүй): 1–2-р хайрцагт таних, 3-аас дээш бичих */
-  function reviewStart() {
-    var ks = reviewKeys(); if (!ks.length) { home(); return; }   // owner_layout v1: алдсан үг эхэнд
+  function reviewStart() {   // 23:50 эзэн: «Өнөөдөр давтах» ч сэдэвтэй адил — горимоо сонгоод бүх давтах үгээ нэг горимоор
+    var ks = reviewKeys(); if (!ks.length) { home(); return; }
     try { history.replaceState(null, '', location.pathname + location.search + '#vocab-review'); } catch (e) {}
-    openBox(C.review_h, fmt(C.words_n, { n: ks.length }), false);
-    hint('');   // 22:28: «5 хайрцаг» тайлбар хэрэггүй
+    openBox(C.review_h, fmt(C.words_n, { n: ks.length }), true);
     ks.forEach(function (k) { addWord(k, WORD[k].sid); });
-    cur = { review: 1, q: ks.map(function (k) { var b = st.w[k].b; return { w: WORD[k], k: k, dir: b >= 2 ? 1 : 0, typ: b >= 3, b: b }; }), i: 0, ok: 0, n: ks.length, up: 0, down: 0 };
-    reviewShow();
+    var ws = ks.map(function (k) { return WORD[k]; });
+    cur = { rv2: 1, graded: {}, set: { id: null, words: ws }, q: ws.slice(), i: 0, mode: 0, done: [], st: { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, miss: {}, own: 0, newN: 0 };
+    prep(); chooser();
   }
+  function rvGrade(w, ok) { if (!cur || !cur.rv2 || !w) return; var k = key(w.en); if (cur.graded[k] != null) return; cur.graded[k] = ok ? 1 : 0; grade(k, ok); if (ok) mkOk(k); save(); }
+
   function reviewShow() {
     var item = cur.q[cur.i]; if (!item) return reviewDone();
     cur.solved = false; cur.tries = 0;
