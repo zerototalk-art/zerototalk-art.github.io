@@ -346,7 +346,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var tts = function () { if (tok !== self.tok) return; self.say(text, { rate: rate, pitch: o.pitch, gender: o.gender, end: done, blocked: self.onBlocked ? function () { if (tok === self.tok) { self.busy = false; self.seqOn = false; self.onBlocked(function () { self.play(o, end); }); } } : null }); };
     var id = o.aid, pr = 1;
     if (id && (slowMode || slowReq) && entry.slow && self.hasFile(id + '.slow')) id = id + '.slow';
-    else if (id && (slowMode || slowReq)) pr = slowMode && slowReq ? 0.65 : 0.75;
+    else if (id && slowMode) pr = 0.75;   // 2027-01-02 эзэн «удаан хэлж байгаа нь тэнэг»: «slow» мөрийн mp3 аль хэдийн удаан бичигдсэн тул дахин удаашруулахгүй
     if (!id || !self.hasFile(id)) return self.strict ? self.miss(o, done) : tts();
     try {
       var a = self.audio(), failed = false;
