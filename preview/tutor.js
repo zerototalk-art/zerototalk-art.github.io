@@ -432,7 +432,8 @@
   function listen() {
     if (st.busy || st.over || st.rec) return;
     if (SR && !st.noSR) { try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); return listenSR(); }
-    if (!recOk()) { kb(true); status((g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) ? 'Фэйсбүүк дотор микрофон ажиллахгүй. Дуугаар ярих бол дэлгэцийн баруун дээд буланд байгаа ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой. Одоохондоо англиар бичээрэй.' : 'Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
+    if (!recOk()) { try { var cds = $('tu-cards'); if (cds && !$('tu-howc') && g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp() && g.ZTTIab.how) cds.insertAdjacentHTML('afterbegin', '<section class="tu-k" id="tu-howc"><p class="tu-kl">Дуугаар ярих бол</p>' + g.ZTTIab.how() + '<p>Одоохондоо доор англиар бичээрэй.</p></section>'); } catch (e0) {}   // 2027-01-02 эзэн: апп дотор заавар шууд
+      kb(true); status((g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) ? 'Фэйсбүүк дотор микрофон ажиллахгүй. Дуугаар ярих бол дэлгэцийн баруун дээд буланд байгаа ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой. Одоохондоо англиар бичээрэй.' : 'Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
     try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
     micOpen().then(function (stream) {
       if (st.over || st.busy || st.rec) return;
@@ -528,7 +529,7 @@
     if (c.active) return '<p class="tu-note tu-cry">🎙 <b>Кристатай ярья</b> эрх: ' + esc(c.until) + ' хүртэл (' + c.days + ' хоног үлдсэн).' + (c.renew ? '<br>' + btn('6 сараар сунгах — ' + pr) + '<span id="tu-crypay"></span>' : '') + '</p>';
     if (!me.payOpen) return '';   /* 2027-01-01 эзэн: хичээлийн эрхгүй хүн ч «Кристатай ярья»-г авна (сервер cryOrder_ зөвшөөрдөг) */
     return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь <b>хичээл худалдан авсан эрхэд багтсан</b>.<br><b>Хичээлээс гадуур</b> хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
-      '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина.' + (me.trial && !me.left ? '' : ' Эхлээд 3 минут үнэгүй туршаад үзээрэй.') + '</p>' + btn('Кристатай ярих эрх авах') + '<div id="tu-crypay"></div></div>';
+      '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина.' + (me.trial && !me.left ? '' : ' Эхлээд 5 минут үнэгүй туршаад үзээрэй.') + '</p>' + btn('Кристатай ярих эрх авах') + '<div id="tu-crypay"></div></div>';
   }
   doc.addEventListener('click', function (e) {   // 2027-01-01: «Хуулах» (төлбөрийн мэдээлэл)
     var b = e.target.closest && e.target.closest('#tu-crypay button[data-copy], #tu-lespay button[data-copy]'); if (!b) return;
@@ -631,7 +632,7 @@
     h += '<label class="tu-lvl">Таны шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
-    if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 180 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '3 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
+    if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 300 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '5 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Кристатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Криста ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
@@ -697,12 +698,12 @@
     box.innerHTML = '<p class="tu-mute">Ачаалж байна…</p>';
     fetch('tutor_scenes.json').then(function (r) { return r.json(); }).then(function (d) { SCN = d.scenes || []; draw(); }, function () { SCN = []; box.innerHTML = '<p class="tu-note">Нөхцөлүүдийг ачаалж чадсангүй. Хуудсаа шинэчилнэ үү.</p>'; });
   }
-  function put(h) { root.innerHTML = h; }
+  function put(h) { root.innerHTML = h; try { if (g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) g.setTimeout(iabCard, 0); } catch (e) {} }   // 2027-01-02: апп доторх заавар Кристагийн хуудсанд үргэлж
   function trialLeftMn(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' минут ' : '') + (x || !m ? x + ' секунд' : ''); }
   function trialClose(msg, pay, cry) {   // v4.6: үнэгүй 3 минут дуусахад Криста өөрөө урьж, яриаг үргэлжлүүлэхгүй
     if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
     var cards = $('tu-cards'); if (!cards) return;
-    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 3 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 3 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="index.html?pay=cry#une" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
+    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 5 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 5 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="index.html?pay=cry#une" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
     setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE, function () { setState('end'); });
   }
   /* ---------- дуудлага ---------- */
@@ -886,7 +887,7 @@
     var lv = ls('ztt:tutor:lv'); if (LVS.some(function (x) { return x[0] === lv; })) st.lv = lv;
     var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''); if (hm) { st.mode = 'lesson'; if (hm[1] === 'lesson') st.lesson = hm[2]; }
     var dy = /[#&]daily\b/.test(location.hash || ''); st.hashMode = hm ? 'lesson' : dy ? 'daily' : '';
-    if (/[#&]embed\b/.test(location.hash || '')) { doc.documentElement.setAttribute('data-tuembed', '1'); var es = doc.createElement('style'); es.textContent = '[data-tuembed] header,[data-tuembed] .zt-back,[data-tuembed] #a11y-btn,[data-tuembed] nav.zt-tabs,[data-tuembed] .zt-tabbar,[data-tuembed] .tu-h,[data-tuembed] footer,[data-tuembed] #zt-inudge,[data-tuembed] .tu-modes,[data-tuembed] #tu-what,[data-tuembed] #tu-scn,[data-tuembed] .tu-lvl,[data-tuembed] #tu-prog,[data-tuembed] .tu-cry,[data-tuembed] .tu-mute,[data-tuembed] .tu-sug,[data-tuembed] .tu-daily,[data-tuembed] #tu-iab,[data-tuembed] .hv-top,[data-tuembed] .ds-bar,[data-tuembed] .zt-back-a,[data-tuembed] [class*="zt-back"],[data-tuembed] .tu-h + *:empty,html[data-tuembed] body .zt-mbar,html[data-tuembed] body h1.tu-h,html[data-tuembed] body .zt-back,html[data-tuembed] body #a11y-btn{display:none!important}'; doc.head.appendChild(es); }
+    if (/[#&]embed\b/.test(location.hash || '')) { doc.documentElement.setAttribute('data-tuembed', '1'); var es = doc.createElement('style'); es.textContent = '[data-tuembed] header,[data-tuembed] .zt-back,[data-tuembed] #a11y-btn,[data-tuembed] nav.zt-tabs,[data-tuembed] .zt-tabbar,[data-tuembed] .tu-h,[data-tuembed] footer,[data-tuembed] #zt-inudge,[data-tuembed] .tu-modes,[data-tuembed] #tu-what,[data-tuembed] #tu-scn,[data-tuembed] .tu-lvl,[data-tuembed] #tu-prog,[data-tuembed] .tu-cry,[data-tuembed] .tu-mute,[data-tuembed] .tu-sug,[data-tuembed] .tu-daily,[data-tuembed] .hv-top,[data-tuembed] .ds-bar,[data-tuembed] .zt-back-a,[data-tuembed] [class*="zt-back"],[data-tuembed] .tu-h + *:empty,html[data-tuembed] body .zt-mbar,html[data-tuembed] body h1.tu-h,html[data-tuembed] body .zt-back,html[data-tuembed] body #a11y-btn{display:none!important}'; doc.head.appendChild(es); }
     if (!token() && !isGuest()) return home();
     put('<p class="tu-mute">Ачаалж байна…</p>');
     Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (dy && me && me.trial) st.hashMode = ''; else if (dy) st.mode = 'daily'; /* 2027-01-01: үнэгүй туршилтад 5 минут биш, 3 минутын туршилт */ home(r && !r.ok ? r.message : ''); if (/[#&]prog\b/.test(location.hash || '')) progress(); });   // v4.34: Миний булангаас «Дэлгэрэнгүй»
