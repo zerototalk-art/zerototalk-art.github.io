@@ -21,9 +21,13 @@
   function lset(k, v) { try { g.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function token() { var t = ls('ztt:token'); return typeof t === 'string' && t.length >= 30 ? t : null; }
   function $(id) { return doc.getElementById(id); }
+  /* 2027-01-02 эзэн «туршилтын хичээлд шууд ажиллуул»: нэвтрээгүй хүн туршилтын хичээлээс (#lesson=u0_0&guest) Кристатай шууд ярина — сервер tutorGuest (home0101.gs), 3 минут */
+  function isGuest() { return !token() && /[#&]guest\b/.test(location.hash || '') && /[#&]lesson=u0_0\b/.test(location.hash || ''); }
+  function gid() { var v = ls('ztt:gid'); if (typeof v === 'string' && /^[a-z0-9]{20,40}$/.test(v)) return v; v = ''; var a = 'abcdefghijklmnopqrstuvwxyz0123456789'; for (var i = 0; i < 24; i++) v += a.charAt(Math.floor(Math.random() * a.length)); lset('ztt:gid', v); return v; }
   function api(op, data) {
     if (!C.API_URL) return Promise.resolve({ ok: false, message: 'Тохиргоо дутуу байна.' });
     var body = { action: 'tutor', op: op, token: token() }; Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    if (isGuest()) { body.action = 'tutorGuest'; body.gid = gid(); body.lesson = 'u0_0'; delete body.token; if (op === 'avatar') return Promise.resolve({ ok: false }); }
     return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.text(); }).then(function (t) {
       try { var j = JSON.parse(t); if (j && j.error === 'auth') { try { g.localStorage.removeItem('ztt:token'); } catch (e) {} } return j; } catch (e) { return { ok: false, net: true, message: 'Түр ачаалалтай байна.' }; }
     }, function () { return { ok: false, net: true, message: 'Интернэт холболт тасарлаа.' }; });
@@ -601,7 +605,7 @@
     var nm = me && me.name ? me.name : '';
     var h = '<h1 class="tu-h">Криста — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">Сайн уу! Би <b>Криста</b>, таны AI багш. 💙<br>Надтай англиар ярилцаарай, алдааг тань засаж тусална. 😊</p></div>'   /* эзэн 12-30 07:55 */;
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
-    if (!token()) {   // 2027-01-02 эзэн «шууд дар, нэвтэр»: энд нь нэвтэрнэ (апп дотор имэйлээр, бусад газар Google эсвэл имэйлээр)
+    if (!token() && !isGuest()) {   // 2027-01-02 эзэн «шууд дар, нэвтэр»: энд нь нэвтэрнэ (апп дотор имэйлээр, бусад газар Google эсвэл имэйлээр)
       var ia = !!(g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp());
       put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2>' + (ia ? '' : '<a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a>') + '<div id="tu-ml"></div></div>');
       var ml = $('tu-ml'); if (ml && g.ZTTMail) g.ZTTMail.form(ml, function () { g.location.reload(); }, ia ? { first: true } : { title: 'Эсвэл имэйлээр нэвтрэх' });
@@ -882,7 +886,8 @@
     var lv = ls('ztt:tutor:lv'); if (LVS.some(function (x) { return x[0] === lv; })) st.lv = lv;
     var hm = /[#&](lesson|gr)=([a-z0-9_]{2,20})/.exec(location.hash || ''); if (hm) { st.mode = 'lesson'; if (hm[1] === 'lesson') st.lesson = hm[2]; }
     var dy = /[#&]daily\b/.test(location.hash || ''); st.hashMode = hm ? 'lesson' : dy ? 'daily' : '';
-    if (!token()) return home();
+    if (/[#&]embed\b/.test(location.hash || '')) { doc.documentElement.setAttribute('data-tuembed', '1'); var es = doc.createElement('style'); es.textContent = '[data-tuembed] header,[data-tuembed] .zt-back,[data-tuembed] #a11y-btn,[data-tuembed] nav.zt-tabs,[data-tuembed] .zt-tabbar,[data-tuembed] .tu-h,[data-tuembed] footer,[data-tuembed] #zt-inudge,[data-tuembed] .tu-modes,[data-tuembed] #tu-what,[data-tuembed] #tu-scn,[data-tuembed] .tu-lvl,[data-tuembed] #tu-prog,[data-tuembed] .tu-cry,[data-tuembed] .tu-mute,[data-tuembed] .tu-sug,[data-tuembed] .tu-daily,[data-tuembed] #tu-iab,[data-tuembed] .hv-top,[data-tuembed] .ds-bar,[data-tuembed] .zt-back-a,[data-tuembed] [class*="zt-back"],[data-tuembed] .tu-h + *:empty,html[data-tuembed] body .zt-mbar,html[data-tuembed] body h1.tu-h,html[data-tuembed] body .zt-back,html[data-tuembed] body #a11y-btn{display:none!important}'; doc.head.appendChild(es); }
+    if (!token() && !isGuest()) return home();
     put('<p class="tu-mute">Ачаалж байна…</p>');
     Promise.all([api('me'), studyLoad()]).then(function (a) { var r = a[0]; me = r && r.ok ? r : { allowed: true }; if (dy && me && me.trial) st.hashMode = ''; else if (dy) st.mode = 'daily'; /* 2027-01-01: үнэгүй туршилтад 5 минут биш, 3 минутын туршилт */ home(r && !r.ok ? r.message : ''); if (/[#&]prog\b/.test(location.hash || '')) progress(); });   // v4.34: Миний булангаас «Дэлгэрэнгүй»
   }

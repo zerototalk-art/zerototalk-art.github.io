@@ -4804,7 +4804,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       R.kind = 'end'; R.pl = [];
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }
       if (!R.t7direct) t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });   /* final_integration §2: no tl_done for a direct #…/end open */
-      var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Хичээл дууслаа') + '</h2></div>' + hfResult(L, id);   /* honest_end_patch */
+      var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Хичээл дууслаа') + '</h2></div>';
+      if (L.kind === 'try') h += '<div class="l2-card t7-cry"><h3>🎙 Одоо Кристатай яриарай</h3><p>Криста танаас зам асууж, та англиар хариулна. Алдааг тань засна. 3 минут үнэгүй, бүртгэлгүй.</p>' +
+        '<button type="button" class="l2-primary l2-wide" data-a="t7-cry">Кристатай ярих</button></div>';   // 2027-01-02 эзэн: туршилтын хичээлд Кристатай ярих хэсэг
+      h += hfResult(L, id);   /* honest_end_patch */
       if (nx.href && !(L.kind === 'try' && opts.payLive)) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
         '<a class="l2-primary l2-wide l2-btna t7-cta" href="' + esc(nx.href) + '" data-a="trycta">' + esc(nx.btn || 'Түвшингээ мэдэх') + '</a>' +
         (nx.alt && nx.altHref ? '<a class="l2-wide l2-btna" href="' + esc(nx.altHref) + '" data-a="trycta">' + esc(nx.alt) + '</a>' : '') + '</div>';
@@ -4819,6 +4822,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (nx.share && (global.ZTTShare || (global.navigator && global.navigator.share))) h += '<button type="button" class="l2-wide" data-a="t7-share">Найздаа хуваалцах</button>';
       h += '<div class="l2-row"><button type="button" data-a="open" data-l="' + esc(id) + '">' + esc(nx.again || 'Хичээлийг дахин үзэх') + '</button><button type="button" data-a="home">' + T.home + '</button></div>';
       root.innerHTML = h; U.hideBrokenImgs(root); focusHead();
+      if (L.kind === 'try') [60, 500, 1500].forEach(function (ms) { setTimeout(function () { try { var c = root.querySelector('.t7-cry'), w = root.querySelector('.l2-win'); if (c && w && w.nextElementSibling !== c) w.parentNode.insertBefore(c, w.nextSibling); } catch (e) {} }, ms); });   // Кристатай ярих карт баяр хүргэсний шууд доор
       // canSay-г нэг удаа дараалан (Номины дуугаар), дараа нь эхний ба сүүлийн бичлэг
       var seq = say.map(function (c) { return { o: pobj(c, 'Nomin') }; });
       var urls = {};
@@ -4832,6 +4836,16 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var playCmp = function () { if (my !== navSeq || !urls.f || !urls.l) return; playUrl(urls.f, function () { setTimeout(function () { if (my === navSeq) playUrl(urls.l); }, 500); }); };
       /* ux1 (эзэн 04:19): дүнгийн дэлгэц өөрөө дуу тоглуулахгүй — суралцагч ▶ дарж сонсоно */ void seq; void playCmp;
     }
+    ACT['t7-cry'] = function () {   // 2027-01-02 эзэн «шууд ажиллуул»: хичээл дотроо Кристатай ярих цонх (нэвтрэлтгүй)
+      player.stop(); t7Stat('tl_cta', { to: 'crysta' });
+      var u = 'tutor.html#lesson=' + encodeURIComponent(R.lid || 'u0_0') + '&guest&embed';
+      var ov = doc.createElement('div'); ov.id = 'l2-cry'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Кристатай ярих');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:10040;background:#fff;display:flex;flex-direction:column';
+      ov.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #E2E8F0"><b style="font:800 17px Montserrat,system-ui,sans-serif;color:#0E2154">Криста</b><button type="button" data-cryx aria-label="Хаах" style="min-width:44px;min-height:44px;border:0;border-radius:12px;background:#F1F5FB;font-size:20px;cursor:pointer">✕</button></div>' +
+        '<iframe src="' + esc(u) + '" title="Кристатай ярих" allow="microphone; autoplay" style="flex:1;border:0;width:100%"></iframe>';
+      ov.querySelector('[data-cryx]').onclick = function () { ov.parentNode && ov.parentNode.removeChild(ov); doc.body.style.overflow = ''; };
+      doc.body.appendChild(ov); doc.body.style.overflow = 'hidden';
+    };
     ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}, u = global.location.origin + global.location.pathname + '#' + (R.lid || ''); if (global.ZTTShare) return global.ZTTShare.open({ text: nx.share, url: u, src: 'lesson' }); try { global.navigator.share({ text: nx.share, url: u }); } catch (e) {} };   // ux_1213
     if (!ACT.trycta) ACT.trycta = function (b) {
       var href = b.getAttribute('href') || 'place.html';
