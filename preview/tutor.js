@@ -428,7 +428,7 @@
   function listen() {
     if (st.busy || st.over || st.rec) return;
     if (SR && !st.noSR) { try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); return listenSR(); }
-    if (!recOk()) { kb(true); status((g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) ? 'Facebook-ийн хөтчид микрофон ажиллахгүй. Дуугаар ярих бол буланд байгаа ⋯ товч → «Safari-аар нээх» (Open in browser) дарна уу. Одоохондоо англиар бичээрэй.' : 'Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
+    if (!recOk()) { kb(true); status((g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp()) ? 'Фэйсбүүк дотор микрофон ажиллахгүй. Дуугаар ярих бол дэлгэцийн баруун дээд буланд байгаа ⋯ товчийг дараад «Гадны хөтчөөр нээх» гэснийг сонгоорой. Одоохондоо англиар бичээрэй.' : 'Энэ хөтөч бичлэг хийж чадахгүй байна. Англиар бичээрэй.'); return; }
     try { g.speechSynthesis.cancel(); } catch (e) {} talking(false);
     micOpen().then(function (stream) {
       if (st.over || st.busy || st.rec) return;

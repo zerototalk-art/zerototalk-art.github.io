@@ -271,7 +271,7 @@
       '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Chrome-оор нээх</a>';
 
     var how = E.android ? '<li>Баруун дээд буланд байгаа <b>⋮</b> товчийг дарна.</li><li><b>«Chrome-оор нээх»</b> (Open in Chrome) гэснийг сонгоно.</li>'
-      : '<li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (Open in external browser) гэснийг сонгоно.</li>';
+      : '<li>Дэлгэцийн баруун дээд буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (Open in external browser) гэснийг сонгоно.</li>';
     return '<h2 id="ztr-h">' + br + '-аар нээнэ үү</h2>' +
       '<p class="ztr-ins">' + app + ' дотор микрофон ажиллахгүй.</p>' +
       (direct || '<button type="button" class="ztr-pri" data-z="copy" data-focus>Холбоосыг хуулах</button>') +
