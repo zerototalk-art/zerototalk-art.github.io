@@ -214,7 +214,7 @@
   var PM = [
     { v: 'auto', ic: '🎧', h: 'Сонсоод цээжлэх', p: 'Үг бүрийг хэд хэдэн удаа, хэллэг, өгүүлбэр дотор сонсоно. Гараар юу ч дарахгүй.' },
     { v: 0, ic: '👀', h: 'Харж цээжлэх', p: 'Англи үгийг хараад, дарж утгыг нь харна.' },
-    { v: 2, ic: '✍️', h: 'Бичиж цээжлэх', p: 'Үгээ бичээд, дараа нь өгүүлбэрт оруулж бичнэ.' }
+    { v: 2, ic: '✍️', h: 'Бичиж цээжлэх', p: 'Үгээ бичээд, дараа нь тэр үгээр өөрөө өгүүлбэр зохиож бичнэ.' }
   ];
   var PMX = [{ v: 1, h: 'Сонсоод таних' }, { v: 3, h: 'Өгүүлбэр нөхөх' }];
   function prep() {
@@ -242,7 +242,7 @@
   function pickMode(v) {
     if (v === 'auto') return autoStart();
     v = +v; cur.i = 0; cur.wr = v === 2; mbar(modeName(v)); setMode(v);
-    if (cur.wr) hint('Монгол утгыг хараад англиар бичээд, дараа нь өгүүлбэрт бичнэ.');
+    if (cur.wr) hint('Монгол утгыг хараад англиар бичээд, дараа нь тэр үгээр өгүүлбэр зохионо.');
   }
   function autoCss() {
     if (doc.getElementById('vc-auto-css')) return;
@@ -337,7 +337,7 @@
     stopAudio(); srStop();
     if (cur.i >= cur.q.length) cur.i = cur.q.length - 1;
     cur.fin = false; cur.gapStep = false; cur.mode = m; cur.tries = 0; cur.solved = false; cur.flip = false; cur.ownDone = false;
-    tabs(); hint(cur.wr ? 'Монгол утгыг хараад англиар бичээд, дараа нь өгүүлбэрт бичнэ.' : m === 0 ? 'Үгийг хараад, дээр нь дарж утгыг нь харна. Хэллэг, жишээ өгүүлбэрийг доорх товчоор сонсоно.' : C.mode_hint[m]); wnav();
+    tabs(); hint(cur.wr ? 'Монгол утгыг хараад англиар бичээд, дараа нь тэр үгээр өгүүлбэр зохионо.' : m === 0 ? 'Үгийг хараад, дээр нь дарж утгыг нь харна. Хэллэг, жишээ өгүүлбэрийг доорх товчоор сонсоно.' : C.mode_hint[m]); wnav();
     [cardShow, listenShow, typeShow, gapShow][m]();
   }
   function goWord(d) {
@@ -473,7 +473,7 @@
     body('<div class="vc-q vc-tq"><p class="vc-qq">' + esc(cur.wr ? 'Англиар бичээрэй:' : C.q_mn) + '</p><p class="vc-prompt">' + esc(w.mn) + '</p>' + (cur.wr ? '' : '<p class="vc-exmn">' + esc(C.col) + ': ' + esc(w.cmn) + '</p>') +
       typeBox('vc-in', C.type_ph) +
       (sr && !cur.wr ? '<div class="vc-acts"><button type="button" class="vc-mic" data-v="say" data-t="w">' + IC.mic + esc(C.say_btn) + '</button></div>' : '') +
-      '<p class="vc-fb" aria-live="polite"></p>' + (cur.wr ? '<div class="vc-row vc-wr2" hidden><button type="button" class="vc-apl" data-v="wrgap">Одоо өгүүлбэрт бичих</button></div>' : '') + nextRow(2) + '</div>');
+      '<p class="vc-fb" aria-live="polite"></p>' + (cur.wr ? '<div class="vc-row vc-wr2" hidden><button type="button" class="vc-apl" data-v="wrgap">Одоо өгүүлбэр зохиох</button></div>' : '') + nextRow(2) + '</div>');
     focusFirst('#vc-in');
   }
   function typeResult(ok, shown) {
@@ -579,6 +579,15 @@
     try { inp.select(); } catch (e) {}
   }
   // Өөрийн өгүүлбэр: үг нь (аль ч хэлбэрээр) орсон, 3-аас олон үгтэй байвал болно
+  function ownShow() {   // 01-03 00:22 эзэн «өгүүлбэр зохио гэвэл бэлэн юм өгөөд байна»: 2-р алхам = өөрөө өгүүлбэр зохиож бичих
+    var w = cur.q[cur.i];
+    body('<div class="vc-q vc-tq"><p class="vc-qq">«' + esc(w.en) + '» үгээр өөрөө өгүүлбэр зохиож бичээрэй:</p>' +
+      (w.col ? '<p class="vc-exmn" lang="en">' + esc(fmt(C.own_cue, { c: w.col })) + '</p>' : '') +
+      '<div class="vc-type"><label class="sr" for="vc-own">' + esc(C.own_ph) + '</label><input id="vc-own" type="text" lang="en" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="' + esc(C.own_ph) + '">' +
+      '<button type="button" class="vc-pri" data-v="owncheck">' + esc(C.check) + '</button></div>' +
+      '<p class="vc-fb3" aria-live="polite"></p><p class="vc-ownex" hidden lang="en"></p></div>');
+    focusFirst('#vc-own');
+  }
   function ownResult(text, out) {
     var w = cur.q[cur.i], t = String(text || ''), toks = t.split(/\s+/).filter(Boolean);
     var re = new RegExp('\\b' + w.en.split(/\s+/).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, Math.max(3, x.length - 2)) + '\\w*'; }).join('\\s+'), 'i');
@@ -587,6 +596,7 @@
     out.innerHTML = esc(fmt(ok ? C.own_ok : C.own_no, { w: w.en })) + (t ? '<br><span class="vc-heard" lang="en">«' + esc(t) + '»</span>' : '');
     announce(out.textContent);
     if (ok && !cur.ownDone) { cur.ownDone = true; cur.own++; }
+    if (ok && cur.wr) { rvGrade(w, true); var ex = ov.querySelector('.vc-ownex'); if (ex && w.ex) { ex.hidden = false; ex.innerHTML = '<small>Бас ингэж хэлж болно:</small> ' + hlEx(w.ex, w.en) + ' — ' + esc(w.exmn); play(w.xaid, w.ex); } }
   }
 
   /* Сэдвийн төгсгөл: бүх үгээр дасгал хийсний дараа */
@@ -673,7 +683,7 @@
     if (v === 'pick') { var pm = b.getAttribute('data-m'); return pickMode(pm === 'auto' ? 'auto' : +pm); }
     if (v === 'chooser') return chooser();
     if (v === 'reveal') { Array.prototype.forEach.call(ov.querySelectorAll('[data-rv="' + b.getAttribute('data-r') + '"]'), function (x) { x.classList.remove('vc-hide'); }); return play(b.getAttribute('data-aid') || null, b.getAttribute('data-t')); }
-    if (v === 'wrgap') { stopAudio(); cur.solved = false; cur.tries = 0; cur.gapStep = true; return gapShow(); }
+    if (v === 'wrgap') { stopAudio(); cur.solved = false; cur.tries = 0; cur.ownDone = false; return ownShow(); }
     if (v === 'apause' && AU) { AU.run = !AU.run; AU.tok++; stopAudio(); if (AU.run) autoWord(); else autoDraw(); return; }
     if ((v === 'anext' || v === 'aprev') && AU) { stopAudio(); AU.i = Math.max(0, AU.i + (v === 'anext' ? 1 : -1)); AU.tok++; return autoWord(); }
     if (v === 'again' && AU) { AU.i = 0; AU.run = true; AU.tok++; keepAwake(true); return autoWord(); }
