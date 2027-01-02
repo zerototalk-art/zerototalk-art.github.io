@@ -3336,7 +3336,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (LV === 'b1' && b1Owner()) h += olL('p', 'b1.owner', null, 'l2-note');   // b1_site v1
       if (LV === 'b2' && b2Owner()) h += olL('p', 'b2.owner', null, 'l2-note');   // b2_site v1
       // эзэн 2026-12-08 11:42 (Засвар мөр 60): нүүрний «Та өмнө нь хичээл үзэж эхэлсэн байна.» энд — үзсэн, эхэлсэн хичээлтэй үед
-      if (Object.keys(P.done || {}).length || Object.keys(P.pos || {}).length) h += olL('p', 'top.back', null, 'ol-back');
+      if ((Object.keys(P.done || {}).length || Object.keys(P.pos || {}).length) && paid()) h += olL('p', 'top.back', null, 'ol-back');
       if (!u.token && !paid()) {   // нэвтрээгүй (эрхтэй төхөөрөмж ч нэвтэрсэнд тооцно)
         var tdone = !!(tid && P.done[tid]);
         h += olL('p', 'top.out', null, 'ol-out') + '<div class="ol-btns">' +
@@ -3353,15 +3353,16 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         var un = m.kind === 'try' ? olT('top.try') : m.kind === 'review' ? olT('top.unitrev') : m.unit === 0 ? olT('top.unit0') : olT('top.unit', { n: m.unit });
         var ux6p0 = P.pos && P.pos[cid]; un = ux6Name(m);   // site6a
         h += olL('p', 'top.now', { lab: nu && nu.kind === 'hw' ? 'Гэрийн даалгавар' : ux6p0 && ux6p0.i > 0 ? 'Одоо үзэж буй хичээл' : 'Дараагийн хичээл', unit: un, title: m.title }, 'ol-now');
-      } else h += olL('p', 'top.all', null, 'ol-now');
+      } else if (!paid()) h += '<p class="ol-now">Та туршилтын хичээлийг үзсэн байна. Бусад хичээлийг үзэх бол эрх аваарай.</p><a class="l2-primary" href="index.html?pay=les#une" style="display:flex;justify-content:center;text-decoration:none">Хичээл үзэх эрх — 39 900₮</a>';   // 17:59 эзэн: эрхгүй хүнд «бүх хичээлийг дуусгалаа» буруу
+      else h += olL('p', 'top.all', null, 'ol-now');
       h += olL('p', 'top.done', { x: x, n: n, l: ux6l, r: ux6r }, 'ol-prog') + '<div class="ol-bar" role="img" aria-label="' + esc(olT('top.done', { x: x, n: n, l: ux6l, r: ux6r })) + '"><span style="width:' + Math.round(x * 100 / n) + '%"></span></div>';
       var ux6z = !Object.keys(P.done || {}).length && !Object.keys(P.pos || {}).length, ux6rs = !!(cid && P.pos && P.pos[cid] && P.pos[cid].i > 0);   // site6a (ux_a 4)
       h += '<div class="ol-btns">';
       if (cid) h += '<button type="button" class="l2-primary" data-a="' + (nu && nu.kind === 'hw' ? 'hw' : 'open') + '" data-l="' + esc(cid) + '" data-zb="lessons.top.continue">' + (ux6z ? 'Эхлэх' : olRich(olT('top.continue'))) + '</button>' +
         (ux6rs ? '<button type="button" data-a="ol-restart" data-l="' + esc(cid) + '" data-zb="lessons.top.restart">' + olRich(olT('top.restart')) + '</button>' : '');
-      if (!ux6z || !cid) h += '<button type="button" data-a="ol-pick" data-zb="lessons.top.pick">' + olRich(olT('top.pick')) + '</button>';
+      if ((!ux6z || !cid) && paid()) h += '<button type="button" data-a="ol-pick" data-zb="lessons.top.pick">' + olRich(olT('top.pick')) + '</button>';
       h += '</div>';
-      if (!ux6z) h += '<p class="ol-morep"><a href="member.html" class="ol-more" data-zb="lessons.top.more">' + olRich(olT('top.more')) + '</a></p>';
+      if (!ux6z && paid()) h += '<p class="ol-morep"><a href="member.html" class="ol-more" data-zb="lessons.top.more">' + olRich(olT('top.more')) + '</a></p>';
       return h + '</section>';
     }
     function home(el) {
@@ -4824,12 +4825,12 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (rc) rv += '<h3>' + fmt(rc.title) + '</h3>' + tableHtml({ head: rc.head, rows: rc.rows }) + (rc.notes || []).map(function (t) { return '<p>' + fmt(t) + '</p>'; }).join('');
       if (say.length) rv += '<h3>' + fmt(L.canSayTitle || '') + '</h3>' + say.map(function (c) { return t7Row(c, 'Nomin'); }).join('');
       if (hear.length) rv += '<h3>' + fmt(L.canHearTitle || '') + '</h3>' + hear.map(function (c) { return t7Row(c, 'Seller'); }).join('');
-      if (rv) h += '<div class="l2-card"><details class="l2-exmp"><summary>Хичээлийн хэллэгүүдийг давтах</summary>' + rv + '</details></div>';
+      if (rv && L.kind !== 'try') h += '<div class="l2-card"><details class="l2-exmp"><summary>Хичээлийн хэллэгүүдийг давтах</summary>' + rv + '</details></div>';
       var cmp = L.compare;
       if (cmp) h += '<div class="l2-card l2-cmp" id="t7cmp"><p>' + fmt(cmp.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
       if (!t7eb) h += t7Price(L);
       if (nx.share && (global.ZTTShare || (global.navigator && global.navigator.share))) h += '<button type="button" class="l2-wide" data-a="t7-share">Найздаа хуваалцах</button>';
-      h += '<div class="l2-row"><button type="button" data-a="open" data-l="' + esc(id) + '">' + esc(nx.again || 'Хичээлийг дахин үзэх') + '</button><button type="button" data-a="home">' + T.home + '</button></div>';
+      if (L.kind !== 'try') h += '<div class="l2-row"><button type="button" data-a="open" data-l="' + esc(id) + '">' + esc(nx.again || 'Хичээлийг дахин үзэх') + '</button><button type="button" data-a="home">' + T.home + '</button></div>';   // 17:46 эзэн: туршилтын хичээлд «Хичээлийг дахин үзэх», «Нүүр хуудас» хассан
       root.innerHTML = h; U.hideBrokenImgs(root); focusHead();
       if (L.kind === 'try') [60, 500, 1500].forEach(function (ms) { setTimeout(function () { try { var c = root.querySelector('.t7-cry'), w = root.querySelector('.l2-win'), hr = root.querySelector('.hf-res'), eb = root.querySelector('.t7-endbox'); if (hr && w && w.nextElementSibling !== hr) w.parentNode.insertBefore(hr, w.nextSibling); var a1 = hr || w; if (c && a1 && a1.nextElementSibling !== c) a1.parentNode.insertBefore(c, a1.nextSibling); var a2 = c || a1; if (eb && a2 && a2.nextElementSibling !== eb) a2.parentNode.insertBefore(eb, a2.nextSibling); } catch (e) {} }, ms); });   // Кристатай ярих карт баяр хүргэсний шууд доор
       // canSay-г нэг удаа дараалан (Номины дуугаар), дараа нь эхний ба сүүлийн бичлэг

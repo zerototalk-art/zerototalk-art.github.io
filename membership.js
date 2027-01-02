@@ -342,6 +342,32 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
           acc = card([el('h2', { 'data-mb': 'member', text: COPY.lifeH }), el('p', { text: COPY.lifeP })]);
           // эрхтэй хүнд худалдааны карт хэрэггүй: өөрийн мэдээлэл эхэнд (review C-M4)
           var sale = doc.getElementById('mb-sale'); if (sale) sale.hidden = true;
+        } else if (ACTIVE && r.payOpen !== false) {
+          /* 2027-01-02 17:50 эзэн: эрхгүй хүнд хичээлийн самбар (0/56, өнөөдрийн төлөвлөгөө, Кристагийн ахиц) хэрэггүй —
+             хийсэн зүйлс (туршилтын хичээл, Криста, түвшин тогтоох сорил, тоглоом) + эрх авах мэдээлэл */
+          doc.documentElement.setAttribute('data-mbfree', '1');
+          if (!doc.getElementById('mb-free-css')) { var fcs = doc.createElement('style'); fcs.id = 'mb-free-css'; fcs.textContent = 'html[data-mbfree] #mp-prog,html[data-mbfree] #mp-cr,html[data-mbfree] #mb-sale,html[data-mbfree] #mb-prog{display:none!important}.mb-dl{list-style:none;margin:0;padding:0}.mb-dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #E2E8F0}.mb-dl li:last-child{border-bottom:0}.mb-dl .mb-dt{font-weight:600}.mb-dl .mb-dok{color:#15803D}.mb-dl a{font-weight:700;color:#1769E8;white-space:nowrap}.mb-buyb h3{margin:16px 0 4px;font-size:18px}.mb-buyb h3:first-of-type{margin-top:6px}.mb-buyb .mb-pr{margin:0 0 6px}.mb-buyb ul{margin:0 0 10px;padding-left:20px}'; doc.head.appendChild(fcs); }
+          var lp = lsGet('ztt:l2:prog') || {}, tried = !!((lp.done && lp.done.u0_0) || (lp.res && lp.res.u0_0));
+          var cry = false; try { cry = !!g.localStorage.getItem('ztt:t7cry'); } catch (e) {} if (!cry && r.talk && r.talk.length) cry = true;
+          var lv = r.level || lsGet('ztt:level') || '', pl = lsGet('ztt:place2'); var placed = !!(r.level || (pl && (pl.res || pl.band)));
+          var gm = Number(lsGet('ztt:game:games') || 0);
+          var row = function (ok, okText, noText, href, act) { return el('li', {}, ok ? [el('span', { class: 'mb-dt mb-dok', text: '✅ ' + okText })] : [el('span', { class: 'mb-dt', text: noText }), el('a', { href: href, text: act })]); };
+          var done = card([el('h2', { text: 'Таны туршиж үзсэн зүйлс' }), el('ul', { class: 'mb-dl' }, [
+            row(tried, 'Туршилтын хичээл үзсэн', 'Туршилтын хичээл', 'lesson2.html#u0_0', 'Үзэх'),
+            row(cry, 'Кристатай ярьж үзсэн', 'Кристатай ярих', 'lesson2.html#u0_0/s11', 'Ярих'),
+            row(placed, 'Түвшнээ тогтоосон' + (LVN[lv] ? ': ' + LVN[lv] : ''), 'Түвшин тогтоох сорил', 'place.html', 'Өгөх'),
+            row(gm > 0, 'Тоглоом тоглосон' + (gm > 1 ? ' (' + gm + ' удаа)' : ''), 'Тоглоом', 'game.html', 'Тоглох')])]);
+          var bk = [el('h2', { text: 'Үргэлжлүүлмээр байвал' })];
+          if (r.pendingOrder) bk.push(el('p', { class: 'mb-course', text: 'Таны захиалга ' + r.pendingOrder + ' төлбөр хүлээж байна.' }));
+          if (refCode()) bk.push(el('p', { class: 'mb-course', text: COPY.refOn }));
+          bk.push(el('h3', { text: '📚 Хичээл үзэх эрх' }), el('p', { class: 'mb-pr' }, [el('b', { text: (refCode() ? '36 900₮' : '39 900₮') }), ' · нэг удаа төлнө, насан туршдаа']),
+            el('ul', {}, [el('li', { text: 'Анхан, Суурь, Дунд, Ахисан дөрвөн шат, 224 хичээл' }), el('li', { text: 'Хичээл бүрийн төгсгөлд Кристатай ярих' }), el('li', { text: 'Гэрийн даалгаврыг хиймэл оюун шалгаж, алдааг монголоор тайлбарлана' })]),
+            el('a', { class: 'mb-btn mb-pri', href: 'index.html?pay=les#une', 'data-a': 'mb-order', text: 'Хичээл үзэх эрх авах' }),
+            el('h3', { text: '🎙 Кристатай ярих эрх' }), el('p', { class: 'mb-pr' }, [el('b', { text: '59 900₮' }), ' · 6 сар, хүсвэл сунгана']),
+            el('ul', {}, [el('li', { text: 'Хичээлээс гадуур хүссэн сэдвээрээ Кристатай англиар чөлөөтэй ярина' }), el('li', { text: 'Өдөр бүр ярьж, алдаагаа тэр дороо засуулна' })]),
+            el('a', { class: 'mb-btn', href: 'index.html?pay=cry#une', text: 'Кристатай ярих эрх авах' }));
+          put([done, card(bk, 'mb-buyb'), redeemCard()]);
+          return;
         } else {
           var kids = [el('h2', { text: COPY.noLifeH })];
           if (r.pendingOrder) kids.push(el('p', {}, [el('a', { href: 'index.html?pay=les#une', text: 'Таны захиалга ' + r.pendingOrder + ' төлбөр хүлээж байна. Төлбөрийн мэдээллээ харах' })]));
