@@ -807,6 +807,7 @@
     ], lead ? 'sgv-intro' : 'sgv-intro l2-soft');
   }
   /* 2027-01-02 18:01 эзэн: сорил нээмэгц эрхгүй / эрхтэй хүнд тус тусын товч тайлбар */
+  function srLv(on) { try { var n = document.getElementById('sr-lvlist'); if (n) n.style.display = on ? '' : 'none'; } catch (e) {} }   // 2027-01-02 18:15 эзэн: доод «Түвшин сонгох» эрхгүй хүнд харагдахгүй
   function gvNote(r) {
     var pass = (r && r.pass) || 80, life = !!(r && r.life), used = !!(r && !life && r.free && !(r.free.left > 0)), c;
     if (life) c = card([el('h2', { text: 'Таны эрхэнд бүх сорил багтсан' }), el('ul', { 'class': 'sr-ul' }, [
@@ -864,6 +865,7 @@
   function gvHome() {
     if (!get('token', null)) {
       var box = card([el('h2', { 'data-zb': gk('sgv.login.h'), text: gt('sgv.login.h') }), zb('p', 'sgv.login.p')]);
+      srLv(false);
       shell([gvIntro(true), gvNote(null), box, gvStages(null), gvFullCard()]);
       signIn(box);
       return;
@@ -877,6 +879,7 @@
         return fail(r);
       }
       G = r; gvCache(r);
+      srLv(r.life);   // 18:15: эрхтэй хүнд л шат сонгох
       var used = (r.stages || []).some(function (s) { return s.attempts; }) || r.inProgress;
       var kids = used ? [gvStages(r), gvPracticeCard(r), gvIntro(false), gvFullCard()] : [gvIntro(true), gvNote(r), gvStages(r), gvPracticeCard(r), gvFullCard()];
       if (used) kids.splice(1, 0, gvNote(r));   // 18:01: тайлбар шатуудын доор
@@ -1025,6 +1028,7 @@
       rev.appendChild(d);
     });
     kids.push(rev);
+    srLv(r.life);
     var act = card([], 'sgv-act');
     if (r.passed && r.next && r.next.open) act.appendChild(btn(gt('sgv.res.next', { next: r.next.name }), function () { gvStart(r.next.id, false); }, 'l2-primary l2-wide'));
     if (r.life) act.appendChild(btn(gt('sgv.again'), function () { gvStart(r.stage, false); }, (r.passed && r.next && r.next.open ? '' : 'l2-primary ') + 'l2-wide'));

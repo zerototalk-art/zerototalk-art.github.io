@@ -473,7 +473,7 @@
       });
       box.appendChild(el('p', { class: 'l2-mute', text: 'Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж шийдээрэй.' }));
       if (live) {
-        if (global.ZTTPay && global.ZTTPay.endEl) box.appendChild(global.ZTTPay.endEl('place'));   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
+        if (global.ZTTPay && global.ZTTPay.endEl) { var pe = global.ZTTPay.endEl('place'); if (pe) box.appendChild(pe); }   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
         else box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'index.html?pay=les#une', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
       } else {
         box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));

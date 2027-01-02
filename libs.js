@@ -267,7 +267,8 @@
       if (sl.childNodes.length) w.appendChild(el('aside', { 'class': 'l2-see' }, [el('h3', { text: 'Холбоотой: дэлгэрэнгүй үзэх' }), sl]));
     }
     var q = quiz('g', it); if (q) w.appendChild(q);
-    /* 2027-01-02 18:05 эзэн: Дүрмийн сангийн «Кристатай бататгах» хэсгийг хассан */
+    if (!gated() && M() && M().isMember && M().isMember()) w.appendChild(el('section', { 'class': 'l2-card zl-sec zl-ai' }, [el('h3', { 'data-zb': 'lib.g.ai', text: "Кристатай бататгах" }), el('p', { 'data-zb': 'lib.g.aip', text: "Багш Криста энэ дүрмийг ярианд дадлагажуулж, алдааг тань тайлбарлана." }),   // 2027-01-02 18:15 эзэн: эрхгүй хүнд хассан, эрхтэй хүнд хэвээр
+      el('a', { 'class': 'l2-btna zl-aib', href: 'tutor.html#gr=' + it.id, text: "Кристатай ярьж бататгах" })]));
     var en = endNav('g', it); if (en) w.appendChild(en);   // site6b
     seen('g', it.id);
     return w;

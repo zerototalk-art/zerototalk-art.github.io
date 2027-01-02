@@ -167,14 +167,15 @@
     doc.head.appendChild(s);
   }
   function paidLes() { var me = ls('ztt:me'); return !!(me && (me.status === 'active' || me.life)); }
+  function paidCry() { var c = ls('ztt:cry'); return !!(c && c.a && c.t && Date.now() < c.t + (c.d || 0) * 864e5); }   // 6 сар дуусмагц дахин түгжинэ
   function endHtml(what) {
     endCss();
-    var les = !paidLes();
+    var les = !paidLes(), cry = !paidCry(); if (!les && !cry) return '';   // хоёуланг авсан бол төлбөрийн мэдээлэл хэрэггүй
     return '<div class="zend" data-zend="' + esc(what) + '"><h3>' + esc(END_T[what] || END_T.lesson) + '</h3><p>Үргэлжлүүлмээр байвал худалдаж аваарай.</p>' +
       (les ? '<button type="button" class="zp" data-zbuy="les">Хичээл үзэх эрх — 39 900₮</button>' : '') +
-      '<button type="button"' + (les ? '' : ' class="zp"') + ' data-zbuy="cry">Кристатай ярих эрх — 59 900₮</button></div>';
+      (cry ? '<button type="button"' + (les ? '' : ' class="zp"') + ' data-zbuy="cry">Кристатай ярих эрх — 59 900₮</button>' : '') + '</div>';
   }
-  function endEl(what) { var d = doc.createElement('div'); d.innerHTML = endHtml(what); return d.firstChild; }
+  function endEl(what) { var h = endHtml(what); if (!h) return null; var d = doc.createElement('div'); d.innerHTML = h; return d.firstChild; }
   doc.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-zbuy]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();

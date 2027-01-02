@@ -29,7 +29,7 @@
     var body = { action: 'tutor', op: op, token: token() }; Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
     if (isGuest()) { body.action = 'tutorGuest'; body.gid = gid(); body.lesson = 'u0_0'; delete body.token; if (op === 'avatar') return Promise.resolve({ ok: false }); }
     return fetch(C.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.text(); }).then(function (t) {
-      try { var j = JSON.parse(t); if (j && j.error === 'auth') { try { g.localStorage.removeItem('ztt:token'); } catch (e) {} } return j; } catch (e) { return { ok: false, net: true, message: 'Түр ачаалалтай байна.' }; }
+      try { var j = JSON.parse(t); if (j && j.error === 'auth') { try { g.localStorage.removeItem('ztt:token'); } catch (e) {} } if (op === 'me' && j && j.ok && !isGuest()) { try { g.localStorage.setItem('ztt:cry', JSON.stringify({ a: !!(j.crysta && j.crysta.active), d: (j.crysta && j.crysta.days) || 0, t: Date.now() })); } catch (e) {} } return j; } /* 18:17 эзэн: Кристагийн эрх идэвхтэй бол төлбөрийн мэдээлэл гаргахгүй (pay.js) */ catch (e) { return { ok: false, net: true, message: 'Түр ачаалалтай байна.' }; }
     }, function () { return { ok: false, net: true, message: 'Интернэт холболт тасарлаа.' }; });
   }
   /* ---------- төлөв (spec 6) ---------- */
