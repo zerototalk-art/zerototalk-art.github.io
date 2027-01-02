@@ -65,7 +65,7 @@
     if (doc.getElementById('a11y-btn')) return;
     btn = doc.createElement('button');
     btn.type = 'button'; btn.id = 'a11y-btn'; btn.className = 'a11y-btn';
-    btn.setAttribute('aria-controls', 'a11y-panel'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Хүртээмж'); btn.setAttribute('aria-controls', 'a11y-panel'); btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = IC + '<span>Хүртээмж</span>';
     p = doc.createElement('div');
     p.id = 'a11y-panel'; p.className = 'a11y-panel'; p.hidden = true;

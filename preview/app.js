@@ -148,7 +148,7 @@ function route() {
   // «өмнөх хувилбар» мөр төлбөр, тусламж, түвшин тогтоох хэсэгт гарахгүй (site_fix M4)
   if ((m = h.match(/^exam-(U1|U2|U3|FINAL)$/))) { setTab(null); return examView(m[1]); }
   if ((m = h.match(/^cert-([A-Za-z0-9-]+)$/))) { setTab(null); return certView(m[1]); }
-  if (h === 'buy') { location.replace('index.html?pay=les#une'); return; }   // 2027-01-01 эзэн: эрх авах бүх товч нүүр хуудасны нэг газар (pay.js)
+  if (h === 'buy') { if (window.ZTTPay && window.ZTTPay.open && window.ZTTPay.open('les')) { try { history.replaceState(null, '', '#'); } catch (e) {} } else location.replace('index.html?pay=les#une'); return; }   // 2027-01-01 эзэн: эрх авах бүх товч нүүр хуудасны нэг газар (pay.js)
   if (h === 'review') { setTab(null); return reviewView(); }
   if ((m = h.match(/^hw-(\d+)$/))) { setTab(null); return hwView(Number(m[1])); }
   location.replace('index.html');

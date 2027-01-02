@@ -48,7 +48,7 @@
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="ux5.css?v=de5f42c4">
 <link rel="stylesheet" href="ds3.css?v=671a5181" id="ds3">
-<link rel="stylesheet" href="a11y.css?v=89e0364d">
+<link rel="stylesheet" href="a11y.css?v=6a978704">
 </head>
 <body class="ds pg-lesson">
 <a class="skip" href="#l2">Агуулга руу шилжих</a>
@@ -130,7 +130,7 @@
     base: 'lessons2/', api: api, rec: window.ZTTRec, hashSync: true, payLive: PAY_LIVE,
     user: function () { var me = get('me', null); return { token: get('token', null), paid: !!(me && me.status === 'active') }; },
     onSignIn: signIn,
-    onPay: function () { location.href = 'index.html?pay=les#une'; },   // нүүр хуудас шинэчлэгдсэн тул хуучин апп app.html-д (engine_hooks §22)
+    onPay: function () { if (!(window.ZTTPay && window.ZTTPay.open && window.ZTTPay.open('les'))) location.href = 'index.html?pay=les#une'; },   // 2027-01-02: тэр дор нь төлбөр   // нүүр хуудас шинэчлэгдсэн тул хуучин апп app.html-д (engine_hooks §22)
     onNav: function (route) { if (location.hash.slice(1) === route) E.show(root, route); else location.hash = route; }
   });
   if (window.ZTTRec) window.ZTTRec.onEvent = function (n, d) { E.ev('rec_' + n, d); };
@@ -151,6 +151,8 @@
 <script src="ux5.js?v=c0ee6ee3"></script>
 <link rel="stylesheet" href="fb3.css?v=863a0a18"><script src="fb3.js?v=d2265e68" defer></script><script src="fb4.js?v=bed68457" defer></script>
 <script src="edit.js?v=2" defer></script>
-<script src="a11y.js?v=409617da" defer></script>
+<script src="a11y.js?v=2f1b5c0c" defer></script>
+<script src="mlogin.js?v=1" defer></script>
+<script src="pay.js?v=03af11d8" defer></script>
 </body>
 </html>

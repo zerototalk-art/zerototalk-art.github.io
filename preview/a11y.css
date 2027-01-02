@@ -84,3 +84,6 @@ html body.a11y-deaf:not(#a11y-x1):not(#a11y-x2):not(#a11y-x3) [data-a="gist-text
 .a11y-toast[hidden]{display:none}
 /* Сонсголгүй горим асаалттай гэдгийг хичээлд харуулна */
 html body.a11y-deaf:not(#a11y-x1):not(#a11y-x2):not(#a11y-x3).pg-lesson main::before{content:"🧏 Сонсголгүй горим асаалттай: ярих дасгалыг «өөрөө шалгах» товчоор, сонсох яриаг бичвэрээр нь хийнэ.";display:block;max-width:720px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#EAF2FF;color:#102859;font:600 14px/1.45 Inter,system-ui,sans-serif}
+
+/* 2027-01-02 эзэн «хялбар»: утсан дээр зөвхөн тэмдэг (44px), бичвэр, товчийг халхлахгүй */
+@media (max-width:599px){.a11y-btn{min-height:44px;width:44px;padding:0;justify-content:center;left:10px;bottom:10px;opacity:.92}.a11y-btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

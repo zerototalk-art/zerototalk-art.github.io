@@ -30,7 +30,26 @@
       '.zpay .zm{color:#4B5A7A;font-size:15px}.zpay .zn{background:#EEF4FF;border-radius:12px;padding:10px 12px;margin:0 0 10px}.zpay .gsi{margin:10px 0}';
     doc.head.appendChild(s);
   }
-  function box() { var b = doc.getElementById('lp-pay'); if (!b) { var a = doc.getElementById('lp-crybuy') || doc.getElementById('lp-buy'); if (!a) return null; b = doc.createElement('div'); b.id = 'lp-pay'; b.setAttribute('aria-live', 'polite'); a.parentNode.insertBefore(b, a.nextSibling); } return b; }
+  function box() { var b = doc.getElementById('lp-pay'); if (!b) { var a = doc.getElementById('lp-crybuy') || doc.getElementById('lp-buy'); if (!a) return sheet(); b = doc.createElement('div'); b.id = 'lp-pay'; b.setAttribute('aria-live', 'polite'); a.parentNode.insertBefore(b, a.nextSibling); } return b; }
+  /* 2027-01-02 эзэн «өөр газраас дарсан бол шууд төлбөрийн мэдээлэл»: нүүр хуудсаас бусад хуудсанд тэр дор нь доороос гарах цонх */
+  var ov = null, lastFocus = null;
+  function sheet() {
+    if (!doc.getElementById('zpay-ov-css')) { var st = doc.createElement('style'); st.id = 'zpay-ov-css';
+      st.textContent = '#zpay-ov{position:fixed;inset:0;z-index:10050;background:rgba(14,33,84,.45);display:flex;align-items:flex-end;justify-content:center}' +
+        '#zpay-ov .zsh{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.2)}' +
+        '@media (min-width:700px){#zpay-ov{align-items:center}#zpay-ov .zsh{border-radius:20px}}' +
+        '#zpay-ov .zhd{display:flex;justify-content:space-between;align-items:center}#zpay-ov .zhd b{font-size:18px;color:#0E2154}' +
+        '#zpay-ov .zx{border:0;background:#F1F5FB;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;color:#0E2154}';
+      doc.head.appendChild(st); }
+    if (ov && ov.parentNode) return doc.getElementById('lp-pay');
+    lastFocus = doc.activeElement;
+    ov = doc.createElement('div'); ov.id = 'zpay-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Төлбөр');
+    ov.innerHTML = '<div class="zsh"><div class="zhd"><b>Төлбөр</b><button type="button" class="zx" data-zx aria-label="Хаах">✕</button></div><div id="lp-pay" aria-live="polite"></div></div>';
+    doc.body.appendChild(ov);
+    try { ov.querySelector('.zx').focus(); } catch (e) {}
+    return doc.getElementById('lp-pay');
+  }
+  function closeSheet() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); ov = null; cur = ''; busy = ''; try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
   function payHtml(y, code, what, paid) {   // 2027-01-01 21:49 эзэн: зөвхөн төлбөрийн мэдээлэл, илүү зүйлгүй
     var CB = function (v) { return '<button type="button" data-copy="' + esc(String(v)) + '">Хуулах</button>'; },
       row = function (k, v, c) { return '<div class="zr"><span>' + k + '</span><b>' + v + '</b>' + (c ? CB(c) : '') + '</div>'; };
@@ -40,26 +59,35 @@
       '<p class="zm">Шилжүүлсний дараа эрх тань ихэвчлэн 1 цагийн дотор нээгдэнэ.' + (y.phone ? ' Асуух: <b>' + esc(y.phone) + '</b>' : '') + '</p>' +
       (paid ? '<button type="button" class="zpri" id="zpay-paid">Шилжүүлсэн</button><p class="zm" id="zpay-msg" role="status"></p>' : '') + '</div>';
   }
-  var cur = '', sent = {};
+  var cur = '', sent = {}, busy = '';
   function show(kind) {
+    if (busy === kind) return;   // ачаалж байхад дахин дарвал дахин эхлүүлэхгүй
     var b = box(); if (!b) return; css(); cur = kind;
-    if (!sent[kind]) { sent[kind] = 1; post({ action: 'placeStat', ev: 'pt_buy_click', to: kind === 'cry' ? 'home_cry' : 'home_les' }); }   // 2027-01-02 (ztt-15): «Авах» товчны тоолуур
+    if (!sent[kind]) { sent[kind] = 1; post({ action: 'placeStat', ev: 'pt_buy_click', to: (doc.getElementById('lp-buy') ? 'home_' : 'pg_') + (kind === 'cry' ? 'cry' : 'les') }); }   // 2027-01-02 (ztt-15): «Авах» товчны тоолуур
     try { g.localStorage.setItem('ztt:paywant', JSON.stringify(kind)); } catch (e) {}
     if (!token()) return login(b, kind);
     try { g.localStorage.removeItem('ztt:paywant'); } catch (e) {}
-    b.innerHTML = '<p class="zpay zm">Түр хүлээнэ үү…</p>';
+    // 2027-01-02 эзэн «удаж байж гарна»: өмнө авсан мэдээллээ (энэ төхөөрөмж, 3 хоног) шууд харуулж, сервертэй дэвсгэрт тулгана
+    var ck = 'ztt:payc:' + kind, cached = ls(ck), tok0 = token(), draw = function (r) {
+      b.innerHTML = kind === 'cry' ? payHtml(r.pay, r.code, 'Кристатай ярих эрх, 6 сар', false) : payHtml(r.pay, r.code, 'Хичээлийн эрх', true);
+    };
+    if (cached && cached.tk === tok0.slice(-12) && cached.pay && cached.code && Date.now() - (cached.t || 0) < 3 * 864e5) draw(cached);
+    else b.innerHTML = '<p class="zpay zm" role="status">Төлбөрийн мэдээллийг бэлдэж байна…</p>';
+    busy = kind;
+    var meC = ls('ztt:me');
     var p = kind === 'cry' ? post({ action: 'tutor', op: 'crystaBuy', token: token() })
-      : post({ action: 'me', token: token() }).then(function (m) {
+      : (meC && meC.status && meC.status !== 'active' ? Promise.resolve(meC) : post({ action: 'me', token: token() })).then(function (m) {
           if (m && m.ok && m.status === 'active') return { ok: false, active: 1, message: 'Танд хичээлийн насан туршийн эрх аль хэдийн бий. Бүх хичээл танд нээлттэй.' };
           var r0 = ref(); var q = { action: 'order', token: token() }; if (r0) q.ref = r0; return post(q);
         });
     p.then(function (r) {
+      busy = '';
       if (cur !== kind) return;
-      if (!r || !r.ok || !r.pay) { b.innerHTML = '<div class="zpay"><p class="zn">' + esc((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.') + '</p>' + (r && r.active ? '<a class="hv-btn hv-btn-navy" href="lesson2.html">Хичээл рүү</a>' : '') + '</div>'; if (r && r.error === 'auth') login(b, kind); return; }
-      var off = Number(r.off) || 0;
-      b.innerHTML = (kind === 'cry'
-        ? payHtml(r.pay, r.code, 'Кристатай ярих эрх, 6 сар', false)
-        : payHtml(r.pay, r.code, 'Хичээлийн эрх', true));
+      if (!r || !r.ok || !r.pay) { try { g.localStorage.removeItem(ck); } catch (e) {} b.innerHTML = '<div class="zpay"><p class="zn">' + esc((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.') + '</p>' + (r && r.active ? '<a class="hv-btn hv-btn-navy" href="lesson2.html">Хичээл рүү</a>' : '') + '</div>'; if (r && r.error === 'auth') login(b, kind); return; }
+      var same = cached && cached.code === r.code && cached.pay && r.pay && cached.pay.amount === r.pay.amount && cached.pay.account === r.pay.account;
+      try { g.localStorage.setItem(ck, JSON.stringify({ pay: r.pay, code: r.code, t: Date.now(), tk: tok0.slice(-12) })); } catch (e) {}
+      if (same && b.querySelector('.zpay .zr')) return;   // аль хэдийн зөв мэдээлэл харагдаж байна
+      draw(r);
       try { b.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
     });
   }
@@ -93,8 +121,16 @@
   }
   doc.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-zx]') || t.id === 'zpay-ov') { closeSheet(); return; }
     var a = t.closest('#lp-buy, #lp-crybuy');
     if (a && C.L2_PAY_LIVE === true) { e.preventDefault(); show(a.id === 'lp-crybuy' ? 'cry' : 'les'); return; }
+    var l = t.closest('a[href*="?pay=les"], a[href*="?pay=cry"]');
+    if (l && C.L2_PAY_LIVE === true) {
+      var k = /\?pay=cry/.test(l.getAttribute('href') || '') ? 'cry' : 'les';
+      e.preventDefault(); e.stopPropagation();
+      if (doc.getElementById('lp-buy')) { var sec = doc.getElementById('une'); try { if (sec) sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) {} }
+      show(k); return;
+    }
     var c = t.closest('#lp-pay button[data-copy]'); if (c) { copy(c); return; }
     var pb = t.closest('#zpay-paid');
     if (pb) {
@@ -105,7 +141,7 @@
         else { pb.disabled = false; if (m) m.textContent = (r && r.message) || 'Илгээж чадсангүй. Дахин дарна уу.'; }
       });
     }
-  });
+  }, true);
   function auto() {
     if (C.L2_PAY_LIVE !== true || !doc.getElementById('lp-buy')) return;
     var m = /[?&]pay=(les|cry)\b/.exec(g.location.search || ''), k = m ? m[1] : (token() ? ls('ztt:paywant') : null);
@@ -114,5 +150,6 @@
     show(k);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', auto); else auto();
-  g.ZTTPay = { show: show, version: '1' };
+  doc.addEventListener('keydown', function (e) { if (ov && (e.key === 'Escape' || e.keyCode === 27)) closeSheet(); });
+  g.ZTTPay = { show: show, open: function (k) { if (C.L2_PAY_LIVE !== true) return false; show(k === 'cry' ? 'cry' : 'les'); return true; }, close: closeSheet, version: '2' };
 })(this);
