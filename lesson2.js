@@ -2422,13 +2422,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     function drawStep(first) {
       player.stop(); srStop();
-      if (R.kind === 'lesson' && !R.exam && R.i === 0 && R.L && R.L.intro && !R.uxIntro && !R.resumed) { root.innerHTML = topBar() + uxIntroHtml(R.L); U.hideBrokenImgs(root); focusHead(first); return; }   /* ux1 */
+      if (R.kind === 'lesson' && !R.exam && R.i === 0 && R.L && R.L.intro && !R.uxIntro && !R.resumed) { root.innerHTML = topBar() + uxIntroHtml(R.L); U.hideBrokenImgs(root); focusHead(first); t7OpenOnce(R.steps[0]); return; }   /* ux1 */
       root.innerHTML = topBar() + (R.resumed && first ? '<div class="l2-note">Та ' + (R.i + 1) + '-р алхмаас үргэлжлүүлж байна. <button type="button" class="l2-link" data-a="goto" data-i="0">Эхнээс нь эхлэх</button></div>' : '') +
         '<section class="l2-step" id="l2-body" data-type="' + esc(String((R.steps[R.i] || {}).type || '')) + '">' + bodyHtml() + '</section>' + navHtml();
       U.hideBrokenImgs(root);
       var s = R.steps[R.i];
       if (s.type === 'record' && s.compare) fillCompare(s);
       savePos();
+      t7OpenOnce(s);   // 2027-01-02 (ztt-15): туршилтын хичээл эхэлснийг алхмын төрлөөс үл хамаарч нэг удаа тоолно
       if (R.exam && X) { X.decorate(root); X.onStep(first); }
       focusHead(first);
       if (!first) { try { global.scrollTo(0, 0); } catch (e) {} }
@@ -4381,6 +4382,14 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     var T7I = { mug: '☕', mugs: '☕☕', socks: '🧦', fan: '🪭', postcards: '✉️', umbrella: '☂️', gloves: '🧤', painting: '🖼️', magnets: '🧲', scarf: '🧣', keyring: '🔑' };   // u7_1 Наадмын лангуу (indep_fix_log)
     function t7Try() { return !!(R && R.L && R.L.kind === 'try'); }
     function t7Stat(n, d) { try { if (opts.api) opts.api('placeStat', U.assign({ ev: n, lid: R && R.lid }, d || {}), 8000); } catch (e) {} }   // нэргүй тоо (place.gs placeStat)
+    function t7OpenOnce(s) {   // tl_open: нэг хичээл нээлтэд нэг удаа, дахин ачаалахад (нэг таб) давхар тоолохгүй
+      try {
+        if (!t7Try() || !R || R.t7o) return; R.t7o = 1;
+        var k = 'ztt:tlo:' + R.lid; if (global.sessionStorage && global.sessionStorage.getItem(k)) return;
+        if (global.sessionStorage) global.sessionStorage.setItem(k, '1');
+        t7Stat('tl_open', { route: s && s.id, inapp: t7InApp() ? 1 : 0 });
+      } catch (e) {}
+    }
     function t7InApp() { var ua = (global.navigator && global.navigator.userAgent) || ''; return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|KAKAOTALK/i.test(ua); }
     function t7Android() { return /Android/i.test((global.navigator && global.navigator.userAgent) || ''); }
     function t7Dev() { var d = st.get('dev', ''); if (!/^dv[a-z0-9]{16,40}$/.test(d)) { d = 'dv' + (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, '').slice(0, 24); st.set('dev', d); } return d; }
@@ -4726,7 +4735,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
 
     /* ---------- §26-ийн дэгээ ---------- */
     function t7Start(s) {
-      if (s.type === 'model' && s.start) { if (t7Try() && !S(s.id).t7open) { S(s.id).t7open = 1; t7Stat('tl_open', { route: s.id, inapp: t7InApp() ? 1 : 0 }); } return true; }   // «▶ Эхлэх» товчийг хүлээнэ
+      if (s.type === 'model' && s.start) { t7OpenOnce(s); return true; }   // «▶ Эхлэх» товчийг хүлээнэ
       if (s.type === 'shop') {
         var st0 = S(s.id), my = OTT;
         if ((s.mode || 'explore') === 'explore') {

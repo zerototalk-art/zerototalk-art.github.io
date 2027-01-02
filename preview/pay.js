@@ -40,9 +40,10 @@
       '<p class="zm">Шилжүүлсний дараа эрх тань ихэвчлэн 1 цагийн дотор нээгдэнэ.' + (y.phone ? ' Асуух: <b>' + esc(y.phone) + '</b>' : '') + '</p>' +
       (paid ? '<button type="button" class="zpri" id="zpay-paid">Шилжүүлсэн</button><p class="zm" id="zpay-msg" role="status"></p>' : '') + '</div>';
   }
-  var cur = '';
+  var cur = '', sent = {};
   function show(kind) {
     var b = box(); if (!b) return; css(); cur = kind;
+    if (!sent[kind]) { sent[kind] = 1; post({ action: 'placeStat', ev: 'pt_buy_click', to: kind === 'cry' ? 'home_cry' : 'home_les' }); }   // 2027-01-02 (ztt-15): «Авах» товчны тоолуур
     try { g.localStorage.setItem('ztt:paywant', JSON.stringify(kind)); } catch (e) {}
     if (!token()) return login(b, kind);
     try { g.localStorage.removeItem('ztt:paywant'); } catch (e) {}
