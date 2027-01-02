@@ -525,10 +525,10 @@
   function cryBox() {
     var c = me && me.crysta; if (!c || !me || me.kind === 'staff') return '';
     var pr = tg(c.price), btn = function (t) { return '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:10px;display:inline-block">' + t + '</a>'; };   /* 2027-01-01 эзэн: эрх авах бүх товч нүүр хуудасны нэг газар */
-    if (c.pending && !c.active) return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Таны захиалгын код: <b>' + esc(c.pending) + '</b>. Төлбөрөө шилжүүлмэгц эрх тань нээгдэнэ.</p>' + btn('Төлбөрийн мэдээлэл') + '</div>';
-    if (c.active) return '<p class="tu-note tu-cry">🎙 <b>Кристатай ярья</b> эрх: ' + esc(c.until) + ' хүртэл (' + c.days + ' хоног үлдсэн).' + (c.renew ? '<br>' + btn('6 сараар сунгах — ' + pr) + '<span id="tu-crypay"></span>' : '') + '</p>';
+    if (c.pending && !c.active) return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярих эрх</h2><p class="tu-p">Таны захиалгын код: <b>' + esc(c.pending) + '</b>. Төлбөрөө шилжүүлмэгц эрх тань нээгдэнэ.</p>' + btn('Төлбөрийн мэдээлэл') + '</div>';
+    if (c.active) return '<p class="tu-note tu-cry">🎙 <b>Кристатай ярих эрх</b>: ' + esc(c.until) + ' хүртэл (' + c.days + ' хоног үлдсэн).' + (c.renew ? '<br>' + btn('6 сараар сунгах — ' + pr) + '<span id="tu-crypay"></span>' : '') + '</p>';
     if (!me.payOpen) return '';   /* 2027-01-01 эзэн: хичээлийн эрхгүй хүн ч «Кристатай ярья»-г авна (сервер cryOrder_ зөвшөөрдөг) */
-    return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярья</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь <b>хичээл худалдан авсан эрхэд багтсан</b>.<br><b>Хичээлээс гадуур</b> хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
+    return '<div class="tu-card tu-cry"><h2>🎙 Кристатай ярих эрх</h2><p class="tu-p">Хичээл бүрийн төгсгөлд Кристатай ярих нь <b>хичээл худалдан авсан эрхэд багтсан</b>.<br><b>Хичээлээс гадуур</b> хүссэн сэдвээрээ Кристатай чөлөөтэй ярих бол энэ эрхийг аваарай.</p>' +
       '<p class="tu-p"><b>6 сар — ' + pr + '</b><br>Өдөр бүр ярина.' + (me.trial && !me.left ? '' : ' Эхлээд 5 минут үнэгүй туршаад үзээрэй.') + '</p>' + btn('Кристатай ярих эрх авах') + '<div id="tu-crypay"></div></div>';
   }
   doc.addEventListener('click', function (e) {   // 2027-01-01: «Хуулах» (төлбөрийн мэдээлэл)
@@ -599,7 +599,7 @@
       if (b) b.disabled = false; box = $('tu-crypay'); if (!box) return;
       if (!r || !r.ok || !r.pay) { box.innerHTML = '<p class="tu-note">' + esc((r && r.message) || 'Түр алдаа гарлаа. Дахин оролдоорой.') + '</p>'; return; }
       var y = r.pay; if (me && me.crysta) me.crysta.pending = r.code;
-      box.innerHTML = payHtml(y, r.code, 'Мөнгөө шилжүүлсний дараа бид төлбөрийг шалгаад таны «Кристатай ярья» эрхийг 6 сараар ихэвчлэн 1 цагийн дотор нээнэ.', false);
+      box.innerHTML = payHtml(y, r.code, 'Мөнгөө шилжүүлсний дараа бид төлбөрийг шалгаад таны «Кристатай ярих эрх»-ийг 6 сараар ихэвчлэн 1 цагийн дотор нээнэ.', false);
     });
   }
   function home(msg) {
@@ -633,7 +633,7 @@
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
     if (isGuest()) {}   // 17:29 эзэн: туршилтын хичээлийн Кристад тайлбар хэрэггүй
-    else if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 300 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '5 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
+    else if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 300 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '5 минут ярина') + '.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Кристатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Криста ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';
     put(h); if (st.mode === 'scene') scenes();
@@ -705,8 +705,8 @@
     if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
     var cards = $('tu-cards'); if (!cards) return;
     if (isGuest()) { st.over = true; setState('speak'); AI_MOOD = 'smile'; END_FACE = true; var gd = false, gf = function () { if (gd) return; gd = true; close(); guestEnd(); }; say(GUEST_SAY, gf); setTimeout(gf, 6000); return; }   // 2027-01-02 14:41 эзэн: дууслаа, баярлалаа → төлбөрийн мэдээлэл шууд   // 2027-01-02 14:34 эзэн: туршилтын дараа зөвхөн «Эрх авах»
-    if (pay && !cry) { cards.insertAdjacentHTML('beforeend', endBox('crysta')); setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(TRIAL_CLOSE, function () { setState('end'); }); return; }   // 4 туршилтад ижил төгсгөл
-    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 5 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 5 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="index.html?pay=cry#une" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
+    if (pay) { cards.insertAdjacentHTML('beforeend', endBox('crysta'));   /* 18:35 эзэн «бүх газар адил»: Кристагийн эрхийн санал ч ижил төгсгөлтэй */ setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(TRIAL_CLOSE, function () { setState('end'); }); return; }   // 4 туршилтад ижил төгсгөл
+    cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 5 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Та Кристатай ярьж үзлээ. Баярлалаа!') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="index.html?pay=cry#une" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
     setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE, function () { setState('end'); });
   }
   /* ---------- дуудлага ---------- */

@@ -23,7 +23,7 @@
     p.textContent = msg; p.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { p.hidden = true; }, 3500);
   }
   function copy(s, okMsg) {
-    var ok = function () { toast(okMsg || t('sh.copied')); }, fail = function () { try { g.prompt(t('sh.copyhand'), s); } catch (e) {} };
+    var ok = function () { if (okMsg !== false) toast(okMsg || t('sh.copied')); }, fail = function () { try { g.prompt(t('sh.copyhand'), s); } catch (e) {} };
     try {
       if (navigator.clipboard && g.isSecureContext) return navigator.clipboard.writeText(s).then(ok, function () { legacy(s) ? ok() : fail(); });
     } catch (e) {}
@@ -49,6 +49,7 @@
       '.zt-share-l svg{width:22px;height:22px;flex:none}.zt-share-x{width:100%;min-height:44px;border:0;background:none;color:#55566E;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
       '.zt-share-l a:focus-visible,.zt-share-l button:focus-visible,.zt-share-x:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
       '.zt-share-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;margin:0;background:#1E2140;color:#fff;padding:10px 16px;border-radius:12px;font:600 15px Montserrat,system-ui,sans-serif;max-width:90vw}';
+    s.textContent += '.zt-fbstep{margin:0 0 10px}.zt-fb-ok{margin:0 0 8px;font-weight:800;color:#166534}.zt-fb-tx{white-space:pre-line;margin:0 0 10px;padding:10px 12px;background:#F3F5FA;border-radius:12px;font-size:14px;max-height:160px;overflow:auto}.zt-fb-how{margin:0 0 12px;font-size:15px}.zt-fb-go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:#2563EB;color:#fff;font-weight:800;text-decoration:none}.zt-fb-go:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}';
     doc.head.appendChild(s);
   }
   var IC = {
@@ -64,18 +65,35 @@
     if (on) a.addEventListener('click', on);
     li.appendChild(a); return li;
   }
+  var FBX = {   // src → Фэйсбүүкийн нийтлэлийн төгсгөл (Мессенжерийн бичвэрээс тусдаа)
+    place: 'Zero to Talk-ийн түвшин тогтоох сорил 4–12 минут, үнэгүй. Та ч түвшингээ мэдээрэй 👇',
+    quick: 'Zero to Talk-ийн 1 минутын англи хэлний сорил үнэгүй. Та ч оролдоод үзээрэй 👇',
+    game: 'Zero to Talk-ийн англи хэлний тоглоомууд үнэгүй. Тоглонгоо англи үг цээжилцгээе 👇',
+    game_daily: 'Zero to Talk-ийн өдрийн англи хэлний тоглоом үнэгүй. Та ч өнөөдөр тоглоод үзээрэй 👇',
+    invite: 'Zero to Talk — монгол тайлбартай онлайн англи хэлний сургалт 👇',
+    lesson: 'Zero to Talk — монгол тайлбартай онлайн англи хэлний сургалт. Туршилтын хичээл 5 минут, үнэгүй 👇'
+  };
   function open(o) {
     o = o || {}; o.url = absUrl(o.url);
     try { var inv = g.localStorage.getItem('ztt:inv'); if (inv && /^(game|game_daily|soril|soril_ch|lesson|place|quick)$/.test(String(o.src || '')) && !/[?&]ref=/.test(o.url)) { var hi = o.url.indexOf('#'), base = hi < 0 ? o.url : o.url.slice(0, hi), hs = hi < 0 ? '' : o.url.slice(hi); o.url = base + (base.indexOf('?') < 0 ? '?' : '&') + 'ref=' + encodeURIComponent(inv) + hs; } } catch (e) {}   // challenge_v1
  o.text = String(o.text || '').trim(); o.title = o.title || 'Zero to Talk';
     css(); close(); last = doc.activeElement;
     var L = links(o), all = (o.text ? o.text + ' ' : '') + o.url;
+    if (!o.fbText) o.fbText = (o.text ? o.text + '\n' : '') + (FBX[o.src] || FBX.lesson);   // 2027-01-02 18:35 эзэн «бүх газар адил»: хуваалцах бүх газар Фэйсбүүкийн бичвэр хуулагдана
     var ov = el('div', 'zt-share-ov'); ov.id = 'zt-share';
     var b = el('div', 'zt-share-box'); b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-labelledby', 'zt-share-h');
     var h = el('h2', 'zt-share-h', t('sh.h')); h.id = 'zt-share-h'; h.tabIndex = -1; h.setAttribute('data-zb', 'sh.h'); b.appendChild(h);
     var u = el('p', 'zt-share-u', o.url); u.setAttribute('data-url', o.url); b.appendChild(u);
     var ul = el('ul', 'zt-share-l');
-    ul.appendChild(item('zt-sh-fb', IC.fb, 'sh.fb', L.fb, function () { if (o.fbText) copy(String(o.fbText), t('sh.fbcopied')); setTimeout(close, 50); }));   // 2027-01-02 17:33 эзэн: Фэйсбүүк бичвэр оруулахыг зөвшөөрдөггүй тул нийтлэлийн бичвэрийг хуулж өгнө
+    ul.appendChild(item('zt-sh-fb', IC.fb, 'sh.fb', L.fb, function (e) {   // 2027-01-02 18:53 эзэн «бичиг нь байхгүй»: Фэйсбүүк сайтаас бичвэр оруулахыг зөвшөөрдөггүй — эхлээд бичвэрийг хуулж, харуулаад, дараа нь Фэйсбүүк нээнэ
+      if (!o.fbText) { setTimeout(close, 50); return; }
+      e.preventDefault(); copy(String(o.fbText), false);
+      var st = el('div', 'zt-fbstep');
+      st.innerHTML = '<p class="zt-fb-ok">✓ Нийтлэлийн бичвэр хуулагдлаа</p><p class="zt-fb-tx"></p><p class="zt-fb-how">Фэйсбүүк нээгдмэгц бичих хэсэгт хуруугаа удаан дараад <b>«Буулгах» (Paste)</b> гэж дарна.</p>';
+      st.querySelector('.zt-fb-tx').textContent = String(o.fbText);
+      var go = el('a', 'zt-fb-go', 'Фэйсбүүк нээх'); go.href = L.fb; go.target = '_blank'; go.rel = 'noopener'; go.addEventListener('click', function () { copy(String(o.fbText), false); setTimeout(close, 300); });
+      st.appendChild(go); ul.parentNode.replaceChild(st, ul); try { go.focus(); } catch (x) {}
+    }));
     if (L.ms) ul.appendChild(item('zt-sh-ms', IC.ms, 'sh.ms', L.ms, function () { setTimeout(close, 50); }));
     else ul.appendChild(item('zt-sh-ms', IC.ms, 'sh.ms', null, function () { copy(all, t('sh.msdesk')); close(); }));
     var N = navigator;

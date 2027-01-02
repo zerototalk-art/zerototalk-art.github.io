@@ -4812,7 +4812,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (!R.t7direct) t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });   /* final_integration §2: no tl_done for a direct #…/end open */
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Хичээл дууслаа') + '</h2></div>';
       var t7cryH = '';   // 2027-01-02 16:02 эзэн: дараалал Баяр хүргэе > Энэ хичээлээр > Криста > Туршилтын хичээл дууслаа; ярьсан бол дарахад тайлбар
-      if (false) t7cryH = '<div class="l2-card t7-cry"><h3>🎙 Одоо Кристатай яриарай</h3><p>Криста танаас 2 удаа зам асууна, дараа нь та түүнээс асууна. Алдааг тань засна. Үнэгүй, бүртгэлгүй.</p>' +
+      if (false) t7cryH = '<div class="l2-card t7-cry"><h3>🎙 Одоо Кристатай яриарай</h3>' +
         '<button type="button" class="l2-primary l2-wide" data-a="t7-cry">Кристатай ярих</button></div>';   // 2027-01-02 эзэн: туршилтын хичээлд Кристатай ярих хэсэг
       var t7eb = L.kind === 'try' && opts.payLive && global.ZTTPay && global.ZTTPay.endHtml ? global.ZTTPay.endHtml('lesson') : '';   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
       h += hfResult(L, id);   /* honest_end_patch */
