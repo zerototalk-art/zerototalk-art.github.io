@@ -167,6 +167,7 @@
     try { ov.querySelector('#vc-t').focus(); } catch (e) {}
   }
   function closeBox(quiet) {
+    if (AU) { AU.run = false; AU.tok++; AU = null; keepAwake(false); }
     stopAudio(); srStop();
     if (!ov) return;
     ov.parentNode.removeChild(ov); ov = null; cur = null; doc.documentElement.classList.remove('vc-lock');
@@ -201,7 +202,80 @@
     try { history.replaceState(null, '', location.pathname + location.search + '#vocab-' + sid); } catch (e) {}
     openBox(s.title, fmt(C.words_n, { n: s.words.length }) + (s.codes.length ? ' · ' + fmt(C.lesson_from, { codes: s.codes.join(', ') }) : ''), true);
     cur = { set: s, q: s.words.slice(), i: 0, mode: mode || 0, done: [], st: { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, miss: {}, own: 0, newN: 0 };
+    autoBar();
     setMode(cur.mode);
+  }
+  /* 2027-01-02 21:52 эзэн (Voice-oop-той харьцуулаад): «🎧 Сонсоод цээжлэх» — гараар юу ч дарахгүй.
+     Үг бүрт: англи үг → удаан дахин → (монгол утга дэлгэцэнд) → жишээ өгүүлбэр → дараагийн үг. Дэлгэц унтрахгүй (Wake Lock, боломжтой бол).
+     Сонссон үг «Өнөөдөр давтах»-д орно (addWord, touch). Эрх: сэдэв нээхэд өдрийн үнэгүй хязгаар (openSet → limitUse) хэвээр. */
+  var AU = null, wake = null;
+  function autoBar() {
+    var tb = ov && ov.querySelector('.vc-tabs'); if (!tb || ov.querySelector('.vc-auto')) return;
+    var d = doc.createElement('div'); d.className = 'vc-auto';
+    d.innerHTML = '<button type="button" class="vc-pri vc-autob" data-v="auto">🎧 Сонсоод цээжлэх</button><span>Чихэвч зүүгээд сонсоорой. Үг, утга, жишээ өөрөө ээлжлэн тоглоно.</span>';
+    tb.parentNode.insertBefore(d, tb);
+    autoCss();
+  }
+  function autoCss() {
+    if (doc.getElementById('vc-auto-css')) return;
+    var s = doc.createElement('style'); s.id = 'vc-auto-css';
+    s.textContent = '.vc-auto{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}.vc-auto span{font-size:14px;color:#55566E}.vc-autob{width:100%;min-height:50px;font-size:17px}' +
+      '.vc-ap{text-align:center;padding:10px 4px}.vc-ap .vc-aen{display:block;font-size:40px;font-weight:800;line-height:1.15;margin:8px 0 6px;word-break:break-word}' +
+      '.vc-ap .vc-amn{display:block;font-size:28px;font-weight:700;color:#1D4ED8;margin:0 0 14px}.vc-ap .vc-aex{display:block;font-size:19px;margin:0 0 4px}.vc-ap .vc-aexmn{display:block;font-size:16px;color:#55566E;margin:0 0 16px}' +
+      '.vc-ap .vc-apos{display:block;font-size:14px;color:#55566E}.vc-ap .vc-abar{height:6px;border-radius:6px;background:#E5E9F5;overflow:hidden;margin:8px 0 16px}.vc-ap .vc-abar span{display:block;height:100%;background:#2563EB}' +
+      '.vc-actl{display:flex;gap:10px;justify-content:center}.vc-actl button{min-height:50px;min-width:64px;border-radius:14px;font-size:20px;border:1.5px solid #CBD5E1;background:#fff;color:#1E2140;cursor:pointer}.vc-actl button[disabled]{opacity:.4}.vc-actl .vc-apl{background:#2563EB;border-color:#2563EB;color:#fff;min-width:96px;font-weight:800}';
+    doc.head.appendChild(s);
+  }
+  function keepAwake(on) {
+    try {
+      if (on && !wake && navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {});
+      if (!on && wake) { wake.release(); wake = null; }
+    } catch (e) {}
+  }
+  function autoStart() {
+    if (!cur) return; stopAudio(); srStop();
+    AU = { i: cur.i || 0, run: true, tok: 0 };
+    var tb = ov.querySelector('.vc-tabs'), wn = ov.querySelector('[data-vc="wnav"]'), ab = ov.querySelector('.vc-auto');
+    [tb, wn, ab].forEach(function (x) { if (x) x.style.display = 'none'; }); hint('');
+    keepAwake(true); autoWord();
+  }
+  function autoDraw() {
+    var w = cur.q[AU.i], n = cur.q.length;
+    body('<div class="vc-ap" aria-live="polite"><span class="vc-apos">' + esc(fmt(C.ux_pos || 'Үг {i}/{n}', { i: AU.i + 1, n: n })) + '</span>' +
+      '<div class="vc-abar"><span style="width:' + ((AU.i + 1) * 100 / n) + '%"></span></div>' +
+      '<span class="vc-aen" lang="en">' + esc(w.en) + '</span><span class="vc-amn">' + esc(w.mn) + '</span>' +
+      '<span class="vc-aex" lang="en">' + hlEx(w.ex, w.en) + '</span><span class="vc-aexmn">' + esc(w.exmn) + '</span>' +
+      '<div class="vc-actl"><button type="button" data-v="aprev" aria-label="Өмнөх үг"' + (AU.i ? '' : ' disabled') + '>⏮</button>' +
+      '<button type="button" class="vc-apl" data-v="apause" aria-label="' + (AU.run ? 'Түр зогсоох' : 'Үргэлжлүүлэх') + '">' + (AU.run ? '⏸' : '▶') + '</button>' +
+      '<button type="button" data-v="anext" aria-label="Дараагийн үг">⏭</button><button type="button" data-v="astop" aria-label="Дуусгах">■</button></div></div>');
+  }
+  function autoWord() {
+    if (!AU || !ov) return;
+    if (AU.i >= cur.q.length) return autoEnd();
+    var w = cur.q[AU.i], k = key(w.en), my = ++AU.tok;
+    if (addWord(k, cur.set.id)) cur.newN++; touch(k); save(); cur.i = AU.i;
+    var d = cur.done[AU.i] || (cur.done[AU.i] = {}); d[0] = 1;
+    autoDraw();
+    if (!AU.run) return;
+    var ok = function () { return AU && AU.run && AU.tok === my && ov; };
+    var wait = function (ms, f) { setTimeout(function () { if (ok()) f(); }, ms); };
+    play(w.aid, w.say || w.en, false, function () { wait(900, function () {
+      play(w.aid, w.say || w.en, true, function () { wait(1600, function () {
+        play(w.xaid, w.ex, false, function () { wait(1400, function () { AU.i++; autoWord(); }); });
+      }); });
+    }); });
+  }
+  function autoEnd() {
+    keepAwake(false);
+    var n = cur.q.length, nw = cur.newN;
+    body('<div class="vc-ap"><span class="vc-aen" style="font-size:28px">Сонсож дууслаа 🎉</span><span class="vc-aexmn">' + esc(n + ' үг сонслоо.' + (nw ? ' ' + nw + ' шинэ үг маргааш «Өнөөдөр давтах»-д гарна.' : '')) + '</span>' +
+      '<div class="vc-actl"><button type="button" class="vc-apl" data-v="again" style="font-size:17px;padding:0 18px">Дахин сонсох</button><button type="button" data-v="astop" style="font-size:17px;padding:0 18px">Цээжлэх рүү</button></div></div>');
+  }
+  function autoStop() {
+    if (!AU) return; AU.run = false; AU.tok++; AU = null; stopAudio(); keepAwake(false);
+    var tb = ov && ov.querySelector('.vc-tabs'), ab = ov && ov.querySelector('.vc-auto');
+    [tb, ab].forEach(function (x) { if (x) x.style.display = ''; });
+    if (cur) { if (cur.i >= cur.q.length) cur.i = cur.q.length - 1; setMode(0); }
   }
   function wdone(m) { var d = cur.done[cur.i]; return !!(d && d[m]); }
   function markDone(m) { var d = cur.done[cur.i] || (cur.done[cur.i] = {}); var first = !d[m]; d[m] = 1; tabs(); return first; }
@@ -554,6 +628,11 @@
     if (v === 'close') return closeBox();
     if (v === 'play' || v === 'slow') return play(b.getAttribute('data-aid') || null, b.getAttribute('data-t'), v === 'slow');
     if (!cur) return;
+    if (v === 'auto') return autoStart();
+    if (v === 'apause' && AU) { AU.run = !AU.run; AU.tok++; stopAudio(); if (AU.run) autoWord(); else autoDraw(); return; }
+    if ((v === 'anext' || v === 'aprev') && AU) { stopAudio(); AU.i = Math.max(0, AU.i + (v === 'anext' ? 1 : -1)); AU.tok++; return autoWord(); }
+    if (v === 'again' && AU) { AU.i = 0; AU.run = true; AU.tok++; keepAwake(true); return autoWord(); }
+    if (v === 'astop') return autoStop();
     if (v === 'mode') return setMode(+b.getAttribute('data-m'));
     if (v === 'flip') return cardFlip();
     if (v === 'opt') return cur.review ? reviewAnswer(b) : listenAnswer(b);

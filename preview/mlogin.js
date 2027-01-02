@@ -86,7 +86,47 @@
     });
     step1();
     if (opt.first && box.firstChild) box.insertBefore(d, box.firstChild); else box.appendChild(d);
+    phone(d, onOk);
     return d;
   }
-  global.ZTTMail = { form: form, version: '1' };
+  /* 2027-01-02 20:38 эзэн «хөгшчүүл, хүүхдүүдэд имэйл байхгүй»: утасны дугаар + өөрөө сонгосон 4 оронтой код (сервер phoneLogin, home0101.gs) */
+  function phone(after, onOk) {
+    if (!after || !after.parentNode || after.parentNode.querySelector('.zml-ph')) return;
+    var p = doc.createElement('div'), isNew = false;
+    p.className = 'zml zml-ph'; p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Утасны дугаараар нэвтрэх');
+    function draw(msg, bad) {
+      var ph = p.querySelector('#zml-p'), v = ph ? ph.value : '';
+      p.innerHTML = '<h3>Имэйлгүй бол утасны дугаараар</h3><p>' + (isNew ? 'Анх удаа орж байна. Кодоо дахин бичээд баталгаажуулна уу. Кодоо тэмдэглээд аваарай.' : 'Анх удаа бол дуртай 4 оронтой кодоо сонгоно.') + '</p>' +
+        '<label for="zml-p">Утасны дугаар</label><input id="zml-p" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="8" placeholder="99112233" value="' + esc(v) + '"' + (isNew ? ' readonly' : '') + '>' +
+        '<label for="zml-k" style="margin-top:10px">4 оронтой код</label><input id="zml-k" class="zml-code" type="password" inputmode="numeric" autocomplete="' + (isNew ? 'new-password' : 'current-password') + '" maxlength="4" pattern="[0-9]*" placeholder="••••">' +
+        (isNew ? '<label for="zml-k2" style="margin-top:10px">Кодоо дахин бичнэ үү</label><input id="zml-k2" class="zml-code" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" pattern="[0-9]*" placeholder="••••">' : '') +
+        '<button type="button" class="zml-go" data-p="go">' + (isNew ? 'Бүртгүүлээд нэвтрэх' : 'Нэвтрэх') + '</button>' +
+        (isNew ? '<div><button type="button" class="zml-ln" data-p="back">Өөр дугаар</button></div>' : '') +
+        '<p class="zml-msg' + (msg ? (bad ? ' zml-bad' : ' zml-ok') : '') + '" role="status">' + esc(msg || '') + '</p>';
+    }
+    function say(t, bad) { var m = p.querySelector('.zml-msg'); if (m) { m.className = 'zml-msg ' + (bad ? 'zml-bad' : 'zml-ok'); m.textContent = t; } }
+    function go() {
+      var num = String((p.querySelector('#zml-p') || {}).value || '').replace(/\D/g, ''), pin = String((p.querySelector('#zml-k') || {}).value || '').replace(/\D/g, '');
+      if (num.length === 11 && num.indexOf('976') === 0) num = num.slice(3);
+      if (!/^[5-9]\d{7}$/.test(num)) { say('Утасны дугаараа зөв бичнэ үү. Жишээ нь: 99112233', true); return; }
+      if (pin.length !== 4) { say('4 оронтой кодоо бичнэ үү.', true); return; }
+      if (isNew) { var p2 = String((p.querySelector('#zml-k2') || {}).value || '').replace(/\D/g, ''); if (p2 !== pin) { say('Хоёр код таарахгүй байна. Дахин бичнэ үү.', true); return; } }
+      var b = p.querySelector('.zml-go'); if (b) { b.disabled = true; b.textContent = 'Түр хүлээнэ үү…'; }
+      var body = { action: 'phoneLogin', phone: num, pin: pin, newPin: isNew, device: (global.navigator.userAgent || '').slice(0, 60) };
+      try { var ref = global.localStorage.getItem('ztt:src'); if (ref) body.src = JSON.parse(ref); } catch (e) {}
+      post(body).then(function (r) {
+        if (r && r.ok && r.token) { lsSet('ztt:token', r.token); lsSet('ztt:me', r); try { global.dispatchEvent(new Event('ztt:login')); } catch (e0) {} p.innerHTML = '<p class="zml-msg zml-ok" role="status">Нэвтэрлээ.</p>'; if (after.parentNode) { try { after.style.display = 'none'; } catch (e1) {} } if (onOk) onOk(r); return; }
+        if (r && r.error === 'new') { isNew = true; draw(); var k2 = p.querySelector('#zml-k'); if (k2) { k2.value = pin; } var k3 = p.querySelector('#zml-k2'); if (k3) try { k3.focus(); } catch (e2) {} say('', false); return; }
+        if (r && r.error === 'weak') { var kk = p.querySelector('#zml-k'), k4 = p.querySelector('#zml-k2'); if (kk) kk.value = ''; if (k4) k4.value = ''; }
+        if (b) { b.disabled = false; b.textContent = isNew ? 'Бүртгүүлээд нэвтрэх' : 'Нэвтрэх'; }
+        say((r && r.message) || 'Нэвтэрч чадсангүй. Дахин оролдоорой.', true);
+      });
+    }
+    p.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-p]') : null; if (!b) return; if (b.getAttribute('data-p') === 'go') go(); else { isNew = false; draw(); } });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && /^zml-(p|k|k2)$/.test(e.target.id)) { e.preventDefault(); go(); } });
+    p.addEventListener('input', function (e) { if (e.target && /^zml-(p|k|k2)$/.test(e.target.id)) { var v = String(e.target.value || '').replace(/\D/g, ''); if (v !== e.target.value) e.target.value = v; } });
+    draw();
+    after.parentNode.insertBefore(p, after.nextSibling);
+  }
+  global.ZTTMail = { form: form, phone: phone, version: '2' };
 })(window);

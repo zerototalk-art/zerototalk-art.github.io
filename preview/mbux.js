@@ -106,6 +106,12 @@
   var UX6_HIDE = ['skill', 'chart', 'lessons', 'review', 'vocab'];
   function ux6Guest(on) {
     try {
+      if (doc.documentElement.hasAttribute('data-mbfree')) {   // 2027-01-02 20:40: эрхгүй хүний «Миний булан» (membership.js freeCards) — нэвтрэх картыг зөөхгүй, зөөсөн бол буцаана
+        var lg0 = doc.getElementById('ux6-login'), pg0 = doc.getElementById('mb-page');
+        if (lg0 && pg0) { while (lg0.firstChild) pg0.insertBefore(lg0.lastChild, pg0.firstChild); }
+        [lg0, doc.getElementById('ux6-gmore')].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+        return;
+      }
       var top = $('.ux-sumtop', sum); if (!top) return;
       var lg = doc.getElementById('ux6-login'), more = doc.getElementById('ux6-gmore');
       UX6_HIDE.forEach(function (k) { var d = doc.getElementById('ux-s-' + k); if (d) d.hidden = !!on; });
