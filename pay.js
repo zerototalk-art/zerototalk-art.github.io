@@ -72,7 +72,7 @@
     try { g.localStorage.removeItem('ztt:paywant'); } catch (e) {}
     // 2027-01-02 эзэн «удаж байж гарна»: өмнө авсан мэдээллээ (энэ төхөөрөмж, 3 хоног) шууд харуулж, сервертэй дэвсгэрт тулгана
     var ck = 'ztt:payc:' + kind, cached = ls(ck), tok0 = token(), draw = function (r) {
-      b.innerHTML = kind === 'cry' ? payHtml(r.pay, r.code, 'Кристатай ярих эрх, 6 сар', false) : payHtml(r.pay, r.code, 'Хичээлийн эрх', true);
+      b.innerHTML = kind === 'cry' ? payHtml(r.pay, r.code, 'Кристатай ярих эрх, 6 сар', true) : payHtml(r.pay, r.code, 'Хичээлийн эрх', true);
     };
     if (cached && cached.tk === tok0.slice(-12) && cached.pay && cached.code && Date.now() - (cached.t || 0) < 3 * 864e5) draw(cached);
     else b.innerHTML = '<p class="zpay zm" role="status">Төлбөрийн мэдээллийг бэлдэж байна…</p>';
@@ -138,7 +138,7 @@
     var pb = t.closest('#zpay-paid');
     if (pb) {
       pb.disabled = true; pb.textContent = 'Илгээж байна…'; var m = doc.getElementById('zpay-msg');
-      post({ action: 'orderPaid', token: token() }).then(function (r) {
+      post({ action: 'orderPaid', token: token(), kind: cur === 'cry' ? 'cry' : 'les' }).then(function (r) {
         pb.textContent = 'Шилжүүлсэн';
         if (r && r.ok) { pb.style.display = 'none'; if (m) m.textContent = 'Баярлалаа. Эрх нээгдмэгц имэйлээр мэдэгдэнэ.'; }
         else { pb.disabled = false; if (m) m.textContent = (r && r.message) || 'Илгээж чадсангүй. Дахин дарна уу.'; }
@@ -156,7 +156,7 @@
   doc.addEventListener('keydown', function (e) { if (ov && (e.key === 'Escape' || e.keyCode === 27)) closeSheet(); });
   /* 2027-01-02 14:52 эзэн «бүгд ойлгомжтой, бүх үг хэллэг ижил»: үнэгүй 4 туршилт (Криста, туршилтын хичээл, түвшин тогтоох сорил, тоглоом)
      бүгд нэг ижил төгсгөлтэй — «… Баярлалаа! Үргэлжлүүлмээр байвал худалдаж аваарай.» + 2 товч (хичээл / Криста). Товч дармагц төлбөрийн мэдээлэл тэр дор нь. */
-  var END_T = { crysta: 'Кристатай туршиж ярилаа. Баярлалаа!', lesson: 'Туршилтын хичээл дууслаа. Баярлалаа!', place: 'Түвшнээ тогтоолоо. Баярлалаа!', game: 'Тоглоом тоглолоо. Баярлалаа!' };
+  var END_T = { crysta: 'Та Кристатай ярьж үзлээ. Баярлалаа!', crysta2: 'Та Кристатай ярьж үзсэн байна.', lesson: 'Туршилтын хичээл дууслаа. Баярлалаа!', place: 'Түвшнээ тогтоолоо. Баярлалаа!', game: 'Тоглоом тоглолоо. Баярлалаа!' };
   function endCss() {
     if (doc.getElementById('zend-css')) return;
     var s = doc.createElement('style'); s.id = 'zend-css';

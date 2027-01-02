@@ -9,7 +9,7 @@
 (function (g) {
   'use strict';
   var doc = g.document;
-  var TX = {"sh.h": "Хуваалцах", "sh.fb": "Фэйсбүүкт хуваалцах", "sh.ms": "Мессенжерээр илгээх", "sh.more": "Бусад апп", "sh.copy": "Холбоос хуулах", "sh.copied": "Хуулагдлаа", "sh.copyhand": "Хуулж аваарай:", "sh.msdesk": "Холбоос хуулагдлаа. Мессенжерт буулгаж илгээгээрэй.", "sh.close": "Хаах"};
+  var TX = {"sh.h": "Хуваалцах", "sh.fb": "Фэйсбүүкт хуваалцах", "sh.ms": "Мессенжерээр илгээх", "sh.more": "Бусад апп", "sh.copy": "Холбоос хуулах", "sh.copied": "Хуулагдлаа", "sh.copyhand": "Хуулж аваарай:", "sh.msdesk": "Холбоос хуулагдлаа. Мессенжерт буулгаж илгээгээрэй.", "sh.close": "Хаах", "sh.fbcopied": "Бичвэр хуулагдлаа. Фэйсбүүкийн нийтлэл бичих хэсэгт буулгаарай (Paste)."};
   function t(k) { return TX[k] != null ? TX[k] : k; }
   var ua = navigator.userAgent || '', MOB = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in doc);
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -75,7 +75,7 @@
     var h = el('h2', 'zt-share-h', t('sh.h')); h.id = 'zt-share-h'; h.tabIndex = -1; h.setAttribute('data-zb', 'sh.h'); b.appendChild(h);
     var u = el('p', 'zt-share-u', o.url); u.setAttribute('data-url', o.url); b.appendChild(u);
     var ul = el('ul', 'zt-share-l');
-    ul.appendChild(item('zt-sh-fb', IC.fb, 'sh.fb', L.fb, function () { setTimeout(close, 50); }));
+    ul.appendChild(item('zt-sh-fb', IC.fb, 'sh.fb', L.fb, function () { if (o.fbText) copy(String(o.fbText), t('sh.fbcopied')); setTimeout(close, 50); }));   // 2027-01-02 17:33 эзэн: Фэйсбүүк бичвэр оруулахыг зөвшөөрдөггүй тул нийтлэлийн бичвэрийг хуулж өгнө
     if (L.ms) ul.appendChild(item('zt-sh-ms', IC.ms, 'sh.ms', L.ms, function () { setTimeout(close, 50); }));
     else ul.appendChild(item('zt-sh-ms', IC.ms, 'sh.ms', null, function () { copy(all, t('sh.msdesk')); close(); }));
     var N = navigator;

@@ -613,7 +613,7 @@
       return;
     }
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
-    if (me && me.trial && !me.left) { put(h + '<div class="tu-in">' + endBox('crysta') + '</div>');   /* 2027-01-02 16:43 эзэн «андуурахаар байна»: 4 туршилтын ижил төгсгөл (2 товч) */ root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'tu-crybuy') cryBuy(b); else if (b.id === 'tu-lesbuy') lesBuy(b); else if (b.id === 'tu-lespaid') lesPaid(b); }; payAuto(); return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
+    if (me && me.trial && !me.left) { put(h + '<div class="tu-in">' + endBox('crysta2') + '</div>');   /* 2027-01-02 16:43 эзэн «андуурахаар байна»: 4 туршилтын ижил төгсгөл (2 товч) */ root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'tu-crybuy') cryBuy(b); else if (b.id === 'tu-lesbuy') lesBuy(b); else if (b.id === 'tu-lespaid') lesPaid(b); }; payAuto(); return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;
     if (sg && sg.type) h += '<div class="tu-sug" role="note"><p><b>Криста:</b> ' + whenMn(sg.when) + ' та «' + esc(sg.type) + '» дээр ' + sg.n + ' удаа алдаа гаргасан. Өнөөдөр хамтдаа давтах уу?</p><button type="button" class="tu-btn tu-pri" id="tu-sugo">Тийм, давтъя</button></div>';
     h += '<button type="button" class="tu-go" id="tu-go">' + goLabel(lt) + '</button>';   // 2027-01-02 эзэн «шууд дар»: эхлэх товч мэндчилгээний шууд доор, сонголтууд доор нь
@@ -632,7 +632,7 @@
     h += '<label class="tu-lvl">Таны шат: <select id="tu-lv">' + LVS.map(function (x) { return '<option value="' + x[0] + '"' + (st.lv === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
     h += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="tu-btn" id="tu-prog">📈 Миний ярианы ахиц</button></p>';
     var pn = me && me.past && me.past.n;
-    if (isGuest()) h += '<p class="tu-note">Криста танаас 2 удаа зам асууна, дараа нь та түүнээс асууна. Алдааг тань засна.</p>';   // туршилтын хичээлийн Криста
+    if (isGuest()) {}   // 17:29 эзэн: туршилтын хичээлийн Кристад тайлбар хэрэггүй
     else if (me && me.trial) h += '<p class="tu-note">Үнэгүй туршилт: Кристатай ' + (me.secs != null && me.secs < 300 ? (me.secs > 0 ? trialLeftMn(me.secs) + ' ярих боломж үлдсэн' : 'үнэгүй хугацаа дууссан') : '5 минут ярина') + '. Цааш суралцахыг хүсвэл гишүүн болж өдөр бүр ярина.</p>';
     h += '<p class="tu-mute" style="margin-top:10px">' + (pn ? 'Та Кристатай ' + pn + ' удаа ярилцсан. ' : '') + (recOk() ? 'Чихэвч зүүвэл илүү сайн сонсогдоно. Криста ярьж дуусмагц микрофон өөрөө асна. Ярьж дуусаад түр завсарлахад таны үг өөрөө илгээгдэнэ.' : 'Энэ хөтөч бичлэг хийж чадахгүй тул хариултаа бичнэ.') +
       (me && me.left != null && !me.trial ? ' Өнөөдөр ' + me.left + ' удаа хариулах боломж үлдсэн.' : '') + '</p>';

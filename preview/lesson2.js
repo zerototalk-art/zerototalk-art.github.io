@@ -1911,7 +1911,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       phrases: function (s) { return newHtml(s); },
       crysta: function (s) {   // 2027-01-02 16:35 эзэн: туршилтын хичээлийн дараалалд Кристатай ярих дадлага (жинхэнэ хичээлүүдтэй адил)
         var used = false; try { used = !!global.localStorage.getItem('ztt:t7cry'); } catch (e) {}
-        return '<div class="l2-card t7-cry">' + (s.text ? '<p>' + fmt(s.text) + '</p>' : '') + (used ? '<p class="l2-note">Туршилтын хичээлд Кристатай нэг удаа ярина. Та ярьсан байна.</p>' : '<button type="button" class="l2-primary l2-wide" data-a="t7-cry">🎙 Кристатай ярих</button>') + '</div>';
+        return '<div class="l2-card t7-cry">' + (s.text ? '<p>' + fmt(s.text) + '</p>' : '') + '<button type="button" class="l2-primary l2-wide" data-a="t7-cry">🎙 Кристатай ярих</button></div>';   // 17:21 эзэн: товч үргэлж; ярьсан бол дарахад тайлбар
       },
       spelling: function (s) { return '<div class="l2-card"><p>' + fmt(s.rule) + '</p></div>' + itemsHtml(s.items, s.id + '.i'); },
       grammar: function (s) {
@@ -4847,7 +4847,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     ACT['t7-cry'] = function () {   // 2027-01-02 эзэн «шууд ажиллуул»: хичээл дотроо Кристатай ярих цонх (нэвтрэлтгүй)
       var used = false; try { used = !!global.localStorage.getItem('ztt:t7cry'); } catch (e) {}
-      if (used) { var cb = root && root.querySelector('.t7-cry [data-a="t7-cry"]'); if (cb) cb.outerHTML = '<p class="l2-note">Туршилтын хичээлд Кристатай нэг удаа ярина. Та ярьсан байна.</p>'; return; }
+      if (used) { var cb = root && root.querySelector('.t7-cry [data-a="t7-cry"]'); if (cb) cb.outerHTML = '<p class="l2-note">Та Кристатай ярьж үзсэн байна. Туршилтын хичээлд Кристатай нэг удаа ярина.</p>'; return; }
       player.stop(); t7Stat('tl_cta', { to: 'crysta' });
       var u = 'tutor.html#lesson=' + encodeURIComponent(R.lid || 'u0_0') + '&guest&embed';
       var ov = doc.createElement('div'); ov.id = 'l2-cry'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Кристатай ярих');
@@ -4861,7 +4861,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (e.origin !== global.location.origin || !e.data || (e.data.ztt !== 'gpay' && e.data.ztt !== 'gdone')) return;
       var ov = doc.getElementById('l2-cry'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); doc.body.style.overflow = '';
       try { global.localStorage.setItem('ztt:t7cry', String(Date.now())); } catch (x) {}   // туршилтын хичээлийн Криста нэг удаа
-      var cb2 = root && root.querySelector('.t7-cry [data-a="t7-cry"]'); if (cb2) cb2.outerHTML = '<p class="l2-note">Туршилтын хичээлд Кристатай нэг удаа ярина. Та ярьсан байна.</p>';
+      var cb2 = root && root.querySelector('.t7-cry [data-a="t7-cry"]'); if (cb2) cb2.outerHTML = '<p class="l2-note">Та Кристатай ярьж үзлээ. Баярлалаа!</p>';
       if (e.data.ztt === 'gdone') { t7Stat('tl_cta', { to: 'cry_done' }); var eb = root && root.querySelector('.t7-endbox'); try { if (eb) eb.scrollIntoView({ block: 'center' }); } catch (x) {} return; }
       var k = e.data.kind === 'cry' ? 'cry' : 'les'; t7Stat('tl_cta', { to: 'pay_' + k });
       if (global.ZTTPay && global.ZTTPay.open && global.ZTTPay.open(k)) return; global.location.href = 'index.html?pay=' + k + '#une';
