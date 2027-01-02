@@ -30,7 +30,10 @@
       '.zpay .zm{color:#4B5A7A;font-size:15px}.zpay .zn{background:#EEF4FF;border-radius:12px;padding:10px 12px;margin:0 0 10px}.zpay .gsi{margin:10px 0}';
     doc.head.appendChild(s);
   }
-  function box() { var b = doc.getElementById('lp-pay'); if (!b) { var a = doc.getElementById('lp-crybuy') || doc.getElementById('lp-buy'); if (!a) return sheet(); b = doc.createElement('div'); b.id = 'lp-pay'; b.setAttribute('aria-live', 'polite'); a.parentNode.insertBefore(b, a.nextSibling); } return b; }
+  function box(k) {   // 2027-01-02 17:09: төлбөрийн мэдээлэл дарсан товчных нь доор (хичээл / Криста тусдаа)
+    var a = (k === 'cry' ? doc.getElementById('lp-crybuy') : doc.getElementById('lp-buy')) || doc.getElementById('lp-crybuy') || doc.getElementById('lp-buy'); if (!a) return sheet();
+    var b = doc.getElementById('lp-pay'); if (!b) { b = doc.createElement('div'); b.id = 'lp-pay'; b.setAttribute('aria-live', 'polite'); }
+    if (a.nextSibling !== b) a.parentNode.insertBefore(b, a.nextSibling); return b; }
   /* 2027-01-02 эзэн «өөр газраас дарсан бол шууд төлбөрийн мэдээлэл»: нүүр хуудсаас бусад хуудсанд тэр дор нь доороос гарах цонх */
   var ov = null, lastFocus = null;
   function sheet() {
@@ -62,7 +65,7 @@
   var cur = '', sent = {}, busy = '';
   function show(kind) {
     if (busy === kind) return;   // ачаалж байхад дахин дарвал дахин эхлүүлэхгүй
-    var b = box(); if (!b) return; css(); cur = kind;
+    var b = box(kind); if (!b) return; css(); cur = kind;
     if (!sent[kind]) { sent[kind] = 1; post({ action: 'placeStat', ev: 'pt_buy_click', to: (doc.getElementById('lp-buy') ? 'home_' : 'pg_') + (kind === 'cry' ? 'cry' : 'les') }); }   // 2027-01-02 (ztt-15): «Авах» товчны тоолуур
     try { g.localStorage.setItem('ztt:paywant', JSON.stringify(kind)); } catch (e) {}
     if (!token()) return login(b, kind);

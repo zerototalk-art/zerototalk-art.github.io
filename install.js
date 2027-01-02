@@ -10,7 +10,7 @@
 (function (g) {
   'use strict';
   var doc = g.document, deferred = null, waiters = [], KEY = 'ztt_installed';
-  var TX = {"ux.inst.btn": "Утсандаа суулгах", "ux.inst.done": "Суулгасан", "ux.inst.wait": "Түр хүлээнэ үү…", "ux.inst.ios.h": "iPhone дээр нүүр дэлгэцэнд нэмэх", "ux.inst.ios.1": "Safari хөтчийн «Хуваалцах» товчийг дарна.", "ux.inst.ios.2": "«Нүүр дэлгэцэнд нэмэх» гэснийг сонгоод «Нэмэх» дарна.", "ux.inst.ios.note": "iPhone дээр сайтыг нэг товчоор суулгах боломжгүй тул энэ 2 алхмыг өөрөө хийнэ.", "ux.inst.ok": "Ойлголоо", "ux.inst.iab.h": "Эхлээд хөтчөөр нээгээрэй", "ux.inst.iab.p": "Фэйсбүүк, Мессенжер доторх хөтчөөс суулгах боломжгүй. Доорх товчоор Chrome эсвэл Safari хөтчөөр нээгээд «Утсандаа суулгах» товчийг дахин дарна уу.", "ux.inst.menu.h": "Хөтчийн цэснээс суулгах", "ux.inst.menu.1": "Хөтчийн ⋮ цэсийг дарна.", "ux.inst.menu.2": "«Суулгах» эсвэл «Нүүр дэлгэцэнд нэмэх» гэснийг сонгоно.", "ux.inst.card.h": "Утсандаа суулгах", "ux.inst.card.p": "Нэг товчоор утасныхаа нүүр дэлгэцэнд суулгаж, хэрэглүүр шиг нээнэ."};
+  var TX = {"ux.inst.btn": "Утсандаа суулгах", "ux.inst.done": "Суулгасан", "ux.inst.wait": "Түр хүлээнэ үү…", "ux.inst.ios.h": "iPhone дээр нүүр дэлгэцэнд нэмэх", "ux.inst.ios.1": "Дэлгэцийн доод хэсэгт байгаа «Хуваалцах» товчийг (⬆ дөрвөлжин сум) дарна.", "ux.inst.ios.2": "«Нүүр дэлгэцэнд нэмэх» (Add to Home Screen) гэснийг сонгоод «Нэмэх» (Add) дарна.", "ux.inst.ios.note": "iPhone дээр сайтыг нэг товчоор суулгах боломжгүй тул энэ 2 алхмыг өөрөө хийнэ.", "ux.inst.ok": "Ойлголоо", "ux.inst.iab.h": "Эхлээд хөтчөөр нээгээрэй", "ux.inst.iab.p": "Фэйсбүүк, Мессенжер дотроос суулгах боломжгүй. Дэлгэцийн баруун дээд буланд байгаа ⋯ товчийг дараад «Гадны хөтчөөр нээх» (Open in external browser) гэснийг сонгоорой. Дараа нь «Утсандаа суулгах» товчийг дахин дарна уу.", "ux.inst.menu.h": "Утсандаа суулгах", "ux.inst.menu.1": "Дэлгэцийн баруун дээд буланд байгаа ⋮ товчийг дарна.", "ux.inst.menu.2": "«Нүүр дэлгэцэнд нэмэх» (Add to Home screen) гэснийг сонгоод «Суулгах» (Install) дарна.", "ux.inst.card.h": "Утсандаа суулгах", "ux.inst.card.p": "Нэг товчоор утасныхаа нүүр дэлгэцэнд суулгаж, хэрэглүүр шиг нээнэ.", "ux.inst.pc.h": "Компьютертээ суулгах", "ux.inst.pc.1": "Дэлгэцийн баруун дээд буланд байгаа ⋮ товчийг дарна.", "ux.inst.pc.2": "«Хадгалах, хуваалцах» (Cast, save, and share) гэснийг дараад «Суулгах» (Install page as app) гэснийг сонгоно.", "ux.inst.incog": "Нууц цонхонд (Incognito) суулгах боломжгүй. Сайтаа энгийн цонхонд нээгээрэй."};
   function t(k) { return TX[k] != null ? TX[k] : k; }
   var ua = navigator.userAgent || '', IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in doc);
   var INAPP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|MessengerLite|Orca-Android/i.test(ua);
@@ -69,8 +69,9 @@
     sheet(t('ux.inst.iab.h'), [el('p', '', t('ux.inst.iab.p')), box.childNodes.length ? box : null]);
   }
   function menuGuide() {
-    var ol = el('ol', 'zt-inst-ol'); [t('ux.inst.menu.1'), t('ux.inst.menu.2')].forEach(function (s) { ol.appendChild(el('li', '', s)); });
-    sheet(t('ux.inst.menu.h'), [ol]);
+    var PC = !/Android|Mobi/i.test(ua), kx = PC ? 'pc' : 'menu';   // 2027-01-02 17:04 эзэн «зааврыг тодорхой болго»: утас / компьютер тусдаа, нууц цонхны анхааруулга
+    var ol = el('ol', 'zt-inst-ol'); [t('ux.inst.' + kx + '.1'), t('ux.inst.' + kx + '.2')].forEach(function (s) { ol.appendChild(el('li', '', s)); });
+    sheet(t('ux.inst.' + kx + '.h'), [ol, el('p', 'zt-inst-note', t('ux.inst.incog'))]);
   }
   function prompt(d) {
     deferred = null;

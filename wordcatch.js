@@ -23,7 +23,8 @@
     doc.getElementById('wc-share').onclick = function () { share(0); };
   }
   function share(n) {
-    var url = 'https://zerototalk.mn/#game', txt = n ? 'Би Zero to Talk-ийн «Үг барих» тоглоомд 60 секундэд ' + n + ' англи үг барилаа! Чи хэдийг барих вэ?' : 'Zero to Talk-ийн «Үг барих» тоглоом: 60 секундэд хэдэн англи үг барьж чадах вэ?';
+    var url = 'https://zerototalk.mn/ugbarih.html', txt = n ? 'Би Zero to Talk-ийн «Үг барих» тоглоомд 60 секундэд ' + n + ' англи үг барилаа! Чи хэдийг барих вэ?' : 'Zero to Talk-ийн «Үг барих» тоглоом: 60 секундэд хэдэн англи үг барьж чадах вэ?';
+    if (window.ZTTShare) { window.ZTTShare.open({ text: txt, url: url, src: 'wordcatch' }); return; }   // бусад тоглоомтой ижил хуваалцах цонх
     try { if (navigator.share) { navigator.share({ title: 'Үг барих', text: txt, url: url }).catch(function () {}); return; } } catch (e) {}
     try { navigator.clipboard.writeText(txt + ' ' + url); var b = doc.getElementById('wc-share'); if (b) b.textContent = 'Холбоос хуулагдлаа ✓'; } catch (e) {}
   }
