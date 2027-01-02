@@ -151,5 +151,34 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', auto); else auto();
   doc.addEventListener('keydown', function (e) { if (ov && (e.key === 'Escape' || e.keyCode === 27)) closeSheet(); });
-  g.ZTTPay = { show: show, open: function (k) { if (C.L2_PAY_LIVE !== true) return false; show(k === 'cry' ? 'cry' : 'les'); return true; }, close: closeSheet, version: '2' };
+  /* 2027-01-02 14:52 эзэн «бүгд ойлгомжтой, бүх үг хэллэг ижил»: үнэгүй 4 туршилт (Криста, туршилтын хичээл, түвшин тогтоох сорил, тоглоом)
+     бүгд нэг ижил төгсгөлтэй — «… Баярлалаа! Үргэлжлүүлмээр байвал худалдаж аваарай.» + 2 товч (хичээл / Криста). Товч дармагц төлбөрийн мэдээлэл тэр дор нь. */
+  var END_T = { crysta: 'Кристатай туршиж ярилаа. Баярлалаа!', lesson: 'Туршилтын хичээл дууслаа. Баярлалаа!', place: 'Түвшнээ тогтоолоо. Баярлалаа!', game: 'Тоглоом тоглолоо. Баярлалаа!' };
+  function endCss() {
+    if (doc.getElementById('zend-css')) return;
+    var s = doc.createElement('style'); s.id = 'zend-css';
+    s.textContent = '.zend{background:#fff;border:2px solid #1769E8;border-radius:18px;padding:16px;margin:14px 0;text-align:left;color:#0E2154;font-size:16px;line-height:1.5}' +
+      '.zend h3{font-size:19px;margin:0 0 4px}.zend p{margin:0 0 12px;color:#4B5A7A}' +
+      '.zend button{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;cursor:pointer;border-radius:999px;min-height:52px;padding:8px 14px;margin:0 0 10px;border:2px solid #1769E8;background:#fff;color:#1769E8}' +
+      '.zend button.zp{background:#1769E8;color:#fff}.zend button:last-child{margin-bottom:0}';
+    doc.head.appendChild(s);
+  }
+  function paidLes() { var me = ls('ztt:me'); return !!(me && (me.status === 'active' || me.life)); }
+  function endHtml(what) {
+    endCss();
+    var les = !paidLes();
+    return '<div class="zend" data-zend="' + esc(what) + '"><h3>' + esc(END_T[what] || END_T.lesson) + '</h3><p>Үргэлжлүүлмээр байвал худалдаж аваарай.</p>' +
+      (les ? '<button type="button" class="zp" data-zbuy="les">Хичээл үзэх эрх — 39 900₮</button>' : '') +
+      '<button type="button"' + (les ? '' : ' class="zp"') + ' data-zbuy="cry">Кристатай ярих эрх — 59 900₮</button></div>';
+  }
+  function endEl(what) { var d = doc.createElement('div'); d.innerHTML = endHtml(what); return d.firstChild; }
+  doc.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-zbuy]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var k = b.getAttribute('data-zbuy') === 'cry' ? 'cry' : 'les';
+    try { if (g.ZTT_STAT) g.ZTT_STAT('end_buy', { k: k, from: (b.closest('[data-zend]') || {}).getAttribute ? b.closest('[data-zend]').getAttribute('data-zend') : '' }); } catch (x) {}
+    try { if (g.parent && g.parent !== g && /[#&]embed\b/.test(g.location.hash || '')) { g.parent.postMessage({ ztt: 'gpay', kind: k }, g.location.origin); return; } } catch (x) {}
+    if (C.L2_PAY_LIVE === true) show(k); else g.location.href = 'index.html?pay=' + k + '#une';
+  }, true);
+  g.ZTTPay = { endHtml: endHtml, endEl: endEl, show: show, open: function (k) { if (C.L2_PAY_LIVE !== true) return false; show(k === 'cry' ? 'cry' : 'les'); return true; }, close: closeSheet, version: '2' };
 })(this);

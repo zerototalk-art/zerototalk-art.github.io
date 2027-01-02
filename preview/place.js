@@ -464,7 +464,7 @@
       if (!r.noTest && ({ A2: 1, B1: 1, B2: 1 })[b]) box.appendChild(el('p', { class: 'l2-note', text: ({ A2: 'Таны дүн A2 түвшинд хүрсэн байна. Суурь шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Анхан шатыг давтлага болгон үзэж ч болно.', B1: 'Таны дүн B1 түвшинд хүрсэн байна. Дунд шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Суурь шатыг давтлага болгон үзэж ч болно.', B2: 'Таны дүн B2 түвшинд хүрсэн байна. Ахисан шатнаас эхлээрэй. Нэг эрх бүх шатыг нээх тул Дунд шатыг давтлага болгон үзэж ч болно.' })[b] }));   // C-M8: сорил өгөөгүй хүнд «тохирно» гэхгүй
       if (fromTry()) box.appendChild(el('p', { text: 'Сургалтын хичээл бүр туршилтын хичээлтэй адил явагдана. Та дүрмийг ойлгож, дадлага хийгээд, англиар ярьж бичлэг хийнэ.' }));
       if (!({ A2: 1, B1: 1, B2: 1 })[b] || r.noTest) box.appendChild(el('p', { text: 'Анхан шат нь A1 түвшинд тохирно. Та англиар өөрийгөө, гэр бүлээ танилцуулж, хоол захиалж, зам асууж сурна. Гэрийн даалгаврын бичлэг бүрийг хиймэл оюун сонсоод алдааг тань монголоор тайлбарлана.' }));
-      box.appendChild(el('p', { class: 'pl-price', html: '<b style="white-space:nowrap">39 900₮</b> · нэг удаа төлнө · насан туршийн эрх' }));
+      if (!(live && global.ZTTPay && global.ZTTPay.endEl)) box.appendChild(el('p', { class: 'pl-price', html: '<b style="white-space:nowrap">39 900₮</b> · нэг удаа төлнө · насан туршийн эрх' }));
       // 2027-01-02 эзэн «төлбөрийн мэдээлэл адилгүй, нуршуу»: «Яаж төлөх вэ?» урт алхмыг хасав — «Эрх авах» дарахад бүх хуудсанд нэг ижил төлбөрийн цонх (pay.js) гарна
       // хичээлийн тоо бичихгүй (site_fix H2): Анхан шатны хичээлийн тоо нэг газар — нүүр хуудас, path.html «56 хичээл»
       var u7 = el('p', { class: 'l2-mute' }); u7.hidden = true; box.appendChild(u7);
@@ -473,7 +473,8 @@
       });
       box.appendChild(el('p', { class: 'l2-mute', text: 'Бид төлсөн төлбөрийг буцааж олгодоггүй. Тиймээс эхлээд туршилтын хичээлийг үзэж шийдээрэй.' }));
       if (live) {
-        box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'index.html?pay=les#une', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
+        if (global.ZTTPay && global.ZTTPay.endEl) box.appendChild(global.ZTTPay.endEl('place'));   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
+        else box.appendChild(el('a', { class: 'pl-btn l2-primary', href: 'index.html?pay=les#une', text: "Эрх авах — 39 900₮", on: { click: function () { stat('pt_buy_click', { to: 'buy' }); } } }));
       } else {
         box.appendChild(el('p', { class: 'l2-note', text: 'Төлбөрийн хэсэг удахгүй нээгдэнэ.' }));
         // C-D13: тайлангийн маягт (gate) энэ хуудсанд байгаа бол хаягийг нэг л удаа асууна

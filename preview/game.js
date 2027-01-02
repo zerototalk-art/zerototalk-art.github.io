@@ -1566,6 +1566,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     // game_cta: дүнгийн дараах уриа ба гурван алхам — дахин тоглох (гол товч, design S3) · найзаа урих · туршилтын хичээл
     var canCh = !!(C.MODE_NAME[k] && g.score > 0), cta = lessonCta(g);
     var nx = h('section', 'gm-next'), nh = h('h2', 'gm-next-h', k === 'daily' ? 'Маргааш дахин өөрийгөө сорьё' : canCh ? 'Найзтайгаа хамт өөрийгөө сориорой' : 'Дахин тоглоод өөрийгөө сорьё');
+    try { if (!pre() && window.ZTTPay && window.ZTTPay.endEl) app.appendChild(window.ZTTPay.endEl('game')); } catch (e) {}   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
     nh.id = 'gm-next-h'; nx.setAttribute('aria-labelledby', 'gm-next-h'); nx.appendChild(nh); app.appendChild(nx);
     var val = function (t) { if (t) nx.appendChild(t.indexOf('**') >= 0 ? md('p', 'gm-val', t) : h('p', 'gm-val', t)); };
     if (k !== 'daily') {

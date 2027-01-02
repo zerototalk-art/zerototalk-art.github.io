@@ -2414,7 +2414,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       var i = L.intro || {};
       return '<section class="l2-step ux-intro" id="l2-body" data-type="intro">' + (i.img && img(i.img, true) ? '<div class="ux-introimg">' + img(i.img, true) + '</div>' : '') +
         (i.kicker ? '<span class="ux-kick">' + esc(i.kicker) + '</span>' : '') + '<h2 class="l2-h" tabindex="-1">' + esc(i.title || L.title || '') + '</h2>' +
-        ((i.learn || []).length ? '<p class="ux-introsub">Энэ хичээлээр та:</p><ul class="ux-check">' + i.learn.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul>' : '') +
+        ((i.learn || []).length ? '<p class="ux-introsub">Энэ хичээлээр та дараахыг сурна:</p><ul class="ux-check">' + i.learn.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul>' : '') +
         '<div class="ux-meta">' + (i.min ? '<p><span aria-hidden="true">⏱</span> Хугацаа: ~' + esc(String(i.min)) + ' минут' + (R.steps ? ' · ' + R.steps.length + ' алхам' : '') + '</p>' : '') +
         ((i.types || []).length ? '<p class="ux-types">' + i.types.map(function (t) { return '<span><span aria-hidden="true">' + esc(t[0]) + '</span> ' + esc(t[1]) + '</span>'; }).join('') + '</p>' : '') +
         (i.sound ? '<p class="ux-snd"><span aria-hidden="true">🔊</span> ' + fmt(i.sound) + '</p>' : '') + '</div>' +
@@ -4805,8 +4805,10 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (opts.hashSync && global.history && global.history.replaceState) { try { global.history.replaceState(null, '', '#'); } catch (e) {} }
       if (!R.t7direct) t7Stat('tl_done', { mins: Math.round((Date.now() - (R.t0 || Date.now())) / 60000) });   /* final_integration §2: no tl_done for a direct #…/end open */
       var h = '<div class="l2-card l2-win"><h2 class="l2-h" tabindex="-1">' + fmt(L.endTitle || 'Хичээл дууслаа') + '</h2></div>';
-      if (L.kind === 'try') h += '<div class="l2-card t7-cry"><h3>🎙 Одоо Кристатай яриарай</h3><p>Криста танаас зам асууж, та англиар хариулна. Алдааг тань засна. 5 минут үнэгүй, бүртгэлгүй.</p>' +
+      if (L.kind === 'try') h += '<div class="l2-card t7-cry"><h3>🎙 Одоо Кристатай яриарай</h3><p>Криста танаас 2 удаа зам асууна, дараа нь та түүнээс асууна. Алдааг тань засна. Үнэгүй, бүртгэлгүй.</p>' +
         '<button type="button" class="l2-primary l2-wide" data-a="t7-cry">Кристатай ярих</button></div>';   // 2027-01-02 эзэн: туршилтын хичээлд Кристатай ярих хэсэг
+      var t7eb = L.kind === 'try' && opts.payLive && global.ZTTPay && global.ZTTPay.endHtml ? global.ZTTPay.endHtml('lesson') : '';   // 2027-01-02 14:52: 4 туршилтад ижил төгсгөл (pay.js)
+      if (t7eb) h += '<div class="t7-endbox">' + t7eb + '</div>';
       h += hfResult(L, id);   /* honest_end_patch */
       if (nx.href && !(L.kind === 'try' && opts.payLive)) h += '<div class="l2-card l2-next"><h3>' + fmt(nx.title || '') + '</h3><p>' + fmt(nx.text || '') + '</p>' +
         '<a class="l2-primary l2-wide l2-btna t7-cta" href="' + esc(nx.href) + '" data-a="trycta">' + esc(nx.btn || 'Түвшингээ мэдэх') + '</a>' +
@@ -4818,11 +4820,11 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       if (rv) h += '<div class="l2-card"><details class="l2-exmp"><summary>Хичээлийн хэллэгүүдийг давтах</summary>' + rv + '</details></div>';
       var cmp = L.compare;
       if (cmp) h += '<div class="l2-card l2-cmp" id="t7cmp"><p>' + fmt(cmp.text) + '</p><p class="l2-mute">Ачаалж байна…</p></div>';
-      h += t7Price(L);
+      if (!t7eb) h += t7Price(L);
       if (nx.share && (global.ZTTShare || (global.navigator && global.navigator.share))) h += '<button type="button" class="l2-wide" data-a="t7-share">Найздаа хуваалцах</button>';
       h += '<div class="l2-row"><button type="button" data-a="open" data-l="' + esc(id) + '">' + esc(nx.again || 'Хичээлийг дахин үзэх') + '</button><button type="button" data-a="home">' + T.home + '</button></div>';
       root.innerHTML = h; U.hideBrokenImgs(root); focusHead();
-      if (L.kind === 'try') [60, 500, 1500].forEach(function (ms) { setTimeout(function () { try { var c = root.querySelector('.t7-cry'), w = root.querySelector('.l2-win'); if (c && w && w.nextElementSibling !== c) w.parentNode.insertBefore(c, w.nextSibling); } catch (e) {} }, ms); });   // Кристатай ярих карт баяр хүргэсний шууд доор
+      if (L.kind === 'try') [60, 500, 1500].forEach(function (ms) { setTimeout(function () { try { var c = root.querySelector('.t7-cry'), w = root.querySelector('.l2-win'), eb = root.querySelector('.t7-endbox'); if (c && w && w.nextElementSibling !== c) w.parentNode.insertBefore(c, w.nextSibling); var af = c || w; if (eb && af && af.nextElementSibling !== eb) af.parentNode.insertBefore(eb, af.nextSibling); } catch (e) {} }, ms); });   // Кристатай ярих карт баяр хүргэсний шууд доор
       // canSay-г нэг удаа дараалан (Номины дуугаар), дараа нь эхний ба сүүлийн бичлэг
       var seq = say.map(function (c) { return { o: pobj(c, 'Nomin') }; });
       var urls = {};
@@ -4846,13 +4848,13 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
       ov.querySelector('[data-cryx]').onclick = function () { ov.parentNode && ov.parentNode.removeChild(ov); doc.body.style.overflow = ''; };
       doc.body.appendChild(ov); doc.body.style.overflow = 'hidden';
     };
-    if (!global.__zttGpay) { global.__zttGpay = 1; global.addEventListener('message', function (e) {   // 2027-01-02 14:34: Криста (iframe) «Эрх авах» → цонхыг хааж төлбөрийн мэдээлэл шууд
-      if (e.origin !== global.location.origin || !e.data || e.data.ztt !== 'gpay') return;
+    if (!global.__zttGpay) { global.__zttGpay = 1; global.addEventListener('message', function (e) {   // 2027-01-02: Криста (iframe) дуусахад цонх хаагдаж, хичээлийн ижил төгсгөл; «эрх» товч → төлбөрийн мэдээлэл шууд
+      if (e.origin !== global.location.origin || !e.data || (e.data.ztt !== 'gpay' && e.data.ztt !== 'gdone')) return;
       var ov = doc.getElementById('l2-cry'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); doc.body.style.overflow = '';
-      t7Stat('tl_cta', { to: 'pay_cry' });
-      var cc = root && root.querySelector('.t7-cry'); if (cc) cc.innerHTML = '<h3>Туршилтын хичээл дууслаа. Баярлалаа!</h3><p>Хичээлээ үргэлжлүүлж үзмээр байвал худалдаж аваарай.</p><button type="button" class="l2-primary l2-wide" data-a="t7-buy">Худалдаж авах — 39 900₮</button>';
-      ACT['t7-buy'] = function () { if (global.ZTTPay && global.ZTTPay.open && global.ZTTPay.open('les')) return; global.location.href = 'index.html?pay=les#une'; };
-      if (global.ZTTPay && global.ZTTPay.open) global.ZTTPay.open('les'); else if (typeof opts !== 'undefined' && opts.payLive && opts.onPay) opts.onPay(); else global.location.href = 'index.html?pay=les#une';
+      var cc = root && root.querySelector('.t7-cry'); if (cc && cc.parentNode) cc.parentNode.removeChild(cc);
+      if (e.data.ztt === 'gdone') { t7Stat('tl_cta', { to: 'cry_done' }); var eb = root && root.querySelector('.t7-endbox'); try { if (eb) eb.scrollIntoView({ block: 'center' }); } catch (x) {} return; }
+      var k = e.data.kind === 'cry' ? 'cry' : 'les'; t7Stat('tl_cta', { to: 'pay_' + k });
+      if (global.ZTTPay && global.ZTTPay.open && global.ZTTPay.open(k)) return; global.location.href = 'index.html?pay=' + k + '#une';
     }); }
     ACT['t7-share'] = function () { var nx = (R && R.L && R.L.next) || {}, u = global.location.origin + global.location.pathname + '#' + (R.lid || ''); if (global.ZTTShare) return global.ZTTShare.open({ text: nx.share, url: u, src: 'lesson' }); try { global.navigator.share({ text: nx.share, url: u }); } catch (e) {} };   // ux_1213
     if (!ACT.trycta) ACT.trycta = function (b) {
@@ -6013,7 +6015,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         if (r && r.sk) for (var ti = 0; ti < 4; ti++) { var tx = r.sk[ti] || [0, 0]; tk += tx[0]; tn += tx[1]; tp += (r.sp && r.sp[ti]) || 0; }
         var th = '<div class="l2-card hf-res ux-res">';
         if (tn && tn - tp > 0) { var tpc = Math.round(100 * tk / tn); th += '<h3>' + fmt(c.title || 'Таны дүн') + '</h3><div class="ux-ring" style="--p:' + tpc + '" role="img" aria-label="' + tpc + '%"><b>' + tpc + '%</b></div><p class="hf-score"><b>' + tn + ' асуултаас ' + tk + ' нь зөв.</b></p>' + uxMistakes(id); }
-        else th += '<h3>Энэ хичээлээр та</h3>';
+        else th += '<h3>Энэ хичээлээр та дараахыг сурлаа:</h3>';   // 2027-01-02 15:17 эзэн: өгүүлбэрийг гүйцээв
         var tpr = c.practised || [];
         if (tpr.length && !(tn && tn - tp > 0)) th += '<ul class="hf-list">' + tpr.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ul>';
         return th + '</div>';

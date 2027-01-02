@@ -704,6 +704,7 @@
     if (st.trialDone) return; st.trialDone = true; st.over = true; st.auto = false; stopRec(false);
     var cards = $('tu-cards'); if (!cards) return;
     if (isGuest()) { st.over = true; setState('speak'); AI_MOOD = 'smile'; END_FACE = true; var gd = false, gf = function () { if (gd) return; gd = true; close(); guestEnd(); }; say(GUEST_SAY, gf); setTimeout(gf, 6000); return; }   // 2027-01-02 14:41 эзэн: дууслаа, баярлалаа → төлбөрийн мэдээлэл шууд   // 2027-01-02 14:34 эзэн: туршилтын дараа зөвхөн «Эрх авах»
+    if (pay && !cry) { cards.insertAdjacentHTML('beforeend', endBox('crysta')); setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(TRIAL_CLOSE, function () { setState('end'); }); return; }   // 4 туршилтад ижил төгсгөл
     cards.insertAdjacentHTML('beforeend', card('tu-kg', 'Үнэгүй 5 минут дууслаа', '<p lang="en">' + esc(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE) + '</p><p>' + esc(msg || 'Кристатай үнэгүй 5 минут ярилаа. Цааш суралцахыг хүсвэл манай гишүүн болж суралцаарай.') + '</p>' + (cry ? '<a class="tu-btn tu-pri" href="index.html?pay=cry#une" style="margin-top:8px;display:inline-block">Кристатай ярих эрх авах</a>' : pay ? '<a class="tu-btn tu-pri" href="index.html?pay=les#une" style="margin-top:8px;display:inline-block">Хичээлийн эрх авах</a>' + '<a class="tu-btn" href="index.html?pay=cry#une" style="margin:8px 0 0 8px;display:inline-block">Кристатай ярих эрх авах</a>' : '<a class="tu-btn tu-pri" href="member.html" style="margin-top:8px;display:inline-block">Гишүүнчлэлийн тухай</a>')));
     setState('speak'); AI_MOOD = 'smile'; END_FACE = true; say(cry ? TRIAL_CLOSE_CRY : TRIAL_CLOSE, function () { setState('end'); });
   }
@@ -856,17 +857,12 @@
   function close() { keepAudio(false); avStop(); try { if (g.visualViewport && st.vvf) { g.visualViewport.removeEventListener('resize', st.vvf); g.visualViewport.removeEventListener('scroll', st.vvf); } } catch (e) {} stopRec(false); micClose(); try { g.speechSynthesis.cancel(); } catch (e) {} talking(false); if (st.tick) g.clearInterval(st.tick); var c = $('tu-call'); if (c) c.parentNode.removeChild(c); doc.body.style.overflow = ''; }
   var GUEST_END = 'Туршилтын хичээл дууслаа. Баярлалаа! Хичээлээ үргэлжлүүлж үзмээр байвал худалдаж аваарай.';
   var GUEST_SAY = 'Great job! Our trial lesson is finished. Thank you!';
-  var GUEST_BTN = '<button type="button" class="tu-go" data-gpay>Худалдаж авах — 39 900₮</button>';
-  function guestPay() {   // хичээл дотор (iframe) бол эх хуудас төлбөрийн мэдээллийг шууд гаргана
-    try { if (g.parent && g.parent !== g) { g.parent.postMessage({ ztt: 'gpay', kind: 'les' }, g.location.origin); return; } } catch (e) {}
-    if (g.ZTTPay && g.ZTTPay.open) return g.ZTTPay.open('les'); g.location.href = 'index.html?pay=les#une';
-  }
-  doc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-gpay]'); if (b) { e.preventDefault(); guestPay(); } });
+  function endBox(what) { return g.ZTTPay && g.ZTTPay.endHtml ? g.ZTTPay.endHtml(what) : '<p>' + GUEST_END + '</p><a class="tu-go" href="index.html?pay=les#une">Хичээл үзэх эрх — 39 900₮</a>'; }   // pay.js: 4 туршилтад ижил төгсгөл
   function guestEnd() {
     var s = doc.createElement('div'); s.className = 'tu-sum'; s.id = 'tu-sum';
-    s.innerHTML = '<div class="tu-in"><h1 class="tu-h">Туршилтын хичээл дууслаа</h1><p class="tu-p">' + GUEST_END + '</p>' + GUEST_BTN + '</div>';
+    s.innerHTML = '<div class="tu-in">' + endBox('lesson') + '</div>';
     doc.body.appendChild(s); g.scrollTo(0, 0);
-    guestPay();   // товч дарахгүйгээр төлбөрийн мэдээлэл шууд гарна
+    try { if (g.parent && g.parent !== g) g.parent.postMessage({ ztt: 'gdone' }, g.location.origin); } catch (e) {}   // хичээл дотор: цонх хаагдаж, хичээлийн хуудасны ижил төгсгөл харагдана
   }
   function hang() {
     if (st.over && !$('tu-call')) return;
