@@ -65,7 +65,7 @@ function mountSignIn(el) {
   if (!el) return;
   // fix11: имэйлээр нэвтрэх (Google-ийн товчны доор; апп доторх хөтөчид эхэнд)
   if (window.ZTTMail && el.parentNode && !el.parentNode.querySelector('.zml')) { const inApp = !!(window.ZTTIab && ZTTIab.inApp && ZTTIab.inApp()); const f = ZTTMail.form(el.parentNode, (r) => { token = r.token; store.set('token', token); setMe(r); route(); }, inApp ? { first: true } : { title: 'Эсвэл имэйлээр нэвтрэх' }); if (f && !inApp && el.nextSibling !== f) el.parentNode.insertBefore(f, el.nextSibling); }
-  if (window.ZTTIab && ZTTIab.inApp && ZTTIab.inApp()) { if (!el.querySelector('.wp-step')) { el.innerHTML = ''; ZTTIab.step(el, 'Эрх авахын тулд'); } return; }   // nav_ux v1
+  if (window.ZTTIab && ZTTIab.inApp && ZTTIab.inApp()) { if (window.ZTTMail) { el.innerHTML = ''; return; } if (!el.querySelector('.wp-step')) { el.innerHTML = ''; ZTTIab.step(el, 'Эрх авахын тулд'); } return; }   // 2027-01-02: имэйлээр нэвтрэх байгаа бол зааваргүй   // nav_ux v1
   if (!C.CLIENT_ID) { el.innerHTML = '<p class="mute">Нэвтрэх товч суулгалтын дараа ажиллана.</p>'; return; }
   if (!(window.google && google.accounts && google.accounts.id)) { if (gsiTries++ < 40) setTimeout(() => mountSignIn(el), 250); return; }
   google.accounts.id.initialize({ client_id: C.CLIENT_ID, callback: onCredential, ux_mode: 'popup' });

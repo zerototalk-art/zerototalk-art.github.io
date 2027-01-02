@@ -92,11 +92,11 @@
     });
   }
   function login(b, kind) {
-    b.innerHTML = '<div class="zpay"><p class="zn">Эхлээд нэвтэрнэ үү.</p><div class="gsi" id="zpay-gsi"></div></div>';
+    b.innerHTML = '<div class="zpay"><p class="zn">Нэвтэрмэгц төлбөрийн мэдээлэл энд гарна.</p><div class="gsi" id="zpay-gsi"></div></div>';
     var el = doc.getElementById('zpay-gsi');
     var done = function (r) { if (r && r.token) { try { g.localStorage.setItem('ztt:token', JSON.stringify(r.token)); } catch (e) {} } show(kind); };
     var inApp = !!(g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp());
-    if (g.ZTTMail) g.ZTTMail.form(el.parentNode, done, inApp ? { first: true } : { title: 'Эсвэл имэйлээр нэвтрэх' });
+    if (g.ZTTMail) g.ZTTMail.form(el.parentNode, done, inApp ? {} : { title: 'Эсвэл имэйлээр нэвтрэх' });
     if (inApp || !C.CLIENT_ID) return;
     var tries = 0;
     (function mount() {

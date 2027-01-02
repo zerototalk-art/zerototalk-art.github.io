@@ -455,11 +455,14 @@
     }
     function viewSelf() {
       O.full(false);
-      show('self', '<h2 id="ztr-h">Микрофонгүйгээр дасгал хийх</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
-        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чанга давтаж хэлээрэй. Дараа нь «Би чангаар хэлсэн» товчийг дараарай.' : 'Даалгаврын дагуу англиар чанга яриад, «Би чангаар хэлсэн» товчийг дараарай.') + '</p>' +
+      show('self', '<h2 id="ztr-h">' + (E.inApp ? 'Чангаар хэлээрэй' : 'Микрофонгүйгээр дасгал хийх') + '</h2>' + (opts.prompt ? '<p class="ztr-ins">' + esc(opts.prompt) + '</p>' : '') + modelBox() +
+        '<p class="ztr-ins">' + (hasModel ? 'Жишээг сонсоод чангаар давтаж хэлээрэй.' : 'Англиар чангаар хэлээрэй.') + '</p>' +
         (hasModel ? '<button type="button" data-z="model">Жишээг сонсох</button>' : '') +
         '<button type="button" class="ztr-pri" data-z="said" data-focus>Би чангаар хэлсэн</button>' +
-        (E.inApp ? '' : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
+        (E.inApp ? (function () { var u = opts.url || global.location.href, base = u.split('#')[0];
+          return E.android ? '<a class="ztr-link" data-z="chrome" href="intent://' + esc(base.replace(/^https?:\/\//, '')) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(base)) + ';end">Микрофоноор ярих бол Chrome-оор нээх</a>'
+            : E.ios ? '<a class="ztr-link" data-z="safari" href="x-safari-' + esc(u) + '">Микрофоноор ярих бол Safari-аар нээх</a>' : ''; })()
+          : '<button type="button" class="ztr-link" data-z="start">Микрофоноор дахин оролдох</button>') + closeBtn, 'Микрофонгүйгээр дасгал хийх');
     }
     function viewInApp() { O.full(true); show('inapp', inAppHtml(E, opts.url || global.location.href) + closeBtn, 'Хөтөч солих'); }
     function askClose() {
@@ -700,7 +703,7 @@
       if (z === 'done') return finish(doneRes());
     });
 
-    if (E.inApp && !opts.ignoreInApp) { emit('inapp', { app: E.inAppName }); viewInApp(); }
+    if (E.inApp && !opts.ignoreInApp) { emit('inapp', { app: E.inAppName }); viewSelf(); }   // 2027-01-02 эзэн «заавар биш, шууд дараагийн алхам»: апп дотор шууд дасгал, Safari холбоос доор нэг мөр
     else if (opts.autoStart === true) start();
     else viewIntro();
     return promise;

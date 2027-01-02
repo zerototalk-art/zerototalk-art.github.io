@@ -4415,8 +4415,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         (s.mn ? '<p class="l2-mute">' + fmt(s.mn) + '</p>' : '') +
         (st0.t7go ? playBtn({ say: s.say, aid: s.aid, en: s.text }, s.who, 'Дахин сонсох') : '<button type="button" class="l2-primary l2-wide t7-start" data-a="t7-start">' + esc(s.start) + '</button>') + '</div>';
       if (s.soundCheck) h += '<p><button type="button" class="l2-link" data-a="t7-nosound">' + esc(s.soundCheck.no) + '</button></p>' + (st0.sound === 'no' ? '<p class="l2-fb l2-bad" role="alert">' + esc(s.soundCheck.noMsg) + '</p>' : '');
-      if (t7InApp()) h += '<div class="l2-note t7-iab"><p>Та Фэйсбүүк доторх хөтчөөр нээсэн байна. Микрофон, хиймэл оюун тэнд ажиллахгүй байж магадгүй.</p>' +
-        (t7Android() ? '<a class="l2-wide l2-btna" href="' + esc(t7Chrome(s.id)) + '" data-a="t7-chrome">Chrome хөтчөөр нээх</a>' : '<p>Баруун дээд буланд байгаа ⋯ товчийг дараад «Open in browser» буюу «Хөтчөөр нээх» гэснийг сонгоорой.</p>') + '</div>';
+      // 2027-01-02 эзэн: апп доторх хөтчийн урт анхааруулгыг хасав — бичлэг дарахад шууд «Чангаар хэлээрэй» дасгал гарна
       if (s.howto) h += '<ul class="l2-howto">' + s.howto.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
       return h + itemsHtml(s.items, s.id + '.i');
     };

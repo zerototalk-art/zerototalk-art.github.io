@@ -600,7 +600,12 @@
     var nm = me && me.name ? me.name : '';
     var h = '<h1 class="tu-h">Криста — ярианы багш</h1><div class="tu-hero">' + face() + '<p class="tu-p">Сайн уу! Би <b>Криста</b>, таны AI англи хэлний багш. 💙<br><br>Надтай хүссэн сэдвээрээ ярилцаж, шинэ үг сурч, бодит нөхцөлд англиар ярих дадлага хийгээрэй. Би таны түвшинд тохируулан ярилцаж, хэрэгтэй үед алдааг тань засаж тусална.<br><br>За, ярилцаж эхлэх үү? 😊</p></div>'   /* эзэн 12-30 07:55 */;
     if (msg) h += '<p class="tu-note" role="status">' + esc(msg) + '</p>';
-    if (!token()) return put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2><p class="tu-mute">Google бүртгэлээрээ нэвтэрнэ үү.<br>Бүртгэлгүй хүн нэг л удаа ярилцаж үзэх эрхтэй.</p><a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a></div>');
+    if (!token()) {   // 2027-01-02 эзэн «шууд дар, нэвтэр»: энд нь нэвтэрнэ (апп дотор имэйлээр, бусад газар Google эсвэл имэйлээр)
+      var ia = !!(g.ZTTIab && g.ZTTIab.inApp && g.ZTTIab.inApp());
+      put(h + '<div class="tu-card"><h2>Нэвтэрч эхлээрэй</h2>' + (ia ? '' : '<a class="tu-btn tu-pri" href="member.html#login">Google бүртгэлээр нэвтрэх</a>') + '<div id="tu-ml"></div></div>');
+      var ml = $('tu-ml'); if (ml && g.ZTTMail) g.ZTTMail.form(ml, function () { g.location.reload(); }, ia ? { first: true } : { title: 'Эсвэл имэйлээр нэвтрэх' });
+      return;
+    }
     if (me && !me.allowed) return put(h + '<p class="tu-note">' + esc(me.message || 'Одоогоор нээгдээгүй байна.') + '</p>');
     if (me && me.trial && !me.left) { put(h + '<div class="tu-card"><h2>Үнэгүй туршилт дууссан</h2><p class="tu-p">' + esc(me.message) + '</p>' + lesBtn() + '</div>' + cryBox()); root.onclick = function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'tu-crybuy') cryBuy(b); else if (b.id === 'tu-lesbuy') lesBuy(b); else if (b.id === 'tu-lespaid') lesPaid(b); }; payAuto(); return; }   /* 2027-01-01: туршилт дууссан хүнд «Кристатай ярья» худалдан авах хэсэг шууд энд (өмнө нь холбоос нь хоосон хуудас нээдэг байв) */
     var lt = lessonTitle(), nf = (me && me.due) || ((me && me.past && me.past.fixes || 0) + ((st.study && st.study.miss.length) || 0)), sg = me && me.suggest;

@@ -91,8 +91,9 @@
     d.className = 'wp-step'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Хөтөч солих');
     var h = '<p class="wp-st-t"><b>' + esc(why || 'Нэвтрэхийн тулд') + ' хуудсыг ' + (android ? 'Chrome' : ios ? 'Safari' : 'Chrome эсвэл Safari') + ' хөтчөөр нээнэ.</b></p>';
     if (android) h += '<a class="wp-st-go" data-iab="go" href="intent://' + esc(bare) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + esc(encodeURIComponent(url)) + ';end">Chrome-оор нээх</a>';
-    else h += IOS_PIC + '<ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> (англиар Open in Safari эсвэл Open in external browser) гэснийг сонгоно.</li></ol>';
-    h += '<button type="button" class="wp-st-cp" data-iab="copy">Холбоосыг хуулах</button><p class="wp-iab-cp" role="status" aria-live="polite"></p>';
+    else if (ios) h += '<a class="wp-st-go" data-iab="go" href="x-safari-' + esc(url) + '">Safari-аар нээх</a><details class="wp-st-more"><summary>Товч ажиллахгүй бол</summary><ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Safari-аар нээх»</b> гэснийг сонгоно.</li></ol></details>';   // 2027-01-02 эзэн: нэг товч
+    else h += '<ol class="wp-st-ol"><li>Дэлгэцийн буланд байгаа <b>⋯</b> товчийг дарна.</li><li><b>«Хөтчөөр нээх»</b> гэснийг сонгоно.</li></ol>';
+    h += (ios ? '' : '<button type="button" class="wp-st-cp" data-iab="copy">Холбоосыг хуулах</button>') + '<p class="wp-iab-cp" role="status" aria-live="polite"></p>';
     d.innerHTML = h;
     d.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-iab="copy"]') : null; if (!b) return;

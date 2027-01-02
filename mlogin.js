@@ -77,6 +77,13 @@
       if (e.target && e.target.id === 'zml-e') { e.preventDefault(); send(); }
       if (e.target && e.target.id === 'zml-c') { e.preventDefault(); login(); }
     });
+    // 2027-01-02 эзэн «утсан дээр маш хялбар»: 6 оронтой код бүрэн орвол (имэйлээс хуулж буулгасан ч) өөрөө нэвтэрнэ
+    var autoT = 0;
+    d.addEventListener('input', function (e) {
+      if (!e.target || e.target.id !== 'zml-c') return;
+      var v = String(e.target.value || '').replace(/\D/g, '').slice(0, 6); if (v !== e.target.value) e.target.value = v;
+      clearTimeout(autoT); if (v.length === 6) autoT = setTimeout(function () { var g0 = d.querySelector('.zml-go'); if (g0 && !g0.disabled) login(); }, 250);
+    });
     step1();
     if (opt.first && box.firstChild) box.insertBefore(d, box.firstChild); else box.appendChild(d);
     return d;
