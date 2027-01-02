@@ -2422,7 +2422,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
     }
     function drawStep(first) {
       player.stop(); srStop();
-      if (R.kind === 'lesson' && !R.exam && R.i === 0 && R.L && R.L.intro && !R.uxIntro && !R.resumed) { root.innerHTML = topBar() + uxIntroHtml(R.L); U.hideBrokenImgs(root); focusHead(first); t7OpenOnce(R.steps[0]); return; }   /* ux1 */
+      if (R.kind === 'lesson' && !R.exam && R.i === 0 && R.L && R.L.intro && !R.uxIntro && !R.resumed) { root.innerHTML = topBar() + uxIntroHtml(R.L); U.hideBrokenImgs(root); focusHead(first); return; }   /* ux1 */
       root.innerHTML = topBar() + (R.resumed && first ? '<div class="l2-note">Та ' + (R.i + 1) + '-р алхмаас үргэлжлүүлж байна. <button type="button" class="l2-link" data-a="goto" data-i="0">Эхнээс нь эхлэх</button></div>' : '') +
         '<section class="l2-step" id="l2-body" data-type="' + esc(String((R.steps[R.i] || {}).type || '')) + '">' + bodyHtml() + '</section>' + navHtml();
       U.hideBrokenImgs(root);
