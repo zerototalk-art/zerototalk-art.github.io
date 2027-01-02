@@ -120,6 +120,29 @@
     }
     if (!installed && !deferred) related().then(function (yes) { if (yes) { installed = true; lsSet(true); refresh(); } });
   }
+  /* 2027-01-02 эзэн «анх нэвтэрч байгаа хүнд шууд суулгах»: нэвтэрсэн хүнд доод буланд нэг удаа жижиг санал (нэг товч + ✕) */
+  var NK = 'ztt:instnudge';
+  function hasTok() { try { var v = JSON.parse(g.localStorage.getItem('ztt:token') || 'null'); return typeof v === 'string' && v.length >= 30; } catch (e) { return false; } }
+  function nudge() {
+    try {
+      if (installed || INAPP || lsGet() || !hasTok() || doc.getElementById('zt-inudge')) return;
+      var day = new Date().toISOString().slice(0, 10), nk = g.localStorage.getItem(NK) || ''; if (nk === 'done' || nk === day) return;   // эзэн 12:20: суулгаагүй хүнд өдөр бүр нэг удаа
+      var safari = IOS && !/CriOS|FxiOS|EdgiOS|GSA\//.test(ua);
+      if (!deferred && !safari) return;   // нэг товчоор суулгаж болохгүй хөтөчид санал гаргахгүй
+      g.localStorage.setItem(NK, day);
+      var w = el('div'); w.id = 'zt-inudge'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Утсандаа суулгах');
+      w.style.cssText = 'position:fixed;left:10px;right:10px;bottom:' + (doc.querySelector('.hv-sticky,.zt-tabbar,nav.zt-bottom') ? '78px' : '62px') + ';z-index:9995;background:#102859;color:#fff;border-radius:16px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 15px/1.35 Montserrat,system-ui,sans-serif;max-width:520px;margin:0 auto';
+      w.innerHTML = '<span style="flex:1">📲 Утсандаа суулгаад апп шиг нээгээрэй</span>';
+      var b = el('button', '', 'Суулгах'); b.type = 'button'; b.setAttribute('data-install', ''); b.style.cssText = 'min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#102859;font:inherit;font-weight:800;cursor:pointer';
+      var x = el('button', '', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Хаах'); x.style.cssText = 'min-height:44px;min-width:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:18px;cursor:pointer';
+      x.addEventListener('click', function () { try { g.localStorage.setItem(NK, day); } catch (e) {} if (w.parentNode) w.parentNode.removeChild(w); });
+      b.addEventListener('click', function () { try { g.localStorage.setItem(NK, day); } catch (e) {} g.setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 300); });
+      w.appendChild(b); w.appendChild(x); doc.body.appendChild(w); bind(b);
+    } catch (e) {}
+  }
+  g.addEventListener('ztt:login', function () { g.setTimeout(nudge, 1200); });
+  g.addEventListener('beforeinstallprompt', function () { g.setTimeout(nudge, 1500); });
+  g.setTimeout(function () { if (IOS) nudge(); }, 4000);
   g.ZTTInstall = { open: function (e) { go(e); }, bind: bind, state: function () { return { installed: installed, ready: !!deferred, ios: IOS, inapp: INAPP }; } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
 })(window);

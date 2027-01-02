@@ -63,7 +63,7 @@
       var body = { action: 'mailLogin', email: email, code: code, device: (global.navigator.userAgent || '').slice(0, 60) };
       try { var ref = global.localStorage.getItem('ztt:src'); if (ref) body.src = JSON.parse(ref); } catch (e) {}
       post(body).then(function (r) {
-        if (r && r.ok && r.token) { lsSet('ztt:token', r.token); lsSet('ztt:me', r); d.innerHTML = '<p class="zml-msg zml-ok" role="status">Нэвтэрлээ.</p>'; if (onOk) onOk(r); }
+        if (r && r.ok && r.token) { lsSet('ztt:token', r.token); lsSet('ztt:me', r); try { global.dispatchEvent(new Event('ztt:login')); } catch (e0) {} d.innerHTML = '<p class="zml-msg zml-ok" role="status">Нэвтэрлээ.</p>'; if (onOk) onOk(r); }
         else { busy(false, 'Нэвтрэх'); say((r && r.message) || 'Нэвтэрч чадсангүй. Дахин оролдоорой.', true); if (r && r.error === 'expired') step1(r.message, true); }
       });
     }

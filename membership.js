@@ -181,7 +181,7 @@ function ztC4Tag(m) { return m && m.kind === 'review' ? 'Давтлага' : '';
         slot.textContent = 'Нэвтэрч байна…';
         fetch(C.API_URL, { method: 'POST', body: JSON.stringify({ action: 'login', credential: resp.credential, device: navigator.userAgent.slice(0, 60) }) })
           .then(function (r) { return r.json(); }).then(function (r) {
-            if (r && r.ok && r.token) { lsSet('ztt:token', r.token); lsSet('ztt:me', r); lsDel(KMB); done(); }
+            if (r && r.ok && r.token) { lsSet('ztt:token', r.token); lsSet('ztt:me', r); lsDel(KMB); try { g.dispatchEvent(new Event('ztt:login')); } catch (e0) {} done(); }
             else slot.textContent = (r && r.message) || 'Нэвтэрч чадсангүй. Дахин оролдоорой.';
           }, function () { slot.textContent = 'Интернэт холболтоо шалгаад дахин оролдоорой.'; });
       } });
